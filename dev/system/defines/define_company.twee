@@ -1255,6 +1255,7 @@
         finish(true);
         return;
     }
+    setup.stageTitleTendrils(root);
     document.addEventListener("keydown", onKey, true);
     root.addEventListener("click", onClick);
     jQuery(document).one(":passagestart.stageTitle", () => { timers.forEach(clearTimeout); unbind(); });
@@ -1290,4 +1291,64 @@
     }
     t += style.end;
     at(t, () => finish(false));
+}>>
+
+/* The tendrils of the title card: the crimson lines of the main menu and the device pulse (Tendrils Script).
+   None while the label types. When the number lands (.stg-hit, also on a skip) a first handful starts at the
+   edges and they surge in on its heartbeat, then keep creeping along the rim and breathe with the number glow
+   (stg-breathe: 4.5 s, starting 1.5 s after the landing). They never reach the middle of the screen.
+   A canvas of its own in the card, 30 frames a second, stopped once the card is gone. Not with prefers-reduced-motion
+   (setup.stageTitle returns before it calls this). */
+<<set setup.stageTitleTendrils = (root) => {
+    if (!root || !setup.Tendrils || root.querySelector(".stg-tendrils")) { return; }
+    const canvas = document.createElement("canvas");
+    canvas.className = "stg-tendrils";
+    canvas.setAttribute("aria-hidden", "true");
+    root.prepend(canvas);
+    const ctx = canvas.getContext("2d");
+    const field = new setup.Tendrils({ edges: [0.3, 0.3, 0.2, 0.2], chunks: 5, spawnRate: 6, minRoots: 12, maxTendrils: 36, alpha: 0 });
+    field.spawning = false;
+    let last = 0;
+    let hitAt = -1;
+
+    const frame = (now) => {
+        if (!root.isConnected) { return; }
+        requestAnimationFrame(frame);
+        if (last && now - last < 31) { return; }
+        const dt = Math.min(0.1, (now - last) / 1000 || 0.033);
+        last = now;
+
+        const w = canvas.clientWidth, h = canvas.clientHeight;
+        if (w !== field.W || h !== field.H) {
+            const dpr = Math.min(window.devicePixelRatio || 1, 1.5);
+            canvas.width = Math.round(w * dpr);
+            canvas.height = Math.round(h * dpr);
+            ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+            field.W = w;
+            field.H = h;
+        }
+        const m = Math.min(w, h), o = field.o;
+        o.length = [m * 0.14, m * 0.32];
+        o.width = [1.6, 3.2];
+        o.speed = [16, 32];
+        o.reach = m * 0.24;
+        o.edgeFade = o.reach * 1.5;
+
+        if (root.classList.contains("stg-hit")) {
+            if (hitAt < 0) {
+                hitAt = now;
+                field.spawning = true;
+                for (let i = 0; i < 8; i++) { field.list.push(field.spawn(null)); }
+            }
+            const since = (now - hitAt) / 1000;
+            const surge = Math.exp(-since / 1.1);
+            const breath = since < 1.5 ? 0 : 0.5 - 0.5 * Math.cos((since - 1.5) * 2 * Math.PI / 4.5);
+            field.grow = 0.55 + 3.2 * surge + 0.6 * breath;
+            o.alpha = Math.min(1, since / 0.5) * (0.65 + 0.35 * Math.max(surge, breath));
+        }
+        field.step(dt);
+        ctx.clearRect(0, 0, w, h);
+        field.draw(ctx, 0);
+    };
+    requestAnimationFrame(frame);
 }>>

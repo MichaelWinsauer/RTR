@@ -202,6 +202,7 @@
 <<widget "StageTitle" container>>
 	<<set _stLabel to ($args[2] != undefined ? $args[2] : "Stage")>>
 	<div class="stage-card" id="stage-card">
+		<img class="stg-bg" @src="$path + 'images/locations/mainmenu.jpg'">
 		<div class="stg-glow"></div>
 		<div class="stg-center">
 			<div class="stg-title"><span class="stg-label">_stLabel</span><span class="stg-gap">&nbsp;</span><span class="stg-num"><<= $args[0]>></span></div>
