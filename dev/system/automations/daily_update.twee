@@ -23,10 +23,16 @@
 /* Monday morning: the week is closed, the new week's bills and the tax on the old one are paid (setup.settleWeek, Define Company) */
 <<if $date.today.value == 0 && $company.stage >= 1>><<run setup.settleWeek()>><</if>>
 
-/* the finance chart (CMD Finances): the account balance, and what actually left the account that day
-   (rent, bills and everything else, counted in spentToday); then the day starts again at 0 */
-<<run $company.finances.history.income.push($company.finances.money)>>
-<<run $company.finances.history.expenses.push($company.finances.spentToday || 0)>>
+/* the finance charts (CMD Finances): the account balance, and what actually left the account that day
+   (rent, bills and everything else, counted in spentToday); then the day starts again at 0.
+   Only the last 28 days are kept: the card shows 7, the balance chart in the Finance dialog 21 */
+<<run
+	const history = $company.finances.history;
+	history.income.push($company.finances.money);
+	history.expenses.push($company.finances.spentToday || 0);
+	if (history.income.length > 28) { history.income.splice(0, history.income.length - 28); }
+	if (history.expenses.length > 28) { history.expenses.splice(0, history.expenses.length - 28); }
+>>
 <<set $company.finances.spentToday to 0>>
 <<CalculateFinances>>
 

@@ -159,16 +159,38 @@
     const money = (n) => (n < 0 ? "-" : "") + "$" + Math.abs(Math.round(Number(n) || 0)).toLocaleString("en-US");
     const esc = (t) => String(t == null ? "" : t).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/"/g, "&quot;");
 
-    function ledgerCard(title, categories, week, last, tone) {
+    /* The split bars: the colors of the categories (checked for color blindness against the dialog background).
+       Expenses share five colors in groups: rent, wages, running costs, tax and debts, purchases. */
+    const TONES = ["#C48E33", "#4F8FE0", "#E0607E", "#9887ef", "#1FA88C"];
+    const INCOME_TONES = { tasks: 0, projects: 1, revenue: 2, other: 3 };
+    const EXPENSE_TONES = { rent: 0, wages: 1, utilities: 2, supplies: 2, perks: 2, marketing: 2, debts: 3, tax: 3, equipment: 4, deals: 4 };
+
+    /* this week and last week as two bars split by category; the bigger week fills the track, the other is to scale */
+    function splitBars(categories, tones, week, last) {
+        const totalWeek = setup.ledgerTotal(week);
+        const totalLast = setup.ledgerTotal(last);
+        const max = Math.max(totalWeek, totalLast);
+        const bar = (label, ledger, sum) => {
+            const segments = categories.filter((c) => Number(ledger[c.key]) > 0).map((c) => {
+                const n = Number(ledger[c.key]);
+                return `<i style="flex: ${n} 1 0; background: ${TONES[tones[c.key]]};" title="${esc(c.label)}: ${money(n)} (${Math.round(n / sum * 100)}%)"></i>`;
+            }).join("");
+            return `<div class="fd-split"><span>${label}</span><div class="fd-split-track"><div class="fd-split-fill" style="width: ${max ? sum / max * 100 : 0}%;">${segments}</div></div></div>`;
+        };
+        return `<div class="fd-splits">${bar("This week", week, totalWeek)}${bar("Last week", last, totalLast)}</div>`;
+    }
+
+    function ledgerCard(title, categories, tones, week, last, tone) {
         const rows = categories.map((c) => {
             const a = Number(week[c.key]) || 0;
             const b = Number(last[c.key]) || 0;
-            return `<div class="fd-row${a || b ? "" : " fd-zero"}"><span>${esc(c.label)}</span><b>${a ? money(a) : "&ndash;"}</b><i>${b ? money(b) : "&ndash;"}</i></div>`;
+            return `<div class="fd-row${a || b ? "" : " fd-zero"}"><span><span class="fd-dot" style="background: ${TONES[tones[c.key]]};"></span>${esc(c.label)}</span><b>${a ? money(a) : "&ndash;"}</b><i>${b ? money(b) : "&ndash;"}</i></div>`;
         }).join("");
         const totalWeek = setup.ledgerTotal(week);
         const totalLast = setup.ledgerTotal(last);
         return `<section class="fd-card">
             <div class="fd-card-head"><span class="fd-label">${title}</span><span class="fd-cols"><span>This week</span><span>Last week</span></span></div>
+            ${splitBars(categories, tones, week, last)}
             ${rows}
             <div class="fd-row fd-total ${tone}"><span>Total</span><b>${money(totalWeek)}</b><i>${money(totalLast)}</i></div>
         </section>`;
@@ -239,6 +261,135 @@
         </div>`;
     }
 
+    /* The balance chart in the head ---------------------------------------------------------------------------
+       The past: the balance of the last FD_PAST_DAYS mornings (finances.history.income, one entry per day, pushed
+       by the Daily Update after the night's revenue and the Monday settlement), then the balance right now.
+       The days ahead, up to two days past the next Monday: what it will be if nothing else happens. Each night adds
+       setup.projectRevenue(); the rent leaves on its due day (the next morning when it is due or overdue); Monday
+       takes setup.weeklyBills() (at the levels picked now) and the tax on this week including the coming nights.
+       Task pay can't be known in advance, so it is left out. */
+    const FD_PAST_DAYS = 21;
+    const DAY_NAMES = ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"];
+    let forecastChart = null;
+
+    function forecastData() {
+        const v = State.variables;
+        const f = v.company.finances;
+        const today = v.date.today.value;
+        const past = (f.history.income || []).slice(0, -1).slice(-FD_PAST_DAYS).map(Number);
+        const points = past.map((value, i) => ({ value, day: i - past.length, events: [] }));
+        points.push({ value: f.money, day: 0, events: [] });
+
+        const revenue = setup.projectRevenue();
+        const rent = setup.rentOwed();
+        const rentDay = Math.max(1, setup.rentDaysLeft());
+        const toMonday = 7 - today;
+        /* the tax on this week as it will stand on Monday: the coming nights' revenue is taxable income too */
+        const weekAhead = { income: Object.assign({}, f.week.income), expenses: f.week.expenses };
+        weekAhead.income.revenue = (Number(weekAhead.income.revenue) || 0) + revenue * toMonday;
+        const mondayCost = setup.weeklyBills().reduce((sum, b) => sum + b.amount, 0) + setup.taxOn(weekAhead);
+
+        let balance = f.money;
+        for (let day = 1; day <= toMonday + 2; day++) {
+            const events = [];
+            balance += revenue;
+            if (revenue) events.push("Project revenue +" + money(revenue));
+            if (rent > 0 && day === rentDay) { balance -= rent; events.push("Rent -" + money(rent)); }
+            if (day === toMonday && mondayCost) { balance -= mondayCost; events.push("Bills and tax -" + money(mondayCost)); }
+            points.push({ value: balance, day, events, ahead: true });
+        }
+        return { points, today: past.length };
+    }
+
+    function dayLabel(day) {
+        if (day === 0) return "Today";
+        if (day === -1) return "Yesterday";
+        if (day === 1) return "Tomorrow";
+        if (day < 0) return -day + " days ago";
+        return DAY_NAMES[(State.variables.date.today.value + day) % 7];
+    }
+
+    function drawForecast() {
+        if (forecastChart) { forecastChart.destroy(); forecastChart = null; }
+        const canvas = document.getElementById("fd-forecast-chart");
+        if (!canvas || typeof Chart === "undefined") return;
+        const { points, today } = forecastData();
+        const values = points.map((p) => p.value);
+        const max = Math.max(...values, 0);
+        const min = Math.min(...values);
+        /* the zero line only shows when the balance comes anywhere near it */
+        const showZero = min < max * 0.2;
+        const cream = "#EBDDC5";
+        const red = "#ff6479";
+        const below = (ctx) => (ctx.p0.parsed.y < 0 || ctx.p1.parsed.y < 0) ? red : undefined;
+        const ctx = canvas.getContext("2d");
+        const fill = ctx.createLinearGradient(0, 0, 0, canvas.clientHeight || 80);
+        fill.addColorStop(0, "rgba(235, 221, 197, 0.22)");
+        fill.addColorStop(1, "rgba(235, 221, 197, 0)");
+
+        const datasets = [
+            {
+                data: values.map((n, i) => i <= today ? n : null),
+                borderColor: cream, borderWidth: 2, tension: 0.3, fill: showZero ? false : "start", backgroundColor: fill,
+                pointRadius: values.map((n, i) => i === today ? 3.5 : 0), pointBackgroundColor: cream, pointBorderWidth: 0,
+                pointHoverRadius: 4, segment: { borderColor: below },
+            },
+            {
+                data: values.map((n, i) => i >= today ? n : null),
+                borderColor: cream + "aa", borderWidth: 2, borderDash: [4, 4], tension: 0.15, fill: false,
+                pointRadius: 0, pointHoverRadius: 4, pointBackgroundColor: cream, segment: { borderColor: below },
+            },
+        ];
+        if (showZero) {
+            datasets.push({ data: values.map(() => 0), borderColor: red + "66", borderWidth: 1, borderDash: [2, 3], pointRadius: 0, pointHoverRadius: 0 });
+        }
+
+        forecastChart = new Chart(ctx, {
+            type: "line",
+            data: { labels: points.map((p) => p.day), datasets },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                animation: { duration: 250 },
+                layout: { padding: { top: 6, bottom: 2, left: 4, right: 4 } },
+                interaction: { mode: "index", intersect: false },
+                scales: {
+                    y: { display: false, bounds: "data", grace: "10%" },
+                    x: {
+                        grid: { display: false }, border: { display: false },
+                        ticks: {
+                            autoSkip: false, maxRotation: 0, color: "rgba(235, 221, 197, 0.45)", font: { family: "Manrope", size: 10 },
+                            /* the first day, today and the next Monday (not when it is tomorrow: the two labels would collide) */
+                            callback: (value, i) => {
+                                const day = points[i].day;
+                                if (i === 0 && day < 0) return -day % 7 === 0 ? (-day === 7 ? "A week ago" : -day / 7 + " weeks ago") : -day + " days ago";
+                                if (day === 0) return "Today";
+                                if (day >= 2 && (State.variables.date.today.value + day) % 7 === 0) return "Monday";
+                                return null;
+                            },
+                        },
+                    },
+                },
+                plugins: {
+                    legend: { display: false },
+                    tooltip: {
+                        backgroundColor: "rgba(24, 24, 32, 0.95)", borderColor: "rgba(235, 221, 197, 0.2)", borderWidth: 1,
+                        titleColor: cream, bodyColor: cream, footerColor: "rgba(235, 221, 197, 0.65)",
+                        titleFont: { family: "Manrope", weight: "700" }, bodyFont: { family: "Manrope" }, footerFont: { family: "Manrope", weight: "400", size: 11 },
+                        padding: 8, cornerRadius: 8, displayColors: false,
+                        /* one line per day: the solid line up to today, the dashed one after */
+                        filter: (item) => item.datasetIndex === (points[item.dataIndex].ahead ? 1 : 0),
+                        callbacks: {
+                            title: (items) => dayLabel(points[items[0].dataIndex].day),
+                            label: (item) => (points[item.dataIndex].ahead ? "About " : "") + money(item.parsed.y),
+                            footer: (items) => points[items[0].dataIndex].events,
+                        },
+                    },
+                },
+            },
+        });
+    }
+
     function build() {
         const v = State.variables;
         const f = v.company.finances;
@@ -252,6 +403,7 @@
                     <div class="fd-kicker">Finances</div>
                     <div class="fd-balance${f.money < 0 ? " red" : ""}">${money(f.money)}</div>
                 </div>
+                <div class="fd-forecast"><canvas id="fd-forecast-chart"></canvas></div>
                 <div class="fd-net">
                     <span>This week so far</span>
                     <b class="${net < 0 ? "red" : "green"}">${net < 0 ? "-" : "+"}${money(Math.abs(net))}</b>
@@ -260,8 +412,8 @@
             </div>
             <div class="fd-scroll">
                 <div class="fd-grid">
-                    ${ledgerCard("Income", setup.incomeCategories, f.week.income, f.last.income, "green")}
-                    ${ledgerCard("Expenses", setup.expenseCategories, f.week.expenses, f.last.expenses, "red")}
+                    ${ledgerCard("Income", setup.incomeCategories, INCOME_TONES, f.week.income, f.last.income, "green")}
+                    ${ledgerCard("Expenses", setup.expenseCategories, EXPENSE_TONES, f.week.expenses, f.last.expenses, "red")}
                     ${dueCard()}
                 </div>
                 <div class="fd-section">
@@ -282,6 +434,7 @@
         const top = $fd.find(".fd-scroll").scrollTop();
         $fd.replaceWith(build());
         $("#ui-dialog-body .fd-scroll").scrollTop(top);
+        drawForecast();
     }
 
     /* what sits behind the dialog */
@@ -297,6 +450,8 @@
         holder.innerHTML = build();
         Dialog.append(holder.firstElementChild);
         Dialog.open();
+        requestAnimationFrame(drawForecast);
+        $(document).one(":dialogclosed", () => { if (forecastChart) { forecastChart.destroy(); forecastChart = null; } });
     };
 
     $(document).off("click.fd")
@@ -385,6 +540,17 @@
 .fd-buy:hover:not([disabled]) { background: #EAAF4C33; border-color: #EAAF4C; }
 .fd-buy[disabled] { opacity: .4; cursor: default; border-color: #EBDDC535; }
 .fd-owned { flex-shrink: 0; font-size: .66rem; font-weight: 800; letter-spacing: .14em; text-transform: uppercase; color: #1cd88d; }
+/* the balance chart in the head (drawForecast) */
+.fd-head > div:first-child { flex-shrink: 0; }
+.fd-forecast { position: relative; flex: 1; min-width: 0; height: 5.2rem; }
+.fd-forecast canvas { display: block; }
+/* this week and last week split by category, above the rows of the Income and Expenses cards */
+.fd-splits { display: flex; flex-direction: column; gap: .3rem; margin: .2rem 0 .45rem; }
+.fd-split { display: grid; grid-template-columns: 3.8rem 1fr; align-items: center; gap: .5rem; font-size: .6rem; color: #EBDDC580; }
+.fd-split-track { height: 6px; border-radius: 3px; background: #EBDDC50f; overflow: hidden; }
+.fd-split-fill { display: flex; gap: 2px; height: 100%; border-radius: 3px; overflow: hidden; }
+.fd-split-fill i { min-width: 3px; height: 100%; }
+.fd-dot { display: inline-block; width: .42rem; height: .42rem; margin-right: .5rem; border-radius: 50%; vertical-align: .06rem; }
 @media (max-width: 1100px) { .fd-grid, .fd-levers { grid-template-columns: 1fr; } .fd-items { grid-template-columns: 1fr; } }
 </style>
 
