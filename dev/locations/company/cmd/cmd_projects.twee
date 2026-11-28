@@ -230,6 +230,8 @@
     }
     const shared = (npc.assignedProjectCount || 0) - (assigned ? 1 : 0);
     if (shared > 0) notes.push(`<span class="prj-note">Also on ${shared} other project${shared > 1 ? 's' : ''}</span>`);
+    /* mom and sister only work on projects between their tasks (setup.busyWithTask, Define Tasks) */
+    if (emp.sysName === 'mom' || emp.sysName === 'sister') notes.push(`<span class="prj-note">Only between her tasks</span>`);
 
     return `
       <div class="prj-person">

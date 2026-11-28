@@ -1502,36 +1502,64 @@
 
 /* Energy cost ===================================================================
    A task costs her its baseEnergyCost, plus setup.taskEnergyTuning.perAction for every action it takes, plus a
-   surcharge for the morale she is missing: (max morale - morale) * apCost / 10. So a 3-action task with base 15
-   costs her 21 at full morale and 36 at morale 50. It only starts when she has that much (checkTaskProgression,
-   StoryScript, through setup.taskStartBlock) and is paid when it ends (completeTaskEntry).
-   Energy comes back overnight (a flat amount, Daily Update) and a little for every free task row of a weekday
-   (an hour at her desk with nothing scheduled, checkTaskProgression).
-   Balance (playtest 2026-11-24: it never ran out), simulated over three weeks at full morale: two short tasks a day
-   stay around 80, three hold, four 2-action tasks a day (or the 4-action consultant job and two more) leave her
-   near empty by Friday, and from there the expensive ones stop starting. The weekend fills her up again. Low
-   morale makes all of it come sooner.
+   surcharge for the morale she is missing: (max morale - morale) * apCost / moraleSurchargeDiv. So a 3-action task
+   with base 15 costs her 24 at full morale and 43 at morale 50. It only starts when she has that much
+   (checkTaskProgression, StoryScript, through setup.taskStartBlock) and is paid when it ends (completeTaskEntry).
+   Energy comes back overnight (nightly, more after a day off: restNight, Daily Update) and a little for every free
+   task row of a weekday (an hour at her desk with nothing scheduled, checkTaskProgression).
+   Exhaustion: a weeknight she goes to bed with less than exhausted.below energy costs her exhausted.morale morale
+   instead of the morale she would win back (Daily Update). Lower morale makes the next tasks dearer, so running her
+   on empty spirals until a rest day. On a project she works and tires like the staff, but only in the work actions
+   that no task of hers covers ("Task time is not project time" below): two or three tasks a day and a project hold
+   her steady, she just puts less into the project on a busy day.
+   Balance (re-tuned 2026-11-28, the playtest of 2026-11-24 never ran out; simulated over three weeks):
+     mom, two short tasks a day                 about 85 on Friday, nothing to manage
+     mom, three tasks a day (6 actions)         about 30 on Friday, sustainable, no task lost
+     mom, four tasks a day (the full office)    4 tasks a week fail to start, morale sags to about 80
+     mom, three tasks and two Client Evenings   2 fail, about 13 on Friday
+     mom, packed three days, light two days     about 28 on Friday, nothing lost: the way to run her hard
+     sister, three office tasks a day           about 20 on Friday, sustainable
+     sister, four tasks with Overtime           4 a week fail, morale about 80
+   The weekend fills both of them up again.
    setup.taskEnergyTuning                 the numbers
    setup.taskEnergyCost(task [, npc])     what it costs her right now (npc: her live object, default task.who)
    setup.taskHasEnergy(task [, npc])      she has enough to start it */
 <<set setup.taskEnergyTuning to {
-    perAction: 2,
+    perAction: 3,
     /* per free task row of a weekday, while no task of hers runs */
     idlePerRow: 1,
-    /* overnight, every night (weekends too) */
-    nightly: { mom: 30, sister: 35 },
+    /* overnight; restNight after a day off (the nights after Saturday and Sunday, setup.isRestNight) */
+    nightly: { mom: 24, sister: 30 },
+    restNight: { mom: 45, sister: 50 },
+    /* the missing morale is divided by this, times the actions of the task (setup.taskEnergyCost) */
+    moraleSurchargeDiv: 8,
+    /* a weeknight with less energy than below costs her that much morale, and she wins none back (Daily Update) */
+    exhausted: { below: 20, morale: 6 },
 }>>
 
 <<set setup.taskEnergyCost = (task, npc) => {
     const her = npc || State.variables[task.who.sysName];
     const missingMorale = her.stats.max.morale - her.stats.morale;
     const actions = Number(task.apCost) || 0;
-    return (Number(task.baseEnergyCost) || 0) + setup.taskEnergyTuning.perAction * actions + Math.round(missingMorale * actions / 10);
+    const tuning = setup.taskEnergyTuning;
+    return (Number(task.baseEnergyCost) || 0) + tuning.perAction * actions + Math.round(missingMorale * actions / tuning.moraleSurchargeDiv);
 }>>
 
 <<set setup.taskHasEnergy = (task, npc) => {
     const her = npc || State.variables[task.who.sysName];
     return her.stats.energy >= setup.taskEnergyCost(task, her);
+}>>
+
+/* Task time is not project time =================================================
+   While a task of mom or sister runs, she is not at her desk: the actions it covers give her projects nothing and cost
+   her no project morale (ProgressProjects). A task that started counts, even when it ends without its effects (a task
+   with me that I missed: she still came by for nothing). checkTaskProgression stamps the day an entry started
+   (entry.ranDay), so the rows of a finished task still count for the action that ends it.
+   setup.busyWithTask(sysName, row)   true if a task of hers started today and covers that row (0-20) */
+<<set setup.busyWithTask = (sysName, row) => {
+    const v = State.variables;
+    const entries = (v.activeTasks && v.activeTasks[sysName]) || [];
+    return entries.some((entry) => entry.ranDay === v.date.dayCount && row >= entry.startRow && row < entry.endRow);
 }>>
 
 /* Tasks with the player =======================================================

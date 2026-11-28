@@ -1261,6 +1261,8 @@ window.checkTaskProgression = function () {
                 && !setup.taskStartBlock(sysName, taskEntry)) {
 
                 taskEntry.inProgress = true;
+                /* the day it ran: its rows are her task time, not project time (setup.busyWithTask, Define Tasks) */
+                taskEntry.ranDay = State.variables.date.dayCount;
                 refreshScheduler = true;
             }
         }

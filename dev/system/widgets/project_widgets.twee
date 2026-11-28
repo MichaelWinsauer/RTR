@@ -47,6 +47,8 @@
 					for (const member of assigned) {
 						const employee = v[member.sysName];
 						if (!employee || employee.stats.morale <= 0) continue;
+						/* mom and sister on a task are away from their desk for that action (setup.busyWithTask, Define Tasks) */
+						if (setup.busyWithTask(member.sysName, workedRow)) continue;
 						/* a project with a staff list only takes their work (setup.projectAllows, Define Projects) */
 						if (!setup.projectAllows(project, member.sysName)) continue;
 
@@ -63,8 +65,10 @@
 							const need = Number(project.requirements[cat]) || 0;
 							if (need <= 0 || (Number(project.progress[cat]) || 0) >= need) return;
 
-							/* tired staff still get something done: 50% of their skill at 0 morale, 100% at full morale */
-							const deduction = 0.5 + 0.5 * employee.stats.morale / employee.stats.max.morale;
+							/* tired staff still get something done: workAtNoMorale (30%) of their skill when nearly empty,
+							   100% at full morale (Define Company, "Company stats") */
+							const floor = setup.companyStatTuning.workAtNoMorale;
+							const deduction = floor + (1 - floor) * employee.stats.morale / employee.stats.max.morale;
 							let contribution = skillValue / 10 / employee.assignedProjectCount;
 							totalWorkThisTick += contribution;
 
@@ -75,9 +79,9 @@
 						});
 
 						/* the morale the work costs: a flat effort per action they worked (split over their projects),
-						   times the drain factor (company Morale and the vent level). About 13 a day on the Low vent at company
-						   Morale 50, against +8 overnight: the week costs them a little, the weekend gives most of it back,
-						   and Medium and High wear them down (balance notes in "Company stats", Define Company).
+						   times the drain factor (company Morale and the vent level). About 14 a day on the Low vent at company
+						   Morale 50, against +7 a weeknight and +14 after a day off: the week tires them, the weekend gives most
+						   of it back, and Medium and High wear them down (balance notes in "Company stats", Define Company).
 						   Whole points come off the stat, the fraction waits in moraleCarry. */
 						if (totalWorkThisTick > 0) {
 							const drain = setup.companyStatTuning.moraleDrainPerAction * drainFactor / Math.max(1, employee.assignedProjectCount)

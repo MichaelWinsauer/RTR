@@ -37,18 +37,29 @@
 <<CalculateFinances>>
 
 <<run 
-	/* a flat amount each night, so a packed week adds up (setup.taskEnergyTuning, Define Tasks) */
-	$mom.stats.energy = Math.clamp($mom.stats.energy + setup.taskEnergyTuning.nightly.mom, $mom.stats.min.energy, $mom.stats.max.energy);
-	$sister.stats.energy = Math.clamp($sister.stats.energy + setup.taskEnergyTuning.nightly.sister, $sister.stats.min.energy, $sister.stats.max.energy);
-    
-    /* how much morale everyone wins back depends on the company Morale (setup.moraleRecovery, Define Company) */
-    const moraleBack = setup.moraleRecovery();
-    $company.employees.forEach((e) => {
-    	const employee = State.variables[e.sysName];
-        const maxMorale = employee.stats.max.morale;
-        const minMorale = employee.stats.min.morale;
-        State.variables[e.sysName].stats.morale = Math.clamp(employee.stats.morale + moraleBack, minMorale, maxMorale);
-    });
+	/* The night after a day off (Saturday, Sunday) gives back more energy and morale (setup.isRestNight, Define Company) */
+	const restNight = setup.isRestNight();
+	const energyTuning = setup.taskEnergyTuning;
+
+	/* mom and sister: a flat amount each night, so a packed week adds up. A weeknight she goes into close
+	   to empty costs her morale instead of giving some back (exhausted, Define Tasks) */
+	const exhaustedTonight = [];
+	["mom", "sister"].forEach((sysName) => {
+		const her = State.variables[sysName];
+		if (!restNight && her.stats.energy < energyTuning.exhausted.below) { exhaustedTonight.push(sysName); }
+		const refill = (restNight ? energyTuning.restNight : energyTuning.nightly)[sysName];
+		her.stats.energy = Math.clamp(her.stats.energy + refill, her.stats.min.energy, her.stats.max.energy);
+	});
+
+	/* how much morale everyone wins back depends on the company Morale (setup.moraleRecovery, Define Company) */
+	const moraleBack = setup.moraleRecovery(restNight);
+	$company.employees.forEach((e) => {
+		const employee = State.variables[e.sysName];
+		const maxMorale = employee.stats.max.morale;
+		const minMorale = employee.stats.min.morale;
+		const change = exhaustedTonight.includes(e.sysName) ? -energyTuning.exhausted.morale : moraleBack;
+		employee.stats.morale = Math.clamp(employee.stats.morale + change, minMorale, maxMorale);
+	});
     
     [$mom.sysName, $sister.sysName].forEach((sysName) => {
     	State.variables.activeTasks[sysName].forEach((activeTask) => {

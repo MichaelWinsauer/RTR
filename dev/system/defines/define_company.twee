@@ -729,14 +729,24 @@
                 plus story beats (the official product meeting). It never drifts.
    morale       The climate in the office. Every employee keeps an own morale for their own exhaustion;
                 this one decides how fast they get it back and how fast work eats it:
-                overnight recovery setup.moraleRecovery() = 4 + morale / 12.5 (+4 to +12, +8 at 50), plus staff perks and equipment,
+                overnight recovery setup.moraleRecovery() = 2 + morale / 10 (+2 to +12, +7 at 50), plus staff perks and
+                equipment, twice that after a day off (the nights after Saturday and Sunday: tuning.restNightFactor),
                 work drain tuning.moraleDrainPerAction per action of project work x setup.moraleDrainFactor()
                 = (1.2 - morale / 250) x the drain of the vent level (x1.2 at 0, x1 at 50, x0.8 at 100). Their
-                work is scaled by their own morale (50% at 0, 100% at full, nothing at all at 0).
-                Balance (playtest 2026-11-24: it never ran out), 8 work actions a weekday, company Morale 50:
-                Off holds them at about 80, Low costs about 8 a week (two Coffee Breaks a week make up for it),
-                Medium wears them down over two or three weeks, High empties them by the end of the first week.
-                High company Morale is the reward: at 90 Low and Medium hold, and only High still drains.
+                work is scaled by their own morale (tuning.workAtNoMorale = 30% when nearly empty, 100% at full,
+                nothing at all at 0).
+                Balance (re-tuned 2026-11-28, the playtest of 2026-11-24 never ran out; simulated over four weeks,
+                8 work actions a weekday, company Morale 50, morale on Friday evening, the low point of the week):
+                  Off                          holds them at about 78, but works at about 77% of a fresh team
+                  Low, nobody looks after them 63, 54, 45, 36: the "low" warning by week five
+                  Low, one Coffee Break a week 67, 61, 56, 50
+                  Low, Standard perks          holds at 73; with perks, a Coffee Break and two Flirt Duty rounds 87
+                  Medium, nobody               45, 18, then empty: output falls to a third
+                  Medium, perks and 3 boosts   holds at about 70 and is the fastest steady setting (100%)
+                  Medium, all of it at Morale 70  about 90, output 105 to 108%
+                  High                         empty within the first week whatever I do: a crunch for a deadline
+                So the default needs a little attention, and the higher dial pays only while I keep paying for it.
+                High company Morale is the other lever: at 70 the Low vent holds on its own.
                 +2 per Coffee Break, +2 for a project finished on time, -2 for one finished late,
                 plus story beats. Moves tuning.moraleWeeklyDrift points toward 50 every week.
    suspicion    Inactive until Stage 2 (setup.suspicionActive): it stays 0, the sidebar and the CMD hide it and
@@ -759,7 +769,8 @@
    setup.efficiencyTarget()          where efficiency is heading, 0-100
    setup.efficiencyBreakdown()       [{ label, value }] of the sources that are not 0, for the UI
    setup.efficiencyFactor()          the multiplier on staff work
-   setup.moraleRecovery()            employee morale won back overnight
+   setup.moraleRecovery([restNight]) employee morale won back overnight; restNight: the night after a day off
+   setup.isRestNight()               true in the Daily Update after Saturday and Sunday (today is Sunday or Monday)
    setup.moraleDrainFactor()         the multiplier on the morale work costs
    setup.reputationRewardFactor(p)   the multiplier on the reward of project p
    setup.companyStatsDaily()         efficiency drift (Daily Update)
@@ -767,10 +778,15 @@
 <<set setup.companyStatTuning to {
     efficiencyRise: 6,
     /* morale an employee spends per action of project work, before setup.moraleDrainFactor (ProgressProjects) */
-    moraleDrainPerAction: 1.6,
-    /* overnight morale an employee wins back: moraleRecoveryBase + company Morale / moraleRecoveryDiv (setup.moraleRecovery) */
-    moraleRecoveryBase: 4,
-    moraleRecoveryDiv: 12.5,
+    moraleDrainPerAction: 1.8,
+    /* overnight morale an employee wins back: moraleRecoveryBase + company Morale / moraleRecoveryDiv (setup.moraleRecovery),
+       times restNightFactor after a day off (Saturday and Sunday) */
+    moraleRecoveryBase: 2,
+    moraleRecoveryDiv: 10,
+    restNightFactor: 2,
+    /* the share of their skill a nearly exhausted employee still puts in (ProgressProjects): workAtNoMorale at morale 1,
+       100% at full morale */
+    workAtNoMorale: 0.3,
     efficiencyFall: 2,
     lowMoraleFrom: 40,
     moraleBaseline: 50,
@@ -861,12 +877,18 @@
     return 0.5 + State.variables.company.stats.efficiency / 100;
 }>>
 
-<<set setup.moraleRecovery = () => {
+<<set setup.moraleRecovery = (restNight) => {
     const tuning = setup.companyStatTuning;
-    if (!setup.companyStatsActive()) { return Math.round(tuning.moraleRecoveryBase + 50 / tuning.moraleRecoveryDiv); }
+    const rest = restNight ? tuning.restNightFactor : 1;
+    if (!setup.companyStatsActive()) { return Math.round((tuning.moraleRecoveryBase + 50 / tuning.moraleRecoveryDiv) * rest); }
     /* the staff perks and the equipment add to what they win back (setup.budgetLevers, setup.equipmentCatalog) */
     const extra = setup.budgetEffect("perks").moraleRecovery + setup.equipmentEffect("moraleRecovery");
-    return Math.round(tuning.moraleRecoveryBase + State.variables.company.stats.morale / tuning.moraleRecoveryDiv + extra);
+    return Math.round((tuning.moraleRecoveryBase + State.variables.company.stats.morale / tuning.moraleRecoveryDiv + extra) * rest);
+}>>
+
+<<set setup.isRestNight = () => {
+    const today = State.variables.date.today.value;
+    return today === 6 || today === 0;
 }>>
 
 <<set setup.moraleDrainFactor = () => {

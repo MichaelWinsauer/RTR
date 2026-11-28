@@ -6,10 +6,10 @@
 	<li>Every <b>active project pays its daily revenue</b> into the company account, weekends too.</li>
 	<li>The <a href="#" data-help="Help Company Finances">finance chart</a> gets a new entry.</li>
 	<li>Every <a href="#" data-help="Help Company Devices">device</a> you own recharges by <b>15%</b>, and the early prototype by <<= $company.prototype.rechargePerDay || 10>>%.</li>
-	<li>Every employee recovers morale: <b><<= setup.moraleRecovery()>></b> right now, from 4 to 12 depending on the company's Morale (see <a href="#" data-help="Help Company Stats">Company stats</a>).</li>
+	<li>Every employee recovers morale: <b><<= setup.moraleRecovery()>></b> right now, depending on the company's Morale (see <a href="#" data-help="Help Company Stats">Company stats</a>). After a day off, the nights into Sunday and Monday, it is <<= setup.companyStatTuning.restNightFactor>> times as much.</li>
 	<li>The company's <b>Efficiency</b> moves toward its target: up to <<= setup.companyStatTuning.efficiencyRise>> points up, or <<= setup.companyStatTuning.efficiencyFall>> down.</li>
 	<li>Every client project that is overdue costs <b>1 Reputation</b>.</li>
-	<li>$mom.callName and $sister.name recover <b>energy</b>. $sister.name recovers more than $mom.callName.</li>
+	<li>$mom.callName and $sister.name recover <b>energy</b>, more after a day off. $sister.name recovers more than $mom.callName. If one of them goes to bed on a weekday nearly out of energy, she loses morale that night instead of winning some back (see <a href="#" data-help="Help Company Tasks">Tasks</a>).</li>
 	<li>The <a href="#" data-help="Help Company Tasks">tasks</a> are reset for the new day, ready to start again.</li>
 </ul>
 
