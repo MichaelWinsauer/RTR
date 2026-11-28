@@ -10,6 +10,8 @@
 	Both answers move the rent on to next week (setup.settleRent) and let the mom quest "Waiting..." advance
 	(its follow-up scene reads $debtMissed). The scene has a home and an office version (where he found me),
 	and the office one a Stage 0 and a Stage 1 flavour. It returns to where it found me.
+	Stage 0 only: from Stage 1 on the Monday settlement pays the rent (setup.rentAutomatic), so setup.rentIsOverdue()
+	stays false and the event never starts. The Stage 1 office flavour is not reached any more.
 */
 <<silently>>
 	<<SetBackground $player.location.img>>

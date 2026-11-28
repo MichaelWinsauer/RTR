@@ -274,7 +274,6 @@
     const f = v.company.finances;
     const monday = setup.weeklyBills().reduce((sum, bill) => sum + bill.amount, 0) + setup.taxOn(f.week);
     if (f.money < monday) { issues.push({ tone: "warn", text: "The account won't cover Monday's bills (" + money(monday) + ")" }); }
-    if (setup.rentIsOverdue()) { issues.push({ tone: "warn", text: "The rent for " + v.landlord.callName + " is overdue" }); }
     const eff = v.company.stats.efficiency, target = setup.efficiencyTarget();
     if (target <= eff - 5) { issues.push({ tone: "mid", text: "Efficiency is sliding toward " + target }); }
     const issuesHtml = issues.length
@@ -292,9 +291,6 @@
         const c = setup.person(key);
         if (c.until >= weekStart && c.until < weekStart + 7) { events.push({ day: c.until, tone: "mid", text: "Last day for " + nameOf(key) }); }
     });
-    if (v.rentDueDay >= weekStart && v.rentDueDay < weekStart + 7 && setup.rentOwed() > 0) {
-        events.push({ day: v.rentDueDay, tone: "mid", text: "Rent for " + v.landlord.callName });
-    }
     events.sort((a, b) => a.day - b.day);
     const strip = '<div class="mtg-days">' + DAYS.map((label, i) => {
         const day = weekStart + i;

@@ -1,6 +1,7 @@
 :: Location Caption [system nobr] {"position":"1800,125","size":"100,100"}
-/* Rent chip: what the landlord will ask for (rent + unpaid debt) and how long until rent day ($rentDueDay,
-   "The weekly rent" in Define Misc). It moves on to next week once the rent was paid or put off. */
+/* Rent chip (Stage 0 only): what the landlord will ask for (rent + unpaid debt) and how long until rent day ($rentDueDay,
+   "The weekly rent" in Define Misc). It moves on to next week once the rent was paid or put off. From Stage 1 on the
+   rent is one of the Monday bills of the company account (the Finance dialog shows it), so the chip is gone. */
 <<set _sbLeft to setup.rentDaysLeft()>>
 <<set _sbOwed to setup.rentOwed()>>
 
@@ -12,7 +13,7 @@
 	<div class="sb-label">Company funds</div>
 	<div class="sb-money-val">$<<= $company.finances.money>></div>
 <</if>>
-<<if $date.dayCount > 0>>
+<<if $date.dayCount > 0 && !setup.rentAutomatic()>>
 	<div @class="'sb-rent' + (_sbLeft <= 1 || $debtMissed ? ' urgent' : '')">
 		<div class="sb-rent-amount">Rent $<<= _sbOwed>></div>
 		/* <<if $player.debt > 0>><div class="sb-rent-late">incl. $<<= $player.debt>> unpaid</div><</if>> */

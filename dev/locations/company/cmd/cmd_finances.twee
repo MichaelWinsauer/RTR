@@ -200,13 +200,7 @@
         const v = State.variables;
         const f = v.company.finances;
         const bills = setup.weeklyBills();
-        const rows = bills.map((b) => ({ label: b.label, amount: b.amount }));
-        const rentDays = setup.rentDaysLeft();
-        const rentOwed = setup.rentOwed();
-        if (rentOwed > 0) {
-            const rentFor = "Rent for " + v.landlord.callName + ", ";
-            rows.push({ label: rentFor + (rentDays < 0 ? "overdue" : rentDays === 0 ? "due today" : rentDays === 1 ? "due tomorrow" : "due in " + rentDays + " days"), amount: rentOwed });
-        }
+        const rows = bills.map((b) => ({ label: b.key === "rent" ? "Rent for " + v.landlord.callName : b.label, amount: b.amount }));
         const tax = setup.taxOn(f.week);
         if (tax > 0) { rows.push({ label: "Tax on this week", amount: tax }); }
         const total = rows.reduce((sum, r) => sum + r.amount, 0);
@@ -219,7 +213,7 @@
             <div class="fd-card-head"><span class="fd-label">Still to pay</span><span class="fd-cols"><span>${daysToMonday === 1 ? "Monday is tomorrow" : "Monday in " + daysToMonday + " days"}</span></span></div>
             ${body}
             <div class="fd-row fd-total"><span>Left after that</span><b class="${after < 0 ? "red" : ""}">${money(after)}</b></div>
-            <div class="fd-note">The rent goes to ${esc(v.landlord.callName)} whenever I bring it over, everything else comes out of the account on Monday morning. The tax is ${Math.round(setup.financeTuning.taxRate * 100)}% of what tasks and projects earn this week, minus what the company spends. If the week ends in the red, there's no tax at all.</div>
+            <div class="fd-note">Everything here comes out of the account on Monday morning, the rent for ${esc(v.landlord.callName)} included. The tax is ${Math.round(setup.financeTuning.taxRate * 100)}% of what tasks and projects earn this week, minus what the company spends. If the week ends in the red, there's no tax at all.</div>
         </section>`;
     }
 
@@ -265,8 +259,8 @@
        The past: the balance of the last FD_PAST_DAYS mornings (finances.history.income, one entry per day, pushed
        by the Daily Update after the night's revenue and the Monday settlement), then the balance right now.
        The days ahead, up to two days past the next Monday: what it will be if nothing else happens. Each night adds
-       setup.projectRevenue(); the rent leaves on its due day (the next morning when it is due or overdue); Monday
-       takes setup.weeklyBills() (at the levels picked now) and the tax on this week including the coming nights.
+       setup.projectRevenue(); Monday takes setup.weeklyBills() (at the levels picked now, the rent included) and
+       the tax on this week including the coming nights.
        Task pay can't be known in advance, so it is left out. */
     const FD_PAST_DAYS = 21;
     const DAY_NAMES = ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"];
@@ -281,8 +275,6 @@
         points.push({ value: f.money, day: 0, events: [] });
 
         const revenue = setup.projectRevenue();
-        const rent = setup.rentOwed();
-        const rentDay = Math.max(1, setup.rentDaysLeft());
         const toMonday = 7 - today;
         /* the tax on this week as it will stand on Monday: the coming nights' revenue is taxable income too */
         const weekAhead = { income: Object.assign({}, f.week.income), expenses: f.week.expenses };
@@ -294,7 +286,6 @@
             const events = [];
             balance += revenue;
             if (revenue) events.push("Project revenue +" + money(revenue));
-            if (rent > 0 && day === rentDay) { balance -= rent; events.push("Rent -" + money(rent)); }
             if (day === toMonday && mondayCost) { balance -= mondayCost; events.push("Bills and tax -" + money(mondayCost)); }
             points.push({ value: balance, day, events, ahead: true });
         }

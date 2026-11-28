@@ -250,8 +250,7 @@
                                       revenue    what every active project pays each night
                                       other      anything else (rewards in my wallet that the dashboard moves over)
                                       Only tasks, projects and revenue are taxed.
-   Expenses (setup.expenseCategories) rent       when I pay the landlord (any time from Monday evening on)
-                                      wages, utilities, supplies, perks, marketing, debts
+   Expenses (setup.expenseCategories) rent, wages, utilities, supplies, perks, marketing, debts
                                                  the Monday settlement
                                       contractors  paid up front when I hire one ("Contractors" at the end)
                                       tax        the Monday settlement, on the week before
@@ -282,7 +281,8 @@
    setup.utilitiesPerWeek()                the flat utilities bill of this stage
    setup.budgetLevel(key), budgetCost(key), budgetEffect(key)
                                            the level chosen for next Monday, its cost, the entry of the level that counts now
-   setup.weeklyBills()                     [{ key, label, amount }] what the next Monday charges (not the rent, not the tax)
+   setup.weeklyBills([day])                [{ key, label, amount }] what the next Monday (or the settlement on that
+                                           dayCount) charges, the rent included (setup.rentBill), not the tax
    setup.taxableProfit(ledger), setup.taxOn(ledger)
                                            the base and the tax of a week (finances.week or finances.last)
    setup.equipmentEffect(field)            the sum of that field over the equipment bought so far
@@ -440,8 +440,9 @@
     return true;
 }>>
 
-<<set setup.weeklyBills = () => {
+<<set setup.weeklyBills = (day) => {
     const bills = [
+        { key: "rent", label: "Rent", amount: setup.rentBill(day) },
         { key: "wages", label: "Wages", amount: setup.weeklyWages() },
         { key: "debts", label: "Debt installments", amount: setup.debtsPerWeek() },
         { key: "utilities", label: "Utilities", amount: setup.utilitiesPerWeek() },
@@ -468,17 +469,19 @@
     f.weekStartDay = v.date.dayCount;
 
     /* the bills of the new week, at the levels picked last week; from now on these levels count */
-    const bills = setup.weeklyBills();
+    const bills = setup.weeklyBills(v.date.dayCount);
     v.company.budget.paid = Object.assign({}, v.company.budget.level);
     setup.payWages(true);
     setup.payDebts(true);
-    ["utilities", "supplies", "perks", "marketing"].forEach((key) => {
+    ["rent", "utilities", "supplies", "perks", "marketing"].forEach((key) => {
         const bill = bills.find((b) => b.key === key);
         if (bill) { setup.bookExpense(key, bill.amount); }
     });
     /* then the tax on the week before */
     const tax = setup.taxOn(f.last);
     if (tax > 0) { setup.bookExpense("tax", tax); }
+    /* the rent is paid: the next one is due next Monday (The weekly rent, Define Misc) */
+    if (setup.rentAutomatic()) { setup.closeRentWeek(v.date.dayCount); }
 
     const billsTotal = bills.reduce((sum, b) => sum + b.amount, 0);
     const parts = [];

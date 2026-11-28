@@ -52,20 +52,29 @@
    $debtMissed   true after I told him I was short once: next time it is all or Game Over ($player.debt holds
                  what I still owe from that week)
 
-   How the week goes:
+   How the week goes in Stage 0:
      Rent day before the evening   I can pay at his place (Landlord Apartment, "Landlord Pay Rent").
                                    He is a little friendlier when I bring it to him myself
      Rent day from the evening on  he comes for it ("Rent Due", $events[0]) as soon as I am at home or at the office.
                                    If I dodge him that night, he catches me there the next day
    Paying at his place stays possible as long as the rent is open, also once it is overdue.
 
+   From Stage 1 on the rent is one of the weekly bills: the Monday settlement (setup.settleWeek, Define Company) takes
+   it from the company account with the wages and books it as "rent". The account may go below 0 like with every
+   other bill. There is no Rent Due event, no paying at his place and no Game Over for it any more. A rent left open
+   from Stage 0 (overdue weeks, $player.debt) is paid with the first settlement.
+
    setup.rentOwed()      what he wants right now: this week plus anything left from last week
    setup.rentFunds()     the money I can pay with: my wallet in Stage 0, the company account from Stage 1 on
-   setup.rentIsDue()     the rent can be paid now (rent day or later, and not settled yet)
-   setup.rentIsOverdue() the rent day evening has come and it is still open: the Rent Due event may start
+   setup.rentAutomatic() Stage 1 on: the settlement pays the rent, everything about paying it by hand is off
+   setup.rentIsDue()     Stage 0: the rent can be paid now (rent day or later, and not settled yet)
+   setup.rentIsOverdue() Stage 0: the rent day evening has come and it is still open: the Rent Due event may start
    setup.rentDaysLeft()  days until the rent day (0 = today, negative = overdue)
    setup.settleRent()    the rent of this week is dealt with (paid or deferred): the next one is due a week later.
-                         Paying itself is the <<PayRent>> widget (Widgets) */
+                         Paying itself is the <<PayRent>> widget (Widgets)
+   setup.rentBill(day)   Stage 1 on: what the settlement on that dayCount (default: the next Monday) charges, every
+                         week that is open by then plus $player.debt. 0 in Stage 0
+   setup.closeRentWeek(day)  the settlement on that dayCount paid it: debt cleared, the next rent is a week later */
 <<set $rentDueDay to 7>>
 
 <<set setup.rentOwed = () => {
@@ -78,10 +87,13 @@
     return v.company.stage == 0 ? v.player.money : v.company.finances.money;
 }>>
 
-<<set setup.rentIsDue = () => State.variables.date.dayCount >= State.variables.rentDueDay>>
+<<set setup.rentAutomatic = () => State.variables.company.stage >= 1>>
+
+<<set setup.rentIsDue = () => !setup.rentAutomatic() && State.variables.date.dayCount >= State.variables.rentDueDay>>
 
 <<set setup.rentIsOverdue = () => {
     const v = State.variables;
+    if (setup.rentAutomatic()) { return false; }
     return v.date.dayCount > v.rentDueDay || (v.date.dayCount === v.rentDueDay && v.time.current.value >= 4);
 }>>
 
@@ -89,6 +101,21 @@
 
 <<set setup.settleRent = () => {
     State.variables.rentDueDay += 7;
+}>>
+
+<<set setup.rentBill = (day) => {
+    const v = State.variables;
+    if (!setup.rentAutomatic()) { return 0; }
+    const settleDay = (day !== undefined) ? Number(day) : v.date.dayCount + 7 - v.date.today.value;
+    const weeks = settleDay >= v.rentDueDay ? Math.floor((settleDay - v.rentDueDay) / 7) + 1 : 0;
+    return weeks * (Number(v.rent) || 0) + (Number(v.player.debt) || 0);
+}>>
+
+<<set setup.closeRentWeek = (day) => {
+    const v = State.variables;
+    v.player.debt = 0;
+    v.debtMissed = false;
+    v.rentDueDay = Number(day) + 7;
 }>>
 
 <<set $statInfluence = {

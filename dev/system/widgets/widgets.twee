@@ -252,7 +252,8 @@
 	Pays what the landlord wants right now (setup.rentOwed: this week plus last week's leftovers) from my wallet
 	in Stage 0 or the company account later, prints the money line, clears the debt and moves the rent on to
 	next week (setup.settleRent, Define Misc). Also lets the mom quest "Waiting..." (mom_waitRent) move on.
-	Check setup.rentFunds() >= setup.rentOwed() before offering it. Used by "Rent Due" and "Landlord Pay Rent".
+	Check setup.rentFunds() >= setup.rentOwed() before offering it. Used by "Rent Due" and "Landlord Pay Rent", which
+	are Stage 0 only: from Stage 1 on the Monday settlement pays the rent (setup.settleWeek, setup.rentBill).
 */
 <<widget "PayRent">>
 	<<set _prOwed to setup.rentOwed()>>

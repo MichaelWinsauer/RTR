@@ -5,7 +5,8 @@
 	{
     	/* The landlord comes for the rent: from the evening of rent day on, as soon as I am at home or at the office
            (the rent passages and helpers are explained under The weekly rent in Define Misc). When it starts is
-           decided by $rentDueDay alone, so it is always active and has no cooldown. It returns to where it found me */
+           decided by $rentDueDay alone, so it is always active and has no cooldown. It returns to where it found me.
+           Stage 0 only: from Stage 1 on the rent is a Monday bill of the company account (setup.rentAutomatic) */
     	id: 0,
         passage: "Rent Due",
         returnPassage: "Bedroom",

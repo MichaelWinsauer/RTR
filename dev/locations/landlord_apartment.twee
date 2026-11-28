@@ -1,7 +1,8 @@
 :: Landlord Apartment [location] {"position":"2525,1550","size":"100,100"}
 <<CheckLocation>>
 <<silent>>
-	/* rent day: bring it to him (Landlord Pay Rent) before he comes for it. See "The weekly rent" in Define Misc */
+	/* Stage 0 rent day: bring it to him (Landlord Pay Rent) before he comes for it. From Stage 1 on the Monday
+	   settlement pays it from the company account, so there is nothing to bring. See "The weekly rent" in Define Misc */
 	<<set _laDue to setup.rentIsDue()>>
 	<<set _laOwed to setup.rentOwed()>>
 	<<set _laFunds to setup.rentFunds()>>
@@ -11,7 +12,9 @@ The stairs up to the second floor complain about every single step, and the high
 He calls it his office, and he also sleeps in it, so I guess it's an apartment too. It does both jobs badly. Invoices stacked halfway to the ceiling, a desk lamp that makes everything the color of old teeth, and in the corner an armchair that has slowly turned into the exact shape of him.
 
 <<nobr>>
-<<if _laDue>>
+<<if setup.rentAutomatic()>>
+These days the rent comes out of the company account every Monday morning with the rest of the bills, so I don't have to climb these stairs with an envelope anymore. He still gets every cent of it. He just doesn't get to lick his thumb and count it in front of me.
+<<elseif _laDue>>
 	<<if _laFunds >= _laOwed>>
 		<<if setup.rentIsOverdue()>>
 I'm late, and he knows it. If I knock now, I'm walking in with $<<= _laOwed>> and no good excuse. That still beats having him find me first, so I could [[knock and pay up|Landlord Pay Rent]].

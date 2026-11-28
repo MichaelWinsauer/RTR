@@ -15,7 +15,7 @@
 
 <h3>On Monday</h3>
 <ul>
-	<li>The <b>rent</b> is due. Bring it to the landlord before the evening, or he comes for it, see <a href="#" data-help="Help Company Finances">Finances</a>.</li>
+	<<if setup.rentAutomatic()>><li>The <b>rent</b> comes out of the company account with the other Monday bills, see <a href="#" data-help="Help Company Finances">Finances</a>.</li><<else>><li>The <b>rent</b> is due. Bring it to the landlord before the evening, or he comes for it, see <a href="#" data-help="Help Company Finances">Finances</a>.</li><</if>>
 	<li>The books of the old week are closed and a new one starts. The whole week of <a href="#" data-help="Help Company Employees">wages</a>, the utilities and your budget are paid out of the company account, and then the tax on the week that just ended (<a href="#" data-help="Help Company Finances">Finances</a>).</li>
 	<li>In Stage 0, while $mom.callName still helps with the rent, her <b>$500</b> for the week arrives.</li>
 	<li>The company's <b>Morale</b> settles <<= setup.companyStatTuning.moraleWeeklyDrift>> points back toward 50.</li>
