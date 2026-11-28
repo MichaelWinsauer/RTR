@@ -1,14 +1,13 @@
 :: Everything [event sister_quest] {"position":"4900,1775","size":"100,100"}
-/* Quest "Everything" (sister_everything), STAGE1_PROPOSAL.md 6.8. Her milestone into corruption stage 3 (Mine). Evening, the
-   empty office. If she hosted the rooftop evening ($flags.retailIntro "sister"), this is the night after, and that's her
-   opening: she did what I asked in front of a room full of strangers, and now she wants to know what she is to me. Otherwise
-   it follows The Friend: she gave up the lake, and she wants to know what for.
+/* Quest "Everything" (sister_everything), STAGE1_PROPOSAL.md 6.8, part 1 of 2. Her milestone into corruption stage 3 (Mine).
+   Evening, the empty office. If she hosted the rooftop evening ($flags.retailIntro "sister"), this is the night after, and
+   that's her opening: she did what I asked in front of a room full of strangers, and now she wants to know what she is to me.
+   Otherwise it follows The Friend: she gave up the lake, and she wants to know what for.
    The $company.devices.valenxCatalyst.name is on my desk and on (narrated, with a screen pulse, no quest device field). I tell
-   her I might feel something like love too, but my love belongs to the company, and I give her a choice: everything, here,
-   now, or leave. She's unsure, and gives in; it's already too deep for anything else. Her first time, and her first full sex
-   scene. Afterwards she gives me her phone, her passwords and her location, and asks me to choose her clothes every morning.
-   I say: soon (the Stage 2 hook for wardrobe orders).
-   EXPLICIT blocks: the act itself is left for the author, each block says what happens in it and what's around it. */
+   her I might feel something like love too, but my love belongs to the company, and I give her a choice: everything, or leave.
+   She's unsure, and gives in; it's already too deep for anything else. Then I stop her before anything happens in the office
+   and drive her home, because I want it in her room, the one room in the house I was never welcome in.
+   Part 2: Everything 2, her room that night (the link moves the clock to the Night). Only part 2 advances the quest. */
 <<silent>><<SetBackground $locations[14].img>><</silent>>
 Everybody's gone. The office is dark except for my desk lamp and the green standby light of the gray box on the corner of my desk: the $company.devices.valenxCatalyst.name, a little smaller than a paperback, finished two weeks ago and calibrated to exactly one person.
 
@@ -27,7 +26,7 @@ She comes in at seven, after her seminar, and stands in the doorway with her bag
 <<silently>>
 <<set _msgs = [
 { who: $sister, text: "Can we talk? Actually talk, I mean." },
-{ text: "She's been quiet since the afternoon with the group chat. Not sad, more thoughtful, which on her is rarer." },
+{ text: "She's been quiet since the afternoon with the group chat, though it doesn't look like sadness. On her, thoughtful is the rarer thing." },
 { who: $sister, text: "I gave up the lake, and kind of $bestFriend.name too, and the scary part is that I don't even miss it. So I keep wondering what I'm giving it all up for. What am I to you?" },
 ]>>
 <</silently>>
@@ -78,7 +77,7 @@ She's trembling. The amber light hums on the corner of my desk.
 <<linkreplace "Let her choose">>
 She looks at the door. It's closed, and her bag is on the floor next to it.
 
-For a long moment she really does look at it, and I can see her imagining it: picking up the bag, walking out, the elevator and the bus and her room, her old life, $bestFriend.name and the lake and the group chat she could unmute. A normal girl with a normal $sister.playerRelation. It's all right there, about twelve steps away.
+For a while she really does look at it, and I can see her imagining it: picking up the bag, walking out, the elevator and the bus and her room, her old life, $bestFriend.name and the lake and the group chat she could unmute. A normal girl with a normal $sister.playerRelation. It's all right there, about twelve steps away.
 
 Then she looks back at me.
 
@@ -98,83 +97,333 @@ Then she looks back at me.
 
 I'd like to think she could have walked out. With the light on my desk still glowing amber, I'm honestly not sure, and I don't spend very long wondering about it.
 
-<<linkreplace "Take her">>
-I stand up. She flinches, very slightly, and then she's in my arms and kissing me, hard and clumsy, the way she kissed me the first time, months ago in my room, except that this time she doesn't stop and she doesn't apologize.
+<<linkreplace "Stand up">>
+I stand up. She flinches, very slightly, and then she's in my arms and kissing me, hard and clumsy, the way she kissed me the first time, months ago in my room, except that this time she doesn't stop to apologize. Her hands are already at the buttons of my shirt. She gets two of them open before I catch her wrists.
 
-I take her clothes off myself, slowly, and she lets me: the blouse first, then the skirt, then the plain cotton things underneath, which she didn't pick for tonight because she didn't know there would be a tonight. She stands in front of my desk in the lamplight with her arms at her sides, not covering anything, because I haven't told her to, and she has goosebumps from her collarbones to her knees.
+<<silently>>
+<<set _msgs = [
+{ who: $sister, text: "What? Did I do something wrong? I can slow down, I just thought, since you said..." },
+{ who: $player, text: "You didn't do anything wrong. I just don't want your first time to be on a couch that smells like $ethan.name's lunch." },
+{ text: "She laughs, a wet, surprised laugh, and wipes her eyes with the heel of her hand." },
+{ who: $sister, text: "That's fair. He eats tuna on it. I've seen him." },
+{ who: $player, text: "Get your bag. We're going home." },
+]>>
+<</silently>>
+<<Chat _msgs>>
 
-<<Media "images/characters/sister/events/everything/standing.jpg" 600>>
-/* Sister standing naked in the lamplight in front of the desk, arms at her sides, the amber light of the gray box behind her */
+The laugh goes out of her face as fast as it came.
+
+<<silently>>
+<<set _msgs = [
+{ who: $sister, text: "Home? $player.name, $mom.callName's going to be there. Her room is right across the landing from mine, and you know she hears everything. She hears me open a bag of chips at two in the morning." },
+{ who: $player, text: "Then you'll have to be quiet about the chips." },
+]>>
+<</silently>>
+<<Chat _msgs>>
+
+What I don't tell her is why it has to be her room. For years that door was the border of a country I didn't have a passport for: the string lights, the wall of Polaroids, her friends laughing in every single one of them, and me on the other side of the door, knocking, being told to go away in that bored older-$sister.relation voice. She sat on my bed plenty of times. I can count on one hand the times she let me sit on hers.
+
+I unplug the Catalyst, still glowing amber, and put it in the inside pocket of my jacket. It goes on working on her the whole way down in the elevator, and I let it.
+
+<<linkreplace "Drive her home">>
+<<silently>><<SetBackground "images/locations/car.jpg">><</silently>>
+She doesn't say anything for the first ten minutes. She sits with her bag on her lap and her hands folded on top of it like she's on her way to a job interview, and twice she pulls the sun visor down to check her face in the little mirror, and the second time she catches herself doing it and snaps it shut and laughs at the windshield.
+
+At the long red light by the gas station she reaches over and puts her hand on my thigh. She leaves it there.
+
+<<silently>>
+<<set _msgs = [
+{ who: $sister, text: "Can I ask you something embarrassing? Is it going to hurt? Because I've read things, everybody's read things, and half of them say it's nothing and the other half make it sound like a medical procedure, and I'd honestly rather just know, so I'm not lying there waiting for it, which would probably make it worse, I'm guessing, I don't actually..." },
+{ text: "She stops and presses her lips together." },
+{ who: $sister, text: "Sorry. You can answer now." },
+{ who: $player, text: "I don't know. A little, at first, maybe. I'll go slow." },
+{ who: $sister, text: "Not too slow. I've been thinking about this for a really embarrassingly long time." },
+{ who: $player, text: "How long?" },
+{ who: $sister, text: "Drive the car, $player.name." },
+]>>
+<</silently>>
+<<Chat _msgs>>
+
+The light turns green. Her hand stays where it is, and somewhere around our street her fingers start moving, very slowly, back and forth across the seam of my jeans, and I don't think she knows she's doing it.
+
+<div class="navigation-link"><<link "Pull into the driveway" "Everything 2">><<AdvanceTimeTo 5>><</link>></div>
+<</linkreplace>>
+<</linkreplace>>
+<</linkreplace>>
+<</linkreplace>>
+<</linkreplace>>
+
+
+:: Everything 2 [event sister_quest] {"position":"4900,1900","size":"100,100"}
+/* Quest "Everything" (sister_everything), part 2 of 2. Her room, the Night. Her first time, and her first full sex scene.
+   $mom.callName is home or not ($mom.flags.isHome, set by PassageReady for the Night): she only matters for the sneak up
+   the stairs and for the moment the sister freezes on top of me. Neither of them knows about the other.
+   The Catalyst goes on the nightstand, on (screen pulse), and back to standby afterwards.
+   Afterwards she gives me her phone, her passwords and her location, and asks me to pick her clothes every morning. I say:
+   soon (the Stage 2 hook for wardrobe orders).
+   Clips (images/characters/sister/events/everything/), in order:
+     foreplay_kiss      she lies on her stomach propped on her elbows, smiling and giggling; he kisses down her back and her
+                        ass, then crawls up over her on hands and knees and kisses her mouth
+     foreplay_finger    still on her stomach; he kneels upright beside her hips, one hand on her ass, and fingers her from
+                        behind; mouth open, cheek on the bed, then a smile back over her shoulder
+     blowjob_start      she rolls onto her back and takes his cock in her hand; he kneels up beside her head and she turns
+                        her face on the pillow and takes the head in her mouth, her other hand between her own legs
+     soft_facefuck      she lies on her back with her knees up; he is on all fours over her, hips above her face, and moves
+                        slowly in and out of her mouth; at the end he kneels back up, her mouth still open
+     insert             she lies flat on her stomach; he kneels behind her and pushes in from behind, she gasps; he leans
+                        down over her and kisses her shoulder, then kneels up with his hands on her ass, slow
+     missionary         on her back, he kneels upright between her thighs; her legs go straight up, ankles at his shoulder,
+                        his hands on her calves, hers on her own legs; head back, eyes closed
+     leg_lock           he lies on top of her, kissing her; one leg hooked high over his back, then both locked around his
+                        waist, her arms around him
+     ride_behind        he's on his back; she rides him facing him, seen from behind: feet tucked beside his thighs, hair
+                        down her back, she guides him in with her hand
+     rideing_continue   side view of the same: she sits upright, hands on his stomach, he holds her breasts and her waist;
+                        one arm up in her hair, leaning forward and back
+     doggy              on her hands and knees, he kneels behind her with his hands on her hips; she pulls at her own hair,
+                        then her chest and face go down into the bed; she comes back up and grins over her shoulder
+     cumming            he pulls out and finishes with his hand over her ass and lower back while her face is in the
+                        comforter; she lifts her head laughing, then lays her cheek down, eyes closed, smiling
+   Details the author should check against the clips: where he finishes in cumming (written as the small of her back and her
+   ass), and whether her hands hold her own legs or his arms in missionary. */
+<<silent>>
+	<<SetBackground setup.getLocationBySysName("sisterroom").img>>
+	<<set _ev2MomHome to $mom.flags.isHome>>
+<</silent>>
+<<if _ev2MomHome>>
+$mom.callName's car is in the driveway. The house is dark except for the blue flicker of a TV under her door at the top of the stairs.
+
+$sister.callName takes her shoes off in the hallway and carries them up the stairs in one hand. Going past her $mom.relation's door she holds her breath. I can hear her holding it.
+<<else>>
+$mom.callName's car isn't in the driveway. One of her client evenings, probably; the calendar on my desk would know. The house is dark and very quiet, and the only sound when I shut the front door behind us is the fridge humming in the kitchen.
+
+$sister.callName takes her shoes off in the hallway anyway and carries them up the stairs, out of pure habit.
+<</if>>
+
+She opens her door, reaches past the light switch without touching it and plugs in the string lights instead. They come on in a slow warm wave across the wall: the zigzag of little bulbs, the Polaroids pinned between them, ticket stubs, a pressed flower, her friends' faces in a soft gold glow. The room smells like vanilla and clean laundry, the way it always has. Then she locks the door.
+
+I take the Catalyst out of my jacket and set it on her nightstand, next to a hair tie and a half-finished glass of water from this morning. The amber light comes on again against the glow of everything else.
+
+<<DevicePulse 4>>
+
+<<linkreplace "Undress her">>
+I take her clothes off myself, slowly, and she lets me. The blouse first, button by button, then the skirt, then the plain cotton things underneath, which she didn't pick for tonight because she didn't know there would be a tonight. She stands in the middle of her own room with her arms at her sides, not covering anything, because I haven't told her she can, and she has goosebumps from her collarbones down to her knees.
 
 <<silently>>
 <<set _msgs = [
 { who: $sister, text: "You know I've never... not all the way. Not with anyone." },
 { who: $player, text: "I know." },
-{ who: $sister, text: "I'm glad it's you. I always kind of wanted it to be..." },
+{ who: $sister, text: "I'm glad it's you. That's a horrible thing to say to you, probably, and I don't care. I think I always kind of wanted it to be you." },
 ]>>
 <</silently>>
 <<Chat _msgs>>
 
-I lay her down on the couch in the corner of the office, the one where $ethan.name naps after lunch, and she pulls me down with her.
-
-/* EXPLICIT 1, her first time. On the office couch, him on top. She's nervous and ready at the same time. It hurts her
-   at first: she tells him so in a whisper and tells him not to stop in the same breath, and holds on to his shoulders
-   with both hands until it stops hurting, and then holds on for a different reason. He is not especially gentle about
-   it, he is slow, and the slowness is for him (see the line after the hoodie beat). The hoodie beat below comes once
-   the hurting has stopped, so it can be funny. */
-<<Media "images/characters/sister/events/everything/sex_0.mp4" 600>>
-/* On the office couch, her arms around his neck, her face turned into his shoulder */
-
-<<linkreplace "Keep going">>
-Something lumpy has been digging into her back the whole time. She reaches under herself without letting go of me, pulls it out from between the cushions and holds it up in the lamplight. It's a gray hoodie with a pizza place logo on it.
+I get out of my own clothes while she watches. She's seen most of it before, but she watches as if she hasn't, chewing the inside of her cheek. Then she climbs onto the bed and, instead of lying back, lies down on her stomach and props herself up on her elbows with her chin in her hands.
 
 <<silently>>
 <<set _msgs = [
-{ who: $sister, text: "Oh my God. This is $ethan.name's. I'm losing my virginity on $ethan.name's nap couch, on top of $ethan.name's hoodie, I'm going to have to look him in the eye tomorrow." },
-{ who: $player, text: "You could throw it on the floor." },
-{ who: $sister, text: "I'm going to throw it so far." },
-{ text: "She does. It lands on $brian.name's keyboard. She laughs so hard I can feel it, and then she stops laughing, because I haven't stopped moving." },
+{ who: $sister, text: "Can I stay like this for a minute? If you look me in the face right now I'm going to start laughing, and I really, really don't want to laugh." },
+{ who: $player, text: "Stay however you want." },
 ]>>
 <</silently>>
 <<Chat _msgs>>
 
-I take my time with her after that, and it has nothing to do with being gentle. I want her to remember every minute of it, and to know who gave it to her.
+<<linkreplace "Start at the bottom">>
+I kneel on the bed behind her and put my mouth on the small of her back.
+
+<<Media "images/characters/sister/events/everything/foreplay_kiss.mp4">>
+
+She laughs anyway. She tries to swallow it and fails, and it comes out through her fingers as she puts a hand over her mouth, her eyes squeezed half shut, her shoulders shaking. I kiss my way lower, over the curve of her ass, one side and then the other, slow and open-mouthed, my hand flat on her hip to keep her where she is. Every time my lips land somewhere new she gives a little jump and a giggle, propped on her elbows and grinning at the wall of Polaroids like they can see her.
+
+Then I come up over her on my hands and knees, all the way up the length of her, and she turns her head over her shoulder to meet me. I kiss her on the mouth. The laughing stops. She kisses back with her eyes closed, still smiling into it, and when I pull away to kiss the side of her neck she keeps them closed and lets out a long breath through her nose.
+
+<<silently>>
+<<set _msgs = [
+{ who: $sister, text: "Okay, I've stopped. I think I've stopped. That was mostly nerves, just so you know." },
+]>>
+<</silently>>
+<<Chat _msgs>>
+
+<<linkreplace "Touch her">>
+I sit up on my knees beside her hips and lay my hand on her ass, and let it slide down between her thighs.
+
+<<Media "images/characters/sister/events/everything/foreplay_finger.mp4">>
+
+She's wet already. My fingers slip along her and then into her, just the tips at first, and her mouth falls open in a soft round O, her eyebrows going up as if somebody had told her something she didn't expect. I work her slowly from behind with two fingers, my other hand spread across her ass, and she drops her cheek onto the comforter with her lips parted and her eyes fluttering half closed. Her hips start moving to meet my hand before she seems to have decided they should.
+
+After a while she lifts her head and looks back at me over her shoulder. Her eyes travel down from my face to my cock, which is hard and an inch from her hip, and she smiles at it, a slow, private smile, and pushes herself up a little on her arms.
+
+<<silently>>
+<<set _msgs = [
+{ who: $sister, text: "Can I... I want to do it first. Like at the office. I want to see if I remember how." },
+]>>
+<</silently>>
+<<Chat _msgs>>
+
+The last time she did that she was on her knees on the office carpet, saying she loved me in between, about twenty times. She remembers it as the most romantic thing that has ever happened to her.
+
+<<linkreplace "Let her">>
+She rolls onto her side, then onto her back, and reaches for me before I've moved.
+
+<<Media "images/characters/sister/events/everything/blowjob_start.mp4">>
+
+Her hand closes around my cock and she gives it a slow pull, smiling up at me as if she's still not quite sure she's allowed. I kneel up next to her on the bed, close to her head, and she lies back into the pillows with her knees bent and her hair spread out behind her. I hold myself by the base and bring it to her mouth. She turns her face on the pillow toward me and takes the head between her lips, her eyes on mine, and her tongue moves under it, careful and warm.
+
+Her other hand has slid down her stomach and between her own legs. I don't think she knows she's doing that either.
+
+<<linkreplace "Lean over her">>
+I want more of her mouth than that. I swing over her and plant my hands on the mattress above her head, on all fours, my knees on either side of her shoulders, and lower my hips.
+
+<<Media "images/characters/sister/events/everything/soft_facefuck.mp4">>
+
+She takes it lying down, her head sunk into the peach pillows and her knees up, and opens her mouth wide for me. I move slowly, in and out, deeper on every push, and she lets her head be pressed back into the pillow, her hand resting on my hip. She doesn't pull or stop me. I can hear her breathing hard through her nose, and the wet sounds of her mouth, and the string lights tick against the wall when my knee knocks the bed frame. Spit runs out of the corner of her mouth and down her cheek and into her hair.
+
+When I finally lift off her and sit back up on my knees, she stays exactly where she is, looking up at me with her mouth still open and her lips shiny and swollen, breathing like she just ran up the stairs. My cock is wet from her and bobbing an inch from her face.
+
+<<silently>>
+<<set _msgs = [
+{ who: $sister, text: "Was that... I mean, it felt like I was doing it right, but I couldn't really tell from down here." },
+{ who: $player, text: "You were doing it right. Turn over." },
+]>>
+<</silently>>
+<<Chat _msgs>>
+
+She does it at once, without asking why.
+
+<<linkreplace "Take her">>
+She lies flat on her stomach with her legs together and her arms folded under the pillow, and I kneel behind her and guide myself between her thighs. She's soaking wet and very tight. I push into her slowly.
+
+<<Media "images/characters/sister/events/everything/insert.mp4">>
+
+Her whole body goes stiff. Her mouth opens wide, her eyes too, and a sharp little sound comes out of her that she smothers in the pillow, and her fingers knot in the sheet. I stop halfway, and she shakes her head hard.
+
+<<silently>>
+<<set _msgs = [
+{ who: $sister, text: "It hurts. Don't stop. I mean it, $player.name, don't you dare stop." },
+]>>
+<</silently>>
+<<Chat _msgs>>
+
+I lean down over her on my hands, my chest against her back, and push the rest of the way in. She breathes in short, shaky pulls against the pillow. I kiss her shoulder, then her cheek, and stay deep inside her without moving until her fingers loosen in the sheet. Then I start moving, slowly, long strokes all the way out and all the way back in, and after a dozen of them her breathing changes.
+
+I sit back up on my knees and hold her ass in both hands and watch myself sliding into her. She lies with her cheek on the bed and her eyes closed. Her lips are parted, and the corner of her mouth has started to curl up.
+
+I keep it slow, slower than she wants by now. Gentleness has very little to do with it. I want her to remember every inch of this for the rest of her life, every time she lies down on this bed, and to know whose it was.
+
+<<linkreplace "Roll her over">>
+I pull out and turn her onto her back, and she flops over with her hair everywhere and immediately sits halfway up again with a horrified look over my shoulder.
+
+<<silently>>
+<<set _msgs = [
+{ who: $sister, text: "Oh no. Oh, he's been sitting there the whole time." },
+{ text: "The small, very loved teddy bear wedged against her headboard. She reaches over and turns him around to face the wall." },
+{ who: $sister, text: "He's had a very sheltered life. He doesn't need to see any of this." },
+{ who: $player, text: "He'll get over it." },
+{ who: $sister, text: "Don't you dare make fun of him right now, not while we're... oh." },
+]>>
+<</silently>>
+<<Chat _msgs>>
+
+She doesn't finish the sentence, because I've pushed back into her.
+
+<<linkreplace "Lift her legs">>
+I kneel up between her thighs, take her ankles and lift her legs straight up in front of me, together, her calves against my chest and her feet up by my shoulder.
+
+<<Media "images/characters/sister/events/everything/missionary.mp4">>
+
+It changes the angle, and she feels it. Her head tips back into the pillow and her eyes close, and her hands come up and hold on to her own legs, as if she's afraid they'll fall. I hold her calves and fuck her in steady strokes, deep, the bed rocking under us, and every time I bottom out a soft "ah" breaks out of her, high and surprised, and she bites it off a second later, remembering where we are. The string lights shiver on the wall. Her breasts move with every push. She doesn't open her eyes once.
 
 <<silently>>
 <<set _msgs = [
 { who: $sister, text: "$player.name. Oh God, $player.name..." },
-{ who: $player, text: "Say what you said before. When you chose." },
+{ who: $player, text: "Say what you said before. At the office, when you chose." },
 { who: $sister, text: "I love you." },
-{ who: $player, text: "Not that one. The other one." },
-{ text: "She knows which one. She turns her face into my shoulder to say it." },
+{ who: $player, text: "The other one." },
+{ text: "She knows which one. She turns her face to the side to say it." },
 { who: $sister, text: "I'm yours." },
-{ who: $player, text: "Look at me and say it." },
-{ text: "She does, three times. The first time it shakes. By the third it doesn't, and she sounds almost surprised at herself, like someone who has just found out she can hold a note." },
 ]>>
 <</silently>>
 <<Chat _msgs>>
 
-/* EXPLICIT 2, the middle. Her nerves gone, she starts to move with him and to want things; one change of position is
-   enough (his choice, and he tells her). Her heels in the backs of his legs. She keeps saying it now without being asked,
-   between other things. The amber light on the desk is in view the whole time. */
-<<Media "images/characters/sister/events/everything/sex_1.mp4" 600>>
-/* Closer, faster, her heels digging into the backs of his legs, the amber light on the desk behind them */
+<<linkreplace "Look at me and say it">>
+I let her legs down and lower myself onto her, all of my weight on my elbows, until my face is right above hers and she has nowhere else to look.
 
-<<linkreplace "Don't let her go">>
-/* EXPLICIT 3, the finish. She comes first: clings to him so hard it hurts, cries a little and laughs a little, and
-   doesn't let go. When he finishes, she wraps her legs around him and keeps him there. */
+<<Media "images/characters/sister/events/everything/leg_lock.mp4">>
+
+She says it into my mouth. She hooks one leg high up over my back, and then the other, and locks her ankles together at the base of my spine, and holds me against her while she kisses me, her arms wrapped around my shoulders and her nails in my back. She keeps kissing me while I move in her, in short, deep thrusts, as close as two people can be, and in between kisses she says it again. The first time it shakes. By the third time it doesn't, and she sounds almost surprised at herself, like someone who has just found out she can hold a note.
+
+After that I don't have to ask any more. It comes out of her on its own, under her breath, between other things.
+
+<<linkreplace "Get her on top">>
+I roll onto my back and pull her with me, and tell her to get on.
+
+<<Media "images/characters/sister/events/everything/ride_behind.mp4">>
+
+She kneels astride me, facing me, her feet tucked in beside my thighs, and reaches down between us to hold me while she sinks onto my cock, slowly, with a long breath out. Then she starts to move. She's careful at first, rising and settling, her hair falling all the way down her back, and then less careful, her hips rolling, her ass slapping softly down onto me every time she drops.
+
+<<if _ev2MomHome>>
+Across the landing a door opens.
+
+She freezes with me all the way inside her and looks back over her shoulder at her own locked door. $mom.callName's slippers shuffle past it, unhurried, on the way to the bathroom. The light switch clicks. I put my hands on her hips and move her on me anyway, very slowly, and she stares at me with her mouth open in an outraged, silent "what are you doing", and doesn't stop me. The toilet flushes. The tap runs for a while. The slippers shuffle back past the door, and her $mom.relation's door closes again, and $sister.callName lets her breath out against my neck in one long shuddering rush.
+<<else>>
+Outside, a car turns into the neighbors' driveway and its headlights sweep across her curtains.
+
+She freezes with me all the way inside her and looks back over her shoulder at her locked door, out of pure reflex, as if anybody could be standing behind it. Nobody is. The car door slams next door, and she lets her breath out against my neck and starts laughing silently at herself, and I hold her hips and move her on me until she stops.
+<</if>>
+
+<<silently>>
+<<set _msgs = [
+{ who: $sister, text: "I'm going to have a heart attack. You know that, right? I'm going to die of a heart attack in my own bed at $sister.age, and you're going to have to explain it to the paramedics." },
+{ who: $player, text: "I'll tell them you were very brave." },
+]>>
+<</silently>>
+<<Chat _msgs>>
+
+<<linkreplace "Let her ride">>
+She sits up straight on me, and this time she doesn't need anyone to start her.
+
+<<Media "images/characters/sister/events/everything/rideing_continue.mp4">>
+
+Her hands are flat on my stomach and she's riding me with her back straight and her chin up, grinding down in slow circles and then lifting and sliding back onto me. I reach up and take her breasts in my hands, then her waist, and she pushes her hair back off her face with one hand and holds it on top of her head, eyes half closed, as if she's dancing alone in her room. She leans forward, her hair falling around us both, and back again. The amber light on the nightstand glows behind her shoulder.
+
+Above her, on the wall, the Polaroids catch the light. Her and $bestFriend.name on a dock with their sunglasses pushed up, squinting into the sun. A whole group of them on a sofa at somebody's party. The lake, every summer, the same dock, the same girls. In every single one of them she's in the middle of the picture.
+
+She's in the middle of this one too. She rides me under all of them with her eyes closed, saying she's mine, and none of them would recognize her.
+
+<<linkreplace "Put her on her knees">>
+I lift her off me and turn her around, and she goes onto her hands and knees on the comforter without being told twice. I kneel behind her, take her hips in both hands and push into her.
+
+<<Media "images/characters/sister/events/everything/doggy.mp4">>
+
+I fuck her hard now, harder than I've let myself all night, my hands holding her hips still for every thrust. Her mouth falls open and she moans, loud, and then claps a hand over it, and then gives up on that and grabs a fistful of her own hair instead. Her back arches. I can feel her starting to tighten around me, again and again, and her moans get higher and closer together, and then her arms just give out. Her chest and her face go down into the bed, her ass still up in my hands, and she comes with her mouth pressed into the comforter, crying into it, her whole body shaking under me, her fingers clawing at the sheets above her head.
+
+I don't stop. When it's over she pushes herself back up onto her hands, slowly, and looks back over her shoulder at me with a dazed, astonished grin, flushed from her forehead down to her chest, her hair stuck to her cheek.
+
+<<silently>>
+<<set _msgs = [
+{ who: $sister, text: "I didn't know it could... I genuinely didn't know. Nobody told me that." },
+]>>
+<</silently>>
+<<Chat _msgs>>
+
+<<linkreplace "Finish">>
+I hold her hips and fuck her until she's face down in the bed again, her mouth open, gasping into the comforter with her eyes squeezed shut. When I can't hold it any longer I pull out of her and take my cock in my hand.
+
+<<Media "images/characters/sister/events/everything/cumming.mp4">>
+
+I come on her, in long hot spurts across the small of her back and over her ass, groaning with my other hand gripping her hip. She feels it land and makes a sound into the comforter that turns into a laugh, and lifts her head and laughs properly, breathless and giddy, one hand pushing into her hair. Then she lays her cheek back down on the bed, still up on her knees, her eyes closed and a smile spreading across her face, like someone listening to her favorite song coming on in the next room.
 
 <<DevicePulse "off" "3s">>
 
 <<linkreplace "Afterwards">>
-She lies against me on the narrow couch for a long time with her ear on my chest, drawing little circles on my stomach with one finger. On the desk, I switch the Catalyst back to standby. The light goes green again, and she doesn't notice that either.
+I clean her up with the box of tissues from her desk while she lies there and lets me, and then she lies against me on her narrow bed for a long time with her ear on my chest, drawing little circles on my stomach with one finger. On the nightstand, I switch the Catalyst back to standby. The light goes green again, and she doesn't notice that either.
 
 Then she sits up, suddenly, as if she's remembered something important.
 
 <<silently>>
 <<set _msgs = [
 { who: $sister, text: "Wait. Everything means everything, right?" },
-{ text: "She climbs off the couch in my jacket, pads over to her bag, digs out her phone and comes back. She unlocks it and holds it out to me." },
+{ text: "She climbs off the bed, pulls my T-shirt on over her head, pads over to her bag by the door, digs out her phone and comes back. She unlocks it and holds it out to me." },
 { who: $sister, text: "Here. The code's my birthday, you know that already, and my email password is the name of our first cat with a two and an exclamation mark. And I'm turning on location sharing, for you, always on." },
 { who: $player, text: "You don't have to do that." },
 { who: $sister, text: "I want to. I don't want there to be a single thing you can't see." },
@@ -182,13 +431,14 @@ Then she sits up, suddenly, as if she's remembered something important.
 <</silently>>
 <<Chat _msgs>>
 
-I take the phone. Her location turns on while I'm holding it, a little blue dot on a map, right here, sitting next to me in my jacket.
+I take the phone. Her location turns on while I'm holding it, a little blue dot on a map, right here, sitting next to me in my T-shirt.
 
 <<silently>>
 <<set _msgs = [
 { who: $sister, text: "Can I ask for something? It's a weird one." },
 { who: $player, text: "Sure, go ahead." },
-{ who: $sister, text: "Could you pick my clothes in the mornings? Just tell me what to wear. I stand in front of my closet for half an hour every day thinking about what you'd want, and I'd honestly rather just know." },
+{ text: "She looks over at her closet." },
+{ who: $sister, text: "Could you pick my clothes in the mornings? Just tell me what to wear. I stand in front of that closet for half an hour every day thinking about what you'd want, and I'd honestly rather just know." },
 { text: "She says it to my chest, not to my face, and her ears go red." },
 { who: $player, text: "Not yet. Soon, though." },
 { who: $sister, text: "Soon is good. I can wait for soon." },
@@ -196,9 +446,9 @@ I take the phone. Her location turns on while I'm holding it, a little blue dot 
 <</silently>>
 <<Chat _msgs>>
 
-She lies back down on top of me and lets out a long, contented sigh, like someone getting into a warm bath. A few minutes later she's asleep on the couch in the dark office, wearing my jacket, with her phone in my hand.
+She lies back down on top of me and lets out a long, contented sigh, like someone getting into a warm bath. A few minutes later she's asleep under her string lights, in my T-shirt, with her phone in my hand and her bear still facing the wall.
 
-I hold it and look at the blue dot for a while. Then I put it in my pocket.
+I hold the phone and look at the blue dot for a while. Then I slide out from under her, pull the comforter up over her shoulders, pick up the Catalyst and put both of them in my pocket. She can have the phone back at breakfast. Probably.
 
 <<UpdateStat "+" "SisterRelation" 5>>
 <<UpdateStat "-" "SisterLust" 40>>
@@ -207,10 +457,17 @@ I hold it and look at the blue dot for a while. Then I put it in my pocket.
 <<UpdateStat "+" "SisterExhibition" 3>>
 <<Feel $sister "player" 3 "lasting">>
 <<AdvanceCorruptionStage $sister "I told her my love belongs to the company and gave her a choice: everything, or leave. She looked at the door for a long time. Then she chose everything.">>
-<<ProfileLog $sister "Everything" "She asked what she is to me. I switched the $company.devices.valenxCatalyst.name on, told her I might feel something like love, and that it belongs to the company, and gave her a choice: everything, or leave. She chose everything. Her first time, on the couch in the dark office. Afterwards she gave me her phone, her passwords and her location, and asked me to choose her clothes every morning. I told her: soon.">>
-<<ProfileMemory $sister "The blue dot" "She switched on location sharing while I was holding her phone. A little blue dot on a map, right next to me, wearing my jacket. Always on, she said.">>
+<<ProfileLog $sister "Everything" "She asked what she is to me. I switched the $company.devices.valenxCatalyst.name on, told her I might feel something like love, and that it belongs to the company, and gave her a choice: everything, or leave. She chose everything. I drove her home and took her first time in her own room, under her string lights and her wall of photos. Afterwards she gave me her phone, her passwords and her location, and asked me to choose her clothes every morning. I told her: soon.">>
+<<ProfileMemory $sister "The blue dot" "She switched on location sharing while I was holding her phone. A little blue dot on a map, right next to me, wearing my T-shirt. Always on, she said.">>
 <<NextQuest $sister>>
-<<ReturnFromEvent>>
+<<ReturnFromEvent "Go to bed" "Bedroom">>
+<</linkreplace>>
+<</linkreplace>>
+<</linkreplace>>
+<</linkreplace>>
+<</linkreplace>>
+<</linkreplace>>
+<</linkreplace>>
 <</linkreplace>>
 <</linkreplace>>
 <</linkreplace>>
