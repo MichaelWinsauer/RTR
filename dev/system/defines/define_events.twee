@@ -1028,7 +1028,7 @@
             npcLocation: [ "Living Room" ],
             npcPreviousLocation: [],
             whenTime: [ 5, 6 ],
-            eval: [ () => setup.momCanBeCaught(), () => random(1, 100) <= setup.momCatchChance() ],
+            eval: [ () => setup.momCanBeCaught(), () => setup.momCatchRoll() ],
         },
         chance: 100,
         oncePerDay: true,
@@ -1047,7 +1047,7 @@
             npcLocation: [ "Kitchen" ],
             npcPreviousLocation: [],
             whenTime: [ 5 ],
-            eval: [ () => setup.momCanBeCaught(), () => random(1, 100) <= setup.momCatchChance() ],
+            eval: [ () => setup.momCanBeCaught(), () => setup.momCatchRoll() ],
         },
         chance: 100,
         oncePerDay: true,
@@ -1066,7 +1066,7 @@
             npcLocation: [ "Bathroom" ],
             npcPreviousLocation: [],
             whenTime: [ 0, 1, 4, 5 ],
-            eval: [ () => setup.momCanBeCaught(), () => setup.activityIs("mom", State.variables.mom.activity, [ "showering" ]), () => random(1, 100) <= setup.momCatchChance() ],
+            eval: [ () => setup.momCanBeCaught(), () => setup.activityIs("mom", State.variables.mom.activity, [ "showering" ]), () => setup.momCatchRoll() ],
         },
         chance: 100,
         oncePerDay: true,
@@ -1159,7 +1159,7 @@
             npcPreviousLocation: [],
             whenTime: [ 3, 4, 5 ],
             /* she slipped over from her own room while I was out */
-            eval: [ () => setup.sisterCanBeCaught(), () => setup.npcIsAt("sister", "sisterroom"), () => random(1, 100) <= setup.sisterCatchChance() ],
+            eval: [ () => setup.sisterCanBeCaught(), () => setup.npcIsAt("sister", "sisterroom"), () => setup.sisterCatchRoll() ],
         },
         chance: 100,
         oncePerDay: true,
@@ -1179,7 +1179,7 @@
             npcLocation: [ "Bathroom" ],
             npcPreviousLocation: [],
             whenTime: [ 0, 1, 4, 5 ],
-            eval: [ () => setup.sisterCanBeCaught(), () => setup.activityIs("sister", State.variables.sister.activity, ["showering"]), () => random(1, 100) <= setup.sisterCatchChance() ],
+            eval: [ () => setup.sisterCanBeCaught(), () => setup.activityIs("sister", State.variables.sister.activity, ["showering"]), () => setup.sisterCatchRoll() ],
         },
         chance: 100,
         oncePerDay: true,
@@ -1195,18 +1195,26 @@
    Micro events 46 to 48: she's alone at home and touches herself on the couch, at the kitchen counter, in the shower
    with the door not quite shut, and I walk in on it. Each offers watching quietly, letting her notice me, or walking away.
    setup.momCanBeCaught()   after The Booze Night (mom_boozeNight), with her Lust at 30 or more
-   setup.momCatchChance()   the chance in percent that it happens when I come in: grows with her Lust, at most 70 */
+   setup.momCatchChance()   the chance in percent that it happens when I come in: grows with her Lust, at most 70
+   setup.momCatchRoll()     rolls that chance (true = it happens)
+   The micro event eval functions call the roll helpers instead of random(): functions stored in the state are rebuilt
+   from their source text when a save or the session copy is loaded, outside TwineScript, where random() does not exist. */
 <<set setup.momCanBeCaught = () => setup.questDone("mom_boozeNight") && State.variables.mom.stats.lust >= 30>>
 
 <<set setup.momCatchChance = () => Math.clamp(Math.round((State.variables.mom.stats.lust - 20) * 0.9), 0, 70)>>
 
+<<set setup.momCatchRoll = () => random(1, 100) <= setup.momCatchChance()>>
+
 /* The sister (micro events 52 and 53, MICRO_EVENTS_PLAN.md): after Send Me Something she touches herself in my bed, in my
    hoodie, while I'm out, and in the shower; from her tier 3 on she leaves the bathroom door unlocked on purpose.
    setup.sisterCanBeCaught()   after Send Me Something (sister_sendMeSomething), with her Lust at 30 or more
-   setup.sisterCatchChance()   the same curve as mom's */
+   setup.sisterCatchChance()   the same curve as mom's
+   setup.sisterCatchRoll()     rolls it */
 <<set setup.sisterCanBeCaught = () => setup.questDone("sister_sendMeSomething") && State.variables.sister.stats.lust >= 30>>
 
 <<set setup.sisterCatchChance = () => Math.clamp(Math.round((State.variables.sister.stats.lust - 20) * 0.9), 0, 70)>>
+
+<<set setup.sisterCatchRoll = () => random(1, 100) <= setup.sisterCatchChance()>>
 
 /* A normal workday ===========================================================
    Stage 1: small moments at the office while the staff is in (micro events 32 to 44): desk visitors from $mom, the

@@ -3663,3 +3663,16 @@ body:has(.stage-card)::after { display: none; }
 
 .mail-answer-locked { opacity: .55; cursor: not-allowed; }
 .mail-answer-locked small { color: #ff9aa9; margin-left: .4rem; }
+
+/* A contractor has no portrait file: a round badge with his initials, tinted by --hire-hue (setup.portraitHtml, Define Company).
+   It fills whatever round frame the portrait would sit in (cards, project file, weekly meeting). */
+.hire-avatar {
+  display: flex; align-items: center; justify-content: center;
+  width: 100%; height: 100%; aspect-ratio: 1; border-radius: 50%;
+  font-family: "Manrope", sans-serif; font-weight: 700; letter-spacing: .04em; line-height: 1;
+  color: #EBDDC5; background: hsl(var(--hire-hue, 30) 28% 28%);
+  box-shadow: inset 0 0 0 1px #EBDDC530;
+  container-type: size;
+}
+/* the initials scale with the frame (cqmin: the smaller side of .hire-avatar) */
+.hire-avatar > i { font-style: normal; font-size: 38cqmin; }

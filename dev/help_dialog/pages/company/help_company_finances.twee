@@ -14,6 +14,7 @@
 	<dt>Tasks</dt><dd>Each finished <a href="#" data-help="Help Company Tasks">task</a> pays its amount straight away.</dd>
 	<dt>$mom.callName's help</dt><dd>In Stage 0, while she still has her old job and helps with the rent, $500 comes in once a week.</dd>
 	<dt>Wages</dt><dd>Every Monday morning the whole week of wages is paid out of the account at once.</dd>
+	<<if setup.contractorsUnlocked()>><dt>Contractors</dt><dd>Paid up front for the whole contract, the moment you hire one (<a href="#" data-help="Help Company Employees">employees</a>).</dd><</if>>
 	<dt>Utilities</dt><dd>A flat bill every Monday morning, right now $<<= setup.utilitiesPerWeek()>> a week.</dd>
 	<dt>Budget</dt><dd>Office supplies, staff perks and marketing are weekly spending you choose yourself (below). They are charged on Monday morning too.</dd>
 	<dt>Tax</dt><dd>On Monday morning, too: <<= Math.round(setup.financeTuning.taxRate * 100)>>% of the profit of the week that just ended. Only income from tasks and projects counts, and everything you spend on the company is deducted first, including the budget and equipment. A week with a loss pays nothing.</dd>

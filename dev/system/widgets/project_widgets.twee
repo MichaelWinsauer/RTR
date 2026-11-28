@@ -27,7 +27,8 @@
 			const perDay = v.timeSlots.length * v.time.actions.max;
 			const nowRow = v.time.current.value * v.time.actions.max + (v.time.actions.max - v.time.actions.left);
 			const workedRow = (nowRow + perDay - 1) % perDay;
-			const staffWorks = !!company.workHours[workedRow];
+			/* who works this action is decided per person: work hours, minus a man I sent home, plus one I asked
+			   to stay late (setup.staffWorksRow, "Managing the staff" in Define Company) */
 
 			let moraleNotification = false;
 
@@ -43,10 +44,16 @@
 
 				const assigned = Array.isArray(project.assigned) ? project.assigned : [];
 
-				if (staffWorks) {
+				/* the weekly meeting can rally everyone on one project (setup.meetingRally, Define Company) */
+				const rally = setup.meetingRally(project);
+
+				if (assigned.length > 0) {
 					for (const member of assigned) {
-						const employee = v[member.sysName];
+						/* the story NPC, or the record of a contractor (setup.person, "Contractors" in Define Company) */
+						const employee = setup.person(member.sysName);
 						if (!employee || employee.stats.morale <= 0) continue;
+						if (!setup.staffWorksRow(member.sysName, workedRow)) continue;
+						const overtime = setup.staffLateRow(member.sysName, workedRow);
 						/* mom and sister on a task are away from their desk for that action (setup.busyWithTask, Define Tasks) */
 						if (setup.busyWithTask(member.sysName, workedRow)) continue;
 						/* a project with a staff list only takes their work (setup.projectAllows, Define Projects) */
@@ -72,10 +79,12 @@
 							let contribution = skillValue / 10 / employee.assignedProjectCount;
 							totalWorkThisTick += contribution;
 
-							contribution = contribution * deduction * efficiencyFactor;
+							contribution = contribution * deduction * efficiencyFactor * (rally ? rally.factor : 1);
 							if (employee.stats.morale <= 33) moraleNotification = true;
 
-							project.progress[cat] = Math.min(need, Number.parseFloat(((Number(project.progress[cat]) || 0) + contribution).toFixed(1)));
+							const before = Number(project.progress[cat]) || 0;
+							project.progress[cat] = Math.min(need, Number.parseFloat((before + contribution).toFixed(1)));
+							setup.noteStaffWork(member.sysName, project.progress[cat] - before);
 						});
 
 						/* the morale the work costs: a flat effort per action they worked (split over their projects),
@@ -83,8 +92,11 @@
 						   Morale 50, against +7 a weeknight and +14 after a day off: the week tires them, the weekend gives most
 						   of it back, and Medium and High wear them down (balance notes in "Company stats", Define Company).
 						   Whole points come off the stat, the fraction waits in moraleCarry. */
-						if (totalWorkThisTick > 0) {
-							const drain = setup.companyStatTuning.moraleDrainPerAction * drainFactor / Math.max(1, employee.assignedProjectCount)
+						/* a contractor is paid not to get tired: he leaves before he would */
+						if (totalWorkThisTick > 0 && !employee.contractor) {
+							/* overtime and a rallied project wear them down faster (setup.staffTuning) */
+							const extra = (overtime ? setup.staffTuning.lateDrain : 1) * (rally ? rally.drain : 1);
+							const drain = setup.companyStatTuning.moraleDrainPerAction * drainFactor * extra / Math.max(1, employee.assignedProjectCount)
 								+ (Number(employee.moraleCarry) || 0);
 							const whole = Math.floor(drain);
 							employee.moraleCarry = drain - whole;

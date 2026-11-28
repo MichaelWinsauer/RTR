@@ -76,7 +76,8 @@ setup.helpTasks = function () {
 
 setup.helpEmployees = function () {
   var v = State.variables;
-  return v.company.employees.map(function (e) { return v[e.sysName] || e; });
+  /* contractors are paid up front and leave again, they are not part of the wage and skill tables */
+  return v.company.employees.filter(function (e) { return !e.contractor; }).map(function (e) { return v[e.sysName] || e; });
 };
 
 window.parseHelpIndex = function () {

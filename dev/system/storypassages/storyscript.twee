@@ -1168,6 +1168,8 @@ window.completeTaskEntry = function (sysName, taskEntry) {
     const npc = State.variables[sysName];
 
     setup.bookIncome("tasks", task.revenue || 0);
+    /* for the weekly meeting ("Managing the staff", Define Company) */
+    setup.noteTaskDone(sysName, task.revenue || 0);
 
     /* base cost plus the surcharge for missing morale (setup.taskEnergyCost, Define Tasks) */
     let energy = npc.stats.energy - setup.taskEnergyCost(task, npc);

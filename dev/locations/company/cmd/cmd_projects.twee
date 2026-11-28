@@ -51,7 +51,7 @@
     
     					<<set _div to '<div class="cmd-projects-project-content-employees-img" '>>
                         <<set _div += 'style="transform: translateX(-' + 0.75 * _j + 'rem);">'>>
-                        <<set _div += '<<Media _path "" "" "false">>'>>
+                        <<set _div += setup.isContractor(_project.assigned[_j].sysName) ? setup.portraitHtml(_project.assigned[_j].sysName) : '<<Media _path "" "" "false">>'>>
                         <<set _div += '</div>'>>
                         
                         <<= _div>>                        
@@ -157,11 +157,13 @@
   const money = (n) => '$' + Number(n || 0).toLocaleString('en-US');
   const pctOf = (v, max) => max > 0 ? Math.round(Math.min(Math.max(v / max, 0), 1) * 100) : 0;
   const level = (p) => p >= 66 ? 'ok' : (p >= 34 ? 'mid' : 'low');
-  const portrait = (sysName) => `<<Media "images/characters/portraits/${sysName}.jpg" "" "" "false">>`;
+  /* a contractor has no portrait file, only his initials (setup.portraitHtml, Define Company) */
+  const portrait = (sysName) => setup.isContractor(sysName) ? setup.portraitHtml(sysName) : `<<Media "images/characters/portraits/${sysName}.jpg" "" "" "false">>`;
 
   const getProject = (id) => State.variables.company.projects.find(p => p.id === id);
-  /* the employee entries in projects/company are copies, skills and stats are read from the live NPC */
-  const live = (emp) => State.variables[emp.sysName] || emp;
+  /* the employee entries in projects/company are copies, skills and stats are read from the live NPC
+     (or the record of a contractor, setup.person) */
+  const live = (emp) => setup.person(emp.sysName) || emp;
   const isAssigned = (project, sysName) => project.assigned.some(e => e.sysName === sysName);
   /* every employee once, even if $company.employees holds someone twice */
   const roster = () => (State.variables.company.employees || []).filter((e, i, all) => all.findIndex(x => x.sysName === e.sysName) === i);
@@ -185,7 +187,7 @@
     const emp = roster().find(e => e.sysName === sysName);
     if (!emp) return;
     project.assigned.push(emp);
-    const npc = State.variables[sysName];
+    const npc = setup.person(sysName);
     if (npc) npc.assignedProjectCount = (npc.assignedProjectCount || 0) + 1;
   }
 
@@ -193,7 +195,7 @@
     const index = project.assigned.findIndex(e => e.sysName === sysName);
     if (index < 0) return;
     project.assigned.splice(index, 1);
-    const npc = State.variables[sysName];
+    const npc = setup.person(sysName);
     if (npc) npc.assignedProjectCount = Math.max(0, (npc.assignedProjectCount || 0) - 1);
   }
 
@@ -232,6 +234,11 @@
     if (shared > 0) notes.push(`<span class="prj-note">Also on ${shared} other project${shared > 1 ? 's' : ''}</span>`);
     /* mom and sister only work on projects between their tasks (setup.busyWithTask, Define Tasks) */
     if (emp.sysName === 'mom' || emp.sysName === 'sister') notes.push(`<span class="prj-note">Only between her tasks</span>`);
+    /* contractors: how long the contract still runs (Contractors, Define Company) */
+    if (setup.isContractor(emp.sysName)) {
+      const left = setup.contractorWorkdaysLeft(emp.sysName);
+      notes.push(`<span class="prj-note ${left <= 1 ? 'mid' : ''}">Contractor, ${left} workday${left === 1 ? '' : 's'} left</span>`);
+    }
 
     return `
       <div class="prj-person">
@@ -282,6 +289,7 @@
       project.reward ? ['If late', `&minus;${penalty}% per day <small class="prj-fact-sub">(min. ${floor}%)</small>`] : null,
       ['Team', assigned.length ? `${assigned.length} ${assigned.length === 1 ? 'person' : 'people'}` : 'Nobody yet'],
       staffOnly ? ['Who can work on it', `Only ${staffOnly}`] : null,
+      project.secret && setup.contractorsUnlocked() ? ['Contractors', 'Not on this one'] : null,
     ].filter(Boolean).map(([k, val]) => `<div class="prj-fact"><span>${k}</span><b>${val}</b></div>`).join('');
 
     /* project.task is the id of the task the project unlocks (Define Tasks) */

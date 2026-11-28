@@ -253,6 +253,7 @@
    Expenses (setup.expenseCategories) rent       when I pay the landlord (any time from Monday evening on)
                                       wages, utilities, supplies, perks, marketing, debts
                                                  the Monday settlement
+                                      contractors  paid up front when I hire one ("Contractors" at the end)
                                       tax        the Monday settlement, on the week before
                                       equipment  bought in the Finance dialog
                                       deals      everything else that costs money (the broker fee, the Shop)
@@ -303,6 +304,7 @@
 <<set setup.expenseCategories to [
     { key: "rent", label: "Rent" },
     { key: "wages", label: "Wages" },
+    { key: "contractors", label: "Contractors" },
     { key: "utilities", label: "Utilities" },
     { key: "supplies", label: "Office supplies" },
     { key: "perks", label: "Staff perks" },
@@ -1097,7 +1099,9 @@
 <<set setup.devicePulseMark = (power, opts) => {
     const o = opts || {};
     const id = "dp-mark-" + Date.now().toString(36) + Math.random().toString(36).slice(2, 8);
-    const attr = (name, value) => (value === undefined || value === null ? "" : " data-dp-" + name + '="' + String(value).replace(/["<]/g, "") + '"');
+    /* the regex is written without a quote character: SugarCube finds the end of a macro with a regex that pairs up
+       the quotes in it, and a lone quote inside a regex literal throws that count off until some later quote */
+    const attr = (name, value) => (value === undefined || value === null ? "" : " data-dp-" + name + '="' + String(value).replace(/[\u0022<]/g, "") + '"');
     const keep = o.keep === true ? "1" : o.keep === false ? "0" : null;
     /* The marker is on the page by the time this runs, unless it was printed inside silent */
     setTimeout(() => {
@@ -1373,4 +1377,632 @@
         field.draw(ctx, 0);
     };
     requestAnimationFrame(frame);
+}>>
+
+
+/* Managing the staff ==========================================================
+   What I can do for (and to) the staff from their employee file (CMD Management), and the weekly meeting
+   ("Weekly Meeting", from the desk quick link). The employee actions are for the staff only: mom and the sister have
+   tasks and interactions. The meeting is for everyone on the payroll (setup.meetingKeys); contractors only sit in.
+
+   $company.mgmt = {
+       staff:   { <sysName>: { talkWeek, bonusWeek, homeDay, lateDay, raises } }   created on first use (setup.staffRecord)
+       week:    this week: { key, morale: { <sysName>: n }, work: { <sysName>: n }, tasks: { <sysName>: { count, revenue } },
+                done: [ { id, late } ] }. work counts project work (staff, family and contractors), tasks the finished
+                tasks of mom and the sister
+       last:    the week before, closed on Monday (setup.closeStaffWeek), plus endMorale
+       history: the closed weeks, oldest first, at most staffTuning.historyWeeks: { key, work, done, late, net, morale }
+       meetingWeek   the week key of the last meeting I held
+       choice        what I told them: { id, week [, project] [, who], before }. It counts for that week. before holds
+                     efficiency, companyMorale, morale (by sysName) and pct (rally: how far the project was) from the
+                     moment of the meeting, so the next meeting can show what came of it
+   }
+   A week key is the dayCount of the Monday of its week (setup.weekKey), so "once a week" never depends on the weekday.
+
+   Employee actions (setup.staffActions, run with setup.staffAction(sysName, id)):
+       talk    take him aside: 1 action, once a week. tuning.talkMorale + the morale he is missing / talkMissingDiv
+       bonus   tuning.bonusPrice from the company account (wages), once a week, +bonusMorale
+       home    send him home early: free, he skips the rest of the work day (no project work, no drain) and gets
+               homeMoralePerAction for every work action he skips. Only on a workday before the last work action
+       late    ask him to stay late: tonight the actions in tuning.lateRows count as work actions for him, at
+               lateDrain times the morale cost. Before the evening starts, not on a day he was sent home
+       raise   +raiseWage a day for good, and he wins back raiseMorale more every night (Daily Update), maxRaises times
+   The weekly meeting (setup.meetingOptions, setup.holdMeeting): once a week on a workday during work hours, 1 action.
+       push    everyone hears the deadlines: a one-off Efficiency boost that fades, everyone in the room and the
+               company Morale go down
+       rally   every project hand on the project due next: its work counts rallyFactor times this week, at
+               rallyDrain times the morale cost (ProgressProjects)
+       ease    a lighter week: everyone in the room and the company Morale up, Efficiency down a little
+       praise  one of them in front of the others: morale up a lot, company Morale up a little. Mom and the sister
+               also gain praise.relation Relation
+   Balance: a talk is worth about two good nights, a bonus about two nights for one man, Standard perks give all
+   three about +18 a week for $250. Sending him home in the morning trades a day of his work for about 34 morale
+   (what he wins plus what he does not lose). Staying late is three work actions for about 8 morale.
+
+   Helpers:
+   setup.weekKey()                      the dayCount of the Monday of this week
+   setup.weekdayOf(dayCount)            the weekday (0 Monday ... 6 Sunday) of any day
+   setup.staffKeys()                    the sysNames of the staff in $company.employees (no mom, sister or contractors)
+   setup.meetingKeys()                  mom and the sister (once they work here), then the staff
+   setup.staffRecord(sysName)           his entry in $company.mgmt.staff (created when missing)
+   setup.staffWorksRow(sysName, row)    he does project work in that row of today (work hours, unless sent home,
+                                        plus the late rows when he stays; a contractor only while his contract runs)
+   setup.staffLateRow(sysName, row)     that row is overtime for him today
+   setup.staffMoraleBonus(sysName)      extra morale he wins back every night (raises)
+   setup.staffTag(sysName)              "Home" or "Staying late" for his card, or ""
+   setup.staffActionState(sysName, id) { ok, reason, hint }: what the button says
+   setup.staffAction(sysName, id)       runs it; returns { ok, spentAction } (the caller spends the action)
+   setup.staffWeek()                    the log of this week (created when missing)
+   setup.noteStaffWork(sysName, n)      ProgressProjects: n points of project work
+   setup.noteTaskDone(sysName, revenue) completeTaskEntry (StoryScript): a finished task of mom or the sister
+   setup.noteProjectDone(project, late) setup.completeProject: a finished project for the meeting summary
+   setup.closeStaffWeek()               Daily Update on Monday: this week becomes last week, a line in history
+   setup.meetingState()                 { ok, reason }: can I hold the meeting now
+   setup.meetingRallyProject()          the active project due next, or null
+   setup.meetingOptions()               the choices for the meeting page: [ { id, ok, reason, effects: [text] } ]
+   setup.holdMeeting(id [, who])        applies a choice (who: the sysName for praise). The page spends the action
+   setup.meetingRally(project)          the { factor, drain } rally gives this project this week, or null */
+<<set $company.mgmt to {
+    staff: {},
+    week: null,
+    last: null,
+    history: [],
+    meetingWeek: -1,
+    choice: null,
+}>>
+
+<<set setup.staffTuning to {
+    talkMorale: 8,
+    talkMissingDiv: 8,
+    bonusPrice: 200,
+    bonusMorale: 15,
+    homeMoralePerAction: 2.5,
+    lateRows: [ 12, 13, 14 ],
+    lateDrain: 1.5,
+    raiseWage: 3,
+    raiseMorale: 1,
+    maxRaises: 3,
+    historyWeeks: 8,
+    meeting: {
+        push: { efficiency: 6, morale: -4, companyMorale: -2 },
+        rally: { factor: 1.25, drain: 1.15 },
+        ease: { morale: 5, companyMorale: 3, efficiency: -3 },
+        praise: { morale: 12, companyMorale: 1, relation: 2 },
+    },
+}>>
+
+<<set setup.weekKey = () => State.variables.date.dayCount - State.variables.date.today.value>>
+
+<<set setup.weekdayOf = (day) => {
+    const v = State.variables;
+    return (((v.date.today.value + Number(day) - v.date.dayCount) % 7) + 7) % 7;
+}>>
+
+<<set setup.staffKeys = () => {
+    const seen = [];
+    (State.variables.company.employees || []).forEach((e) => {
+        if (e.contractor || e.sysName === "mom" || e.sysName === "sister" || seen.includes(e.sysName) || !State.variables[e.sysName]) { return; }
+        seen.push(e.sysName);
+    });
+    return seen;
+}>>
+
+<<set setup.meetingKeys = () => {
+    const list = State.variables.company.employees || [];
+    const family = [ "mom", "sister" ].filter((key) => list.some((e) => e.sysName === key));
+    return family.concat(setup.staffKeys());
+}>>
+
+<<set setup.staffRecord = (sysName) => {
+    const mgmt = State.variables.company.mgmt;
+    if (!mgmt.staff[sysName]) { mgmt.staff[sysName] = { talkWeek: -1, bonusWeek: -1, homeDay: -1, lateDay: -1, raises: 0 }; }
+    return mgmt.staff[sysName];
+}>>
+
+<<set setup.staffLateRow = (sysName, row) => {
+    const rec = State.variables.company.mgmt.staff[sysName];
+    return !!rec && rec.lateDay === State.variables.date.dayCount && setup.staffTuning.lateRows.includes(row);
+}>>
+
+<<set setup.staffWorksRow = (sysName, row) => {
+    const v = State.variables;
+    if (setup.isContractor(sysName)) { return setup.contractorOnDuty(sysName) && !!v.company.workHours[row]; }
+    const rec = v.company.mgmt.staff[sysName];
+    if (rec && rec.homeDay === v.date.dayCount) { return false; }
+    return !!v.company.workHours[row] || setup.staffLateRow(sysName, row);
+}>>
+
+<<set setup.staffMoraleBonus = (sysName) => {
+    const rec = State.variables.company.mgmt.staff[sysName];
+    return rec ? rec.raises * setup.staffTuning.raiseMorale : 0;
+}>>
+
+<<set setup.staffTag = (sysName) => {
+    const v = State.variables;
+    const rec = v.company.mgmt.staff[sysName];
+    if (!rec || v.date.today.value >= 5) { return ""; }
+    if (rec.homeDay === v.date.dayCount) { return "Home"; }
+    if (rec.lateDay === v.date.dayCount) { return "Staying late"; }
+    return "";
+}>>
+
+/* the current row of the day (0-20) and the work rows that are still ahead of it today */
+<<set setup.staffRowsLeft = () => {
+    const v = State.variables;
+    const row = v.time.current.value * v.time.actions.max + (v.time.actions.max - v.time.actions.left);
+    let left = 0;
+    for (let r = row; r < v.company.workHours.length; r++) { if (v.company.workHours[r]) { left++; } }
+    return { row: row, left: left };
+}>>
+
+<<set setup.staffActionState = (sysName, id) => {
+    const v = State.variables;
+    const t = setup.staffTuning;
+    const npc = v[sysName];
+    const rec = setup.staffRecord(sysName);
+    const week = setup.weekKey();
+    const workday = v.date.today.value < 5;
+    const now = setup.staffRowsLeft();
+    const lock = (reason) => ({ ok: false, reason: reason });
+    if (id === "talk") {
+        const gain = Math.round(t.talkMorale + (npc.stats.max.morale - npc.stats.morale) / t.talkMissingDiv);
+        const hint = "1 action, +" + gain + " morale";
+        if (!workday || now.left === 0) { return Object.assign(lock("Only while he is at work"), { hint: hint }); }
+        if (rec.homeDay === v.date.dayCount) { return Object.assign(lock("He went home already"), { hint: hint }); }
+        if (rec.talkWeek === week) { return Object.assign(lock("We talked this week"), { hint: hint }); }
+        if (v.time.actions.left < 1) { return Object.assign(lock("No time left in this part of the day"), { hint: hint }); }
+        return { ok: true, hint: hint, gain: gain };
+    }
+    if (id === "bonus") {
+        const hint = "$" + t.bonusPrice + ", +" + t.bonusMorale + " morale";
+        if (rec.bonusWeek === week) { return Object.assign(lock("He got one this week"), { hint: hint }); }
+        if (!setup.canAfford(t.bonusPrice)) { return Object.assign(lock("Not enough in the account"), { hint: hint }); }
+        return { ok: true, hint: hint };
+    }
+    if (id === "home") {
+        const skip = now.left;
+        const gain = Math.round(skip * t.homeMoralePerAction);
+        const hint = "Free, +" + gain + " morale, no more work from him today";
+        if (!workday || skip === 0) { return Object.assign(lock("Only before the work day is over"), { hint: "Free, he skips the rest of the work day" }); }
+        if (rec.homeDay === v.date.dayCount) { return Object.assign(lock("He went home already"), { hint: hint }); }
+        if (rec.lateDay === v.date.dayCount) { return Object.assign(lock("He is staying late tonight"), { hint: hint }); }
+        return { ok: true, hint: hint, gain: gain };
+    }
+    if (id === "late") {
+        const hint = t.lateRows.length + " more work actions tonight, at extra morale";
+        if (!workday || now.row >= t.lateRows[0]) { return Object.assign(lock("Only on a workday, before the evening"), { hint: hint }); }
+        if (rec.homeDay === v.date.dayCount) { return Object.assign(lock("He went home already"), { hint: hint }); }
+        if (rec.lateDay === v.date.dayCount) { return Object.assign(lock("He is staying tonight"), { hint: hint }); }
+        if (npc.stats.morale <= 0) { return Object.assign(lock("He has nothing left to give"), { hint: hint }); }
+        return { ok: true, hint: hint };
+    }
+    if (id === "raise") {
+        const hint = "+$" + (t.raiseWage * 7) + " a week for good, +" + t.raiseMorale + " morale every night";
+        if (rec.raises >= t.maxRaises) { return Object.assign(lock("He has had " + t.maxRaises + " raises"), { hint: hint }); }
+        return { ok: true, hint: hint };
+    }
+    return lock("Unknown");
+}>>
+
+<<set setup.staffActions to [
+    { id: "talk",  label: "Take him aside" },
+    { id: "bonus", label: "Hand him a bonus" },
+    { id: "home",  label: "Send him home early" },
+    { id: "late",  label: "Ask him to stay late" },
+    { id: "raise", label: "Give him a raise" },
+]>>
+
+<<set setup.staffAction = (sysName, id) => {
+    const v = State.variables;
+    const t = setup.staffTuning;
+    const npc = v[sysName];
+    const state = setup.staffActionState(sysName, id);
+    if (!npc || !state.ok) { return { ok: false }; }
+    const rec = setup.staffRecord(sysName);
+    const addMorale = (n) => { npc.stats.morale = Math.clamp(npc.stats.morale + n, npc.stats.min.morale, npc.stats.max.morale); };
+    let spentAction = false;
+    let text = "";
+    if (id === "talk") {
+        rec.talkWeek = setup.weekKey();
+        addMorale(state.gain);
+        spentAction = true;
+        text = "Talked with " + npc.name + ": +" + state.gain + " morale";
+    } else if (id === "bonus") {
+        rec.bonusWeek = setup.weekKey();
+        setup.spend(t.bonusPrice, "Bonus for " + npc.name, true, "wages");
+        addMorale(t.bonusMorale);
+        text = "Bonus for " + npc.name + ": -$" + t.bonusPrice + ", +" + t.bonusMorale + " morale";
+    } else if (id === "home") {
+        rec.homeDay = v.date.dayCount;
+        addMorale(state.gain);
+        text = npc.name + " went home early: +" + state.gain + " morale";
+    } else if (id === "late") {
+        rec.lateDay = v.date.dayCount;
+        text = npc.name + " is staying late tonight";
+    } else if (id === "raise") {
+        rec.raises += 1;
+        npc.wage = (Number(npc.wage) || 0) + t.raiseWage;
+        text = npc.name + " got a raise: now $" + npc.wage + " a day";
+    }
+    Notification.show(text, { type: Notification.POSITIVE });
+    return { ok: true, spentAction: spentAction };
+}>>
+
+/* the weekly log, for the meeting summary */
+<<set setup.staffWeek = () => {
+    const v = State.variables;
+    const mgmt = v.company.mgmt;
+    if (!mgmt.week) {
+        const morale = {};
+        setup.meetingKeys().forEach((key) => { morale[key] = v[key].stats.morale; });
+        mgmt.week = { key: setup.weekKey(), morale: morale, work: {}, tasks: {}, done: [] };
+    }
+    return mgmt.week;
+}>>
+
+<<set setup.noteStaffWork = (sysName, amount) => {
+    if (!setup.companyStatsActive()) { return; }
+    const week = setup.staffWeek();
+    week.work[sysName] = Math.round(((Number(week.work[sysName]) || 0) + Number(amount)) * 10) / 10;
+}>>
+
+<<set setup.noteTaskDone = (sysName, revenue) => {
+    if (!setup.companyStatsActive()) { return; }
+    const week = setup.staffWeek();
+    if (!week.tasks) { week.tasks = {}; }
+    const entry = week.tasks[sysName] || { count: 0, revenue: 0 };
+    entry.count += 1;
+    entry.revenue += Number(revenue) || 0;
+    week.tasks[sysName] = entry;
+}>>
+
+<<set setup.noteProjectDone = (project, late) => {
+    if (!setup.companyStatsActive()) { return; }
+    setup.staffWeek().done.push({ id: project.id, late: Number(late) || 0 });
+}>>
+
+<<set setup.closeStaffWeek = () => {
+    const v = State.variables;
+    if (!setup.companyStatsActive()) { return; }
+    const mgmt = v.company.mgmt;
+    const week = setup.staffWeek();
+    const keys = setup.meetingKeys();
+    week.endMorale = {};
+    keys.forEach((key) => { week.endMorale[key] = v[key].stats.morale; });
+    /* one line for the chart of the meeting. The Monday settlement ran before this (Daily Update), so
+       finances.last is the week that just ended */
+    const f = v.company.finances;
+    const work = Object.values(week.work || {}).reduce((sum, n) => sum + (Number(n) || 0), 0);
+    if (!Array.isArray(mgmt.history)) { mgmt.history = []; }
+    mgmt.history.push({
+        key: week.key,
+        work: Math.round(work),
+        done: week.done.length,
+        late: week.done.filter((d) => d.late > 0).length,
+        net: f.last ? setup.ledgerTotal(f.last.income) - setup.ledgerTotal(f.last.expenses) : 0,
+        morale: keys.length ? Math.round(keys.reduce((sum, key) => sum + week.endMorale[key], 0) / keys.length) : 0,
+    });
+    while (mgmt.history.length > setup.staffTuning.historyWeeks) { mgmt.history.shift(); }
+    mgmt.last = week;
+    mgmt.week = null;
+    setup.staffWeek();
+    if (setup.staffKeys().length > 0) {
+        Notification.show("New week. The team meeting is waiting at my desk.", { type: Notification.INFORMATION });
+    }
+}>>
+
+/* the meeting */
+<<set setup.meetingState = () => {
+    const v = State.variables;
+    if (!setup.companyStatsActive() || setup.staffKeys().length === 0) { return { ok: false, reason: "Nobody to meet with yet" }; }
+    if (v.company.mgmt.meetingWeek === setup.weekKey()) { return { ok: false, reason: "Already held this week" }; }
+    if (v.date.today.value >= 5) { return { ok: false, reason: "Not on the weekend" }; }
+    const now = setup.staffRowsLeft();
+    if (!v.company.workHours[now.row]) { return { ok: false, reason: "Only during work hours" }; }
+    return { ok: true };
+}>>
+
+<<set setup.meetingRallyProject = () => {
+    const projects = (State.variables.company.projects || []).filter((p) => p.active === true && (p.assigned || []).length > 0);
+    if (projects.length === 0) { return null; }
+    projects.sort((a, b) => (Number(a.due) || 99999) - (Number(b.due) || 99999));
+    return projects[0];
+}>>
+
+<<set setup.meetingOptions = () => {
+    const v = State.variables;
+    const m = setup.staffTuning.meeting;
+    const rally = setup.meetingRallyProject();
+    const family = setup.meetingKeys().filter((key) => key === "mom" || key === "sister").map((key) => v[key].callName);
+    const praise = [ "Their morale +" + m.praise.morale, "Company Morale +" + m.praise.companyMorale ];
+    if (family.length) { praise.push("Relation +" + m.praise.relation + " for " + family.join(" or ")); }
+    return [
+        { id: "push", ok: true,
+          effects: [ "Efficiency +" + m.push.efficiency + ", fading over the week", "Everyone's morale " + m.push.morale, "Company Morale " + m.push.companyMorale ] },
+        { id: "rally", ok: !!rally, reason: rally ? "" : "No project with people on it",
+          project: rally ? rally.id : null,
+          effects: [ "Their work on it counts " + Math.round((m.rally.factor - 1) * 100) + "% more this week", "It wears them down " + Math.round((m.rally.drain - 1) * 100) + "% faster this week" ] },
+        { id: "ease", ok: true,
+          effects: [ "Everyone's morale +" + m.ease.morale, "Company Morale +" + m.ease.companyMorale, "Efficiency " + m.ease.efficiency ] },
+        { id: "praise", ok: true, effects: praise },
+    ];
+}>>
+
+<<set setup.holdMeeting = (id, who) => {
+    const v = State.variables;
+    const m = setup.staffTuning.meeting;
+    const mgmt = v.company.mgmt;
+    const option = setup.meetingOptions().find((o) => o.id === id);
+    if (!option || !option.ok || !setup.meetingState().ok) { return false; }
+    const keys = setup.meetingKeys();
+    const addMorale = (key, n) => {
+        const npc = v[key];
+        npc.stats.morale = Math.clamp(npc.stats.morale + n, npc.stats.min.morale, npc.stats.max.morale);
+    };
+    /* where things stood when I said it, for the next meeting */
+    const before = { efficiency: v.company.stats.efficiency, companyMorale: v.company.stats.morale, morale: {} };
+    keys.forEach((key) => { before.morale[key] = v[key].stats.morale; });
+    const choice = { id: id, week: setup.weekKey(), before: before };
+    if (id === "push") {
+        setup.changeCompanyStat("efficiency", m.push.efficiency);
+        setup.changeCompanyStat("morale", m.push.companyMorale);
+        keys.forEach((key) => addMorale(key, m.push.morale));
+    } else if (id === "rally") {
+        choice.project = option.project;
+        const project = setup.getProjectById(option.project);
+        before.pct = project ? setup.projectPercent(project) : 0;
+    } else if (id === "ease") {
+        setup.changeCompanyStat("morale", m.ease.companyMorale);
+        setup.changeCompanyStat("efficiency", m.ease.efficiency);
+        keys.forEach((key) => addMorale(key, m.ease.morale));
+    } else if (id === "praise") {
+        if (!keys.includes(who)) { return false; }
+        choice.who = who;
+        addMorale(who, m.praise.morale);
+        if (who === "mom" || who === "sister") {
+            const her = v[who];
+            her.stats.relation = Math.clamp(her.stats.relation + m.praise.relation, her.stats.min.relation, her.stats.max.relation);
+        }
+        setup.changeCompanyStat("morale", m.praise.companyMorale);
+    }
+    mgmt.meetingWeek = setup.weekKey();
+    mgmt.choice = choice;
+    return true;
+}>>
+
+<<set setup.meetingRally = (project) => {
+    const choice = State.variables.company.mgmt.choice;
+    if (!choice || choice.id !== "rally" || choice.week !== setup.weekKey() || !project || choice.project !== project.id) { return null; }
+    return setup.staffTuning.meeting.rally;
+}>>
+
+
+/* Contractors =================================================================
+   Freelancers I can hire for a few workdays when a deadline gets tight: the Contractors card in CMD Management opens
+   their dialog (CMD Contractors). They are invented extras with no story variable, so their names are plain text.
+
+   setup.contractorPool    constants: { id, name, surname, role, rate (a workday), hue (avatar color), skills, blurb }
+   setup.contractorTuning  offers a week, how many at once, the contract lengths with their discount, and the company
+                           Morale every workday of one costs (the staff can guess what he is paid)
+   $company.contractors = { offers: [ pool ids ], offersWeek (the week key they were rolled for), hired: { id: times } }
+
+   A hired contractor is one entry in $company.employees with contractor: true, and that entry is the live record
+   (there is no story variable): sysName "hire_<id>", name, surname, callName, relation (his role), skills, stats
+   (morale stays full: they do not tire, they leave first), wage 0 (paid up front, not with the wages), rate, days,
+   paid, assignedProjectCount, startDay and until (the dayCount of the last workday paid for).
+   Look anyone on the payroll up with setup.person(sysName): the story NPC, or the contractor record.
+   They work like the staff (ProgressProjects, office hours on workdays) but lose no morale, can not be managed or
+   praised, and stay off projects with secret: true (setup.projectAllows, Define Projects). Paid up front, no refunds.
+
+   setup.isContractor(sysName)        a "hire_" sysName
+   setup.contractorEntry(idOrSys)     the pool entry
+   setup.person(sysName)              the live object of anyone in $company.employees
+   setup.contractorKeys()             the sysNames of the contractors hired right now
+   setup.contractorsUnlocked()        Stage 1, once there is staff
+   setup.contractorOffers()           the pool entries on offer this week (rolled once a week)
+   setup.contractorPrice(id, days)    what that many workdays cost
+   setup.contractorStart()            the day a contract starts: today while work hours are left, else the next workday
+   setup.contractorUntil(start, days) the dayCount of the last of those workdays
+   setup.contractorOnDuty(sysName)    his contract covers today
+   setup.contractorWorkdaysLeft(sys)  workdays still ahead of him, today counted while work hours are left
+   setup.hireState(id, days)          { ok, reason, price }
+   setup.hireContractor(id, days)     pays and adds him; false when he can not be hired
+   setup.releaseContractor(sysName [, early])  takes him off every project and out of the company
+   setup.contractorsDaily()           Daily Update: the company Morale of yesterday, contracts that ran out end
+   setup.portraitHtml(sysName)        the round portrait: the image, or the initials of a contractor */
+<<set $company.contractors to {
+    offers: [],
+    offersWeek: -1,
+    hired: {},
+}>>
+
+<<set setup.contractorPool to [
+    { id: "priya", name: "Priya", surname: "Nair", role: "Backend developer", rate: 200, hue: 205,
+      skills: { software: 34, testing: 10, analysis: 6 },
+      blurb: "She wrote the ordering backend for a pizza chain I've actually eaten at, and her day rate is the first thing in her profile, in bold, so nobody wastes her time." },
+    { id: "gus", name: "Gus", surname: "Ferreira", role: "Electronics technician", rate: 170, hue: 25,
+      skills: { hardware: 32, testing: 8 },
+      blurb: "Thirty years of repairing other people's circuit boards. His first question on the phone is whether we own a decent soldering station, and he sounds personally hurt by the answer." },
+    { id: "lena", name: "Lena", surname: "Vogt", role: "QA engineer", rate: 160, hue: 150,
+      skills: { testing: 34, software: 10 },
+      blurb: "Her cover letter lists four bugs she found on our website, and I spend a very quiet minute confirming all four, because I built that website." },
+    { id: "marcus", name: "Marcus", surname: "Bell", role: "Data consultant", rate: 210, hue: 265,
+      skills: { analysis: 32, consulting: 12 },
+      blurb: "He sends a written summary after every call, including the call where we agreed he'd stop sending summaries. They're good summaries, which makes it hard to complain." },
+    { id: "tess", name: "Tess", surname: "Okafor", role: "Management consultant", rate: 240, hue: 330,
+      skills: { consulting: 32, management: 16, sales: 6 },
+      blurb: "She spent six years telling companies much bigger than mine what they were doing wrong. She mentions twice that her calendar has an opening next week, like she's doing me a favor, and she probably is." },
+    { id: "danny", name: "Danny", surname: "Cho", role: "Sales freelancer", rate: 180, hue: 45,
+      skills: { sales: 30, marketing: 16, consulting: 6 },
+      blurb: "He calls me 'my man' in the first line of his first email. He also closed more deals last quarter than I have in my whole life, so I let it go." },
+    { id: "ruth", name: "Ruth", surname: "Abernathy", role: "Interim project manager", rate: 190, hue: 0,
+      skills: { management: 30, hr: 14, consulting: 10 },
+      blurb: "She retired last spring and was bored out of her mind by June. On the phone she asks for the project plan, then asks who wrote it, in a tone I decide not to take personally." },
+    { id: "kyle", name: "Kyle", surname: "Brandt", role: "Junior developer", rate: 95, hue: 100,
+      skills: { software: 18, testing: 14, hardware: 6 },
+      blurb: "Half the price of anyone else on the list, and his GitHub is mostly unfinished games. He'll do whatever I put in front of him, just not quickly." },
+]>>
+
+<<set setup.contractorTuning to {
+    offersPerWeek: 3,
+    maxAtOnce: 2,
+    lengths: [ { days: 3, discount: 0 }, { days: 5, discount: 0.05 }, { days: 10, discount: 0.1 } ],
+    companyMoralePerDay: 1,
+}>>
+
+<<set setup.isContractor = (sysName) => String(sysName || "").indexOf("hire_") === 0>>
+
+<<set setup.contractorEntry = (key) => setup.contractorPool.find((p) => p.id === key || "hire_" + p.id === key) || null>>
+
+<<set setup.person = (sysName) => {
+    const v = State.variables;
+    if (!setup.isContractor(sysName)) { return v[sysName] || null; }
+    return (v.company.employees || []).find((e) => e.sysName === sysName) || null;
+}>>
+
+<<set setup.contractorKeys = () => (State.variables.company.employees || []).filter((e) => e.contractor).map((e) => e.sysName)>>
+
+<<set setup.contractorsUnlocked = () => setup.companyStatsActive() && setup.staffKeys().length > 0>>
+
+<<set setup.contractorOffers = () => {
+    const v = State.variables;
+    const market = v.company.contractors;
+    const week = setup.weekKey();
+    if (market.offersWeek !== week) {
+        const busy = setup.contractorKeys();
+        const free = setup.contractorPool.filter((p) => !busy.includes("hire_" + p.id)).map((p) => p.id);
+        for (let i = free.length - 1; i > 0; i--) {
+            const j = Math.floor(Math.random() * (i + 1));
+            const swap = free[i];
+            free[i] = free[j];
+            free[j] = swap;
+        }
+        market.offers = free.slice(0, setup.contractorTuning.offersPerWeek);
+        market.offersWeek = week;
+    }
+    return market.offers.map((id) => setup.contractorEntry(id)).filter(Boolean);
+}>>
+
+<<set setup.contractorPrice = (id, days) => {
+    const p = setup.contractorEntry(id);
+    const length = setup.contractorTuning.lengths.find((l) => l.days === Number(days));
+    if (!p || !length) { return 0; }
+    return Math.round(p.rate * length.days * (1 - length.discount) / 10) * 10;
+}>>
+
+<<set setup.contractorStart = () => {
+    let day = State.variables.date.dayCount;
+    if (setup.weekdayOf(day) < 5 && setup.staffRowsLeft().left > 0) { return day; }
+    day += 1;
+    while (setup.weekdayOf(day) >= 5) { day += 1; }
+    return day;
+}>>
+
+<<set setup.contractorUntil = (start, days) => {
+    let day = start;
+    let count = 1;
+    while (count < days) {
+        day += 1;
+        if (setup.weekdayOf(day) < 5) { count += 1; }
+    }
+    return day;
+}>>
+
+<<set setup.contractorOnDuty = (sysName) => {
+    const c = setup.person(sysName);
+    const today = State.variables.date.dayCount;
+    return !!c && c.startDay <= today && today <= c.until;
+}>>
+
+<<set setup.contractorWorkdaysLeft = (sysName) => {
+    const c = setup.person(sysName);
+    if (!c) { return 0; }
+    const today = State.variables.date.dayCount;
+    const workLeftToday = setup.staffRowsLeft().left > 0;
+    let count = 0;
+    for (let day = Math.max(today, c.startDay); day <= c.until; day++) {
+        if (setup.weekdayOf(day) >= 5) { continue; }
+        if (day === today && !workLeftToday) { continue; }
+        count += 1;
+    }
+    return count;
+}>>
+
+<<set setup.hireState = (id, days) => {
+    const t = setup.contractorTuning;
+    const price = setup.contractorPrice(id, days);
+    const lock = (reason) => ({ ok: false, reason: reason, price: price });
+    if (!setup.contractorsUnlocked()) { return lock("Not yet"); }
+    if (setup.contractorKeys().includes("hire_" + id)) { return lock("Already working here"); }
+    if (setup.contractorKeys().length >= t.maxAtOnce) { return lock("The office has desks for " + t.maxAtOnce + " at a time"); }
+    if (!State.variables.company.contractors.offers.includes(id)) { return lock("Not on offer this week"); }
+    if (!price) { return lock("Unknown"); }
+    if (!setup.canAfford(price)) { return lock("Not enough in the account"); }
+    return { ok: true, price: price };
+}>>
+
+<<set setup.hireContractor = (id, days) => {
+    const v = State.variables;
+    const state = setup.hireState(id, days);
+    if (!state.ok) { return false; }
+    const p = setup.contractorEntry(id);
+    const skills = { software: 0, hardware: 0, analysis: 0, testing: 0, consulting: 0, management: 0, hr: 0, sales: 0, marketing: 0 };
+    Object.assign(skills, p.skills);
+    const start = setup.contractorStart();
+    setup.spend(state.price, "Contract for " + p.name + " " + p.surname, true, "contractors");
+    v.company.employees.push({
+        id: "hire_" + p.id,
+        sysName: "hire_" + p.id,
+        contractor: true,
+        name: p.name,
+        surname: p.surname,
+        callName: p.name,
+        relation: p.role,
+        skills: skills,
+        stats: { energy: 100, morale: 100, max: { energy: 100, morale: 100 }, min: { energy: 0, morale: 0 } },
+        wage: 0,
+        rate: p.rate,
+        days: Number(days),
+        paid: state.price,
+        assignedProjectCount: 0,
+        startDay: start,
+        until: setup.contractorUntil(start, Number(days)),
+    });
+    v.company.contractors.hired[p.id] = (Number(v.company.contractors.hired[p.id]) || 0) + 1;
+    const when = start === v.date.dayCount ? "today" : (start === v.date.dayCount + 1 ? "tomorrow" : "on Monday");
+    Notification.show(p.name + " " + p.surname + " starts " + when + ", " + days + " workdays: -$" + state.price.toLocaleString("en-US"), { type: Notification.NEGATIVE });
+    return true;
+}>>
+
+<<set setup.releaseContractor = (sysName, early) => {
+    const v = State.variables;
+    const c = setup.person(sysName);
+    if (!c) { return; }
+    v.company.projects.forEach((p) => {
+        if (Array.isArray(p.assigned)) { p.assigned = p.assigned.filter((e) => e.sysName !== sysName); }
+    });
+    v.company.employees = v.company.employees.filter((e) => e.sysName !== sysName);
+    Notification.show(early ? "I sent " + c.name + " " + c.surname + " home for good." : c.name + " " + c.surname + "'s contract is over.", { type: Notification.INFORMATION });
+}>>
+
+<<set setup.contractorsDaily = () => {
+    const v = State.variables;
+    if (!setup.companyStatsActive()) { return; }
+    const yesterday = v.date.dayCount - 1;
+    setup.contractorKeys().forEach((key) => {
+        const c = setup.person(key);
+        if (setup.weekdayOf(yesterday) < 5 && c.startDay <= yesterday && yesterday <= c.until) {
+            setup.changeCompanyStat("morale", -setup.contractorTuning.companyMoralePerDay);
+        }
+        if (c.until < v.date.dayCount) { setup.releaseContractor(key); }
+    });
+}>>
+
+<<set setup.portraitHtml = (sysName) => {
+    if (setup.isContractor(sysName)) {
+        const p = setup.contractorEntry(sysName);
+        const initials = p ? p.name.charAt(0) + p.surname.charAt(0) : "?";
+        return '<span class="hire-avatar" style="--hire-hue: ' + (p ? p.hue : 30) + '"><i>' + initials + '</i></span>';
+    }
+    return setup.mediaInline("image", [ "images/characters/portraits/" + sysName + ".jpg", "", "", "", "", "false" ]);
 }>>

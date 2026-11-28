@@ -24,6 +24,42 @@
 	<dt>Call to desk</dt><dd>For $mom.callName and $sister.callName, while they are in the office, at your desk or in the meeting room: opens the <a href="#" data-help="Help Npc Interaction">interaction screen</a> with her right there.</dd>
 </dl>
 
+<h3>Looking after the staff</h3>
+<p>The employee file of everyone except $mom.callName and $sister.callName has a <b>Manage</b> card. A button that can't be used right now says why.</p>
+<dl class="help-stats">
+	<dt>Take him aside</dt><dd>One action, once a week, while he is at work. He wins back <<= setup.staffTuning.talkMorale>> morale, and more the lower he is.</dd>
+	<dt>Hand him a bonus</dt><dd>$<<= setup.staffTuning.bonusPrice>> from the company account, once a week: +<<= setup.staffTuning.bonusMorale>> morale.</dd>
+	<dt>Send him home early</dt><dd>Free. He does no more project work today, wins back <<= setup.staffTuning.homeMoralePerAction>> morale for every work action he skips, and doesn't lose any for them either. Best in the morning for someone who is close to empty.</dd>
+	<dt>Ask him to stay late</dt><dd>Free, before the evening. Tonight's <<= setup.staffTuning.lateRows.length>> evening actions count as work actions for him, but they cost <<= setup.staffTuning.lateDrain>> times the usual morale.</dd>
+	<dt>Give him a raise</dt><dd>+$<<= setup.staffTuning.raiseWage>> a day for good (+$<<= setup.staffTuning.raiseWage * 7>> a week) and +<<= setup.staffTuning.raiseMorale>> morale every night, up to <<= setup.staffTuning.maxRaises>> times.</dd>
+</dl>
+<p>Someone you sent home or asked to stay has a small tag next to his name on the card.</p>
+
+<h3>The weekly meeting</h3>
+<p>Once a week, on a workday during work hours, the actions at your desk offer <b>Hold the weekly meeting</b>. Everyone on the payroll sits in, $mom.callName and $sister.callName included. The page shows:</p>
+<ul>
+	<li><b>Around the table</b>: everyone's morale (and energy for $mom.callName and $sister.callName), what they did last week (project work, her tasks and what they earned) and how their morale moved, plus what you notice about each of them today.</li>
+	<li><b>Last week</b>: what came of the last thing you told them, the projects that were finished, what came in and went out, and from the second week on a chart of the project work and the money of the weeks before.</li>
+	<li><b>This week</b>: what's worth bringing up (late projects, projects nobody is on, people close to empty, Monday's bills), the days ahead with their deadlines, and every running project.</li>
+</ul>
+<p>Then you tell them one thing, which costs one action:</p>
+<dl class="help-stats">
+	<dt>Push for the deadlines</dt><dd>Efficiency +<<= setup.staffTuning.meeting.push.efficiency>>, fading again over the next days, but everyone loses <<= -setup.staffTuning.meeting.push.morale>> morale and the company <<= -setup.staffTuning.meeting.push.companyMorale>> Morale.</dd>
+	<dt>Everyone on one project</dt><dd>The running project with the nearest deadline: for the rest of the week everyone's work on it counts <<= Math.round((setup.staffTuning.meeting.rally.factor - 1) * 100)>>% more, and it tires them <<= Math.round((setup.staffTuning.meeting.rally.drain - 1) * 100)>>% faster.</dd>
+	<dt>Ease off this week</dt><dd>Everyone +<<= setup.staffTuning.meeting.ease.morale>> morale and the company +<<= setup.staffTuning.meeting.ease.companyMorale>> Morale, Efficiency <<= setup.staffTuning.meeting.ease.efficiency>>.</dd>
+	<dt>Single someone out</dt><dd>One of them +<<= setup.staffTuning.meeting.praise.morale>> morale, the company +<<= setup.staffTuning.meeting.praise.companyMorale>> Morale. If you pick $mom.callName or $sister.callName, she also gains <<= setup.staffTuning.meeting.praise.relation>> Relation.</dd>
+</dl>
+<p>"Not now" costs nothing; the meeting waits until the week is over.</p>
+
+<h3>Contractors</h3>
+<p>Once the company has staff, the last card in the employee grid is <b>Contractors</b>: freelancers you can hire for a few workdays when a deadline gets tight. Every Monday <<= setup.contractorTuning.offersPerWeek>> new ones are on offer, each with their skills and a rate per workday.</p>
+<ul>
+	<li>You pay for <<= setup.contractorTuning.lengths.map((l) => l.days).join(", ")>> workdays up front, with a discount on the longer contracts. There are no refunds, not even if you end a contract early.</li>
+	<li>A contract starts today if work hours are left, otherwise on the next workday. At most <<= setup.contractorTuning.maxAtOnce>> can work for you at the same time.</li>
+	<li>You put them on projects in the project file, like anyone else. They work office hours at full speed and never lose morale, but they stay off the in-house device work.</li>
+	<li>Every workday one of them is in the office costs <<= setup.contractorTuning.companyMoralePerDay>> company Morale, because the staff can guess what they're paid.</li>
+</ul>
+
 <h3>Wages</h3>
 <<set _hceStaff to setup.helpEmployees()>>
 <<if _hceStaff.length > 0>>

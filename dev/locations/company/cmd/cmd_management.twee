@@ -25,7 +25,8 @@ window.cmdEmployeeCards = function () {
   const esc = (text) => String(text == null ? "" : text).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/"/g, "&quot;");
   const color = (value) => value < 66 ? (value < 34 ? "red" : "yellow") : "green";
   const phone = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z"/></svg>';
-  return v.company.employees.map((employee) => {
+  /* contractors get no card of their own: they share the Contractors card at the end (CMD Contractors) */
+  return v.company.employees.filter((employee) => !employee.contractor).map((employee) => {
     const live = v[employee.sysName] || employee;
     const stats = live.stats || {};
     const family = employee.id == 0 || employee.id == 1;
@@ -46,7 +47,8 @@ window.cmdEmployeeCards = function () {
     return '<div class="cmd-management-employee-card" id="' + employee.sysName + '">'
       + '<div class="cmd-management-employee-image">' + portrait + '</div>'
       + '<div class="cmd-management-employee-content">'
-      + '<div class="cmd-management-employee-content-name">' + esc(live.name) + ' ' + esc(live.surname) + '</div>'
+      + '<div class="cmd-management-employee-content-name">' + esc(live.name) + ' ' + esc(live.surname)
+      + (setup.staffTag(employee.sysName) ? ' <span class="cmd-emp-tag">' + esc(setup.staffTag(employee.sysName)) + '</span>' : '') + '</div>'
       + '<div class="cmd-management-employee-content-title">' + esc(live.relation) + '</div>'
       + '<div class="cmd-management-employee-content-info">'
       + '<div class="cmd-management-employee-content-energy-morale">' + energy + morale + '</div>'
@@ -54,11 +56,12 @@ window.cmdEmployeeCards = function () {
       + '</div></div>'
       + call
       + '</div>';
-  }).join("");
+  }).join("") + (window.cmdContractorCard ? window.cmdContractorCard() : "");
 };
 <</script>>
 /* the cards are built in JS (window.cmdEmployeeCards, above): this panel is drawn on every click at the desk, and
    the same markup as a <<for>> with a dozen macros per card was one of the slowest parts of it */
+<<include "CMD Contractors">>
 <<script>>$(output).append('<div class="cmd-management-wrapper">' + window.cmdEmployeeCards() + '</div>');<</script>>
 
 <style>
@@ -202,6 +205,18 @@ window.cmdEmployeeCards = function () {
   height: 100%;
 }
 
+/* "Home" / "Staying late" next to his name (setup.staffTag, Define Company) */
+.cmd-emp-tag {
+  margin-left: .3rem;
+  padding: 0 .4rem;
+  font-size: 70%;
+  font-weight: 600;
+  color: #DBAF35;
+  border: 1px solid #DBAF3560;
+  border-radius: 999px;
+  vertical-align: middle;
+}
+
 .cmd-management-employee-content-skills-skill {
   font-size: 55%;
   padding: 0rem .25rem;
@@ -228,7 +243,7 @@ window.cmdEmployeeCards = function () {
   const moraleLabel = (p) => p >= 66 ? 'Motivated' : (p >= 34 ? 'Neutral' : 'Unhappy');
 
   setTimeout(() => {
-    document.querySelectorAll('.cmd-management-employee-card').forEach(card => {
+    document.querySelectorAll('.cmd-management-employee-card:not(.cmd-hire-card)').forEach(card => {
       card.addEventListener('click', function() {
         const sysName = this.getAttribute('@id') || this.getAttribute('id');
         openEmployeeDialog(sysName);
@@ -246,7 +261,7 @@ window.cmdEmployeeCards = function () {
   /* projects this employee is assigned to, with overall completion in % */
   function getProjects(employee) {
     return State.variables.company.projects
-      .filter(p => p.assigned.some(e => e.id == employee.id))
+      .filter(p => p.assigned.some(e => e.sysName === employee.sysName))
       .map(p => {
         let need = 0, done = 0;
         Object.keys(p.requirements || {}).forEach(k => {
@@ -295,6 +310,18 @@ window.cmdEmployeeCards = function () {
 
     const canCall = isFamily && window.canCallToDesk(sysName);
 
+    /* what I can do for him (Managing the staff, Define Company): one button per setup.staffActions entry,
+       locked with the reason. The staff only; mom and the sister have tasks and the interaction screen */
+    const tag = isFamily ? '' : setup.staffTag(sysName);
+    const manageHtml = isFamily ? '' : `
+      <div class="emp-card emp-span2">
+        <div class="emp-card-head"><span class="emp-label">Manage</span>${tag ? `<span class="emp-badge mid">${tag}</span>` : ''}</div>
+        <div class="emp-acts">${setup.staffActions.map((act) => {
+          const st = setup.staffActionState(sysName, act.id);
+          return `<button type="button" class="emp-act" data-staff-act="${act.id}"${st.ok ? '' : ' disabled'}><span>${act.label}</span><small>${st.ok ? st.hint : st.reason}</small></button>`;
+        }).join('')}</div>
+      </div>`;
+
     const projectsHtml = projects.length ? projects.map(p => `
         <div class="emp-project">
           <div class="emp-project-head"><span class="emp-project-title">${p.title}</span><span class="emp-bar-val">${p.pct}%</span></div>
@@ -337,6 +364,7 @@ window.cmdEmployeeCards = function () {
               <div class="emp-gauge"><canvas id="empMorale"></canvas></div>
             </div>
 
+            ${manageHtml}
             <div class="emp-card emp-span2">
               <div class="emp-card-head"><span class="emp-label">Skills</span><span class="emp-chips">${topChips}</span></div>
               <div class="emp-radar"><canvas id="empSkills"></canvas></div>
@@ -356,8 +384,20 @@ window.cmdEmployeeCards = function () {
     Dialog.wiki(content);
     Dialog.open();
 
+    /* a management button: the action runs, the desk is drawn again (money, morale, the clock) and the file reopens */
+    $('#ui-dialog-body').off('click.staffAct').on('click.staffAct', '[data-staff-act]', function () {
+      const result = setup.staffAction(sysName, this.dataset.staffAct);
+      if (!result.ok) return;
+      if (result.spentAction) $.wiki('<<UseAction>>');
+      Dialog.close();
+      Engine.play(State.passage);
+      setTimeout(() => { if (window.openEmployeeDialog) window.openEmployeeDialog(sysName); }, 150);
+    });
+
     setTimeout(() => initCharts(employee), 50);
   }
+
+  window.openEmployeeDialog = openEmployeeDialog;
 
   function gauge(canvasId, value, max) {
     const color = gaugeColor(pctOf(value, max));
@@ -807,6 +847,51 @@ window.cmdEmployeeCards = function () {
   font-size: .85rem;
   text-align: center;
   color: #EBDDC5;
+  opacity: .5;
+}
+
+/* ——— manage (the staff only) ——— */
+.emp-acts {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(11rem, 1fr));
+  gap: .5rem;
+  margin-top: .8rem;
+}
+
+.emp-act {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: .2rem;
+  margin: 0;
+  padding: .55rem .7rem;
+  font-family: inherit;
+  font-size: .85rem;
+  font-weight: 700;
+  text-align: left;
+  color: #EBDDC5;
+  background-color: #EBDDC50a;
+  border: 1px solid #EBDDC52a;
+  border-radius: .6rem;
+  cursor: pointer;
+  transition: background-color .15s ease, border-color .15s ease;
+}
+
+.emp-act small {
+  font-size: .72rem;
+  font-weight: 400;
+  line-height: 1.3;
+  color: #EBDDC5;
+  opacity: .65;
+}
+
+.emp-act:hover:not(:disabled) {
+  background-color: #EBDDC51f;
+  border-color: #EBDDC5aa;
+}
+
+.emp-act:disabled {
+  cursor: not-allowed;
   opacity: .5;
 }
 

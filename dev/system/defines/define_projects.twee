@@ -31,6 +31,8 @@
    location         copy of the location it happens at
    staff            optional list of the sysNames who may work on it (["brian"]): the project window only offers
                     them, and nobody else's work counts. Without it everyone may (setup.projectAllows)
+   secret           true: no contractor works on it (Contractors, Define Company). The in-house device work that
+                    nobody outside the company may see
 
    Set while playing: active, startedAtDay, due, completed (the last run is finished), completedAtDay,
    timesCompleted, assigned (employee copies), progress, seenRun (see "New projects" below). */
@@ -149,6 +151,7 @@
         description: "One unit for a whole room instead of one person at a time. $brian.name wants an antenna array, $ethan.name wants to name it, and $prof.callName wanted it in his lecture hall yesterday.",
         type: "story",
         unlocked: false, /* unlocked by the set of the quest main_veil. main_lateNight waits for it */
+        secret: true,
         duration: 21,
         active: false,
         task: null,
@@ -227,6 +230,7 @@
         type: "story",
         unlocked: false, /* unlocked by the set of the quest main_anchor. mom_calendar waits for it */
         staff: [ "brian" ], /* only he works on it, and he never asks what it is for */
+        secret: true,
         duration: 14,
         active: false,
         task: null,
@@ -254,6 +258,7 @@
         description: "Version two. It can't put anything into a person that isn't there already, but it can turn up what is.",
         type: "story",
         unlocked: false, /* unlocked by the set of the quest main_profitParty. main_catalystNight waits for it */
+        secret: true,
         duration: 21,
         active: false,
         task: null,
@@ -333,8 +338,10 @@
     return project;
 }>>
 
-/* setup.projectAllows(project, sysName)   may this employee work on the project? (its staff list, or anyone) */
+/* setup.projectAllows(project, sysName)   may this employee work on the project? (its staff list, or anyone; never a
+                                          contractor on a secret one) */
 <<set setup.projectAllows = (project, sysName) => {
+    if (project && project.secret && setup.isContractor(sysName)) { return false; }
     const staff = project && Array.isArray(project.staff) ? project.staff : null;
     return !staff || staff.includes(sysName);
 }>>
@@ -444,6 +451,19 @@
     return (Number(project.due) || 0) - State.variables.date.dayCount;
 }>>
 
+/* setup.projectPercent(p)  how far along it is, 0 to 100 (the work done, each category capped at what it needs) */
+<<set setup.projectPercent = (project) => {
+    let need = 0;
+    let done = 0;
+    Object.keys(project.requirements || {}).forEach((key) => {
+        const n = Number(project.requirements[key]) || 0;
+        if (n <= 0) { return; }
+        need += n;
+        done += Math.min(Number((project.progress || {})[key]) || 0, n);
+    });
+    return need > 0 ? Math.round(done / need * 100) : 0;
+}>>
+
 <<set setup.getProjectDaysOverdue = (project) => {
     return Math.max(0, -setup.getProjectDaysLeft(project));
 }>>
@@ -490,10 +510,12 @@
     project.paidReward = payout;
 
     setup.bookIncome("projects", payout);
+    /* for the summary of the weekly meeting (Managing the staff, Define Company) */
+    setup.noteProjectDone(project, overdue);
 
     /* free the team, their work is no longer split with this project */
     (project.assigned || []).forEach((emp) => {
-        const npc = v[emp.sysName];
+        const npc = setup.person(emp.sysName);
         if (npc) { npc.assignedProjectCount = Math.max(0, (npc.assignedProjectCount || 0) - 1); }
     });
     project.assigned = [];

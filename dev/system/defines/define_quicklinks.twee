@@ -304,6 +304,19 @@
         cost: 0,
         target: (ctx, item) => item.location.passage,
     },
+    {
+        /* the weekly meeting with the staff (Managing the staff, Define Company): once a week on a workday during
+           work hours. Free to open, the meeting page spends the action when I pick what to tell them */
+        id: "meeting",
+        where: ["desk"],
+        priority: 50,
+        when: (ctx) => ctx.atOffice && setup.meetingState().ok,
+        label: () => "Hold the weekly meeting",
+        hint: () => State.variables.date.today.value === 0 ? "The week starts with it" : "Not held yet this week",
+        important: () => true,
+        cost: 0,
+        target: () => "Weekly Meeting",
+    },
     setup.reportQuickLink("mom"),
     setup.reportQuickLink("sister"),
     {

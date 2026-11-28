@@ -54,10 +54,14 @@
 	/* how much morale everyone wins back depends on the company Morale (setup.moraleRecovery, Define Company) */
 	const moraleBack = setup.moraleRecovery(restNight);
 	$company.employees.forEach((e) => {
+		/* contractors keep their morale (Contractors, Define Company) */
+		if (e.contractor) { return; }
 		const employee = State.variables[e.sysName];
+		if (!employee) { return; }
 		const maxMorale = employee.stats.max.morale;
 		const minMorale = employee.stats.min.morale;
-		const change = exhaustedTonight.includes(e.sysName) ? -energyTuning.exhausted.morale : moraleBack;
+		/* a raise adds to what he wins back (Managing the staff, Define Company) */
+		const change = exhaustedTonight.includes(e.sysName) ? -energyTuning.exhausted.morale : moraleBack + setup.staffMoraleBonus(e.sysName);
 		employee.stats.morale = Math.clamp(employee.stats.morale + change, minMorale, maxMorale);
 	});
     
@@ -67,6 +71,12 @@
         });
     });
 >>
+
+/* Monday: last week is closed for the weekly meeting, after the night's morale is in (Managing the staff, Define Company) */
+<<if $date.today.value == 0 && $company.stage >= 1>><<run setup.closeStaffWeek()>><</if>>
+
+/* contractors: yesterday costs a little company Morale, and a contract that ran out ends (Contractors, Define Company) */
+<<run setup.contractorsDaily()>>
 
 /* company Efficiency moves a few points toward its target (the vent unit, morale, ... see Define Company) */
 <<run setup.companyStatsDaily()>>

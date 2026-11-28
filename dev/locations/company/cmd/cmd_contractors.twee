@@ -1,0 +1,195 @@
+:: CMD Contractors [nobr] {"position":"2350,3375","size":"100,100"}
+/* The Contractors card at the end of the employee cards (CMD Management) and the dialog behind it: who is on contract
+   right now, and this week's offers with their contract lengths. Everything it does goes through the helpers in
+   "Contractors" (Define Company): setup.contractorOffers, setup.hireState, setup.hireContractor, setup.releaseContractor.
+   Hired contractors are assigned to projects in the project file like anyone else. */
+<<script>>
+(function () {
+  const esc = (text) => String(text == null ? "" : text).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/"/g, "&quot;");
+  const money = (n) => "$" + Number(n || 0).toLocaleString("en-US");
+  const cap = (s) => s.charAt(0).toUpperCase() + s.slice(1);
+  const chips = (skills) => Object.entries(skills || {})
+    .filter((entry) => entry[1] > 0)
+    .sort((a, b) => b[1] - a[1])
+    .map((entry) => '<span class="emp-chip">' + (entry[0] === 'hr' ? 'HR' : cap(entry[0])) + ' <b>' + entry[1] + '</b></span>')
+    .join("");
+
+  /* the card in the employee grid: the initials of whoever is on contract, or a plus */
+  window.cmdContractorCard = function () {
+    if (!setup.contractorsUnlocked()) { return ""; }
+    const keys = setup.contractorKeys();
+    const offers = setup.contractorOffers().filter((p) => !keys.includes("hire_" + p.id)).length;
+    const face = keys.length
+      ? setup.portraitHtml(keys[0]) + (keys.length > 1 ? '<span class="cmd-hire-more">+' + (keys.length - 1) + '</span>' : '')
+      : '<span class="cmd-hire-plus">+</span>';
+    const status = keys.length
+      ? keys.length + " on contract"
+      : (offers ? offers + (offers === 1 ? " offer" : " offers") + " this week" : "No offers this week");
+    return '<div class="cmd-management-employee-card cmd-hire-card" onclick="window.openContractorDialog()" title="Hire a contractor">'
+      + '<div class="cmd-management-employee-image cmd-hire-face">' + face + '</div>'
+      + '<div class="cmd-management-employee-content">'
+      + '<div class="cmd-management-employee-content-name">Contractors</div>'
+      + '<div class="cmd-management-employee-content-title">Freelance help</div>'
+      + '<div class="cmd-management-employee-content-info"><div class="cmd-hire-status">' + esc(status) + '</div></div>'
+      + '</div></div>';
+  };
+
+  function hiredRow(sysName) {
+    const c = setup.person(sysName);
+    const p = setup.contractorEntry(sysName);
+    const v = State.variables;
+    const today = v.date.dayCount;
+    const left = setup.contractorWorkdaysLeft(sysName);
+    let when;
+    if (c.startDay > today) { when = c.startDay === today + 1 ? "Starts tomorrow" : "Starts on Monday"; }
+    else { when = left > 0 ? left + (left === 1 ? " workday left" : " workdays left") : "Last day is over"; }
+    const projects = v.company.projects.filter((pr) => pr.active && (pr.assigned || []).some((e) => e.sysName === sysName));
+    const onWhat = projects.length
+      ? 'On ' + projects.map((pr) => esc(wikifyText(pr.title))).join(", ")
+      : '<span class="hire-warn">Not on a project yet.</span> I put people on projects in the project file.';
+    return '<div class="hire-row">'
+      + '<div class="hire-face">' + setup.portraitHtml(sysName) + '</div>'
+      + '<div class="hire-main">'
+      + '<div class="hire-name">' + esc(c.name + " " + c.surname) + ' <small>' + esc(p ? p.role : c.relation) + '</small></div>'
+      + '<div class="emp-chips hire-chips">' + chips(c.skills) + '</div>'
+      + '<div class="hire-sub">' + onWhat + '</div>'
+      + '</div>'
+      + '<div class="hire-side"><span class="emp-badge ' + (left <= 1 ? 'mid' : 'ok') + '">' + esc(when) + '</span>'
+      + '<button type="button" class="hire-end" data-hire-end="' + sysName + '">End the contract</button></div>'
+      + '</div>';
+  }
+
+  function offerCard(p) {
+    const v = State.variables;
+    const hiredNow = setup.contractorKeys().includes("hire_" + p.id);
+    const before = Number(v.company.contractors.hired[p.id]) || 0;
+    const t = setup.contractorTuning;
+    let reason = "";
+    const buttons = t.lengths.map((length) => {
+      const state = setup.hireState(p.id, length.days);
+      if (!state.ok && !reason) { reason = state.reason; }
+      return '<button type="button" class="hire-len" data-hire="' + p.id + '" data-days="' + length.days + '"' + (state.ok ? '' : ' disabled title="' + esc(state.reason) + '"') + '>'
+        + '<span>' + length.days + ' workdays</span><b>' + money(state.price) + '</b>'
+        + (length.discount ? '<small>' + Math.round(length.discount * 100) + '% off</small>' : '<small>&nbsp;</small>')
+        + '</button>';
+    }).join("");
+    const anyOk = t.lengths.some((length) => setup.hireState(p.id, length.days).ok);
+    return '<div class="emp-card hire-offer' + (hiredNow ? ' is-hired' : '') + '">'
+      + '<div class="hire-offer-head">'
+      + '<div class="hire-face">' + setup.portraitHtml("hire_" + p.id) + '</div>'
+      + '<div class="hire-main"><div class="hire-name">' + esc(p.name + " " + p.surname) + '</div><div class="hire-role">' + esc(p.role) + '</div></div>'
+      + '<div class="hire-rate"><b>' + money(p.rate) + '</b><small>a workday</small></div>'
+      + '</div>'
+      + '<div class="emp-chips hire-chips">' + chips(p.skills) + '</div>'
+      + '<p class="hire-blurb">' + esc(p.blurb) + '</p>'
+      + (before > (hiredNow ? 1 : 0) ? '<div class="hire-before">Worked here before</div>' : '')
+      + (hiredNow
+        ? '<div class="hire-locked">On contract right now</div>'
+        : '<div class="hire-lens">' + buttons + '</div>' + (anyOk ? '' : '<div class="hire-locked">' + esc(reason) + '</div>'))
+      + '</div>';
+  }
+
+  window.openContractorDialog = function () {
+    if (!setup.contractorsUnlocked()) { return; }
+    const t = setup.contractorTuning;
+    const keys = setup.contractorKeys();
+    const offers = setup.contractorOffers();
+    const hiredHtml = keys.length
+      ? keys.map(hiredRow).join("")
+      : '<div class="emp-empty">Nobody right now.</div>';
+    const content = '<div class="emp-wrap hire-wrap">'
+      + '<div class="emp-head">Contractors</div>'
+      + '<p class="hire-intro">Freelancers for when a deadline gets tight. I pay for a number of workdays up front, and there are no refunds. '
+      + 'They work office hours on whatever project I put them on and they never get tired, but they keep their hands off the in-house device work. '
+      + 'Every workday one of them is here costs ' + t.companyMoralePerDay + ' company Morale, because the staff can guess what they make.</p>'
+      + '<div class="emp-card"><div class="emp-card-head"><span class="emp-label">On contract</span><span class="emp-badge ok">' + keys.length + ' of ' + t.maxAtOnce + '</span></div>'
+      + '<div class="hire-rows">' + hiredHtml + '</div></div>'
+      + '<div class="emp-card-head hire-offers-head"><span class="emp-label">Available this week</span><span class="hire-note">New names on Monday</span></div>'
+      + '<div class="hire-offers">' + (offers.length ? offers.map(offerCard).join("") : '<div class="emp-empty">Nobody is available this week.</div>') + '</div>'
+      + '</div>';
+
+    Dialog.setup("", "glass-employee-dialog");
+    Dialog.wiki(content);
+    Dialog.open();
+
+    const redraw = () => {
+      Dialog.close();
+      Engine.play(State.passage);
+      setTimeout(() => { if (window.openContractorDialog) { window.openContractorDialog(); } }, 150);
+    };
+    $("#ui-dialog-body").off("click.hire")
+      .on("click.hire", "[data-hire]", function () {
+        if (setup.hireContractor(this.dataset.hire, Number(this.dataset.days))) { redraw(); }
+      })
+      .on("click.hire", "[data-hire-end]", function () {
+        /* the first click only asks: the money is gone either way */
+        if (this.dataset.sure !== "1") {
+          this.dataset.sure = "1";
+          this.textContent = "No refund. End it?";
+          this.classList.add("is-sure");
+          return;
+        }
+        setup.releaseContractor(this.dataset.hireEnd, true);
+        redraw();
+      });
+  };
+})();
+<</script>>
+
+<style>
+/* the card in the employee grid (CMD Management) */
+.cmd-hire-face { position: relative; display: flex; align-items: center; justify-content: center; overflow: visible !important; }
+.cmd-management-employee-image.cmd-hire-face > div { border-radius: 50%; }
+.cmd-hire-plus { font-size: 1.6rem; font-weight: 300; line-height: 1; color: #EBDDC5aa; }
+.cmd-hire-more {
+  position: absolute; right: -.15rem; bottom: -.15rem;
+  padding: 0 .3rem; font-size: .6rem; font-weight: 700; color: #1a1408;
+  background: #EBDDC5; border-radius: 999px;
+}
+.cmd-hire-status { display: flex; align-items: flex-end; font-size: .65rem; opacity: .8; }
+
+/* the dialog: built on the employee file (emp-* classes in CMD Management) */
+.hire-intro { margin: 0; font-size: .85rem; line-height: 1.5; color: #EBDDC5cc; }
+.hire-rows { display: flex; flex-direction: column; margin-top: .6rem; }
+.hire-row { display: flex; align-items: center; gap: .9rem; padding: .7rem 0; border-bottom: 1px solid #EBDDC512; }
+.hire-row:last-child { border-bottom: 0; }
+.hire-face { flex: none; width: 3rem; height: 3rem; border-radius: 50%; overflow: hidden; }
+.hire-main { flex: 1; min-width: 0; }
+.hire-name { font-weight: 700; color: #fff; }
+.hire-name small { margin-left: .3rem; font-weight: 500; color: #EBDDC5; opacity: .6; }
+.hire-role { font-size: .72rem; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: #EBDDC5; opacity: .6; }
+.hire-wrap .hire-chips { justify-content: flex-start; margin: .35rem 0; }
+.hire-sub { font-size: .78rem; color: #EBDDC5bb; }
+.hire-warn { color: #DBAF35; font-weight: 600; }
+.hire-side { flex: none; display: flex; flex-direction: column; align-items: flex-end; gap: .45rem; }
+.hire-end {
+  margin: 0; padding: .3rem .7rem; font-family: inherit; font-size: .72rem; font-weight: 600;
+  color: #EBDDC5cc; background: transparent; border: 1px solid #EBDDC535; border-radius: 999px; cursor: pointer;
+}
+.hire-end:hover { border-color: #EBDDC5aa; color: #EBDDC5; }
+.hire-end.is-sure { color: #ff6479; border-color: #DB354C90; }
+
+.hire-offers-head { margin-top: .2rem; }
+.hire-note { font-size: .72rem; color: #EBDDC5; opacity: .55; }
+.hire-offers { display: grid; grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr)); gap: .9rem; }
+.hire-offer { display: flex; flex-direction: column; gap: .3rem; }
+.hire-offer.is-hired { opacity: .6; }
+.hire-offer-head { display: flex; align-items: center; gap: .75rem; }
+.hire-rate { flex: none; display: flex; flex-direction: column; align-items: flex-end; line-height: 1.15; }
+.hire-rate b { font-size: 1.05rem; color: #fff; font-variant-numeric: tabular-nums; }
+.hire-rate small { font-size: .68rem; color: #EBDDC5; opacity: .6; }
+.hire-blurb { flex: 1; margin: .2rem 0 .4rem; font-size: .82rem; line-height: 1.5; font-style: italic; color: #EBDDC5cc; }
+.hire-before { align-self: flex-start; padding: .1rem .55rem; font-size: .68rem; font-weight: 600; color: #EBDDC5; border: 1px solid #EBDDC540; border-radius: 999px; }
+.hire-lens { display: grid; grid-template-columns: repeat(3, 1fr); gap: .4rem; }
+.hire-len {
+  display: flex; flex-direction: column; align-items: center; gap: .1rem; margin: 0; padding: .45rem .3rem;
+  font-family: inherit; color: #EBDDC5; background: #EBDDC50a; border: 1px solid #EBDDC52a; border-radius: .6rem; cursor: pointer;
+  transition: background-color .15s ease, border-color .15s ease;
+}
+.hire-len span { font-size: .7rem; opacity: .75; }
+.hire-len b { font-size: .9rem; color: #fff; font-variant-numeric: tabular-nums; }
+.hire-len small { font-size: .62rem; color: #1cd88d; }
+.hire-len:hover:not(:disabled) { background: #EBDDC51f; border-color: #EBDDC5aa; }
+.hire-len:disabled { cursor: not-allowed; opacity: .45; }
+.hire-locked { font-size: .75rem; font-style: italic; color: #EBDDC5; opacity: .6; }
+</style>
