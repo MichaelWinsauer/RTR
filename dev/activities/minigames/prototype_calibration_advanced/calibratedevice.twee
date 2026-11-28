@@ -82,7 +82,7 @@ window.initCalibration = function() {
     const chips = [];
     if (waveData.length) {
       const ok = waveData.every(w => w.matched());
-      chips.push([ok, "Waveform" + (ok ? " ✓" : "")]);
+      chips.push([ok, "Waveform"]);
     }
     if (glitchData.length) {
       const n = glitchData.filter(g => g.correct()).length;
@@ -221,7 +221,6 @@ window.initCalibration = function() {
     let waveLocked = false;   /* once the waves match, the sliders lock for good */
 
     const EDGE = x => Math.pow(Math.sin(Math.PI * x / W), 0.6);   /* tapers both ends to the centre line */
-    let tick = 0;
 
     function wy(x, fr, am, ph) {
       const a = x * fr + ph;
@@ -236,21 +235,21 @@ window.initCalibration = function() {
       }
     }
 
-    /* purely decorative: faint phantom waves drifting behind, plus the odd glitch burst. Never part of the match. */
-    const PHANTOM_COLORS = ["219,53,76", "234,175,76", "235,221,197", "219,53,76"];
-    const phantoms = PHANTOM_COLORS.map((rgb, i) => ({
-      rgb,
+    /* Only on the unfinished Stage 0 prototype: stray waves drifting behind the signal and the odd torn band,
+       both as strong as the prototype is glitchy. A finished device draws a clean screen. Never part of the match. */
+    const phantoms = glitch <= 0 ? [] : [0, 1, 2].map((i) => ({
+      rgb: "235,221,197",
       freq: 0.012 + Math.random() * 0.05,
       amp: 18 + Math.random() * 50,
       phase: Math.random() * 6.28,
       speed: (0.4 + Math.random() * 1.1) * (i % 2 ? 1 : -1),
-      alpha: 0.07 + Math.random() * 0.07,
+      alpha: (0.04 + Math.random() * 0.05) * (0.4 + glitch),
       yOff: (Math.random() - 0.5) * H * 0.18
     }));
     let glitchLeft = 0, glitchBand = { y: 0, h: 0, dx: 0 }, nextGlitch = 90 + Math.random() * 160;
 
     function drawPhantoms() {
-      ctx.lineWidth = 1.2;
+      ctx.lineWidth = 1;
       phantoms.forEach(w => {
         ctx.strokeStyle = "rgba(" + w.rgb + "," + w.alpha.toFixed(3) + ")";
         ctx.beginPath();
@@ -264,9 +263,10 @@ window.initCalibration = function() {
     }
 
     function drawGlitch() {
+      if (glitch <= 0) return;
       if (--nextGlitch <= 0) {
         glitchLeft = 4 + Math.floor(Math.random() * 6);
-        nextGlitch = 100 + Math.random() * 220;
+        nextGlitch = (100 + Math.random() * 220) / (0.4 + glitch);
       }
       if (glitchLeft <= 0) return;
       glitchLeft--;
@@ -285,20 +285,16 @@ window.initCalibration = function() {
 
     function drawGrid() {
       ctx.lineWidth = 1;
-      ctx.strokeStyle = "rgba(235,221,197,0.05)";
+      ctx.strokeStyle = "rgba(235,221,197,0.04)";
       ctx.beginPath();
-      for (let x = 0; x <= W; x += 40) { ctx.moveTo(x + 0.5, 0); ctx.lineTo(x + 0.5, H); }
-      for (let y = MID % 25; y <= H; y += 25) { ctx.moveTo(0, y + 0.5); ctx.lineTo(W, y + 0.5); }
+      for (let x = 80; x < W; x += 80) { ctx.moveTo(x + 0.5, 0); ctx.lineTo(x + 0.5, H); }
       ctx.stroke();
-      ctx.strokeStyle = "rgba(235,221,197,0.14)";
-      ctx.setLineDash([2, 6]);
-      ctx.beginPath(); ctx.moveTo(0, MID); ctx.lineTo(W, MID); ctx.stroke();
-      ctx.setLineDash([]);
+      ctx.strokeStyle = "rgba(235,221,197,0.12)";
+      ctx.beginPath(); ctx.moveTo(0, MID + 0.5); ctx.lineTo(W, MID + 0.5); ctx.stroke();
     }
 
     function draw() {
       if (gameEnded) return;
-      tick++;
 
       const pf = parseFloat(f.value);
       const pa = parseFloat(a.value);
@@ -312,85 +308,42 @@ window.initCalibration = function() {
         [f, a, p].forEach(el => { el.disabled = true; el.dataset.locked = "1"; });
       }
 
-      /* 0 = far off, 1 = locked; drives glow strength and the colour of the player wave */
+      /* 0 = far off, 1 = locked: the gap between the two lines fades out as they come together */
       const sync = Math.max(0, 1 - (Math.abs(pf - target.freq) / 0.03 + Math.abs(pa - target.amp) / 60 + Math.abs(pp - target.phase) / 3.14) / 3);
 
       ctx.globalCompositeOperation = "source-over";
       ctx.clearRect(0, 0, W, H);
-      const bg = ctx.createRadialGradient(W / 2, MID, 10, W / 2, MID, W * 0.6);
-      bg.addColorStop(0, close ? "rgba(106,255,138,0.10)" : "rgba(234,175,76,0.07)");
-      bg.addColorStop(1, "rgba(8,8,11,0)");
-      ctx.fillStyle = bg;
-      ctx.fillRect(0, 0, W, H);
       drawGrid();
 
-      /* the gap between both waves: fills in and fades the closer they get */
-      ctx.beginPath();
-      for (let x = 0; x <= W; x += 4) {
-        const y = wy(x, target.freq, target.amp, target.phase);
-        x === 0 ? ctx.moveTo(x, y) : ctx.lineTo(x, y);
+      /* the gap between both waves */
+      if (!close) {
+        ctx.beginPath();
+        for (let x = 0; x <= W; x += 4) {
+          const y = wy(x, target.freq, target.amp, target.phase);
+          x === 0 ? ctx.moveTo(x, y) : ctx.lineTo(x, y);
+        }
+        for (let x = W; x >= 0; x -= 4) { ctx.lineTo(x, wy(x, pf, pa, pp)); }
+        ctx.closePath();
+        ctx.fillStyle = "rgba(219,53,76," + (0.08 * (1 - sync)).toFixed(3) + ")";
+        ctx.fill();
       }
-      for (let x = W; x >= 0; x -= 4) { ctx.lineTo(x, wy(x, pf, pa, pp)); }
-      ctx.closePath();
-      ctx.fillStyle = "rgba(219,53,76," + (0.16 * (1 - sync)).toFixed(3) + ")";
-      ctx.fill();
 
       ctx.lineJoin = "round";
       ctx.lineCap = "round";
-      ctx.globalCompositeOperation = "lighter";
 
       drawPhantoms();
 
-      /* target: the signal to chase, glowing crimson */
-      ctx.shadowColor = "rgba(219,53,76,0.9)";
-      ctx.shadowBlur = 14 * S;
-      ctx.strokeStyle = "rgba(219,53,76,0.55)";
-      ctx.lineWidth = 3;
-      trace(target.freq, target.amp, target.phase, 2);
-      ctx.stroke();
-      ctx.shadowBlur = 0;
-      ctx.strokeStyle = "rgba(255,170,180,0.55)";
-      ctx.lineWidth = 1;
+      /* target: the signal to chase, in the red of the device */
+      ctx.strokeStyle = close ? "rgba(53,219,118,0.35)" : "rgba(219,53,76,0.85)";
+      ctx.lineWidth = close ? 6 : 2.5;
       trace(target.freq, target.amp, target.phase, 2);
       ctx.stroke();
 
-      /* player: fading echoes, a halo and a bright core; turns green when locked */
-      const hue = close ? "106,255,138" : "234,175,76";
-      for (let e = 4; e >= 1; e--) {
-        t -= e * 0.05;
-        ctx.strokeStyle = "rgba(" + hue + "," + (0.07 * (5 - e)).toFixed(3) + ")";
-        ctx.lineWidth = 1.2;
-        trace(pf, pa, pp, 3);
-        ctx.stroke();
-        t += e * 0.05;
-      }
-      ctx.shadowColor = "rgba(" + hue + ",1)";
-      ctx.shadowBlur = (8 + 18 * sync) * S;
-      ctx.strokeStyle = "rgba(" + hue + ",0.45)";
-      ctx.lineWidth = 6;
-      trace(pf, pa, pp, 2);
-      ctx.stroke();
-      ctx.shadowBlur = 0;
-      ctx.strokeStyle = close ? "#d8ffe2" : "#fff3d8";
+      /* the player's line: cream, green once it sits on the target */
+      ctx.strokeStyle = close ? "#35DB76" : "#EBDDC5";
       ctx.lineWidth = 2;
       trace(pf, pa, pp, 2);
       ctx.stroke();
-
-      /* scan head riding on the player wave */
-      const sx = (tick * 2.2) % W, sy = wy(sx, pf, pa, pp);
-      const sg = ctx.createRadialGradient(sx, sy, 0, sx, sy, 16);
-      sg.addColorStop(0, "rgba(" + hue + ",0.9)");
-      sg.addColorStop(1, "rgba(" + hue + ",0)");
-      ctx.fillStyle = sg;
-      ctx.fillRect(sx - 16, sy - 16, 32, 32);
-
-      /* soft scan line sweeping across */
-      ctx.globalCompositeOperation = "source-over";
-      const lg = ctx.createLinearGradient(sx - 40, 0, sx, 0);
-      lg.addColorStop(0, "rgba(" + hue + ",0)");
-      lg.addColorStop(1, "rgba(" + hue + ",0.07)");
-      ctx.fillStyle = lg;
-      ctx.fillRect(sx - 40, 0, 40, H);
 
       drawGlitch();
 
@@ -437,11 +390,13 @@ window.initCalibration = function() {
 
     let interval = setInterval(() => {
       if (gameEnded) return;
+      /* the static is drawn dimmer than the letters (.glitch-text i), so the readable part stands out */
       let corrupted = "";
       for (let c of phrase) {
-        corrupted += Math.random() < corruptChance ? ["░","▒","▓"][Math.floor(Math.random()*3)] : c;
+        corrupted += Math.random() < corruptChance ? "<i>" + ["░","▒","▓"][Math.floor(Math.random()*3)] + "</i>"
+          : (c === "&" ? "&amp;" : c === "<" ? "&lt;" : c === ">" ? "&gt;" : c);
       }
-      textEl.textContent = corrupted;
+      textEl.innerHTML = corrupted;
     }, 115);
 
     input.addEventListener("input", () => {
@@ -449,14 +404,14 @@ window.initCalibration = function() {
       if (input.value.trim().toLowerCase() === phrase.toLowerCase()) {
         clearInterval(interval);
         textEl.textContent = phrase;
-        feedback.textContent = "✓ LOCKED";
+        feedback.textContent = "Clean";
         section.classList.add("ok");
         input.disabled = true;
       } else if (glitch > 0 && input.value.length > 2 && Math.random() < glitch * 0.07) {
         /* glitchy prototype: now and then the last typed character is lost (never once the phrase is right) */
         input.value = input.value.slice(0, -1);
         glitchLog.drops++;
-        feedback.textContent = "ERR";
+        feedback.textContent = "Lost a key";
         setTimeout(() => { if (!section.classList.contains("ok")) feedback.textContent = "Corrupted"; }, 600);
       }
       checkAutoSubmit();
@@ -514,7 +469,7 @@ window.initCalibration = function() {
         glitchLog.freezes++;
         const veil = document.createElement("div");
         veil.className = "cal-freeze";
-        veil.innerHTML = "<b>System hang</b><span>buffer overflow, rebooting...</span>";
+        veil.innerHTML = "<b>System hang</b><span>Buffer overflow, rebooting...</span>";
         cal.appendChild(veil);
         const inputs = Array.from(document.querySelectorAll(".cal input"));
         const solved = (i) => i.dataset.locked === "1" || !!(i.closest(".cal-signal") && i.closest(".cal-signal").classList.contains("ok"));
@@ -555,13 +510,15 @@ window.initCalibration = function() {
 
     const total = Math.round(dialP * 0.4 + glitchP * 0.3 + waveP * 0.3);
 
+    /* the button turns into the result; only 60% or more is kept (below) */
     const btn = document.getElementById("submit-btn");
-    btn.innerHTML = `${total}% SUCCESS`;
+    btn.innerHTML = '<span class="submit-pct">' + total + '%</span><span>' + (total >= 60 ? "Keep this calibration" : "Too rough to use, close") + '</span>';
 
     btn.classList.remove("red", "yellow", "green");
     if (total >= 60) btn.classList.add("green");
     else if (total >= 50) btn.classList.add("yellow");
     else btn.classList.add("red");
+    if (statusEl) statusEl.insertAdjacentHTML("afterbegin", '<span class="cal-done">' + (timeLeft <= 0 ? "Out of time" : "Done") + '</span>');
 
     btn.onclick = () => {
     	if (total >= 60) {
@@ -585,61 +542,55 @@ setTimeout(() => window.initCalibration(), 50);
 <</script>>
 
 <style>
-/* ——— shell: a fixed full-viewport console, so everything always fits on screen ——— */
+/* ——— frame: the same glass panel as the desk dashboard (#Company-Management-Dashboard), fixed in the middle
+   of the screen over the blurred location. No backdrop-filter: the waveform redraws every frame, and a backdrop blur this size would be
+   recomputed with it (see the page background notes in StoryStylesheet). The page is already blurred. ——— */
 .cal {
-  --gold: #EAAF4C;
   --cream: #EBDDC5;
+  --gold: #EAAF4C;
   --crimson: #DB354C;
-  --ok: #6aff8a;
-  position: fixed; inset: 0; z-index: 800;
-  display: flex; flex-direction: column; gap: 0.7rem;
-  padding: clamp(0.6rem, 1.6vh, 1.2rem) clamp(0.8rem, 2.4vw, 2rem);
-  background: radial-gradient(120% 120% at 70% 0%, var(--main-bg) 0%, var(--main-bg) 55%, var(--card-bg) 100%);
+  --red: #ff6479;
+  --ok: #35DB76;
+  --muted: rgba(235,221,197,0.6);
+  position: fixed; left: 50%; top: 50%; transform: translate(-50%, -50%); z-index: 800;
+  width: max(80vw, min(94vw, 1080px)); height: min(calc(100vh - 3rem), max(85vh, 40rem)); min-height: 34rem;
+  display: flex; flex-direction: column; gap: 0.5em;
+  box-sizing: border-box; padding: 1em;
+  border: 1px solid var(--card-border); border-radius: 1em;
+  background: rgba(34, 34, 46, 0.78);
+  box-shadow: 0 24px 60px rgba(0,0,0,0.35);
   color: var(--cream);
-  font-family: "Manrope", sans-serif;
+  font-family: "Manrope", sans-serif; font-weight: 400; font-size: 1rem;
   text-align: left;
-  overflow: hidden;
+  user-select: none; -webkit-user-select: none;
 }
 .cal *, .cal *::before, .cal *::after { box-sizing: border-box; }
-.cal::before {
-  content: ''; position: absolute; inset: 0; pointer-events: none;
-  background-image:
-    linear-gradient(rgba(235,221,197,0.035) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(235,221,197,0.035) 1px, transparent 1px);
-  background-size: 48px 48px;
-  -webkit-mask-image: radial-gradient(ellipse at 50% 40%, #000 30%, transparent 85%);
-  mask-image: radial-gradient(ellipse at 50% 40%, #000 30%, transparent 85%);
-}
-.cal::after {
-  content: ''; position: absolute; inset: 0; pointer-events: none;
-  background: repeating-linear-gradient(0deg, rgba(255,255,255,0.025) 0 1px, transparent 1px 3px);
-}
-.cal > * { position: relative; z-index: 1; }
 
-/* ——— header ——— */
-.cal-head { flex: none; display: flex; align-items: center; justify-content: space-between; gap: 1rem; }
-.cal-id { display: flex; align-items: center; gap: 0.8rem; min-width: 0; }
+/* ——— header: like the dashboard greeting ——— */
+.cal-head { flex: none; display: flex; align-items: center; justify-content: space-between; gap: 1.5rem; padding: 0 0.2rem; }
+.cal-id { display: flex; align-items: center; gap: 0.9rem; min-width: 0; }
 .cal-device {
-  flex: none; width: clamp(2.2rem, 6vh, 3.2rem); height: clamp(2.2rem, 6vh, 3.2rem); padding: 0.35rem;
-  border: 1px solid rgba(235,221,197,0.2); border-radius: 0.6rem; background: rgba(235,221,197,0.05);
+  flex: none; width: 3.1rem; height: 3.1rem; padding: 0.35rem;
+  border: 1px solid var(--card-border); border-radius: 0.55rem; background: var(--card-bg);
 }
-.cal-title { font-size: clamp(0.8rem, 2vh, 1rem); font-weight: 800; letter-spacing: 0.28em; text-transform: uppercase; }
-.cal-sub { display: flex; gap: 0.4rem; margin-top: 0.3rem; flex-wrap: wrap; }
-.cal-tag {
-  padding: 0.1rem 0.55rem; border: 1px solid rgba(234,175,76,0.4); border-radius: 999px;
-  font-size: 0.62rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--gold);
-}
-.cal-timer { text-align: right; line-height: 1; }
-#timer { font-size: clamp(1.5rem, 4.4vh, 2.3rem); font-weight: 800; font-variant-numeric: tabular-nums; color: var(--cream); }
-#timer.low { color: var(--crimson); animation: cal-pulse 1s ease-in-out infinite; }
-.cal-timer-label { margin-top: 0.2rem; font-size: 0.58rem; letter-spacing: 0.3em; text-transform: uppercase; opacity: 0.5; }
-.cal-bar { flex: none; height: 3px; margin-top: -0.2rem; border-radius: 2px; background: rgba(235,221,197,0.1); overflow: hidden; }
-#timer-bar { height: 100%; width: 100%; background: linear-gradient(90deg, var(--crimson), var(--gold)); transition: width 1s linear; }
-@keyframes cal-pulse { 50% { opacity: 0.45; } }
+.cal-device svg { display: block; width: 100%; height: 100%; }
+.cal-names { min-width: 0; }
+.cal-kicker { font-size: 0.6rem; font-weight: 600; letter-spacing: 0.2em; text-transform: uppercase; color: rgba(235,221,197,0.5); }
+.cal-kicker-warn { margin-left: 0.8rem; color: var(--red); }
+.cal-kicker-warn::before { content: ''; display: inline-block; width: 0.4rem; height: 0.4rem; margin: 0 0.4rem 0.08rem 0; border-radius: 50%; background: var(--red); vertical-align: middle; }
+.cal-title { overflow: hidden; font-size: 22pt; font-weight: 300; line-height: 1.2; white-space: nowrap; text-overflow: ellipsis; }
+.cal-title b { font-weight: 700; }
+.cal-timer { flex: none; text-align: right; line-height: 1.1; }
+.cal-timer-label { font-size: 0.7rem; color: var(--muted); }
+#timer { font-size: 22pt; font-weight: 700; font-variant-numeric: tabular-nums; transition: color 0.3s; }
+#timer.low { color: var(--red); }
+.cal-bar { flex: none; height: 0.25em; margin: 0.1rem 0.2rem 0.3rem; border-radius: 0.25em; background: #EBDDC522; overflow: hidden; }
+#timer-bar { height: 100%; width: 100%; border-radius: inherit; background: var(--cream); transition: width 1s linear, background-color 0.3s; }
+.cal:has(#timer.low) #timer-bar { background: var(--red); }
 
-/* ——— body grid: screen / code / dials, mirroring the device sketch ——— */
+/* ——— body grid: screen / code / dials, laid out like the device itself ——— */
 .cal-body {
-  flex: 1; min-height: 0; display: grid; gap: 0.7rem;
+  flex: 1; min-height: 0; display: grid; gap: 0.5em;
   grid-template-columns: minmax(0, 1.75fr) minmax(0, 1fr);
   grid-template-rows: minmax(0, 1.25fr) minmax(0, 1fr);
   grid-template-areas: "screen dials" "code dials";
@@ -652,18 +603,20 @@ setTimeout(() => window.initCalibration(), 50);
 .cal-code   { grid-area: code; }
 .cal-dials  { grid-area: dials; }
 
+/* the cards of the dashboard (.cmd-area) */
 .cal-panel {
   position: relative; display: flex; flex-direction: column; min-width: 0; min-height: 0;
-  padding: 0.7rem 0.9rem;
-  border: 1px solid rgba(235,221,197,0.16); border-radius: 0.7rem;
+  padding: 0.55rem 0.8rem 0.7rem;
+  border: 1px solid var(--card-border); border-radius: 0.75em;
   background: var(--card-bg);
-  box-shadow: 0 0.6rem 1.6rem rgba(0,0,0,0.35);
+  box-shadow: 0 10px 30px rgba(0,0,0,0.06) inset;
 }
 .cal-label {
-  flex: none; display: flex; justify-content: space-between; align-items: center; gap: 0.6rem; margin-bottom: 0.5rem;
-  font-size: 0.62rem; font-weight: 700; letter-spacing: 0.3em; text-transform: uppercase; color: var(--gold);
+  flex: none; display: flex; justify-content: space-between; align-items: baseline; gap: 0.8rem;
+  margin-bottom: 0.6rem; padding: 0 0.1rem 0.4rem; border-bottom: 1px solid var(--card-border);
 }
-.cal-label span:last-child { font-weight: 500; letter-spacing: 0.14em; color: rgba(235,221,197,0.45); }
+.cal-label span:first-child { font-size: 1.1rem; font-weight: 500; }
+.cal-label span:last-child { font-size: 0.75rem; color: var(--muted); text-align: right; }
 
 /* ——— waveform ——— */
 .cal-wave { flex: 1; min-height: 0; container-type: size; display: grid; place-items: center; }
@@ -671,149 +624,178 @@ setTimeout(() => window.initCalibration(), 50);
   display: block;
   width: min(100cqw, calc(100cqh * 8 / 3));
   height: min(100cqh, calc(100cqw * 3 / 8));
-  border: 1px solid rgba(235,221,197,0.18); border-radius: 0.5rem;
-  background: rgba(8,8,11,0.55);
-  transition: border-color 0.3s, box-shadow 0.3s;
+  border: 1px solid var(--card-border); border-radius: 0.55rem;
+  background: rgba(0,0,0,0.22);
+  transition: border-color 0.3s;
 }
-#wave-canvas.locked { border-color: var(--ok); box-shadow: 0 0 18px rgba(106,255,138,0.35); }
+#wave-canvas.locked { border-color: rgba(53,219,118,0.6); }
 
-.cal-sliders { flex: none; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; margin-top: 0.6rem; }
-.cal-slider { display: flex; flex-direction: column; gap: 0.2rem; }
-.cal-slider-top { display: flex; justify-content: space-between; gap: 0.4rem; font-size: 0.62rem; letter-spacing: 0.2em; text-transform: uppercase; color: rgba(235,221,197,0.6); }
-.cal-slider output { color: var(--cream); letter-spacing: 0.06em; font-variant-numeric: tabular-nums; }
+.cal-sliders { flex: none; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.2rem; margin-top: 0.7rem; }
+.cal-slider { display: flex; flex-direction: column; gap: 0.3rem; }
+.cal-slider-top { display: flex; justify-content: space-between; gap: 0.4rem; font-size: 0.8rem; color: var(--muted); }
+.cal-slider output { color: var(--cream); font-weight: 600; font-variant-numeric: tabular-nums; }
 .cal-slider input[type=range] {
   --pct: 50%;
   -webkit-appearance: none; appearance: none;
-  width: 100%; height: 1.2rem; margin: 0; padding: 0; background: transparent; cursor: pointer;
+  width: 100%; height: 1.1rem; margin: 0; padding: 0; border: 0; background: transparent; cursor: pointer;
 }
 .cal-slider input[type=range]:focus { outline: none; }
 .cal-slider input[type=range]::-webkit-slider-runnable-track {
-  height: 4px; border-radius: 2px;
-  background: linear-gradient(90deg, var(--gold) var(--pct), rgba(235,221,197,0.18) var(--pct));
+  height: 0.35rem; border-radius: 0.25rem;
+  background: linear-gradient(90deg, var(--cream) var(--pct), #EBDDC530 var(--pct));
 }
 .cal-slider input[type=range]::-webkit-slider-thumb {
-  -webkit-appearance: none; width: 14px; height: 14px; margin-top: -5px; border-radius: 50%;
-  background: #fff3d8; border: 2px solid var(--gold); box-shadow: 0 0 10px rgba(234,175,76,0.7);
+  -webkit-appearance: none; width: 1.1rem; height: 1.1rem; margin-top: -0.375rem; border-radius: 50%;
+  background: var(--cream); border: 3px solid #2a2a36;
 }
-.cal-slider input[type=range]::-moz-range-track { height: 4px; border-radius: 2px; background: rgba(235,221,197,0.18); }
-.cal-slider input[type=range]::-moz-range-progress { height: 4px; border-radius: 2px; background: var(--gold); }
-.cal-slider input[type=range]::-moz-range-thumb { width: 10px; height: 10px; border-radius: 50%; background: #fff3d8; border: 2px solid var(--gold); box-shadow: 0 0 10px rgba(234,175,76,0.7); }
-.cal-slider input[type=range]:focus-visible::-webkit-slider-thumb { box-shadow: 0 0 0 3px rgba(234,175,76,0.35), 0 0 10px rgba(234,175,76,0.7); }
-.cal-slider input[type=range]:disabled { cursor: default; opacity: 0.55; }
+.cal-slider input[type=range]::-moz-range-track { height: 0.35rem; border-radius: 0.25rem; border: 0; background: #EBDDC530; }
+.cal-slider input[type=range]::-moz-range-progress { height: 0.35rem; border-radius: 0.25rem; background: var(--cream); }
+.cal-slider input[type=range]::-moz-range-thumb { width: 0.8rem; height: 0.8rem; border-radius: 50%; background: var(--cream); border: 3px solid #2a2a36; }
+.cal-slider input[type=range]:focus-visible::-webkit-slider-thumb { box-shadow: 0 0 0 3px #EBDDC540; }
+.cal-slider input[type=range]:disabled { cursor: default; }
+.cal-slider input[type=range][data-locked="1"]::-webkit-slider-runnable-track { background: linear-gradient(90deg, var(--ok) var(--pct), #EBDDC530 var(--pct)); }
+.cal-slider input[type=range][data-locked="1"]::-webkit-slider-thumb { background: var(--ok); }
+.cal-slider input[type=range][data-locked="1"]::-moz-range-progress { background: var(--ok); }
+.cal-slider input[type=range][data-locked="1"]::-moz-range-thumb { background: var(--ok); }
 
-/* ——— signals (code lines) ——— */
-.cal-signals { flex: 1; min-height: 0; display: grid; grid-auto-rows: minmax(0, 1fr); gap: 0.6rem; }
+/* ——— signals: one row each, like the rows of the desk lists ——— */
+.cal-signals { flex: 1; min-height: 0; display: grid; grid-auto-rows: minmax(0, 1fr); gap: 0.5rem; }
+/* the phrase and its state on one line, the input under it ("Signal 1" is left out, the rows say it already) */
 .cal-signal {
-  min-height: 0; display: flex; flex-direction: column; justify-content: center; gap: 0.3rem;
-  padding: 0.4rem 0.75rem; border-left: 2px solid rgba(234,175,76,0.6); border-radius: 0 0.4rem 0.4rem 0;
-  background: rgba(235,221,197,0.035); transition: border-color 0.3s, background-color 0.3s;
+  min-height: 0; display: grid; grid-template-columns: minmax(0, 1fr) auto; align-content: center; column-gap: 0.8rem; row-gap: 0.35rem;
+  padding: 0.45rem 0.65rem;
+  border: 1px solid var(--card-border); border-radius: 0.55rem;
+  background: rgba(235,221,197,0.03);
+  transition: border-color 0.3s, background-color 0.3s;
 }
-.cal-signal.ok { border-left-color: var(--ok); background: rgba(106,255,138,0.06); }
-.cal-signal-head { display: flex; justify-content: space-between; gap: 0.5rem; font-size: 0.58rem; letter-spacing: 0.26em; text-transform: uppercase; color: rgba(235,221,197,0.5); }
-.glitch-feedback { letter-spacing: 0.16em; color: rgba(219,53,76,0.85); }
+.cal-signal.ok { border-color: rgba(53,219,118,0.45); background: rgba(53,219,118,0.06); }
+.cal-signal-head { display: contents; }
+.cal-signal-head > span:first-child { display: none; }
+.glitch-feedback { grid-column: 2; grid-row: 1; align-self: center; display: inline-flex; align-items: center; gap: 0.4rem; font-size: 0.75rem; color: var(--red); white-space: nowrap; }
+.glitch-feedback::before { content: ''; width: 0.45rem; height: 0.45rem; border-radius: 50%; background: currentColor; }
 .cal-signal.ok .glitch-feedback { color: var(--ok); }
 .glitch-text {
-  min-height: 1.3em; line-height: 1.3; word-break: break-word;
-  font-family: ui-monospace, Consolas, monospace; font-size: clamp(0.78rem, 1.9vh, 1rem);
-  color: var(--gold); text-shadow: 0 0 10px rgba(234,110,60,0.55);
+  grid-column: 1; grid-row: 1; min-height: 1.3em; line-height: 1.3; word-break: break-word;
+  font-family: ui-monospace, Consolas, monospace; font-size: clamp(0.8rem, 1.9vh, 1rem);
+  color: var(--cream);
 }
-.cal-signal.ok .glitch-text { color: var(--ok); text-shadow: 0 0 10px rgba(106,255,138,0.6); }
-.glitch-input {
-  width: 100%; margin: 0; padding: 0.4rem 0.6rem;
-  border: 1px solid rgba(235,221,197,0.25); border-radius: 0.4rem; background: var(--card-border);
-  color: var(--cream); font-family: ui-monospace, Consolas, monospace; font-size: 0.85rem;
+.glitch-text i { font-style: normal; color: inherit; opacity: 0.28; }
+.cal-signal.ok .glitch-text { color: var(--ok); }
+.cal .glitch-input {
+  grid-column: 1 / -1; width: 100%; margin: 0; padding: 0.45em 0.7em;
+  border: 1px solid #EBDDC530; border-radius: 0.4rem; background: #EBDDC510;
+  color: var(--cream); font-family: inherit; font-size: 0.9rem; font-weight: 500; text-align: left;
+  user-select: text; -webkit-user-select: text;
+  transition: border-color 0.15s, background-color 0.15s, box-shadow 0.15s;
 }
-.glitch-input:focus { outline: none; border-color: var(--gold); box-shadow: 0 0 0 2px rgba(234,175,76,0.2); }
-.glitch-input::placeholder { color: rgba(235,221,197,0.3); }
-.cal-signal.ok .glitch-input { border-color: var(--ok); opacity: 0.7; }
+.cal .glitch-input:hover { border-color: #EBDDC560; background: #EBDDC51a; }
+.cal .glitch-input:focus { outline: none; border-color: var(--cream); background: #EBDDC51a; box-shadow: 0 0 0 3px #EBDDC530; }
+.cal .glitch-input::placeholder { color: var(--cream); opacity: 0.3; font-weight: 300; }
+.cal-signal.ok .glitch-input { border-color: rgba(53,219,118,0.4); background: transparent; color: var(--ok); }
 
 /* ——— dials: sized from the panel so the cluster always fits ——— */
 .cal-dial-field { flex: 1; min-height: 0; container-type: size; }
 .cal-dial-grid {
-  --d: min(6.8rem, calc((100cqw - 1.2rem) / 3.4), calc((100cqh - 6.8rem) / 3.7));
+  --d: min(6.8rem, calc((100cqw - 1.2rem) / 3.4), calc((100cqh - 4rem) / 3.6));
   height: 100%; display: grid; grid-template-columns: repeat(3, var(--d));
   justify-content: space-evenly; align-content: space-evenly; row-gap: 0.4rem;
 }
-.dial-wrapper { display: flex; flex-direction: column; align-items: center; gap: 0.5rem; }
+.dial-wrapper { display: flex; flex-direction: column; align-items: center; }
 .dial-big { grid-column: 1 / -1; justify-self: center; }
 .dial-big .dial { width: calc(var(--d) * 1.45); height: calc(var(--d) * 1.45); }
-.dial-label { font-size: 0.56rem; letter-spacing: 0.22em; text-transform: uppercase; color: rgba(235,221,197,0.45); }
+.dial-label { display: none; }
 
 .dial {
   position: relative; width: var(--d); height: var(--d); border-radius: 50%; cursor: pointer; user-select: none; touch-action: none;
-  border: 2px solid rgba(235,221,197,0.28);
-  background: radial-gradient(circle at 50% 38%, rgba(235,221,197,0.12), rgba(235,221,197,0.02) 70%);
-  box-shadow: inset 0 0 14px rgba(0,0,0,0.5);
-  transition: border-color 0.2s, box-shadow 0.2s;
+  border: 1px solid #EBDDC540;
+  background: rgba(235,221,197,0.05);
+  transition: border-color 0.2s, background-color 0.2s;
 }
+/* tick marks every step, just inside the rim */
 .dial::before {
-  content: ''; position: absolute; inset: -9px; border-radius: 50%; pointer-events: none;
-  background: repeating-conic-gradient(from -0.7deg, rgba(235,221,197,0.35) 0 1.4deg, transparent 1.4deg 15deg);
+  content: ''; position: absolute; inset: 4px; border-radius: 50%; pointer-events: none;
+  background: repeating-conic-gradient(from -0.6deg, rgba(235,221,197,0.22) 0 1.2deg, transparent 1.2deg 15deg);
   -webkit-mask: radial-gradient(farthest-side, transparent calc(100% - 5px), #000 calc(100% - 5px));
   mask: radial-gradient(farthest-side, transparent calc(100% - 5px), #000 calc(100% - 5px));
 }
 .dial::after {
-  content: ''; position: absolute; left: 50%; top: 50%; width: 0.5rem; height: 0.5rem; transform: translate(-50%, -50%);
-  border-radius: 50%; background: rgba(235,221,197,0.7);
+  content: ''; position: absolute; left: 50%; top: 50%; width: 0.55rem; height: 0.55rem; transform: translate(-50%, -50%);
+  border-radius: 50%; background: var(--cream);
 }
-.dial:hover { border-color: rgba(234,175,76,0.7); }
-.dial .pointer, .dial .target { position: absolute; left: 50%; top: 50%; transform-origin: bottom center; border-radius: 2px; pointer-events: none; }
-.dial .pointer { width: 3px; height: 36%; background: var(--cream); box-shadow: 0 0 8px rgba(235,221,197,0.5); transform: translate(-50%, -100%) rotate(0deg); }
-.dial .target { width: 2px; height: 47%; background: rgba(234,175,76,0.45); }
+.dial:hover { border-color: #EBDDC599; background: rgba(235,221,197,0.09); }
+.dial .pointer, .dial .target { position: absolute; left: 50%; top: 50%; transform-origin: bottom center; pointer-events: none; }
+.dial .pointer { width: 3px; height: 38%; border-radius: 2px; background: var(--cream); transform: translate(-50%, -100%) rotate(0deg); }
+/* the marker: a red notch on the rim, the same red as the target line of the waveform */
+.dial .target { width: 2px; height: 50%; background: none; }
 .dial .target::after {
-  content: ''; position: absolute; top: -3px; left: 50%; width: 7px; height: 7px; transform: translateX(-50%);
-  border-radius: 50%; background: var(--gold); box-shadow: 0 0 8px var(--gold);
+  content: ''; position: absolute; top: 1px; left: 50%; width: 0.45rem; height: 0.75rem; transform: translateX(-50%);
+  border-radius: 0.2rem; background: var(--crimson);
 }
-.dial.ok { border-color: var(--ok); box-shadow: 0 0 16px rgba(106,255,138,0.35), inset 0 0 14px rgba(0,0,0,0.5); }
-.dial.ok .pointer { background: var(--ok); box-shadow: 0 0 8px var(--ok); }
-.dial.ok .target { background: rgba(106,255,138,0.4); }
-.dial.ok .target::after { background: var(--ok); box-shadow: 0 0 8px var(--ok); }
+.dial.ok { border-color: rgba(53,219,118,0.6); background: rgba(53,219,118,0.07); cursor: default; }
+.dial.ok .pointer, .dial.ok::after, .dial.ok .target::after { background: var(--ok); }
 
 /* ——— footer ——— */
-.cal-foot { flex: none; display: flex; align-items: center; gap: 1rem; }
-#cal-status { flex: 1; min-width: 0; display: flex; flex-wrap: wrap; gap: 0.4rem; }
+.cal-foot { flex: none; display: flex; align-items: center; gap: 1rem; padding: 0.15rem 0.2rem 0; }
+#cal-status { flex: 1; min-width: 0; display: flex; flex-wrap: wrap; align-items: center; gap: 0.4rem; }
 .cal-chip {
-  padding: 0.3rem 0.65rem; border: 1px solid rgba(235,221,197,0.22); border-radius: 999px;
-  font-size: 0.6rem; letter-spacing: 0.16em; text-transform: uppercase; color: rgba(235,221,197,0.6);
-  transition: color 0.3s, border-color 0.3s, background-color 0.3s;
+  display: inline-flex; align-items: center; gap: 0.4rem;
+  padding: 0.2rem 0.65rem; border: 1px solid var(--card-border); border-radius: 999px;
+  font-size: 0.75rem; color: var(--muted); font-variant-numeric: tabular-nums;
+  transition: color 0.3s, border-color 0.3s;
 }
-.cal-chip.ok { border-color: var(--ok); color: var(--ok); background: rgba(106,255,138,0.1); }
+.cal-chip::before { content: ''; width: 0.45rem; height: 0.45rem; border-radius: 50%; background: #EBDDC540; transition: background-color 0.3s; }
+.cal-chip.ok { color: var(--cream); border-color: #EBDDC540; }
+.cal-chip.ok::before { background: var(--ok); }
+.cal-done { margin-right: 0.3rem; font-weight: 600; }
 
-.submit-btn {
-  flex: 0 0 min(22rem, 45%); margin: 0; padding: 0.7rem 0; border-radius: 999px;
-  background: rgba(234,175,76,0.14); border: 1px solid rgba(234,175,76,0.7); color: var(--gold);
-  font-family: inherit; font-weight: 800; font-size: 0.9rem; letter-spacing: 0.22em; text-transform: uppercase; cursor: pointer;
-  transition: background-color 0.2s, color 0.2s, box-shadow 0.2s;
+/* the primary button of the task dialog (.tof-btn-primary) */
+.cal .submit-btn {
+  flex: none; display: inline-flex; align-items: center; justify-content: center; gap: 0.7rem;
+  min-width: 13rem; margin: 0; padding: 0.65rem 1.4rem;
+  border: 1px solid var(--cream); border-radius: 0.7rem;
+  background: var(--accent-transparent); color: #fff;
+  font-family: inherit; font-size: 0.9rem; font-weight: 700; letter-spacing: 0.02em; cursor: pointer;
+  transition: background-color 0.2s, color 0.2s, border-color 0.2s, box-shadow 0.2s;
 }
-.submit-btn:hover { background: rgba(234,175,76,0.28); color: #fff; box-shadow: 0 0 20px rgba(234,175,76,0.3); }
-.submit-btn.green  { background: rgba(106,255,138,0.15); border-color: #6aff8a; color: #6aff8a; }
-.submit-btn.yellow { background: rgba(255,204,0,0.15);   border-color: #ffcc00; color: #ffcc00; }
-.submit-btn.red    { background: rgba(255,106,106,0.15); border-color: #ff6a6a; color: #ff6a6a; }
+.cal .submit-btn:hover { background: var(--cream); color: #000; box-shadow: 0 0 15px var(--accent-transparent); }
+.cal .submit-btn:focus-visible { outline: 2px solid var(--cream); outline-offset: 2px; }
+.submit-pct { font-size: 1.15rem; font-variant-numeric: tabular-nums; }
+.cal .submit-btn.green  { border-color: var(--ok); background: rgba(53,219,118,0.16); }
+.cal .submit-btn.yellow { border-color: #DBAF35; background: rgba(219,175,53,0.14); }
+.cal .submit-btn.red    { border-color: var(--crimson); background: rgba(219,53,76,0.16); }
+.cal .submit-btn.green .submit-pct  { color: var(--ok); }
+.cal .submit-btn.yellow .submit-pct { color: #DBAF35; }
+.cal .submit-btn.red .submit-pct    { color: var(--red); }
+.cal .submit-btn.green:hover, .cal .submit-btn.yellow:hover, .cal .submit-btn.red:hover { background: #EBDDC522; color: #fff; box-shadow: none; }
 
 /* ——— small screens: stack the panels and let the body scroll ——— */
 @media (max-width: 860px) {
+  .cal { top: 0; transform: translateX(-50%); width: 100vw; height: 100vh; min-height: 0; border-radius: 0; overflow-y: auto; }
+  .cal-body, .cal-body.is-wide { flex: none; }
   .cal-body, .cal-body.is-wide {
     grid-template-columns: minmax(0, 1fr); grid-template-rows: none; grid-auto-rows: auto;
-    grid-template-areas: "screen" "code" "dials"; overflow-y: auto;
+    grid-template-areas: "screen" "code" "dials";
   }
   .cal-wave { flex: none; height: 11rem; }
   .cal-dial-field { flex: none; height: 24rem; }
   .cal-signals { grid-auto-rows: auto; }
+  .cal-title { font-size: 16pt; }
   .cal-foot { flex-direction: column-reverse; align-items: stretch; }
-  .submit-btn { flex: none; }
 }
-@media (max-height: 560px) {
-  .cal-tag, .cal-timer-label { display: none; }
+@media (max-height: 620px) {
+  .cal-kicker, .cal-timer-label { display: none; }
+  .cal-label span:last-child { display: none; }
 }
+
 /* ——— the Stage 0 prototype glitches ——— */
 .cal-freeze {
   position: absolute; inset: 0; z-index: 20;
-  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 0.5rem;
-  background: rgba(8, 8, 11, 0.82); backdrop-filter: blur(2px);
-  text-transform: uppercase; letter-spacing: 0.3em; text-align: center;
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 0.3rem;
+  border-radius: inherit; background: rgba(20, 20, 28, 0.82);
+  text-align: center;
 }
-.cal-freeze b { font-size: 1.1rem; color: var(--crimson); animation: cal-pulse 0.5s ease-in-out infinite; }
-.cal-freeze span { font-size: 0.7rem; letter-spacing: 0.2em; opacity: 0.7; }
+.cal-freeze b { font-size: 1.4rem; font-weight: 700; color: var(--red); }
+.cal-freeze span { font-size: 0.85rem; color: var(--muted); }
 .cal.tear .cal-body { animation: cal-tear 0.22s steps(2) 1; }
 @keyframes cal-tear {
   0%   { transform: translateX(0); filter: none; }
@@ -821,11 +803,8 @@ setTimeout(() => window.initCalibration(), 50);
   60%  { transform: translateX(8px) skewX(-2deg); filter: hue-rotate(40deg); }
   100% { transform: translateX(0); filter: none; }
 }
-.cal-tag.warn { border-color: rgba(219, 53, 76, 0.55); color: var(--crimson); }
 @media (prefers-reduced-motion: reduce) {
   .cal.tear .cal-body { animation: none; }
-  .cal-freeze b { animation: none; }
-  #timer.low { animation: none; }
   #timer-bar { transition: none; }
 }
 </style>

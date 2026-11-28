@@ -3,14 +3,14 @@
 	<div class="cal-head">
 		<div class="cal-id">
 			<div class="cal-device"><<= _proto.design>></div>
-			<div>
-				<div class="cal-title">$company.prototype.name Catalyst Calibration</div>
-				<div class="cal-sub"><span class="cal-tag"><<print _proto.name>></span><span class="cal-tag"><<print setup.presetLabel(_preset).toUpperCase()>></span></div>
+			<div class="cal-names">
+				<div class="cal-kicker"><<print _proto.name>></div>
+				<div class="cal-title">Calibrating for <b><<print setup.presetLabel(_preset)>></b></div>
 			</div>
 		</div>
 		<div class="cal-timer">
+			<div class="cal-timer-label">Time left</div>
 			<div id="timer">35s</div>
-			<div class="cal-timer-label">Remaining</div>
 		</div>
 	</div>
 	<div class="cal-bar"><div id="timer-bar"></div></div>
@@ -19,6 +19,6 @@
 
 	<div class="cal-foot">
 		<div id="cal-status"></div>
-		<button id="submit-btn" class="submit-btn">Submit calibration</button>
+		<button id="submit-btn" class="submit-btn">Finish now</button>
 	</div>
 </div>
