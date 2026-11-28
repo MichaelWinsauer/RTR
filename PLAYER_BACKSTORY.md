@@ -79,6 +79,10 @@ The backstory comes out in pieces, never as one exposition dump. Written so far:
 | `The Crawl` | Dad needed six weeks; he needs one and gets to stay. |
 | `The Friend` | Best Friend was the "creep helmet guy" girl. |
 
+## 4b. The Morning After: the third rule (decided 2026-11-28)
+
+The end of Stage 1 adds a rule the family never said out loud because they didn't know it was there: **they'll give anything to anybody who's kind to them for five minutes.** Mom gave Ethan the vault password from her drawer ("cross my heart"), Sister looked up at the vent and laughed (the creep helmet laugh; she doesn't know he recognizes it). He has been kind to them his whole life, and it bought him a drawer they'd open for somebody else. Dad's lesson comes back without the part Dad got wrong: stop being kind first, and stay. From here on the warmth comes after, when they've earned it, and only from him.
+
 ## 5. Payoffs still to write
 
 - **Floor Six / The Handover / later Boss beats:** the lemonade line. She remembers the garage; the Boss never will. Upstairs (Stage 2) is the place to make the Boss remember.

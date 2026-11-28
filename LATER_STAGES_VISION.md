@@ -31,6 +31,14 @@ Where the game is heading after Stage 1 (Stages 2 and 3, maybe 4). This file is 
 | 3 | **The Town** | He's back on top. The Prof becomes dean, the college opens up, new venues appear (the shelter, his own office). The venues start running on their own. |
 | 4 | (optional) **Ruin** | Every venue at its end state. The investigation is over and the player is in control of everything. Ethan and the town are completely his and he can ruin whatever and whoever he wants. The title earns itself. |
 
+### 1.1b The player after The Morning After (decided 2026-11-28)
+
+The end of Stage 1 breaks him, and Stage 2 is played by the man it leaves behind.
+- **Why:** Ethan didn't break a single lock. Mom gave him the vault password the player had trusted her with, and Sister showed him where the unit was and told him the player would be gone all night. Both did it because Ethan was kind to them for five minutes. Their old faults, again: Mom helps whoever asks, Sister laughs instead of standing up for him.
+- **What changes:** he no longer talks them into things, and they no longer need talking into them. Their guilt is the new lever, on top of a mother's duty and devotion: they asked to be told what to do, and he tells them. The warmth comes after, when they've earned it, and only from him.
+- **How it shows:** more malice and less pretending. He still jokes and still sounds like a person, but the friendly son and brother is something he puts on when it's useful, and the key scenes don't need a cover story as often. He sends them to the venues because he needs what the venues pay, and also because he wants them to pay.
+- **Ethan** is the name at the top of the list in his notebook, and theirs are under it. Every venue is also a step toward taking back what Ethan took.
+
 ### 1.2 Why the venues matter to the story: each one pays in a currency
 
 Stage 1 ends with the company gutted: one device, a lawyer, an investigation, a rival in the press. In Stage 2 the player can't buy his way back, but he can trade. Each venue gives him one thing the rebuild needs, so the plot pushes the family deeper and the player always has a business reason he can tell himself.

@@ -301,7 +301,7 @@ Keeps your order of beats (Veil, late night with Ethan, the marketing firm, the 
 - **Getting the introduction** (3.1, second family option):
   - **Pay the broker** (~$15,000) or wait two weeks.
   - **Offer Sister** as the hostess of Whitfield's rooftop evening. Plays 6.7. The introduction is free.
-- The player asks Ethan to set up the demo equipment the night before and gives him master access. A beat where he *almost* checks the footage and doesn't. Silence. A branch flag (`trustedEthan`) for a later line.
+- The player asks Ethan to set up the demo equipment the night before. Ethan asks for the vault; after the access log the player gives him a guest account for the night instead, and puts the master password on a sticky note into Mom's locked desk drawer: nobody gets it, not even Ethan ("cross my heart"). A beat where he *almost* checks the footage and doesn't. Silence. A branch flag (`trustedEthan`) for a later line. (Changed 2026-11-28: the keys go to Mom, not to Ethan, so the heist is the family's fault, see 4.13.)
 
 ### 4.12 The Night Shift
 *The supplier deal and the heist, the same night.*
@@ -313,15 +313,17 @@ Keeps your order of beats (Veil, late night with Ethan, the marketing firm, the 
 - Mode: **Silence**. If they went: the car, two people in the back seat who now know about each other.
 
 ### 4.13 The Morning After
-*End of Stage 1.*
-- Empty desk. Wiped servers. The resignation mail: short and cold. His 2% are gone with him.
+*End of Stage 1, and the scene that breaks him.* (Reworked 2026-11-28: the heist is the family's fault, and the whole scene is meant to be devastating.)
+- **How Ethan got in:** he asked. On the afternoon of the heist Mom gave him the vault password from her drawer on her way out ("he said you'd asked him to"), with a sandwich. Earlier that week he asked Sister at the coffee machine where the player would put a unit if he had one in the office; she said nothing, looked up at the vent for half a second and laughed at him. At 5:31 p.m. she texted him that the player would be gone all night. Both promised Ethan not to tell. Both had been asked "are you okay?" by him, and nobody else asks them that anymore.
+- **The order of the blows:** the empty office and the dead number (1); Brian's box, then Ethan's mail, which is cold and tells him exactly how easy it was, then the player alone in the supply closet finding both of them on the footage (2); the investigation on top of it (3); the launch, and his empty apartment (he moved out on the first, before the Monday he brought donuts), with the original at full power in the player's hand (4); home: the footage on the kitchen table, Sister's phone, the bowl against the cabinet, "anything" (4); the vow and the list of names (5).
+- Empty desk. Wiped servers. The resignation mail: cold, and it names Mom and Sister. His 2% are gone with him.
 - CCTV: Ethan leaves at 3:17 a.m. with two big boxes and a laptop bag. He stops in the doorway and looks at the vent.
 - The player realizes the vent unit is also gone. Inventory: everything but the portable Valenx, which was in his coat that night.
 - Brian: "Uh. I kept the spare." (optional)
 - A call from the authorities: an anonymous tip about unlicensed influence technology. The company is under investigation.
 - He hires a lawyer. The first thing she asks for is proof that this is research. He thinks of the Prof's pilot study (7.4).
 - Last image: Dana's firm posts a glowing piece about a new startup. Ethan's. The player realizes who launched them.
-- Final line: he's lost the friend and the company's tools. He still has his family, and they're exactly where he wants them.
+- Final image: he's lost the friend and the company's tools, and he blames the two people who let Ethan in. They'll be useful to whoever he points them at, the warmth comes after and only from him, and Ethan is the name at the top of the list. This sets his attitude for Stage 2 (LATER_STAGES_VISION.md, 1.1b).
 
 ---
 

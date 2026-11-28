@@ -1,11 +1,15 @@
 :: Morning After [event main_quest] {"position":"6325,500","size":"100,100"}
-/* Quest "The Morning After" (main_morningAfter), STAGE1_PROPOSAL.md 4.13, part 1 of 5: the end of Stage 1. The morning after
-   The Night Shift. The empty desk, the empty server rack, every unit on the dashboard offline, and the open vent. Only the
-   original in my coat is left. How the morning starts depends on the call at 11:40 p.m. ($flags.answeredEthan):
+/* Quest "The Morning After" (main_morningAfter), STAGE1_PROPOSAL.md 4.13, part 1 of 5: the end of Stage 1, and the scene that
+   breaks him. The morning after The Night Shift. The empty desk, the empty server rack, every unit on the dashboard offline,
+   and the open vent. Only the original in my coat is left. How the morning starts depends on the call at 11:40 p.m.
+   ($flags.answeredEthan):
      true   I told him "tomorrow, first thing", so I come in early to talk to him
      false  I listen to his voicemail in the parking lot
-   The quest (its set, Define Quests) takes the devices, the vent unit and $ethan.name off the books. Parts 2 to 5:
-   the camera box, $brian.name's spare and the resignation mail; the call and the lawyer; the rival's launch and home. */
+   The arc of the five parts: shock (1), the proof that $mom.callName and $sister.callName let him in (2), the investigation
+   on top of it (3), the launch, his empty apartment and the confrontation at home (4), the vow (5). How he got in: the vault
+   password I gave $mom.callName to keep (Retail Pitch), and $sister.callName, who showed him where the unit was and told him
+   I'd be gone all night (Night Shift).
+   The quest (its set, Define Quests) takes the devices, the vent unit and $ethan.name off the books. */
 <<silent>><<SetBackground $locations[13].img>><<set _maClock to ($time.current.value == 0 ? "ten to seven" : "a quarter past eight")>><</silent>>
 <<if $flags.answeredEthan === true>>
 I told him tomorrow, first thing, so I'm in the parking lot at _maClock, before the coffee place on the corner has its chairs out. I've been rehearsing what to say since about four. None of the versions are any good, and all of them start with "So, about Saturday".
@@ -22,7 +26,7 @@ I'm in the parking lot at _maClock with the engine off and my phone in my hand. 
 { who: $ethan, text: "So I ran the old build, the one from before you put the cap on. I ran it on myself, a couple of weeks ago, and then again tonight, because I thought I'd gotten it wrong the first time." },
 { text: "A pause. Something creaks, his chair maybe." },
 { who: $ethan, text: "I didn't get it wrong, man. I know that feeling. I've had it every morning since I started here. I walk in, and it's like coming home, and I thought that was just... you know. Us. Having a good thing." },
-{ who: $ethan, text: "Call me back. Tell me I'm crazy. I'd honestly love to be crazy right now." },
+{ who: $ethan, text: "And I asked your $mom.relation the other day if she was happy, and she said she's never been happier in her life, and she said it exactly the way I'd have said it about this place. Call me back. Tell me I'm crazy. I'd honestly love to be crazy right now." },
 ]>>
 <</silently>>
 <<Chat _msgs>>
@@ -46,7 +50,7 @@ His desk has been cleared down to the wood. The monitors are gone, and the keybo
 
 There's one thing left on the desk, lying face up in the middle where you'd have to see it. It's a cheap black picture frame from the drugstore downstairs, the kind with a cardboard stand in the back, and it's empty. He took the paper out and left me the frame.
 
-He said he'd frame the paperwork and hang it over his desk. I didn't know he'd actually done it.
+He said he'd frame the paperwork for his two percent and hang it over his desk. I didn't know he'd actually done it. I pick the frame up, and the cardboard stand folds under my thumb and tears off, and I stand there holding the two pieces.
 
 <<Media "images/events/morning_after/desk.jpg" 600>>
 /* An office desk wiped clean, drawers open, a single empty picture frame lying in the middle */
@@ -54,14 +58,16 @@ He said he'd frame the paperwork and hang it over his desk. I didn't know he'd a
 <<linkreplace "Check the server corner">>
 The rack in the corner is open, and the door is leaning against the wall next to it. The slots are empty, every single one. He took the drives, the backup unit, even the little switch with the blinking lights that $brian.name calls the Christmas tree. The power cables are coiled up neatly on the floor, each one tied with its own twist tie.
 
-He coiled the cables. Of course he did. He always said a mess in the server corner was how you got a call at three in the morning.
+He coiled the cables. He always said a mess in the server corner was how you got a call at three in the morning, and he still took the time to do it on his way out with everything I own.
 
 I go to My Desk and wake up the dashboard, because some stupid part of me thinks that if the screen still works, the rest must still be in there somewhere.
 
 <<silent>><<SetBackground $locations[14].img>><<set _maGone to Object.keys($company.devices).filter((k) => k !== "valenx" && $company.devices[k].owned).map((k) => $company.devices[k].name).join(", ")>><</silent>>
 The screen works. The server panel says <i>no connection</i>. The device page is all red<<if _maGone != "">>: <<= _maGone>>, every unit with a serial number in our records, offline<<else>>, every unit with a serial number in our records offline<</if>>. Under each of them, the same last entry, at 2:58 a.m.: <i>firmware update received</i>. Then nothing.
 
-He didn't just take the ones he could carry. He pushed one last update to every unit that ever talked to our server, and that update turned them into very expensive paperweights.
+He didn't just take the ones he could carry. He pushed one last update to every unit that ever talked to our server, and that update turned them into very expensive paperweights. To do that he needed the admin panel, and the admin panel is behind the vault, and the vault doesn't open for anybody but me.
+
+I call him. I don't decide to, my thumb just does it. It doesn't even ring. A woman's voice tells me the number I have dialed is not in service, and then she tells me again, slower, in case I didn't understand the first time.
 
 <<Media "images/events/morning_after/dashboard.jpg" 600>>
 /* A dashboard screen with a column of device entries, every status light red */
@@ -71,13 +77,15 @@ I already know before I look, and I look anyway.
 
 The grille over the vent above my desk is hanging down by one screw, swinging a little in the draft from the stairwell. Behind it there's a rectangle of cleaner metal where the unit used to sit, four screw holes, and a cut cable tie.
 
-He knew it was there. I don't know how long he knew, but you don't find a unit behind a ceiling vent at three in the morning by accident. He came in with a screwdriver that fit.
+He knew it was there. You don't find a unit behind a ceiling vent at three in the morning by accident, and you don't come in with a screwdriver that fits unless someone told you what kind of screws to expect.
 
-I stand under it for a long time. Then I put my hand in my coat pocket, the way I do every morning without thinking about it, and close my fingers around the original.
+At some point I notice I'm not standing anymore. I'm on the floor under my own desk with my back against the drawers, and I don't remember sitting down. The grille swings, and stops, and swings again whenever the door downstairs opens.
 
-It's warm from my body. It's the one I built in my bedroom, on the nightstand, before there was a company or a server or anybody to register anything with. I never put its serial number anywhere, because I never wanted its numbers on a machine somebody else could read.
+I put my hand in my coat pocket, the way I do every morning without thinking about it, and close my fingers around the original.
 
-So it's the only one left, and only because I'm a paranoid idiot, which is a very strange thing to be grateful for this early in the morning.
+It's warm from my body. It's the one I built in my bedroom, on the nightstand, before there was a company or a server or anybody to register anything with. I never put its serial number anywhere, because I never wanted its numbers on a machine somebody else could read. So it's the only one left, and only because I've always been too paranoid to trust anything I couldn't hold in my hand.
+
+I hold on to it until my fingers hurt.
 
 <<Media "images/events/morning_after/vent.jpg" 600>>
 /* Looking up at an open ceiling vent, the grille hanging by one screw, an empty space behind it */
@@ -90,11 +98,13 @@ So it's the only one left, and only because I'm a paranoid idiot, which is a ver
 
 :: Morning After 2 [event main_quest] {"position":"6450,500","size":"100,100"}
 /* Quest "The Morning After", part 2 of 5. $brian.name and the camera box nobody knew about: $ethan.name wiped the server
-   copy of the footage, but the cameras also record to a little box in the supply closet, so the CCTV at 3:17 a.m. still
-   exists. $brian.name kept a spare unit ($flags.brianSpare, the starting point of the rebuild in Stage 2, proposal 3.3).
-   $darius.name comes in on a weekday ($flags.dariusBroughtIn changes his line). The resignation mail, from his private
-   address because his company account doesn't exist anymore. Lines change with $flags.trustedEthan and with the spikes in
-   the log of the Anchor ($company.devices.valenxAnchor.spikes). */
+   copy of the footage, but the cameras also record to a little box in the supply closet that keeps a week, so the CCTV
+   still exists. $brian.name kept a spare unit ($flags.brianSpare, the starting point of the rebuild in Stage 2, proposal 3.3).
+   $darius.name comes in on a weekday ($flags.dariusBroughtIn changes his line). Then the resignation mail, from his private
+   address: cold, and it tells me how he got in. I go back to the box alone and find both of them on it: $mom.callName
+   handing him the vault password at 4:52 p.m. on her way out, and $sister.callName at the coffee machine earlier in the
+   week, looking up at the vent when he asks her. Lines change with $flags.trustedEthan (Retail Pitch 2), with
+   $flags.answeredEthan and with the spikes in the log of the Anchor ($company.devices.valenxAnchor.spikes). */
 <<silent>><<SetBackground $locations[13].img>><</silent>>
 I send $mom.callName and $sister.callName the same message before they can leave the house: <i>Take the day off, both of you. I'll explain later.</i><<if $flags.supplierOffered === true>> Neither of them answers. After last night, I'm not sure what I'd have done with an answer.<<else>> $mom.callName answers within a minute with three question marks and a heart, and then, a minute later, <i>Are you okay, honey?</i> I don't answer that one.<</if>>
 
@@ -115,9 +125,8 @@ He looks at $ethan.name's desk, and the rack, and the vent. It takes him a while
 { who: $brian, text: "Um. The server copy." },
 { who: $player, text: "What do you mean, the server copy?" },
 { who: $brian, text: "The cameras don't only go to the server. They also go to a box. In the supply closet, behind the paper towels. It keeps a week, then it writes over it. I set it up when we moved in, because servers die, and I didn't... I guess I didn't tell anybody." },
-{ who: $player, text: "$brian.name. Have I told you lately that I love you?" },
-{ who: $brian, text: "Uh. No." },
-{ who: $player, text: "Well, it's true right now. Show me." },
+{ text: "I'm across the room before he's finished the sentence, and I have him by both shoulders, and he flinches like I'm going to hit him." },
+{ who: $player, text: "Show me. Right now, please." },
 ]>>
 <</silently>>
 <<Chat _msgs>>
@@ -149,7 +158,7 @@ Then he picks up the boxes, and the door closes behind him, and the office is em
 <</silently>>
 <<Chat _msgs>>
 
-I don't hug him, because I think it would kill him. But it's close.
+I tell him thank you, and it comes out hoarse, and he nods at my shoe and goes to his desk without another word. It's the only good news I'm going to get today, and some part of me already knows that.
 <<set $flags.brianSpare to true>>
 
 <<if $date.today.value < 5>>
@@ -183,11 +192,11 @@ $darius.name comes in at five past nine, sees the room, and stops walking. He ta
 It's there, at the top of my inbox, sent at 3:31 a.m. from an address I haven't seen since high school. His company account doesn't exist anymore. He deleted that too.
 
 <<set _maMail to {
-    title: "My notice",
+    title: "Notice",
     who: $ethan,
     mailAddress: $ethan.name.toLowerCase() + "." + $ethan.surname.toLowerCase() + "@mailbox.to",
     body: [
-        { who: $ethan, text: "$player.name,\n\nI quit, effective last night. I'm not going to pretend there's a nicer way to write that.\n\nYou'll want to know what I took. Everything with a serial number, the servers, the backups and the unit in the ceiling. You'll want to know why. I think you already know why, and I think you've known for longer than I have." + (State.variables.company.devices.valenxAnchor.spikes.length > 0 ? "\n\nI saw the log of the little handheld, too. Full output, pointed at a person, and I can count. I'd rather not know who." : "") + "\n\nKeep the two percent. You gave me two percent of something I'm not sure I was ever allowed to say no to, and I don't want it.\n\nDon't call me. I mean that. If you call, I'll pick up, and I don't trust myself to know what I want when I hear your voice. Not anymore.\n\n$ethan.name" },
+        { who: $ethan, text: "$player.name,\n\nI quit. I figure you've noticed by now.\n\nI took the servers, the backups, every unit with a serial number and the one you screwed into the ceiling over your own desk. The ones out in the field won't wake up again, so don't waste a weekend on the recovery partition. I wrote that too. I wrote most of it, back when it only listened.\n\nI ran the old build on myself, twice, and I know the feeling now. I've had it every single morning since I started at your company, and I honestly can't tell you anymore which of the last few months were mine. The worst part is that I think I liked you before the ceiling, too. I'm going to have to live with that, and I don't see why you shouldn't have something to live with as well.\n\n" + (State.variables.flags.answeredEthan === true ? "I called you last night to give you a chance to tell me I was wrong. You said tomorrow." : "I called you last night to give you a chance to tell me I was wrong. You let it ring.") + " I'd have listened. That was the whole point of calling.\n\nYou should know how easy it was, because I didn't break a single thing. I asked. Your $mom.relation gave me the vault on a sticky note in your handwriting, and then she asked if I'd eaten. Your $sister.relation told me you'd be gone all night, and where you keep the thing you'd never want anybody to find, and I didn't even have to finish the question. Both of them promised me they wouldn't tell you. I'm telling you anyway, because I think you should know what you've turned them into: two people who'll hand anything to anybody who's nice to them for five minutes. I was nice to them for five minutes. You've had your whole life." + (State.variables.company.devices.valenxAnchor.spikes.length > 0 ? "\n\nI saw the log of the little handheld, too. Full output, pointed at a person. After an afternoon with your $mom.relation, I don't have to guess who." : "") + "\n\nKeep the two percent. You gave me two percent of something I'm not sure I was ever allowed to say no to.\n\nThe state knows. Somebody was always going to build this properly, out in the open, with a license and an ethics board and a real name on it, and it's going to be me.\n\nDon't call. The number's gone anyway.\n\n$ethan.name" },
     ],
 }>>
 <<Mail _maMail "false">>
@@ -195,15 +204,62 @@ It's there, at the top of my inbox, sent at 3:31 a.m. from an address I haven't 
 <<Media "images/events/morning_after/mail.jpg" 600>>
 /* A laptop screen with a short mail open, a cold cup of coffee next to it */
 
-<<if $flags.trustedEthan === true>>
-I read it three times. Then I think about the sticky note in my handwriting, folded behind his pen, and the night I lay in bed with the camera app open and decided he was my friend. I gave him the keys to everything, and he waited until now to use them, which is either loyalty or patience, and I can't tell which.
-<<else>>
-I read it three times. Then I think about the night before the pitch, the twenty minutes I spent watching him tape down a cable, twice, so nobody would trip over it. He didn't do a single thing wrong that night. He was waiting for a night when nobody was watching, and the funny part is, last night I wasn't.
+I read it standing up, the first time. I read the paragraph about the ceiling and the two percent, and they hurt the way I expected them to. Then I get to $mom.callName, and I stop, and go back to the top of the paragraph, because I must have read it wrong.
+
+I didn't read it wrong.
+
+He's lying. That's the first thing I think, and I think it very clearly, in whole sentences, the way you'd say it to a jury. He's lying because he wants to take them too, the way he took everything else, and he knows exactly where to put the knife because I've been telling him about my family since we were sixteen.
+
+There's a box in the supply closet that keeps a week.
+
+<<linkreplace "Go back to the closet">>
+<<silent>><<SetBackground $locations[13].img>><</silent>>
+I close the closet door behind me so $brian.name won't see. The paper towels are on the floor where we left them, and I kneel in them and pull up the little menu and scroll back through yesterday with a thumb that won't hold still.
+
+4:52 p.m. I know where I was at 4:52. I was downstairs in the car for twenty minutes, on the phone with $supplier.callName's people, going over tonight.
+
+$mom.callName is at her desk in her coat, with her bag on her shoulder, on her way out. $ethan.name comes over and sits on the edge of her desk, and they talk. I can't hear it. There's no sound on these cameras, there never was, so it's two people talking in green, and she laughs at something and pats his arm, and he says something else with his head down, and she stops laughing.
+
+Then she takes her keys out of her bag. She finds the little one between the house key and the one for her car without looking, and unlocks the drawer, and holds out a square of yellow paper, folded once.
+
+She doesn't look around first. That's what I keep coming back to, then and all day. People who know they're doing something wrong look around first.
+
+He takes it. She holds his face in both hands for a second, the way she does with anybody who looks tired, and then she gets a sandwich in foil out of her bag and puts it on his keyboard and points at it until he picks it up.
+
+<<Media "images/events/morning_after/cctv_drawer.jpg" 600>>
+/* Grainy green security footage: a woman in a coat at an office desk, handing a folded note to a young man sitting on the edge of it */
+
+I watch it four times. The fourth time I stop it on her hands.
+
+<<if $flags.supplierOffered !== true>>
+Three question marks and a heart, this morning at seven. <i>Are you okay, honey?</i>
 <</if>>
 
-"Don't call me." I sit there with the phone in my hand and don't call him. It's the one thing he asked for, and I owe him that much. Or maybe I just don't want to find out what I'd say.
+<<linkreplace "Find her">>
+The box keeps a week. I go back through it at four times the speed, past a week of people walking in and out of the frame like ants, past $sister.callName a dozen times, at her desk, at the window, laughing with $darius.name, until I find the one I didn't know I was looking for.
+
+Tuesday, 3:05 p.m. She's at the coffee machine with her cup under the spout, waiting. $ethan.name comes up next to her with his mug, and they talk, and she rolls her eyes at something and smiles, and it's the most normal thing in the world. Then he says something else, something short, and tips his head toward the room.
+
+$sister.callName looks up, past him, at the vent over my desk. It lasts maybe half a second, so fast that I'd have missed it if I didn't know where to look.
+
+Then she shakes her head and laughs at him, and takes her cup and walks away.
+
+I know that laugh. It's the one she does when somebody says something about me in front of people she'd like to keep, and she'd rather not be the one who has to answer.
+
+<<Media "images/events/morning_after/cctv_coffee.jpg" 600>>
+/* Grainy green security footage: a young woman at an office coffee machine glancing up at the ceiling while a young man beside her watches her face */
+
+<<if $flags.trustedEthan === true>>
+The night before the pitch I put my phone face down because I'd decided he was my friend, and I gave the only copy of the keys to the one person I was sure of instead. I sit there in the paper towels and think about that for a while.
+<<else>>
+The night before the pitch I lay awake watching him tape down a cable for twenty minutes, to make sure of him. I had the right camera all along. I was watching the wrong desk.
+<</if>>
+
+When I come out of the closet, $brian.name looks up from his monitor, sees my face and looks right back down at it.
 
 <div class="navigation-link"><<link "Later that morning" "Morning After 3">><<AdvanceTimeTo 2>><</link>></div>
+<</linkreplace>>
+<</linkreplace>>
 <</linkreplace>>
 <</linkreplace>>
 
@@ -213,7 +269,8 @@ I read it three times. Then I think about the night before the pitch, the twenty
    investigator from the state who would like to see our records ($flags.underInvestigation; Suspicion itself only starts
    with Stage 2, setup.suspicionActive). The lawyer, a one-off extra for now, asks for proof that this is research. The
    Letter (proposal 7.4, 7): the pilot study of $prof.callName and the report the dean co-signed (prof_deansVisit) are the
-   shield. If $landlord.callName has mentioned selling the building (landlord_sale), it comes back here. */
+   shield. If $landlord.callName has mentioned selling the building (landlord_sale), it comes back here. I'm barely holding
+   it together through all of it, with the two clips from the closet running in my head. */
 <<silent>><<SetBackground $locations[14].img>><</silent>>
 The phone rings at eleven. It's a landline number, which nobody under fifty uses anymore, and I almost don't pick up.
 
@@ -228,19 +285,21 @@ The phone rings at eleven. It's a landline number, which nobody under fifty uses
 <</silently>>
 <<Chat _msgs>>
 
-An anonymous tip, eight hours after he walked out with the servers. He's very good at what he does. He always was. I just never thought I'd be on the receiving end of him being good at it.
+I put the phone down very carefully, the way $brian.name put down his coffee. Then I kick the wastebasket under my desk, and it hits the drawers and cracks down one side, and across the room $brian.name doesn't look up, very hard.
+
+He took the servers at three and called the state before lunch. He didn't even wait until he'd unpacked. And somewhere in that tip, I'd bet anything, is the word $mom.relation, because he had a whole afternoon with mine.
 
 <<set $flags.underInvestigation to true>>
 
 <<linkreplace "Find a lawyer">>
 It takes four calls. The first lawyer doesn't do this kind of thing, the second one laughs, the third one wants twenty thousand dollars before she'll look at anything. The fourth is called Margaret Kessler. She has an office over a dry cleaner's two streets away, and she says she can see me at one if I bring a sandwich, because she won't have time to get one.
 
-I bring two.
+I bring two. In the sandwich shop I stand at the counter and can't remember what people put on sandwiches, and the girl has to ask me three times.
 
 <<silent>><<SetBackground "images/locations/Company Office.jpg">><</silent>>
 Her office is one bright room with a big wooden table, two orange chairs and a plant that I suspect gets better care than most of her clients. The window looks out at a brick wall full of air conditioners, and the whole room smells faintly of the steam presses downstairs.
 
-She eats hers while I talk, and she doesn't interrupt once, which I'm learning is a bad sign with lawyers. When I'm done, she wipes her fingers on a napkin, one at a time.
+She eats hers while I talk, and she doesn't interrupt once, which I'm learning is a bad sign with lawyers. I talk too fast. Twice I lose my place, and once I hear myself say $ethan.name's name in a voice I don't recognize, and that's the only time she looks up from the sandwich. When I'm done, she wipes her fingers on a napkin, one at a time.
 
 <<silently>>
 <<set _msgs = [
@@ -263,12 +322,12 @@ I think of a lecture hall with two emitters in the ceiling, one of them pointed 
 { who: "Ms. Kessler", text: "Co-signed by the dean?" },
 { who: $player, text: "Her signature's on the last page. I've seen it." },
 { text: "For the first time since I came in, she writes something down." },
-{ who: "Ms. Kessler", text: "Then go home, Mr. $player.surname, don't talk to anybody, and bring me that report." },
+{ who: "Ms. Kessler", text: "Then go home, Mr. $player.surname, don't talk to anybody, and bring me that report. And whoever it is you're angry at, don't talk to them either. You have a face right now that I'd rather a judge didn't see." },
 ]>>
 <</silently>>
 <<Chat _msgs>>
 
-On the stairs down past the dry cleaner's, with the steam from the presses coming up through the floor, I think about how I paid for that report. A few weeks of $sister.callName in a short skirt and tights at the front of a lecture hall, smiling at sixty students and a professor who looked a little. I bought my shield with my $sister.relation's smile, and it might actually hold.
+On the stairs down past the dry cleaner's, with the steam from the presses coming up through the floor, I think about how I paid for that report. A few weeks of $sister.callName in a short skirt and tights at the front of a lecture hall, smiling at sixty students and a professor who looked a little. I bought my shield with my $sister.relation's smile. As far as I know, it's the only thing she's given anybody this week that was actually for me.
 
 <<if setup.questDone("landlord_sale")>>
 On the way back to the car I pass a real estate office, and in the window, between a bungalow and a parking garage, there's a photo of a building I know very well, the one with the broom closet and the third floor. $landlord.callName's brochure, the long, quiet Saturdays he grumbled about. That's a problem for another day. Today I don't have the money for a parking garage, let alone a building.
@@ -281,11 +340,12 @@ On the way back to the car I pass a real estate office, and in the window, betwe
 
 :: Morning After 4 [event main_quest] {"position":"6700,500","size":"100,100"}
 /* Quest "The Morning After", part 4 of 5. The evening: the launch of the rival ($rivalCompany.name, $ethan.name's), in a
-   glowing piece by $marketingFirm.name ($flags.pressClient: my own client launched him). Then home: $mom.callName and
-   $sister.callName. If they went to the club ($flags.supplierOffered) they now know about each other, and both of them have
-   an entry in today's end-of-day report (Night Shift 3). If she knows the truth about the device ($mom.flags.calendarChoice
-   "truth", The Calendar) she understands what was taken. The final beat: I have lost the friend and the tools, and I
-   still have them. Effects and the quest's end are in part 5. */
+   glowing piece by $marketingFirm.name. Then the edge: I drive to his apartment with the original at full power, and it's
+   empty, he moved out on the first, before the Monday he brought donuts. Then home, and the confrontation: I show
+   $mom.callName the clip from her desk and ask $sister.callName for her phone. Both of them break, both of them say
+   "anything". If they went to the club ($flags.supplierOffered) they came home at two this morning and now know about each
+   other; I don't let them tell me about it. If $mom.callName knows the truth about the device ($mom.flags.calendarChoice
+   "truth", The Calendar), she knew what that note opens. Effects and the quest's end are in part 5. */
 <<silent>><<SetBackground $locations[14].img>><</silent>>
 At six I'm still at my desk, which is pointless, because there's nothing left on the dashboard to look at. I'm reading the news on my phone instead, like a normal person, and that's how I find it.
 
@@ -300,118 +360,252 @@ There's a photo. $ethan.name in a clean white room I don't recognize, in a shirt
 
 At the bottom it says: <i>Communications by $marketingFirm.name</i>.
 
-I sit there and do the math, and it's not hard math. $marketingOwner.name was the first real sale I ever made, twenty minutes on the phone and a signature the same afternoon, and for weeks after that she told everybody she met about us. Now she's the one who launched him. I don't know when they started talking. The bar after the sale, maybe, with $ethan.name ordering for both of us from the tap with the hand-drawn label. He was always good with people at bars.
+I sit there and do the math, and it's not hard math. $marketingOwner.name was the first real sale I ever made, twenty minutes on the phone and a signature the same afternoon, and for weeks after that she told everybody she met about us. Now she's the one who launched him. A piece like that doesn't get written in a day. It gets written over weeks, while he sits at the desk next to mine and laughs at my jokes and orders for both of us from the tap with the hand-drawn label.
 
-I close the article and go home.
+He has a clean white room. He had it before he took a single thing out of mine.
+
+<<linkreplace "Drive to his place">>
+<<silent>><<SetBackground "images/locations/car.jpg">><</silent>>
+I don't decide to drive to his apartment. I'm just in the car, and then I'm on his street, the one with the bakery on the corner that he swears makes the best cinnamon rolls in the state, and I'm parked crooked across somebody's driveway.
+
+The original is in my hand. I don't remember taking it out of my coat. My thumb finds the dial in the dark and turns it, slowly, all the way up, past every mark I ever drew on it, until it stops.
+
+<<DevicePulse 3>>
+I don't know what I'm going to make him feel. I only know I'd keep it on until he couldn't feel anything else.
+
+<<linkreplace "Ring the bell">>
+<<silent>><<SetBackground $locations[7].img>><</silent>>
+His name isn't on the buzzer anymore. There's a strip of fresh white tape where it used to be, with nothing written on it.
+
+I ring it anyway, and then all the others, until a woman in a bathrobe opens the front door, sees my face, and keeps the chain on.
+
+<<silently>>
+<<set _msgs = [
+{ text: "She says he moved out on the first. Paid through the end of the month, left the place cleaner than he got it, gave her a plant. A nice boy, she says, and asks if I'm a friend of his." },
+{ who: $player, text: "The first. You're sure it was the first?" },
+{ text: "She's sure. The movers blocked her car for an hour. She closes the door before I can ask anything else, and I hear her put the second lock on." },
+]>>
+<</silently>>
+<<Chat _msgs>>
+
+<<DevicePulse "off" "3s">>
+The first. On the Monday after, he brought donuts. He made a joke about the elevator, and about $brian.name's haircut, and slapped the desk, and I decided he was fine.
+
+I sit on the bottom step of his building with the original in my lap, dialed up to nothing, pointed at an empty apartment, until my hands stop shaking enough to drive.
 
 <<linkreplace "Go home">>
 <<silent>><<SetBackground $locations[3].img>><</silent>>
 <<if $flags.supplierOffered === true>>
-They're both in the kitchen.
+They're both in the kitchen when I come in, and neither of them has really gotten dressed today.
 
-$mom.callName is at the stove, stirring something that doesn't need stirring, and $sister.callName is at the table in one of $mom.callName's old cardigans, with her knees pulled up and both hands around a mug. When I come in, they both look up at the same time, and then they look at each other, quickly, and then back at me.
+$mom.callName is at the stove, stirring a pot of soup that stopped needing it a while ago, and $sister.callName is at the table in one of $mom.callName's old cardigans, with her knees pulled up and both hands around a mug. When the door closes behind me they look up at the same time, and then at each other, quickly, the way I suppose they looked at each other all night in $mom.callName's room.
 
-It's the look that gets me. Last night in the back seat they found out about each other, and whatever they said afterwards in $mom.callName's room, I'm fairly sure most of it was about me.
-
-<<silently>>
-<<set _msgs = [
-{ who: $mom, text: "There you are, honey. I made soup, I didn't know what else to make, it's the kind of day where you make soup, isn't it?" },
-{ text: "She puts a bowl in front of me before I've even sat down, and her hand rests on my shoulder for a moment. It's trembling, very slightly, and she takes it away." },
-{ who: $sister, text: "$ethan.name's gone, isn't he. $darius.name texted me. He said I should ask you, and not to ask you tonight, in the same message, which was very him." },
-{ who: $player, text: "He's gone. He took most of what we had on the way out, too. I'll tell you both about it properly, just not tonight, okay?" },
-{ who: $sister, text: "Okay. Not tonight." },
-]>>
-<</silently>>
-<<Chat _msgs>>
-
-<<if $mom.flags.calendarChoice === "truth">>
-$mom.callName sits down across from me, and she doesn't ask what he took. She knows what's in the ceiling, she has known since the night with the calendar, so she knows exactly what he took, and her eyes go to my coat on the back of the chair, to the pocket.
-<<silently>>
-<<set _msgs = [
-{ who: $mom, text: "The one you carry. Is that one..." },
-{ who: $player, text: "It's still here." },
-{ text: "She lets out a breath and nods, and picks up her spoon, and then she puts it down again without eating anything." },
-]>>
-<</silently>>
-<<Chat _msgs>>
-<</if>>
-
-We eat. Nobody says anything about last night. Halfway through the soup, $sister.callName puts her foot against mine under the table, and a minute later I notice that $mom.callName's hand is on $sister.callName's back, between her shoulder blades, and has been for a while.
-
-When she clears the bowls, $mom.callName stops next to my chair.
+Last night I sat outside a black door for four hours while the two of them paid $supplier.callName's price. This morning I'd have come home feeling something about that.
 
 <<silently>>
 <<set _msgs = [
-{ who: $mom, text: "If you want to hear about last night, sweetheart, I can tell you. Not now. But I can, if you ask me." },
-{ text: "She says it to the bowls in her hands. Across the table, $sister.callName is looking at me over her mug, and she nods, once, very slightly. Her too." },
+{ who: $mom, text: "There you are, honey. I made soup, I didn't know what else to make, it's the kind of day where you make soup, isn't it, and $darius.name sent $sister.callName a message that something happened at the office, and you weren't answering, so we thought..." },
+{ text: "She trails off. She's looking at my face, and the spoon has stopped moving." },
 ]>>
 <</silently>>
 <<Chat _msgs>>
 <<else>>
-$mom.callName is at the stove, and the kitchen smells like garlic and the radio is on low, and for one second, standing in the doorway, I could believe that nothing happened today at all.
+$mom.callName is at the stove, and the kitchen smells like garlic and the radio is on low, and for one second, standing in the doorway, I could almost believe that nothing happened today at all.
 
-Then she turns around and sees my face.
+Then she turns around with the spoon in her hand and sees my face.
 
 <<silently>>
 <<set _msgs = [
-{ who: $mom, text: "Oh, honey. Oh, come here, sit down, I knew something was wrong when you sent that message, you never write 'later', you always just tell me. What happened?" },
-{ who: $player, text: "$ethan.name quit. Last night. And he took... pretty much everything, actually." },
-{ who: $mom, text: "$ethan.name did? But he... he loved it there, he always said..." },
-{ text: "She stops, and puts the spoon down, and sits down next to me instead of finishing the sentence." },
+{ who: $mom, text: "Oh, honey. Oh, come here, sit down, I've been texting you all day and you didn't answer a single one, I was about to call $darius.name, and you never write 'later', you always just tell me. What happened?" },
+]>>
+<</silently>>
+<<Chat _msgs>>
+
+$sister.callName comes down the stairs at the sound of my voice, sees the two of us, and stops on the bottom step with one hand on the banister.
+<</if>>
+
+I don't sit down. I take my phone out, open the clip from the closet, put the phone on the table between the bowls, and press play.
+
+There's no sound. It's just $mom.callName at her desk, in green, finding the little key without looking.
+
+I watch her watch it. She puts the spoon down on the counter, and her hand goes up to her collar and stays there.
+
+<<linkreplace "Wait for her">>
+<<silently>>
+<<set _msgs = [
+{ who: $mom, text: "Honey, I... he said you'd asked him to. He said you needed the update done tonight while you were out, and that you weren't picking up because of your meeting, and he looked so tired, sweetheart, he's looked tired for weeks, and I thought, it's $ethan.name, he used to sleep on our couch, he used to..." },
+{ text: "She stops. On the screen, she's holding his face in her hands." },
+{ who: $player, text: "What did I say when I gave you that note?" },
+{ who: $mom, text: "That nobody..." },
+{ who: $player, text: "I said his name. I said it out loud, specifically, at your desk, and you looked right at me and said cross my heart." },
 ]>>
 <</silently>>
 <<Chat _msgs>>
 
 <<if $mom.flags.calendarChoice === "truth">>
-She doesn't ask what he took. She knows what's in the ceiling, she has known since the night with the calendar, and her eyes go to my coat on the back of the chair, to the pocket. I nod, once, and she lets out a breath.
-<</if>>
-
-$sister.callName comes down a few minutes later, hears the end of it from the stairs, and doesn't say anything clever, which is how I know she's worried. She sits down on my other side and steals a piece of bread off my plate, very slowly, looking at me the whole time, until I laugh.
-
 <<silently>>
 <<set _msgs = [
-{ who: $sister, text: "There he is. Okay. So he took the stuff. He didn't take you, and he didn't take us, and if I remember correctly, you built the first one in your bedroom out of a broken baby monitor and spite." },
-{ who: $player, text: "That was $ethan.name's baby monitor." },
-{ who: $sister, text: "Then you'll build the next one out of something else." },
+{ who: $player, text: "And you knew what it opens. You're the one person in this house who knows what's in that ceiling, because I told you, and you handed him the key to it with a sandwich." },
 ]>>
 <</silently>>
 <<Chat _msgs>>
 <</if>>
 
+<<silently>>
+<<set _msgs = [
+{ who: $mom, text: "He asked me not to tell you he'd had to ask, because you'd think he couldn't manage on his own, and I thought, it's only one night, it's only the update, I'll tell you myself in the morning when it's all done and everything's fine, and you'd laugh at me for worrying. I was trying to help you. I always try to..." },
+{ text: "She can't finish it. She looks at the phone instead, and says the next thing that comes, quietly, like it might help." },
+{ who: $mom, text: "I made him eat something first." },
+]>>
+<</silently>>
+<<Chat _msgs>>
+
+The bowl in front of me hits the cabinet door before I know I've picked it up. It breaks in three pieces, and the soup runs down the white paint in a long, slow sheet and drips onto the floor, and $sister.callName flinches so hard that her tea goes over her hand.
+
+Nobody moves. The radio goes on playing something cheerful about a weekend.
+
+I've never thrown anything in this house. $dad.callName never threw anything either. He never had to.
+
+<<linkreplace "Turn to her">>
+<<silently>>
+<<set _msgs = [
+{ who: $sister, text: "Stop it. Just stop. She made a mistake, $player.name, he lied to her, he'd have lied to anybody, and you can't stand there and..." },
+{ who: $player, text: "Give me your phone." },
+{ text: "She opens her mouth, and closes it again, and doesn't move." },
+{ who: $sister, text: "Why?" },
+]>>
+<</silently>>
+<<Chat _msgs>>
+
+That's all it takes: one word, a second too slow, while her hand goes to the pocket of the cardigan instead of holding the phone out.
+
+She gives it to me in the end. The thread with $ethan.name is near the top. Yesterday, 5:31 p.m.
+
+<<if $flags.supplierOffered === true>>
+<<set _maText to "He's out with me tonight. Won't be back before 2, probably later. Why?">>
+<<else>>
+<<set _maText to "He's got his supplier thing downtown tonight, he won't come back after. Why?">>
+<</if>>
+<<silently>>
+<<set _msgs = [
+{ who: $ethan, text: "Is he coming back to the office tonight?" },
+{ who: $sister, text: _maText },
+{ who: $ethan, text: "Deploy, want it quiet. Don't tell him, he'll want to hover :)" },
+{ who: $sister, text: "lol. ok. your secret's safe" },
+]>>
+<</silently>>
+<<Chat _msgs>>
+
+<<silently>>
+<<set _msgs = [
+{ who: $sister, text: "That's all it was. He said he wanted the office quiet for a deploy, and he said not to tell you because you'd want to hover, and you do, you always hover, it was a smiley face, I didn't think anything of it, I swear I..." },
+{ who: $player, text: "And on Tuesday? At the coffee machine?" },
+{ text: "The color goes out of her face all at once, like somebody pulled a plug." },
+{ who: $sister, text: "I didn't tell him anything." },
+{ who: $player, text: "You looked up." },
+{ text: "For a long time she doesn't say anything. When she does, it's fast and low, and she's talking to the table." },
+{ who: $sister, text: "He asked me if I was okay. That's how it started, he asked if I was okay, and nobody's asked me that in months, everybody just assumes, and I said I was fine, and then he asked where you'd put one, if you had one in the office, as a joke, like it was a joke, and I didn't say a word, $player.name. I laughed at him. I laughed and I walked away." },
+{ who: $player, text: "I watched you laugh." },
+]>>
+<</silently>>
+<<Chat _msgs>>
+
+She doesn't know what I mean by that. She looks at me, waiting for the rest of the sentence, and she has no idea. She never did.
+
+<<linkreplace "Tell them">>
+I put her phone down on the table, next to mine, next to $mom.callName's hands on the green screen, and when I talk, my voice is very even. I don't decide that either. It's just the voice that comes out.
+
+<<silently>>
+<<set _msgs = [
+{ who: $player, text: "He took everything. The servers, every unit, the one in the ceiling, most of what I've built since the helmet, and this morning he called the state on us. And he didn't have to break a single lock to do it. You two opened every door for him, because he was nice to you for five minutes." },
+{ who: $mom, text: "Sweetheart, I'm so sorry, I'm so..." },
+{ who: $player, text: "I know you are. I'm going to get it back, all of it, and him with it. And you're both going to help me do it, with whatever I need, with whoever I need you to be nice to, for as long as it takes. I'm not going to explain why each time, and I'm not going to ask you twice." },
+]>>
+<</silently>>
+<<Chat _msgs>>
+
+$mom.callName nods before I've even finished. She's crying properly now, without any sound, the way she cried at this same table the night $dad.callName left, and she nods anyway, over and over.
+
+<<silently>>
+<<set _msgs = [
+{ who: $mom, text: "Anything, honey. Anything at all, you know I would, you only have to tell me what." },
+{ who: $sister, text: "Whatever you need. I mean that. Whatever it is." },
+]>>
+<</silently>>
+<<Chat _msgs>>
+
+They both mean it. That's what's different about tonight. Every other time I've had to talk them into something, and tonight they're asking to be told.
+
+<<if $flags.supplierOffered === true>>
+<<silently>>
+<<set _msgs = [
+{ who: $mom, text: "And last night, honey, if you want to hear about last night, I..." },
+{ who: $player, text: "I don't. Last night was the price of something, and I'll hear about it when I decide it's worth my time. You'd given away the rest of the company for free that afternoon." },
+{ text: "$sister.callName makes a sound, very small, and puts her hand over her mouth. $mom.callName just looks at the floor, at the soup and the pieces of the bowl, and nods again." },
+]>>
+<</silently>>
+<<Chat _msgs>>
+<</if>>
+
+I pick up my phone, and leave hers where it is, and go upstairs. Nobody starts cleaning up the soup while I'm still in the room.
+
 <div class="navigation-link"><<link "Later" "Morning After 5">><<AdvanceTimeTo 5>><</link>></div>
+<</linkreplace>>
+<</linkreplace>>
+<</linkreplace>>
+<</linkreplace>>
+<</linkreplace>>
 <</linkreplace>>
 
 
 :: Morning After 5 [event main_quest] {"position":"6825,500","size":"100,100"}
-/* Quest "The Morning After", last part: that night in my room. Applies the effects and finishes the quest; its set
-   (Define Quests) takes every device but the original off the books, the vent unit too, takes $ethan.name off the staff
-   and his projects, and sets his 2 percent back to 0. Then Morning After End, the title card. $company.stage stays 1:
-   Stage 2 is not built yet (a new office, Suspicion), so the game keeps running in the Stage 1 office until it is. */
+/* Quest "The Morning After", last part: that night in my room, where it settles into something that stays. The house ran
+   on being liked and being useful (PLAYER_BACKSTORY.md); tonight he decides that they'll be useful to whoever he points them
+   at, and that the warmth comes after, when they've earned it. This sets the tone of Stage 2 (LATER_STAGES_VISION.md, "The
+   player after The Morning After"). Applies the effects and finishes the quest; its set (Define Quests) takes every device
+   but the original off the books, the vent unit too, takes $ethan.name off the staff and his projects, and sets his 2 percent
+   back to 0. Then Morning After End, the title card. $company.stage stays 1: Stage 2 is not built yet (a new office,
+   Suspicion), so the game keeps running in the Stage 1 office until it is. */
 <<silent>><<SetBackground $locations[1].img>><</silent>>
-Later, in my room, I put the original on the nightstand where I built it, between the blinking clock and a notebook full of sketches I drew before any of this was real.
+In my room I put the original on the nightstand where I built it, between the blinking clock and a notebook full of sketches I drew before any of this was real. The dial is still all the way up. I leave it there.
 
-Yesterday I had a server full of data nobody else in the world has, a shelf of products, a unit in the ceiling that made people love coming to work, and a best friend who wrote most of my code. Tonight I have this one, a hardware guy who never throws anything away, a lawyer over a dry cleaner's, a report with $sister.callName's smile on the cover, and a case number I'm supposed to keep somewhere safe. And I have them.
+Downstairs somebody is sweeping up the bowl. It takes a long time, the way it does when the person sweeping keeps stopping. <<if $flags.supplierOffered === true>>Later the stairs creak twice, and $sister.callName's door stays open, and from $mom.callName's room there's the murmur of two voices, too low to make out, and then crying, and then nothing.<<else>>Later $mom.callName comes upstairs and stops outside my door for a while without knocking, and then $sister.callName's door closes very softly, and nobody in this house laughs at anything on their phone tonight.<</if>>
 
-Through the wall I can hear the house settling for the night, the pipes, the stairs, the kind of quiet that only happens when everyone's home. Down the hall, <<if $flags.supplierOffered === true>>$sister.callName's door is open and her bed is empty, and from $mom.callName's room there's the murmur of two voices, too low to make out, and then nothing<<else>>$mom.callName is humming something while she gets ready for bed, and $sister.callName is laughing at something on her phone, a little too loud, so that I'll hear it<</if>>.
+This house has always run on two rules. You're liked, like $sister.callName, or you're useful, like $mom.callName, and if you're neither, you get the leftovers with a hug. I thought I knew both rules by heart. Tonight I found the third one, the one they never said out loud because they didn't know it was there: they'll give anything to anybody who's kind to them for five minutes. $ethan.name figured it out in a week. I've been kind to them my whole life, and what it bought me was a drawer they'd open for somebody else.
 
-$ethan.name walked out with almost everything I built, and he was probably right about most of it. But he took the part I can build again. The device was only ever how I got them here, and they're still here, exactly where I put them, and tomorrow, when I ask, they'll tell me anything I want to know.
+$dad.callName knew. He never yelled and he never threw anything. He stopped being kind, let $mom.callName try for six weeks, and found out she'd have done anything to get it back. Then he left, which is the only part he got wrong.
+
+From now on the kindness comes after, when they've earned it, and only from me. They'll be useful to whoever I point them at, and grateful that I still point them anywhere. $mom.callName can be useful to every man in this town who has something I need, with the same sunny voice she used to tell me no about eight thousand dollars. $sister.callName can spend every bit of being liked that she ever saved up, on whoever I say, in front of whoever I say, and when she laughs, it'll be because I told her to.
+
+And when they cry about it afterwards, the way they're crying through the wall right now, I'll think about a square of yellow paper and half a second at a coffee machine, and I'll let them.
+
+$ethan.name has my code, my units, my server, a press release, a lawyer of his own, I'd bet, and a clean white room with his name on the door. He told the state who I am, and he told me who they are, and I think he believes that makes us even. He's going to find out that I kept score, too, and that I've had a lot more practice.
 
 <<Media "images/events/morning_after/nightstand.jpg" 600>>
-/* A small device on a cluttered nightstand next to a blinking digital clock, in a dark bedroom */
+/* A small device on a cluttered nightstand next to a blinking digital clock, in a dark bedroom, a notebook open next to it */
+
+I open the notebook to a clean page and write his name at the top. Under it I write theirs. After a while, under theirs, I start writing down the names of the men I'm going to need.
 
 <<UpdateStat "-" "Morale" 10>>
 <<UpdateStat "-" "Reputation" 10>>
-<<UpdateStat "+" "Corruption" 3>>
-<<Feel $mom "ethan" -2 "lasting">>
-<<Feel $sister "ethan" -2 "lasting">>
+<<UpdateStat "+" "Corruption" 10>>
+<<UpdateStat "+" "MomCorruption" 5>>
+<<UpdateStat "+" "SisterCorruption" 5>>
+<<UpdateStat "-" "MomResistance" 15>>
+<<UpdateStat "-" "SisterResistance" 15>>
+<<Feel $mom "player" -3>>
+<<Feel $sister "player" -3>>
+<<Feel $mom "ethan" -4 "lasting">>
+<<Feel $sister "ethan" -4 "lasting">>
 <<if $flags.supplierOffered === true>>
-<<ProfileLog $mom "The Morning After" "The night of the club, $ethan.name walked out with almost everything the company owned. She made soup, kept a hand on $sister.callName's back all through dinner, and offered to tell me about the night before, whenever I ask.">>
-<<ProfileLog $sister "The Morning After" "The night of the club, $ethan.name walked out with almost everything the company owned. She didn't ask what he took. She sat across from me in $mom.callName's old cardigan with her foot against mine, and let me know she'd tell me about the club too, if I ask.">>
+<<ProfileLog $mom "The Morning After" "The night of the club, $ethan.name walked out with almost everything the company owned. He got in with the vault password I'd given her to keep. She handed it to him from her desk drawer that afternoon, with a sandwich. I showed her the footage in the kitchen. She tried to tell me about the club, and I didn't let her. She said anything, and she meant it.">>
+<<ProfileLog $sister "The Morning After" "The night of the club, $ethan.name walked out with almost everything the company owned. She'd shown him where the unit was without saying a word, and texted him that I'd be out with her until two. When I asked for her phone she knew. She said whatever I need, and she meant it.">>
 <<else>>
-<<ProfileLog $mom "The Morning After" "$ethan.name walked out in the night with almost everything the company owned. She made me sit down and fed me before she asked a single question.">>
-<<ProfileLog $sister "The Morning After" "$ethan.name walked out in the night with almost everything the company owned. She stole my bread until I laughed, and told me I'd build the next one out of something else.">>
+<<ProfileLog $mom "The Morning After" "$ethan.name walked out in the night with almost everything the company owned. He got in with the vault password I'd given her to keep. She handed it to him from her desk drawer that afternoon, with a sandwich. I showed her the footage in the kitchen. She said anything, and she meant it.">>
+<<ProfileLog $sister "The Morning After" "$ethan.name walked out in the night with almost everything the company owned. She'd shown him where the unit was without saying a word, and texted him that I'd be downtown all night. When I asked for her phone she knew. She said whatever I need, and she meant it.">>
 <</if>>
-<<ProfileMemory $mom "The empty desk" "$ethan.name used to eat everything in our fridge when he was sixteen. She always liked him, and the day he left she cooked for the rest of us anyway and didn't say his name once.">>
+<<ProfileMemory $mom "Cross my heart" "I wrote the vault password on a sticky note at her desk and told her nobody, not $ethan.name, not anyone. She locked it in her drawer with the little key on her keyring and said cross my heart.">>
+<<ProfileMemory $sister "The coffee machine" "He asked her where I'd put one, if I had one in the office. She looked up at the vent for half a second, and then she laughed at him, the laugh she does when somebody says something about me and she'd rather not answer.">>
 <<NextQuest $player>>
 
 <div class="navigation-link">[[Sleep|Morning After End]]</div>
