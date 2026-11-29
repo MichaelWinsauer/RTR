@@ -90,6 +90,12 @@ if (fresh.length === 1) {
 /* a negative balance only locks deals, but the player should know (the books, Define Company) */
 if (sv.company.finances.money < 0) {
 	items.push({ prio: 2, tone: "warn", target: ".cmd-finances", text: "The account is overdrawn (-$" + Math.abs(Math.round(sv.company.finances.money)).toLocaleString("en-US") + ")" });
+} else {
+	/* still in the black, but the next Monday would take it below zero (setup.mondayForecast, without task pay) */
+	var monday = setup.mondayForecast();
+	if (monday.after < 0) {
+		items.push({ prio: 2.5, tone: "warn", target: ".cmd-finances", text: "Monday's bills will overdraw the account by $" + Math.abs(Math.round(monday.after)).toLocaleString("en-US") });
+	}
 }
 
 /* Suspicion only exists from Stage 2 on (Define Company) */

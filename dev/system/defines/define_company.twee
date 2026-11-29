@@ -285,7 +285,9 @@
                                            dayCount) charges, the rent included (setup.rentBill), not the tax
    setup.taxableProfit(ledger), setup.taxOn(ledger)
                                            the base and the tax of a week (finances.week or finances.last)
-   setup.equipmentEffect(field)            the sum of that field over the equipment bought so far
+   setup.mondayForecast()                  what the next Monday does to the account if nothing else happens:
+                                           { days, revenue, bills, tax, total, after } (the finance card, the dialog)
+   setup.equipmentEffect(field)           the sum of that field over the equipment bought so far
    setup.buyEquipment(id)                  pays and owns it; returns false when it can not be bought
    setup.settleWeek()                      the Monday settlement */
 <<set setup.financeTuning to {
@@ -458,6 +460,26 @@
 }>>
 
 <<set setup.taxOn = (ledger) => Math.round(Math.max(0, setup.taxableProfit(ledger)) * setup.financeTuning.taxRate)>>
+
+/* The next Monday, if nothing else happens until then:
+     days     nights until the settlement (on a Monday the next one, a week away; the one of today is done)
+     revenue  what the active projects pay over those nights (setup.projectRevenue each night)
+     bills    setup.weeklyBills at the levels picked now, the rent included
+     tax      the tax on this week as it will stand then: the coming nights still belong to this week
+     total    bills + tax, what leaves the account that morning
+     after    the balance once it is paid
+   Task pay can not be known in advance, so it is left out: the real balance usually ends up higher. */
+<<set setup.mondayForecast = () => {
+    const v = State.variables;
+    const f = v.company.finances;
+    const days = 7 - v.date.today.value;
+    const revenue = setup.projectRevenue() * days;
+    const week = { income: Object.assign({}, f.week.income), expenses: f.week.expenses };
+    week.income.revenue = (Number(week.income.revenue) || 0) + revenue;
+    const bills = setup.weeklyBills().reduce((sum, b) => sum + b.amount, 0);
+    const tax = setup.taxOn(week);
+    return { days: days, revenue: revenue, bills: bills, tax: tax, total: bills + tax, after: f.money + revenue - bills - tax };
+}>>
 
 <<set setup.settleWeek = () => {
     const v = State.variables;

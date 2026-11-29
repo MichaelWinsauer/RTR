@@ -1,19 +1,25 @@
 :: CMD Finances [nobr] {"position":"2225,3025","size":"100,100"}
-/* The finance card: the balance, and this week's income and expenses so far (the books, "The books" in Define Company).
-   A click on the + and - opens the Finance dialog (window.openFinanceDialog, below): the week by category against last
-   week, what the next Monday will cost, the budget levers and the equipment. The chart is the last seven days. */
-<<set _fcIn to setup.ledgerTotal($company.finances.week.income)>>
-<<set _fcOut to setup.ledgerTotal($company.finances.week.expenses)>>
+/* The finance card: the balance and, next to it, the next Monday (the books, "The books" in Define Company). A click on
+   the Monday box opens the Finance dialog (window.openFinanceDialog, below): the week by category against last week,
+   what the next Monday will cost, the budget levers and the equipment. The chart is the last seven days, so what came
+   in and went out lately shows there. */
 <<set _fcFmt to ((n) => "$" + Math.abs(Math.round(n)).toLocaleString("en-US"))>>
-<span style="display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid #EBDDC530; margin: .5rem;">
+/* The next Monday (setup.mondayForecast, Define Company): what the settlement takes and what it leaves, the same
+   numbers as "Still to pay" in the dialog. Red once Monday would overdraw the account; the header warns too. */
+<<set _fcMon to setup.mondayForecast()>>
+<<set _fcWhen to (_fcMon.days === 1 ? "Monday, tomorrow" : "Monday, in " + _fcMon.days + " days")>>
+<<set _fcTip to "Bills " + _fcFmt(_fcMon.bills) + (_fcMon.tax > 0 ? ", tax " + _fcFmt(_fcMon.tax) : "") + (_fcMon.revenue > 0 ? ", project revenue until then +" + _fcFmt(_fcMon.revenue) : "") + ". Task pay isn't counted. Click for the full breakdown.">>
+<span style="display: flex; justify-content: space-between; align-items: center; gap: 1rem; border-bottom: 1px solid #EBDDC530; margin: .5rem;">
     <span @class="'finances-balance' + ($company.finances.money < 0 ? ' red' : '')" style="color: #EBDDC5; font-weight: bold; font-size: 1.5rem;">
     <<= ($company.finances.money < 0 ? "-" : "") + _fcFmt($company.finances.money)>>
     </span>
-    <div style="display: flex; justify-content: space-around; align-items: center; gap: 2rem;">
-    	<div class="finances-details" role="button" tabindex="0" title="This week so far. Click for the full breakdown." onclick="window.openFinanceDialog()">
-            <span class="green">+ <<= _fcFmt(_fcIn)>></span>
-            <span class="red">- <<= _fcFmt(_fcOut)>></span>
-        </div>
+    <div @class="'finances-monday' + (_fcMon.after < 0 ? ' short' : '')" role="button" tabindex="0" @title="_fcTip" onclick="window.openFinanceDialog()">
+        <span class="finances-monday-when"><<= _fcWhen>></span>
+        <<if _fcMon.total > 0>>
+            <span><span class="red">- <<= _fcFmt(_fcMon.total)>></span>, leaves <b @class="_fcMon.after < 0 ? 'red' : ''"><<= (_fcMon.after < 0 ? "-" : "") + _fcFmt(_fcMon.after)>></b></span>
+        <<else>>
+            <span>nothing due</span>
+        <</if>>
     </div>
 </span>
 
@@ -150,7 +156,7 @@
 
 <<script>>
 /* The Finance dialog ==============================================================================
-   window.openFinanceDialog()   opens it (the + and - of the card). Everything in it is built from the books in
+   window.openFinanceDialog()   opens it (the Monday box of the card). Everything in it is built from the books in
    Define Company: the week and last week by category, what the next Monday will charge, the three budget levers
    (setup.budgetLevers) and the equipment (setup.equipmentCatalog). Their texts go through window.wikifyMaybe,
    so they may use story variables. A click on a level or on Buy changes the state and
@@ -198,22 +204,24 @@
 
     function dueCard() {
         const v = State.variables;
-        const f = v.company.finances;
         const bills = setup.weeklyBills();
         const rows = bills.map((b) => ({ label: b.key === "rent" ? "Rent for " + v.landlord.callName : b.label, amount: b.amount }));
-        const tax = setup.taxOn(f.week);
-        if (tax > 0) { rows.push({ label: "Tax on this week", amount: tax }); }
-        const total = rows.reduce((sum, r) => sum + r.amount, 0);
-        const daysToMonday = 7 - v.date.today.value;
+        /* the same forecast as the finance card (setup.mondayForecast, Define Company): the tax counts the coming nights */
+        const forecast = setup.mondayForecast();
+        if (forecast.tax > 0) { rows.push({ label: "Tax on this week (expected)", amount: forecast.tax }); }
+        const daysToMonday = forecast.days;
         const body = rows.length
             ? rows.map((r) => `<div class="fd-row"><span>${esc(r.label)}</span><b>${money(r.amount)}</b></div>`).join("")
             : `<div class="fd-empty">Nothing to pay right now.</div>`;
-        const after = f.money - total;
+        const revenueRow = forecast.revenue > 0
+            ? `<div class="fd-row"><span>Project revenue until then</span><b class="green">+${money(forecast.revenue)}</b></div>`
+            : "";
         return `<section class="fd-card">
             <div class="fd-card-head"><span class="fd-label">Still to pay</span><span class="fd-cols"><span>${daysToMonday === 1 ? "Monday is tomorrow" : "Monday in " + daysToMonday + " days"}</span></span></div>
             ${body}
-            <div class="fd-row fd-total"><span>Left after that</span><b class="${after < 0 ? "red" : ""}">${money(after)}</b></div>
-            <div class="fd-note">Everything here comes out of the account on Monday morning, the rent for ${esc(v.landlord.callName)} included. The tax is ${Math.round(setup.financeTuning.taxRate * 100)}% of what tasks and projects earn this week, minus what the company spends. If the week ends in the red, there's no tax at all.</div>
+            ${revenueRow}
+            <div class="fd-row fd-total"><span>Left after that</span><b class="${forecast.after < 0 ? "red" : ""}">${money(forecast.after)}</b></div>
+            <div class="fd-note">Everything here comes out of the account on Monday morning, the rent for ${esc(v.landlord.callName)} included. The tax is ${Math.round(setup.financeTuning.taxRate * 100)}% of what tasks and projects earn this week, minus what the company spends. If the week ends in the red, there's no tax at all. Task pay isn't counted here, since nobody knows yet what it will be.</div>
         </section>`;
     }
 
@@ -269,17 +277,15 @@
     function forecastData() {
         const v = State.variables;
         const f = v.company.finances;
-        const today = v.date.today.value;
         const past = (f.history.income || []).slice(0, -1).slice(-FD_PAST_DAYS).map(Number);
         const points = past.map((value, i) => ({ value, day: i - past.length, events: [] }));
         points.push({ value: f.money, day: 0, events: [] });
 
         const revenue = setup.projectRevenue();
-        const toMonday = 7 - today;
-        /* the tax on this week as it will stand on Monday: the coming nights' revenue is taxable income too */
-        const weekAhead = { income: Object.assign({}, f.week.income), expenses: f.week.expenses };
-        weekAhead.income.revenue = (Number(weekAhead.income.revenue) || 0) + revenue * toMonday;
-        const mondayCost = setup.weeklyBills().reduce((sum, b) => sum + b.amount, 0) + setup.taxOn(weekAhead);
+        /* bills and tax as they will stand on Monday (setup.mondayForecast, Define Company), the same numbers as the card */
+        const forecast = setup.mondayForecast();
+        const toMonday = forecast.days;
+        const mondayCost = forecast.total;
 
         let balance = f.money;
         for (let day = 1; day <= toMonday + 2; day++) {
@@ -461,21 +467,39 @@
 
 <style>
 
-.finances-details {
-  display: flex; 
-  justify-content: center; 
-  align-items: start; 
-  flex-direction: column; 
-  font-size: .75rem; 
-  transition: .2s ease; 
-  border-radius: .5rem; 
+/* the next Monday, right of the balance: when on top, what it takes and leaves under it */
+.finances-monday {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: .05rem;
+  min-width: 0;
+  margin-bottom: .2rem;
+  padding: .15rem .5rem;
+  font-size: .72rem;
+  text-align: right;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+  color: rgba(235, 221, 197, .75);
+  border: 1px solid transparent;
+  border-radius: .5rem;
   cursor: pointer;
-  padding: 0 .5rem;
+  transition: background-color .2s ease, border-color .2s ease;
 }
 
-.finances-details:hover {
-  background-color: #EBDDC525;
+.finances-monday-when {
+  font-size: .58rem;
+  font-weight: 700;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+  color: var(--accent);
 }
+
+.finances-monday b { font-weight: 700; color: #EBDDC5; }
+.finances-monday b.red { color: #ff6479; }
+.finances-monday:hover { background-color: #EBDDC518; }
+/* Monday would overdraw the account */
+.finances-monday.short { border-color: #DB354C88; background-color: #DB354C14; }
 
 
 /* The Finance dialog (window.openFinanceDialog) */
