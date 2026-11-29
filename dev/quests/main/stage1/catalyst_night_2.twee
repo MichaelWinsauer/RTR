@@ -1,15 +1,34 @@
 :: Catalyst Night 2 [event main_quest] {"position":"5325,500","size":"100,100"}
 /* Quest "The Catalyst Night" (main_catalystNight), part 2 of 2, STAGE1_PROPOSAL.md 5.8, one event with 6.6. Home, later that
    night. $mom.callName is in the kitchen. In her, the Catalyst (her entry of the device list) finds the need to be wanted, not
-   lust. I tell her the truth in a way she can't refuse: she's been good for weeks, and she's wanted. If she went to the gym
-   dinner ($mom.flags.gymDinner), that's where I start. Their first full sex scene, in her bed. Afterwards she doesn't make a
-   rule this time, and that's what I notice. Her milestone into corruption stage 2 (Willing). Both lines move on by their
-   wait quests.
-   EXPLICIT blocks: the act itself is left for the author. Each block says what happens in it, how she reacts and what
-   the text around it already covers, so the written part can slot in without repeating it. The thread through all of
-   them: every time she tries to make it about him, he turns it back to her. Tonight is about her being wanted. */
+   lust. I tell her she's been good for weeks and that I want her (if she went to the gym dinner, $mom.flags.gymDinner, that's
+   where I start). Then I say I'm going to bed and leave her at the table, so the next step is hers. She follows me up right
+   away, still in what she wore at the office that day, and in my room I have her undress for me and
+   give herself to me completely: her mouth, then on top of me, then on her knees, then on her back, and she finishes me on
+   her knees on my floor. Their first time. Afterwards she doesn't make a rule, and she asks to stay. Her milestone into
+   corruption stage 2 (Willing). Both lines move on by their wait quests.
+   Callbacks used later: the floorboard and the pipes, and her line about $dad.callName and the pipes (The Calendar 2), the
+   "Since that night in my bed" (Morning Routine Weekday), asking to stay (The Calendar 2).
+   Clips (images/characters/mom/events/catalyst_night/), all in my room, in this order:
+     enter_room       I lie in bed; the door opens, she looks in around it, comes in, closes it, walks to the foot of the bed
+                      in a white blouse knotted at the waist, a short burgundy skirt, black stockings on garters, heels
+     undress          by the window and the chair: blouse unbuttoned (sheer black bra), blouse off, she turns her back, lifts
+                      her hair, unzips the skirt and lets it drop (garter belt, sheer open-back panties), looks back at me
+     blowjob          on her stomach between my legs, ankles crossed in the air in her heels, her hand at the base, licking,
+                      sucking, looking up often
+     reverse_cowgirl  astride me facing away, riding, looking back over her shoulder, hands in her hair, then on my thighs
+     doggy            from above: she spreads herself with both hands, then arms stretched out on the sheet, cheek down; I hold
+                      her wrists together at the back of her neck, then my hand on her ass
+     doggy_2          from the side/front: on all fours, my hands on her hips, mouth open, then down on her chest, cheek on the sheet
+     legs_up          on her back, legs together straight up against me, heels by my shoulder, she holds her legs, a hand on her
+                      breast, bites her finger; at the end her legs spread wide and she rubs herself while I'm inside her
+     cumshot          I sit on the edge of the bed, she kneels on the floor, bra pulled down under her breasts; I come on her
+                      tongue and across her cheek right at the start, she keeps sucking and licking me clean, then sits back
+                      with her hand on my knee, smiling and talking, and blows me a kiss
+   The clips are daylight, so they all get the "night" overlay. Check against the clips:
+   doggy, whether I hold her wrists or the back of her neck; legs_up, whether she comes. */
 <<silent>><<SetBackground $locations[3].img>><</silent>>
-She's at the kitchen table with a cup of tea she's stopped drinking and the company calendar open on her tablet, color-coding next week. Her reading glasses are pushed up into her hair. She's in the big robe, the thick one, and her feet are bare on the cold tiles.
+She's at the kitchen table with a cup of tea she's stopped drinking and the company calendar open on her tablet, color-coding next week. Her reading glasses are pushed up into her hair. She's still in what she wore to the office today, the white blouse with its ends knotted at her waist and the burgundy skirt, and she hasn't even taken her heels off.
 
 <<silently>>
 <<set _msgs = [
@@ -53,7 +72,7 @@ In $sister.callName the Catalyst found love. In $mom.callName, if I'm reading he
 
 She goes completely still.
 
-I can see it land. Whatever the Catalyst is doing in her, it looks like it's taking a feeling that's been sitting at the bottom of her for twenty years and turning it up, slowly, until it's all she can hear. Her lips part and her eyes fill, and she looks at me the way she looks at that old photo of $dad.callName, the one from the party where he walked all the way across the house to find her in the kitchen.
+I can see it land. Whatever the Catalyst is doing in her, it looks like it's taking a feeling that's been sitting at the bottom of her for twenty years and turning it up, slowly, until it's all she can hear. Her lips part and her eyes fill.
 
 <<linkreplace "Wait">>
 <<silently>>
@@ -67,93 +86,182 @@ I can see it land. Whatever the Catalyst is doing in her, it looks like it's tak
 <</silently>>
 <<Chat _msgs>>
 
-She takes her hand away from her mouth and looks at the stairs, toward $sister.callName's room, where the shower has stopped. Then she looks back at me, stands up and holds out her hand.
-
-<<linkreplace "Take her hand">>
-She leads me up the stairs with her fingers laced through mine, and on the landing she stops so suddenly that I nearly walk into her. $sister.callName's door is closed, with a line of light under it and music playing very faintly behind it.
+She takes her hand away from her mouth and lays it on the table between us, palm half turned up, next to the cold tea. I think she's waiting for me to reach across and take it. I leave it where it is and stand up.
 
 <<silently>>
 <<set _msgs = [
-{ who: $mom, text: "She's still awake, honey. She's right there, and if she comes out for a glass of water and sees us..." },
-{ who: $player, text: "Then we'll be quiet." },
-{ text: "She looks at the door, then at me, and her hand tightens around mine instead of letting go." },
+{ who: $player, text: "I'm going to bed." },
+{ who: $mom, text: "Oh. Yes, of course, honey, you must be exhausted, you've been on your feet since..." },
+{ text: "She doesn't get up. She sits there with her hand still lying on the table and looks at me, and I can see the question in her face that she isn't going to ask out loud." },
+{ who: $player, text: "Goodnight, $mom.callName." },
 ]>>
 <</silently>>
 <<Chat _msgs>>
 
-<<linkreplace "Enter her room">>
-<<silent>><<SetBackground setup.getLocationBySysName("momroom").img>><</silent>>
-She closes her bedroom door so slowly that the latch doesn't click, and turns the lamp down to its lowest setting. She takes the reading glasses out of her hair, folds them and lines them up next to her alarm clock, very neatly, the way she does every night. Then she stands at the foot of the bed she shared with $dad.callName, unties the robe, which she's knotted twice, and lets it fall.
+I leave her at the table. I don't look back from the stairs, but I can feel her watching me the whole way up.
 
-She's never stood in front of me like this without being told to, and she doesn't cover anything. She does start talking, though.
+<<linkreplace "Go up to bed">>
+<<silent>><<SetBackground setup.getLocationBySysName("bedroom").img>><</silent>>
+$sister.callName's shower has stopped. There's music behind her door now, very faint, and a line of light under it.
+
+In my room I hang the jacket over the chair, take the Catalyst out of the pocket and put it on the nightstand with the amber light facing the bed. Then I get undressed, lie down under the sheet and wait.
+
+It doesn't take her long. I hear her on the stairs, slower than she usually takes them, and then nothing at all outside my door, long enough that I start to wonder whether she's changed her mind. Then the handle goes down.
+
+<<Media "images/characters/mom/events/catalyst_night/enter_room.mp4" "" "" "" "night">>
+
+She looks in around the edge of the door first, as if she's checking whether I'm still awake. Then she slips inside and closes the door behind her with her hand flat on the wood, so the latch barely makes a sound.
+
+She hasn't changed. She's in the same white blouse and short burgundy skirt she wore at the office all day, black stockings and heels, and now that she's standing in front of me I can see the clips of a garter belt just below the hem of the skirt, holding the stockings up. I never noticed those at work. She comes to the foot of my bed, carefully, in shoes that weren't made for a quiet house, and stops there and tucks her hair behind her ear and smiles at me, nervous and hopeful at once. Then she can't hold my eyes anymore and drifts away toward the window, one hand fussing with the side of her skirt.
 
 <<silently>>
 <<set _msgs = [
-{ who: $mom, text: "I'm not exactly what I was at twenty-five, you know, honey. Things have moved around a bit, gravity's had twenty years to work on all of this, and I keep telling myself I'll get back into the yoga, but then there's always a client or the laundry or..." },
-{ who: $player, text: "You're not going to talk me out of this by listing everything you think is wrong with you." },
-{ text: "She laughs, shakily, and wipes one eye with her knuckle." },
-{ who: $mom, text: "No, I suppose I'm not. Come here, then." },
+{ who: $mom, text: "I didn't know if you meant it, honey. Down there. I sat at that table and I thought, he's tired, he didn't mean it like that, and then I thought, but what if he did, and he's up there waiting, and I'm sitting down here like a..." },
+{ text: "She stops, and smooths the skirt down over her thighs with both hands." },
+{ who: $mom, text: "I didn't even stop to change, I just came straight up the way I was. Is it all right like this? You can tell me if it isn't, I won't mind, I only wanted to look nice for you." },
+{ who: $player, text: "Stay there, by the window." },
+{ text: "She stops next to the chair and waits, her hands folded in front of her." },
+{ who: $player, text: "Now take it off. Slowly. I want to watch you do it." },
+{ who: $mom, text: "All of it?" },
+{ who: $player, text: "I'll tell you when to stop." },
 ]>>
 <</silently>>
 <<Chat _msgs>>
 
-<<linkreplace "Let her undress me">>
-She undresses me the way she does everything, carefully and a little too efficiently, and halfway through she catches herself folding my shirt and laying it over the back of her chair. She stares at it. Then she starts laughing without making a sound, with her forehead against my shoulder, until I'm laughing too.
+<<linkreplace "Watch her">>
+<<Media "images/characters/mom/events/catalyst_night/undress.mp4" "" "" "" "night">>
+
+She starts with the blouse. She undoes the buttons from the top, one at a time, and after each one her eyes come back to my face, as if I might change my mind halfway down. Underneath is a black bra, thin enough that I can see her nipples through it. She holds the blouse open for a moment and lets me look, then slides it back off her shoulders and down her arms, lets it hang at her elbows and finally lets it drop.
+
+Then she turns her back to me. She gathers her hair up off her neck with both hands and holds it there, standing very straight in her heels, so I can look at all of her from behind. When she lets it fall again she reaches behind herself for the zip of the skirt, works it down and pushes the skirt over her hips. It drops around her heels. Under it she's wearing a black garter belt and sheer black panties that are cut away at the back, so her ass is bare inside a frame of black straps. She steps out of the skirt and looks back at me over her shoulder, and waits.
 
 <<silently>>
 <<set _msgs = [
-{ who: $mom, text: "Twenty years of laundry, honey. My hands just don't know any better." },
+{ who: $player, text: "That's enough. The rest stays on." },
+{ who: $mom, text: "Like this?" },
+{ who: $player, text: "Exactly like that. Come here." },
 ]>>
 <</silently>>
 <<Chat _msgs>>
 
-She lies back on her own bed and pulls me down with her, and for a moment she just holds my face in both hands and looks at me, as if she's memorizing something. Then she kisses me, and it's nothing like the kiss she puts on my forehead. She kisses me like a woman who wants someone.
+<<linkreplace "Call her to the bed">>
+She climbs onto the bed on her hands and knees and lies down on her stomach between my legs, her knees bent and her ankles crossed in the air behind her, heels and all. She folds the sheet back and takes hold of me at the base, and before she does anything else she looks up at me and waits, the way she waits every morning.
 
-/* EXPLICIT 1, foreplay. Kissing and touching on her bed, the lamp low. She starts out attentive to him (that's who she
-   is: she wants to make it good for him, keeps asking if this is all right). He doesn't let her. He turns it around and
-   makes it about her body and her pleasure, and she has no idea what to do with being the one attended to: she's
-   flustered, tries to give back, he stops her. Her reactions: surprise first, then she lets go a little at a time.
-   Keep her quiet because of the room next door (her own hand, the pillow). The paragraph below follows on from it. */
-<<Media "images/characters/mom/events/catalyst_night/bed_1.mp4" 600>>
-/* In her bed, her arms around his neck, her face turned toward him */
-
-Every time she tries to turn it back toward me, to make sure I'm comfortable, to ask if I want something else, I don't let her. It takes her a while to understand that I mean it, and once she does, I see her not know what to do with her hands for the first time in my life.
-
-<<linkreplace "Don't let her look away">>
-/* EXPLICIT 2, the sex. Slow and careful at first, her on her back, holding his face, then she stops being careful.
-   Positions and how long are yours; one change of position is plenty. Her: she says his name again and again (not
-   loud), holds on to his shoulders, is surprised by herself. The Chat below runs during it, and the floorboard beat
-   after it comes in the middle of it, so write the first part before the Chat and the rest after the floorboard. */
+This part she knows. She's done it most mornings for weeks now, with my coffee going cold on the nightstand.
 
 <<silently>>
 <<set _msgs = [
-{ who: $player, text: "Keep your eyes open. I want you to know it's me." },
+{ who: $player, text: "Go on." },
+]>>
+<</silently>>
+<<Chat _msgs>>
+
+<<Media "images/characters/mom/events/catalyst_night/blowjob.mp4" "" "" "" "night">>
+
+She starts with her tongue, flat and wet, licking slowly from her fist all the way up to the tip and back down again, and she watches my face the whole time she does it. Then she closes her eyes, takes the head of my cock into her mouth and sinks down on me, slowly, her hand following her lips, and comes back up wet and shining. She keeps her hand working at the base and her mouth on the rest, her cheeks hollowing, and every few strokes she opens her eyes and looks up at me through her hair to see if it's right. Sometimes she takes me out of her mouth just to run her tongue around the head and look at me while she does it. Behind her, her feet sway in the air in those heels, crossed at the ankle.
+
+<<silently>>
+<<set _msgs = [
+{ who: $mom, text: "Is this how you want it, honey? Because I can keep going like this as long as you like, or if you'd rather I..." },
+{ who: $player, text: "I want you on top of me." },
+{ text: "She goes still with her hand still around me." },
+{ who: $mom, text: "Sweetheart... once we do that, we can't take it back. You know that, don't you?" },
+{ who: $player, text: "I know." },
+{ text: "She looks at me for a long moment. Then she nods, more to herself than to me." },
+]>>
+<</silently>>
+<<Chat _msgs>>
+
+<<linkreplace "Let her do it">>
+She climbs over me and kneels astride my hips, facing away from me, toward the door, as if she can do this but not while she's looking at me, not the first time. She reaches between her legs, holds me in place and lowers herself, a little at a time, until she's sitting all the way down on me. Then she stays there without moving, and I hear her let out a long, shaky breath.
+
+<<Media "images/characters/mom/events/catalyst_night/reverse_cowgirl.mp4" "" "" "" "night">>
+
+When she starts to move, she's slow about it, lifting up until I nearly slip out of her and sinking back down, and her ass spreads over my hips every time she comes down, framed in those black straps. She looks back over her shoulder to check my face. I keep it still, and she turns around again and goes faster. She pushes both hands up into her hair and lets it go, and it falls all the way down her back and sways while she rides me. After a while she puts her hands down on my thighs to brace herself and really rides me, grinding down hard every time she sinks onto me, and the bed creaks under us, and she bites back the noises she's making and doesn't slow down.
+
+<<silently>>
+<<set _msgs = [
+{ who: $mom, text: "Am I... is this all right? Tell me if I'm doing it wrong, honey, I want it to be good for you, I want..." },
+{ who: $player, text: "Don't stop." },
+{ text: "She doesn't." },
+]>>
+<</silently>>
+<<Chat _msgs>>
+
+<<linkreplace "Take over">>
+I sit up, take her by the hips, lift her off me and push her forward onto her knees. She goes where I put her, face down on the sheet with her ass in the air, and before I've said a word she reaches back with both hands and spreads herself open for me.
+
+<<Media "images/characters/mom/events/catalyst_night/doggy.mp4" "" "" "" "night">>
+
+I push into her in one long stroke, and she makes a sound into the mattress that I feel more than hear. I fuck her slowly and deep and watch her hands holding herself open, the garter straps pulled tight over her ass, her cheek pressed into the sheet with her eyes shut. When she lets go and stretches her arms out over her head to grab the sheet, I take both her wrists, fold her arms back and hold her hands together at the back of her neck. She lets me. The sounds she's making go higher. Then I let her go, take a handful of her ass and pull her open myself, and watch my cock disappear into her.
+
+Somewhere in the middle of it the hallway floor creaks, and we both freeze. She lifts her head off the sheet and stays like that, rigid, with her hand clamped over her mouth. We listen to nothing for what feels like a full minute. Then the pipes knock in the wall, the way they have every night for as long as I can remember.
+
+<<silently>>
+<<set _msgs = [
+{ who: $mom, text: "It's the house. It does that, it's always done that, your $dad.callName kept promising he'd call someone about it." },
+{ text: "Then she hears what she just said, and where she's saying it, on her knees in my bed, and pushes herself back against me before either of us has to think about it." },
+]>>
+<</silently>>
+<<Chat _msgs>>
+
+<<linkreplace "Give her what she's asking for">>
+<<Media "images/characters/mom/events/catalyst_night/doggy_2.mp4" "" "" "" "night">>
+
+She comes up on her hands with her back arched and her hair swinging forward over her shoulders, and I hold her hips and pull her back onto me with every thrust. When she turns her head I can see her mouth hanging open and her eyes rolling half shut, and she doesn't seem to care anymore how she looks to me. After a while her arms give out. She goes down onto her chest with her cheek on the sheet and her ass still up in my hands, and stays like that and lets me fuck her, moaning into the bed every time I push into her.
+
+<<linkreplace "Turn her over">>
+I pull out and roll her onto her back. She lies there breathing hard, her hair all over my pillow, and looks up at me.
+
+<<silently>>
+<<set _msgs = [
+{ who: $player, text: "Look at me. I want you to know it's me." },
 { who: $mom, text: "I know it's you, honey. I've known it's you for..." },
-{ text: "She doesn't finish. She hides her face in my neck instead, and when she comes back up she's crying a little and smiling, both at once." },
+{ text: "She doesn't finish." },
+]>>
+<</silently>>
+<<Chat _msgs>>
+
+I take her ankles, put her legs together and lift them straight up against my chest, and push back into her.
+
+<<Media "images/characters/mom/events/catalyst_night/legs_up.mp4" "" "" "" "night">>
+
+She wraps her arms around her own legs and holds them against her, and I fuck her like that, kneeling up between her thighs, her stockings against my chest and the red soles of her heels up beside my face. She doesn't look away once. When it gets to be too much she puts a hand on her breast and squeezes it through the bra, and then she bites down on the side of her finger to keep quiet, with $sister.callName's room on the other side of the wall, and keeps looking at me over it.
+
+<<silently>>
+<<set _msgs = [
 { who: $mom, text: "I wanted this. I don't even know since when, I didn't let myself know it, isn't that silly? A grown woman with a mortgage, and I didn't let myself know." },
 { who: $player, text: "You're allowed to know it now." },
 ]>>
 <</silently>>
 <<Chat _msgs>>
 
-Somewhere in the middle of it the hallway floor creaks, and we both freeze. She has a hand clamped over her own mouth and her eyes are huge over her fingers. We listen to nothing for what feels like a full minute. Then the pipes knock in the wall, the way they have every night for as long as I can remember.
+I push her knees apart and spread her legs wide. She reaches down between them without being told and rubs herself while I'm inside her, fast, her eyes still on mine, and she comes like that, with her thighs shaking in my hands and her mouth open and hardly any sound coming out of it at all. When it's over she smiles up at me, dazed, her fingers still between her legs.
+
+<<linkreplace "Finish">>
+I pull out of her and sit on the edge of the bed. I don't have to say anything. She slides off the mattress onto her knees on the floor between my legs, pulls her bra down under her breasts and pushes the straps off her shoulders, and takes hold of me.
+
+<<Media "images/characters/mom/events/catalyst_night/cumshot.mp4" "" "" "" "night">>
+
+She's barely got her tongue under me before I come. The first spurt shoots up across her cheek, and the rest lands on her tongue, and she keeps it out for me, flat and still, her eyes open and on mine until I'm done. Then she closes her lips around me and takes me back into her mouth, slowly, and keeps sucking, gently, long after I've finished, licking me clean and stroking me with her hand. She looks up at me now and then with her mouth full of me, and when she finally takes it away and sits back on her heels, she's smiling.
 
 <<silently>>
 <<set _msgs = [
-{ who: $mom, text: "It's the house. It does that, it's always done that, your $dad.callName kept promising he'd call someone about it." },
-{ text: "Then she hears what she just said, and whose bed she said it in, and pulls me back down before either of us has to think about it." },
+{ who: $mom, text: "Was that all right, honey? Was it... was I good for you?" },
+{ who: $player, text: "Yes." },
+{ text: "That's all I give her, and she takes it as if I'd given her a great deal more. She rests her hand on my knee and looks up at me from the floor, flushed, her hair a mess, her bra still pushed down." },
+{ who: $mom, text: "Good. That's good. That's all I wanted to hear." },
 ]>>
 <</silently>>
 <<Chat _msgs>>
 
-<<linkreplace "Hold on to her">>
-/* EXPLICIT 3, the finish. Her first: she pulls him down against her and holds on with her whole body, shaking, and has
-   to bite down on something (his shoulder, the pillow) to stay quiet. Then him. The paragraph below picks up after. */
-
-When it's over she doesn't let go. She keeps me where I am, her ankles hooked behind my knees, as if I might get up and leave the moment she loosens her grip.
+Then she blows me a kiss, still on her knees.
 
 <<linkreplace "Afterwards">>
-She lies against me with her head on my chest. The lamp is still on. Her hair is all over the pillow, and she's tracing slow circles on my stomach with one finger, the same idle way $sister.callName played with my fingers on the gearshift a few hours ago, though neither of them will ever know that.
+<<DevicePulse "off" "3s">>
+I reach over and switch the Catalyst to standby, and the amber light on the nightstand goes out.
+
+She climbs back into my bed, stockings and all, and lies against me with her head on my chest. Her hair is all over the pillow, and she's tracing slow circles on my stomach with one finger, the same idle way $sister.callName held my hand on the gearshift a few hours ago, though neither of them will ever know that.
 
 I wait for the rule. There's always one afterwards, just this once, or only when it gets bad, or only in my room, some little fence around what happened so she can live next to it.
 
@@ -161,27 +269,30 @@ She doesn't make one.
 
 <<silently>>
 <<set _msgs = [
-{ who: $mom, text: "Stay a little while, will you? Just until I fall asleep." },
-{ who: $player, text: "Sure. I'm not going anywhere." },
+{ who: $mom, text: "Can I stay a little while? Just until you fall asleep." },
+{ who: $player, text: "Stay." },
 { who: $mom, text: "Good." },
 ]>>
 <</silently>>
 <<Chat _msgs>>
 
-That's all she says. She falls asleep holding my hand against her heart, and I lie there in the low light and listen to the house: the fridge, the old pipes, my $sister.relation turning over in bed on the other side of the wall.
+That's all she says. She falls asleep before I do, holding my hand against her heart, and I lie there and listen to the house: the fridge, the old pipes, my $sister.relation turning over in bed on the other side of the wall.
 
-In my jacket on her floor, the Catalyst has gone dark. If $brian.name's label is right, it didn't create anything tonight and only turned up what was already there, in both of them. I just didn't expect there to be so much of it.
+On the nightstand the Catalyst sits dark. If $brian.name's label is right, it didn't create anything tonight and only turned up what was already there, in both of them. I just didn't expect there to be so much of it.
 
 <<UpdateStat "+" "MomRelation" 4>>
 <<UpdateStat "-" "MomLust" 40>>
 <<UpdateStat "-" "MomResistance" 4>>
 <<UpdateStat "+" "Corruption" 3>>
 <<Feel $mom "player" 3 "lasting">>
-<<AdvanceCorruptionStage $mom "With the Catalyst on, I told her she's been good for weeks, and that I want her. She led me up to her own bed. Afterwards she didn't make a rule.">>
-<<ProfileLog $mom "The Catalyst Night" "I switched the Catalyst on at the kitchen table and told her that I want her, which isn't the same as needing her. Nobody had said that to her in years. She took my hand, led me past both our doors to her own bed, and let the robe fall. Afterwards she didn't make a rule. She asked me to stay until she fell asleep.">>
-<<ProfileMemory $mom "Wanted" "She said nobody had told her that in years and years. Then she stood up from the kitchen table and held out her hand.">>
+<<AdvanceCorruptionStage $mom "With the Catalyst on, I told her she's been good for weeks, and that I want her. Then I went up to bed and left the next step to her. She followed me to my room. Afterwards she didn't make a rule.">>
+<<ProfileLog $mom "The Catalyst Night" "I switched the Catalyst on at the kitchen table and told her that I want her, which isn't the same as needing her. Nobody had said that to her in years. Then I went up to bed and left her sitting there. She came up right after me, still in her office clothes, undressed when I told her to and gave me everything. Afterwards she didn't make a rule. She asked if she could stay.">>
+<<ProfileMemory $mom "Wanted" "She said nobody had told her that in years and years. I left her at the kitchen table, and she followed me up the stairs still in her work clothes, asking if it was all right.">>
 <<NextQuest $player>>
 <<ReturnFromEvent "Continue" "Bedroom">>
+<</linkreplace>>
+<</linkreplace>>
+<</linkreplace>>
 <</linkreplace>>
 <</linkreplace>>
 <</linkreplace>>
