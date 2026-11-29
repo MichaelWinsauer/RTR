@@ -46,6 +46,7 @@
 	<li>Energy comes back every night (<<= setup.taskEnergyTuning.nightly.mom>> for $mom.callName, <<= setup.taskEnergyTuning.nightly.sister>> for $sister.callName; after a day off <<= setup.taskEnergyTuning.restNight.mom>> and <<= setup.taskEnergyTuning.restNight.sister>>), and a little more for every hour of her working day that has no task in it. Two tasks a day cost her almost nothing over a week, three leave her nearly spent by Friday, and a full day every day doesn't work: the expensive tasks stop starting. Mix hard days with light ones, and let the weekend fill her up again.</li>
 	<li>If she goes to bed on a weekday with less than <<= setup.taskEnergyTuning.exhausted.below>> energy, she loses <<= setup.taskEnergyTuning.exhausted.morale>> <a href="#" data-help="Help Company Skills">morale</a> that night instead of winning some back, and lower morale makes her next tasks cost more. If she also works on a project, the project costs her morale like everyone else.</li>
 	<li>While a task runs she is away from her desk: those actions add nothing to her <a href="#" data-help="Help Company Projects">projects</a>. A packed schedule and a project pull on the same hours.</li>
+	<li>A <b>Break</b> works the other way round: it costs nothing and gives her the energy in its row back when it ends (the + in the energy column). For that hour she does nothing else, no project work either, but she is still in the office and you can talk to her.</li>
 </ul>
 
 <h3>Tasks with you</h3>

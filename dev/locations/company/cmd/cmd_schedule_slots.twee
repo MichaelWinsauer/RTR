@@ -1,4 +1,10 @@
 :: CMD Schedule Slots [nobr] {"position":"1975,3225","size":"100,200"}
+/* The names of the time slots, level with the rows of CMD Schedule: a head as tall as its column heads (with the
+   Plans button, window.openSchedulePlans) and a foot as tall as its column feet (--sched-head, --sched-foot) */
+<div class="cmd-schedule-slots-head">
+	<button type="button" class="cmd-schedule-plans-btn" title="Save this plan, or load a saved one" onclick="window.openSchedulePlans()">Plans</button>
+</div>
+<div class="cmd-schedule-slots-body">
 <<for _i = 0; _i < $timeSlots.length; _i++>>
 	<div class="cmd-schedule-timeslots">
         <<if $time.current.value == $timeSlots[_i].value>>
@@ -8,5 +14,5 @@
         <</if>>
     </div>
 <</for>>
-
-
+</div>
+<div class="cmd-schedule-slots-foot"></div>

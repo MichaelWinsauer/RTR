@@ -17,11 +17,51 @@
                               the task starts locked (active: false) and a short scene unlocks it: an event that is
                               generated from this field ("Task introductions"). The scene ends with <<EndTaskIntro>>
      onUnlock: [ fns ]        run once when it is unlocked (setup.unlockTask)
+     rest:     n              a break: instead of costing energy it gives n back when it ends (setup.taskEnergyCost).
+                              Like any task it keeps her off her projects while it runs ("Task time is not project
+                              time"), and she is still there to talk to
    A task at an off-site place (a location with offsite: true, Define Locations) has no camera: her end-of-day
    report is the only door to its POV passages.
    Stages may also wait for her corruption stage (corruptionStage) or a quest (quest), next to minCount
    ("Task Stages" in the Story JavaScript). */
 <<set $tasks to [
+	/* Breaks: an action off, in the office. No pay and no effects, she just gets energy back (rest), and while it
+	   runs she does nothing for her projects. Her activity (on_break) is not one of
+	   the busy ones of Define Interactions, so I can still talk to her. */
+	{
+    	id: "task_mom_break",
+    	who: $mom,
+        title: "Break",
+        description: "She puts her feet up for an hour. Gives back <b class='accent'>12</b> energy when it ends, but she does nothing else in that time. I can still talk to her.",
+        location: $locations[13], /*Stage 1 Office*/
+        apCost: 1,
+        active: true,
+        startTime: [ 0, 1, 2, 3, 4, 5, 6 ],
+        activity: "on_break",
+        npcLabel: $company.name,
+        rest: 12,
+        revenue: 0,
+        baseEnergyCost: 0,
+        count: 0,
+        lastCompletedAt: 0,
+    },
+	{
+    	id: "task_sister_break",
+    	who: $sister,
+        title: "Break",
+        description: "She takes an hour off. Gives back <b class='accent'>15</b> energy when it ends, but she does nothing else in that time. I can still talk to her.",
+        location: $locations[13], /*Stage 1 Office*/
+        apCost: 1,
+        active: true,
+        startTime: [ 0, 1, 2, 3, 4, 5, 6 ],
+        activity: "on_break",
+        npcLabel: $company.name,
+        rest: 15,
+        revenue: 0,
+        baseEnergyCost: 0,
+        count: 0,
+        lastCompletedAt: 0,
+    },
 	{
     	id: "task_mom_secretary_work",
     	who: $mom,
@@ -1192,6 +1232,18 @@
     sister: []
 }>>
 
+/* Saved schedule plans ========================================================
+   The scheduler (CMD Schedule) can save the current week plan under a name and put it back later, so a plan that
+   works does not have to be clicked together again after trying something else.
+   $schedulePlans = [ { name, entries: { mom: [{ id, startRow }], sister: [...] } } ]
+     id        the task id (task_...); a task for two is saved once, with the entry that placed it (its partner
+               comes back with it)
+     startRow  the row it starts on (0-20)
+   Loading checks every entry like the picker does (window.getTaskPlacementIssue) and leaves out what no longer fits.
+   window.saveSchedulePlan(name), window.loadSchedulePlan(index), window.deleteSchedulePlan(index) in CMD Schedule. */
+<<set $schedulePlans to []>>
+<<set setup.schedulePlanMax to 8>>
+
 /* Columns of the task picker ==================================================
    The picker (window.displayTaskSelectionDialog, CMD Schedule) has one column per person or group a task is for. Their
    ORDER is this list, left to right, so it is the one place to edit. Entries:
@@ -1522,7 +1574,9 @@
      sister, four tasks with Overtime           4 a week fail, morale about 80
    The weekend fills both of them up again.
    setup.taskEnergyTuning                 the numbers
-   setup.taskEnergyCost(task [, npc])     what it costs her right now (npc: her live object, default task.who)
+   A break (a task with rest: n, "Breaks" at the top of the list) costs nothing and gives n back when it ends.
+   setup.taskEnergyCost(task [, npc])     what it costs her right now (npc: her live object, default task.who);
+                                          negative for a break
    setup.taskHasEnergy(task [, npc])      she has enough to start it */
 <<set setup.taskEnergyTuning to {
     perAction: 3,
@@ -1538,6 +1592,8 @@
 }>>
 
 <<set setup.taskEnergyCost = (task, npc) => {
+    /* a break (rest: n) gives n back instead: a negative cost, with no morale surcharge */
+    if (Number(task.rest) > 0) { return -Number(task.rest); }
     const her = npc || State.variables[task.who.sysName];
     const missingMorale = her.stats.max.morale - her.stats.morale;
     const actions = Number(task.apCost) || 0;
@@ -1548,6 +1604,89 @@
 <<set setup.taskHasEnergy = (task, npc) => {
     const her = npc || State.variables[task.who.sysName];
     return her.stats.energy >= setup.taskEnergyCost(task, her);
+}>>
+
+/* What the plan does to her week ================================================
+   setup.taskPlanForecast(sysName)   the footer of her column in the scheduler (CMD Schedule):
+     { tasks, cost, revenue, gain, nightly, net, emptyDay }
+       tasks     entries in her schedule
+       cost      energy a weekday of the plan costs her, at her morale now (a task that rests between days counts
+                 by how often it runs: every other day is half)
+       revenue   what a weekday of the plan pays, weighted the same way
+       gain      what the free task rows of the day give back (idlePerRow each)
+       nightly   what a weeknight gives back
+       net       nightly + gain - cost, her energy from one weekday to the next
+       emptyDay  the weekday (0-4) on which she would go to bed below exhausted.below if the week runs like this,
+                 starting from her energy now, or null when she makes it to the weekend. On a weekend it starts from
+                 Monday morning, after the rest nights
+   An estimate: a task that does not start for lack of energy costs nothing, and the scenes and interactions that
+   change her energy are not in it. */
+<<set setup.taskPlanForecast = (sysName) => {
+    const v = State.variables;
+    const her = v[sysName];
+    const tuning = setup.taskEnergyTuning;
+    const maxAP = v.time.actions.max;
+    const rowsPerDay = v.timeSlots.length * maxAP;
+    const today = v.date.today.value;
+    const planDay = today < 5 ? today : 0;
+    const row = v.time.current.value * maxAP + (maxAP - v.time.actions.left);
+    const entries = v.activeTasks[sysName] || [];
+
+    let cost = 0;
+    let revenue = 0;
+    let costLeft = 0;
+    const covered = {};
+    entries.forEach((entry) => {
+        const live = setup.getLiveTask(entry.task);
+        if (!live) { return; }
+        const every = Math.max(1, Number(live.cooldown) || 1);
+        const one = setup.taskEnergyCost(live, her);
+        cost += one / every;
+        revenue += (Number(live.revenue) || 0) / every;
+        for (let r = entry.startRow; r < entry.endRow; r++) { covered[r] = true; }
+        /* still to be paid for today: energy goes when a task ends (completeTaskEntry) */
+        const restsToday = setup.taskRestsToday(live) || entry.missedDay === v.date.dayCount;
+        if (today < 5 && (entry.inProgress || (entry.startRow >= row && !restsToday))) { costLeft += one; }
+    });
+
+    let free = 0;
+    let freeLeft = 0;
+    for (let r = 0; r < rowsPerDay; r++) {
+        if (covered[r] || !setup.isTaskRow(sysName, r, planDay)) { continue; }
+        free += 1;
+        if (r >= row) { freeLeft += 1; }
+    }
+    const gain = free * tuning.idlePerRow;
+    const nightly = tuning.nightly[sysName];
+    const max = her.stats.max.energy;
+    const below = tuning.exhausted.below;
+
+    let energy = Number(her.stats.energy) || 0;
+    let first = 0;
+    let emptyDay = null;
+    if (today >= 5) {
+        energy = Math.min(max, energy + tuning.restNight[sysName] * (7 - today));
+    } else {
+        energy = Math.min(max, energy + freeLeft * tuning.idlePerRow) - costLeft;
+        if (energy < below) { emptyDay = today; }
+        energy = Math.min(max, energy + nightly);
+        first = today + 1;
+    }
+    for (let d = first; d < 5 && emptyDay === null; d++) {
+        energy = Math.min(max, energy + gain) - cost;
+        if (energy < below) { emptyDay = d; }
+        energy = Math.min(max, energy + nightly);
+    }
+
+    return {
+        tasks: entries.length,
+        cost: Math.round(cost),
+        revenue: Math.round(revenue),
+        gain: gain,
+        nightly: nightly,
+        net: Math.round(nightly + gain - cost),
+        emptyDay: entries.length ? emptyDay : null,
+    };
 }>>
 
 /* Task time is not project time =================================================

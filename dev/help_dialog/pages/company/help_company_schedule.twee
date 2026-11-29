@@ -1,6 +1,12 @@
 :: Help Company Schedule [nobr] {"position":"575,4250"}
 <p>The tall panel on the left is the <b>weekly schedule</b>. It has two columns: <b>$mom.callName</b> on the left and <b>$sister.callName</b> on the right. Each time slot is split into three cells, one for each action. The names of the slots run down the left edge, and the current one is highlighted. A thin line marks where you are in the day right now.</p>
 
+<h3>Above and below the columns</h3>
+<dl class="help-stats">
+	<dt>Head</dt><dd>Her portrait, her name and her energy right now. The number turns red when she is low enough that a night like this costs her morale. Hover it to see her morale too: the lower it is, the more each task costs her.</dd>
+	<dt>Foot</dt><dd>What a weekday of her plan costs her in energy and what it pays (a task that only runs every other day counts half). Under it, how her week goes if it keeps running like this, starting from her energy now: <b>Holds steady</b> when the night and her free hours give back at least what the tasks cost, <b>Lasts the week</b> when she loses a little each day but makes it to the weekend, and <b>Runs dry on ...</b> with the day she would go to bed exhausted. Hover it for the numbers. It's an estimate: a task she has no energy for doesn't start and costs nothing, and anything else that tires her isn't in it.</dd>
+</dl>
+
 <h3>Locked and free cells</h3>
 <p><b>Locked cells</b> can't be used. They show where that person is today and what she is doing at that time, for example "Kitchen cooking". Her free time isn't the same every day, so these labels can change from one day to the next. <b>Free cells</b> are empty and clickable.</p>
 <p>Which cells are free depends on her routine, and that changes as the story goes on.<<if $company.stage >= 1>> Right now:<</if>></p>
@@ -37,6 +43,9 @@
 	<li>Faded with a dashed border and <b>Rests today</b>: a task that needs a break, and today is its day off.</li>
 </ul>
 <p>To take a task off the schedule, hover over its tile and click the <b>×</b> in the corner. There is no confirmation.</p>
+
+<h3>Saved plans</h3>
+<p>The <b>Plans</b> button above the time slots saves the whole schedule of both of them under a name, so you can try something else and go back later. You can keep up to <<= setup.schedulePlanMax>> plans; saving under a name you already used replaces that plan. Loading one replaces the current schedule. A task that is running right now stays where it is, and any saved task that no longer fits (a locked cell, a task that isn't available anymore, an overlap with the running one) is left out and named in a notification.</p>
 
 <h3>Good to know</h3>
 <ul>

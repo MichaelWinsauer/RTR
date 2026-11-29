@@ -94,6 +94,16 @@
 
             ],
         },
+        /* the Break task (task_mom_break): no files yet, so the camera and the office show no picture of it */
+        on_break: {
+            id: "on_break",
+            text: "taking a break",
+            locations: [
+                setup.getLocationBySysName("companystage1"),
+            ],
+            media: [],
+            cctv: [],
+        },
         working_boss: {
             id: "working_boss",
             text: "working",
@@ -753,6 +763,16 @@
             text: "going over her internship journal",
             locations: [
                 setup.getLocationBySysName("companystage1meeting"),
+            ],
+            media: [],
+            cctv: [],
+        },
+        /* the Break task (task_sister_break): no files yet, so the camera and the office show no picture of it */
+        on_break: {
+            id: "on_break",
+            text: "taking a break",
+            locations: [
+                setup.getLocationBySysName("companystage1"),
             ],
             media: [],
             cctv: [],

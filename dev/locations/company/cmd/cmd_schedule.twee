@@ -6,6 +6,8 @@
 
 /* Scheduled tasks ==========================================================================
    window.placeTask(task, startRow, saveToState)   checks the slot, stores the entry, draws it
+   window.addTaskEntry(task, startRow)              only stores it (with the partner of a task for two)
+   Further down: the saved plans (window.openSchedulePlans) and the column heads and feet (window.scheduleFrameRefresh)
    window.renderTaskElement(entry [, isNew])        draws one $activeTasks entry as a block in the grid
    window.removeScheduledTask(sysName, entryId)     takes an entry off the schedule and redraws
    window.getTaskBlockState(entry, live)            "now" | "done" | "missed" | "rest" | "low" | "past" | ""
@@ -47,30 +49,192 @@ window.placeTask = function (task, startRow, saveToState) {
         }
     }
 
-    const newTaskEntry = {
-        id: Date.now() + Math.random(),
-        task: task,
-        startRow: startRow,
-        endRow: endRow
-    };
+    const [newTaskEntry, partnerEntry] = saveToState
+        ? window.addTaskEntry(task, startRow)
+        : [{ id: Date.now() + Math.random(), task: task, startRow: startRow, endRow: endRow }, null];
 
-    /* a task for two puts its partner into the other column at the same rows ("Tasks for two", Define Tasks) */
+    window.renderTaskElement(newTaskEntry, true);
+    if (partnerEntry) window.renderTaskElement(partnerEntry, true);
+    if (saveToState) window.scheduleFrameRefresh();   /* the energy and pay under the columns */
+    if (saveToState && window.cmdRefreshActions) window.cmdRefreshActions();   /* the Work card (Until her task) */
+    if (saveToState && window.cmdRefreshHeader) window.cmdRefreshHeader();     /* "Next up" task items */
+};
+
+/* Puts a task into $activeTasks without any check (placeTask and loadSchedulePlan check first). A task for two puts
+   its partner into the other column at the same rows ("Tasks for two", Define Tasks). Returns [entry, partner entry or null] */
+window.addTaskEntry = function (task, startRow) {
+    const v = State.variables;
+    const endRow = startRow + task.apCost;
+    const entry = { id: Date.now() + Math.random(), task: task, startRow: startRow, endRow: endRow };
     const partner = setup.taskPartner(task);
     let partnerEntry = null;
     if (partner) {
-        newTaskEntry.pairId = newTaskEntry.id;
-        partnerEntry = { id: Date.now() + Math.random(), task: partner, startRow: startRow, endRow: endRow, pairId: newTaskEntry.id };
+        entry.pairId = entry.id;
+        partnerEntry = { id: Date.now() + Math.random(), task: partner, startRow: startRow, endRow: endRow, pairId: entry.id };
     }
+    v.activeTasks[task.who.sysName].push(entry);
+    if (partnerEntry) v.activeTasks[partner.who.sysName].push(partnerEntry);
+    setup.markTaskPicked(task);   /* no more "New" badge in the picker (Define Tasks) */
+    return [entry, partnerEntry];
+};
 
-    if (saveToState) {
-        State.variables.activeTasks[character.sysName].push(newTaskEntry);
-        if (partnerEntry) State.variables.activeTasks[partner.who.sysName].push(partnerEntry);
-        setup.markTaskPicked(task);   /* no more "New" badge in the picker (Define Tasks) */
-    }
-    window.renderTaskElement(newTaskEntry, true);
-    if (partnerEntry) window.renderTaskElement(partnerEntry, true);
-    if (saveToState && window.cmdRefreshActions) window.cmdRefreshActions();   /* the Work card (Until her task) */
-    if (saveToState && window.cmdRefreshHeader) window.cmdRefreshHeader();     /* "Next up" task items */
+/* Saved plans ($schedulePlans, Define Tasks) ===============================================
+   window.saveSchedulePlan(name)     saves the plan as it is now (a plan with the same name is replaced)
+   window.loadSchedulePlan(index)    replaces the plan with a saved one. A task that is running right now stays; every
+                                     saved entry is checked like in the picker, and what no longer fits is left out
+   window.deleteSchedulePlan(index)
+   window.openSchedulePlans()        the dialog behind the Plans button above the time slots */
+window.saveSchedulePlan = function (name) {
+    const v = State.variables;
+    const label = String(name || "").trim().slice(0, 40) || "Plan " + (v.schedulePlans.length + 1);
+    const entries = {};
+    ["mom", "sister"].forEach(key => {
+        /* a task for two only through the entry that placed it: loading it brings the partner back */
+        entries[key] = (v.activeTasks[key] || [])
+            .filter(e => e.pairId === undefined || e.pairId === e.id)
+            .map(e => ({ id: e.task.id, startRow: e.startRow }));
+    });
+    const plan = { name: label, entries: entries };
+    const index = v.schedulePlans.findIndex(p => p.name === label);
+    if (index >= 0) v.schedulePlans[index] = plan;
+    else v.schedulePlans.push(plan);
+};
+
+window.deleteSchedulePlan = function (index) {
+    State.variables.schedulePlans.splice(index, 1);
+};
+
+window.loadSchedulePlan = function (index) {
+    const v = State.variables;
+    const plan = v.schedulePlans[index];
+    if (!plan) return;
+    ["mom", "sister"].forEach(key => {
+        v.activeTasks[key] = (v.activeTasks[key] || []).filter(e => e.inProgress);
+    });
+    const left = [];
+    let placed = 0;
+    ["mom", "sister"].forEach(key => (plan.entries[key] || []).forEach(saved => {
+        const task = setup.getTaskById(saved.id);
+        if (!task) return;
+        if (!task.active) { left.push(wikifyText(task.title) + " (not available)"); return; }
+        const issue = window.getTaskPlacementIssue(task, saved.startRow, v[key]);
+        if (issue) { left.push(wikifyText(task.title) + " (" + issue + ")"); return; }
+        window.addTaskEntry(task, saved.startRow);
+        placed++;
+    }));
+    $("#cmd-schedule").empty().wiki('<<include "CMD Schedule">>');
+    if (window.cmdRefreshHeader) window.cmdRefreshHeader();
+    if (window.cmdRefreshActions) window.cmdRefreshActions();
+    Notification.show(left.length
+        ? "Loaded " + plan.name + ". Left out: " + left.join(", ")
+        : "Loaded " + plan.name + " (" + placed + (placed === 1 ? " task" : " tasks") + ").",
+        { type: left.length ? Notification.WARN : Notification.POSITIVE });
+};
+
+window.openSchedulePlans = function () {
+    const v = State.variables;
+    const esc = (t) => String(t == null ? "" : t).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/"/g, "&quot;");
+    const count = (plan, key) => (plan.entries[key] || []).length;
+    const rows = v.schedulePlans.map((plan, i) => `
+        <div class="sp-row">
+            <div class="sp-row-text">
+                <span class="sp-name">${esc(plan.name)}</span>
+                <span class="sp-sub">${esc(v.mom.callName)}: ${count(plan, "mom")} &middot; ${esc(v.sister.callName)}: ${count(plan, "sister")}</span>
+            </div>
+            <button type="button" class="sp-btn" data-sp-load="${i}">Load</button>
+            <button type="button" class="sp-btn sp-btn-quiet" data-sp-delete="${i}" title="Delete this plan" aria-label="Delete ${esc(plan.name)}">&times;</button>
+        </div>`).join("");
+    const full = v.schedulePlans.length >= setup.schedulePlanMax;
+    const html = `<div class="sp">
+        <div class="sp-list">${rows || `<div class="sp-empty">No saved plans yet.</div>`}</div>
+        <div class="sp-save">
+            <input type="text" class="sp-input" maxlength="40" placeholder="Name of this plan">
+            <button type="button" class="sp-btn sp-btn-main" data-sp-save>Save current plan</button>
+        </div>
+        <div class="sp-note">${full ? `That's ${setup.schedulePlanMax} plans. Saving under the name of an existing one replaces it.` : `Loading a plan replaces the current one. A task that is running right now stays, and whatever no longer fits is left out.`}</div>
+    </div>`;
+    Dialog.setup("Schedule plans", "schedule-plans");
+    /* appended, not wikified: a plan name is whatever I typed */
+    const holder = document.createElement("div");
+    holder.innerHTML = html;
+    Dialog.append(holder.firstElementChild);
+    Dialog.open();
+};
+
+$(document).off(".sp")
+    .on("click.sp", "[data-sp-load]", function () {
+        Dialog.close();
+        window.loadSchedulePlan(Number(this.dataset.spLoad));
+    })
+    .on("click.sp", "[data-sp-delete]", function () {
+        window.deleteSchedulePlan(Number(this.dataset.spDelete));
+        window.openSchedulePlans();
+    })
+    .on("click.sp", "[data-sp-save]", function () {
+        const v = State.variables;
+        const name = String($(".sp-input").val() || "").trim();
+        const replaces = v.schedulePlans.some(p => p.name === name);
+        if (!replaces && v.schedulePlans.length >= setup.schedulePlanMax) return;
+        window.saveSchedulePlan(name);
+        window.openSchedulePlans();
+    })
+    .on("keydown.sp", ".sp-input", function (ev) {
+        if (ev.key === "Enter") { ev.preventDefault(); $("[data-sp-save]").trigger("click"); }
+    });
+
+/* Column heads and feet ======================================================================
+   window.scheduleHeadHtml()    one head per column: her portrait, name and energy right now
+   window.scheduleFootHtml()    one foot per column: what a weekday of her plan costs and pays, and whether her
+                                energy holds through the week (setup.taskPlanForecast, Define Tasks)
+   window.scheduleFrameRefresh()  draws both again (after a task was placed) */
+const SCHEDULE_DAYS = ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"];
+window.scheduleHeadHtml = function () {
+    const v = State.variables;
+    return ["mom", "sister"].map(key => {
+        const her = v[key];
+        const energy = Math.round(her.stats.energy);
+        const pct = Math.max(0, Math.min(100, energy / her.stats.max.energy * 100));
+        const low = energy < setup.taskEnergyTuning.exhausted.below;
+        return `<div class="sh-col" title="${her.callName}: energy ${energy}/${her.stats.max.energy}, morale ${Math.round(her.stats.morale)}. Low morale makes her tasks cost more.">
+            <img class="sh-avatar" src="${v.path}images/characters/portraits/${key}.jpg" alt="">
+            <span class="sh-name">${her.callName}</span>
+            <span class="sh-energy${low ? " red" : ""}">${energy}</span>
+            <span class="sh-bar"><i class="${low ? "low" : ""}" style="width: ${pct}%"></i></span>
+        </div>`;
+    }).join("");
+};
+
+window.scheduleFootHtml = function () {
+    const v = State.variables;
+    const today = v.date.today.value;
+    return ["mom", "sister"].map(key => {
+        const f = setup.taskPlanForecast(key);
+        if (!f.tasks) return `<div class="sf-col sf-none"><span>Nothing planned</span></div>`;
+        let verdict, tone;
+        if (f.emptyDay !== null) {
+            verdict = "Runs dry " + (f.emptyDay === today ? "today" : "on " + SCHEDULE_DAYS[f.emptyDay]);
+            tone = "red";
+        } else if (f.net >= 0) {
+            verdict = "Holds steady";
+            tone = "green";
+        } else {
+            verdict = "Lasts the week";
+            tone = "yellow";
+        }
+        const tip = "A weekday of this plan " + (f.cost >= 0 ? "costs " + v[key].callName + " about " + f.cost : "gives " + v[key].callName + " about " + (-f.cost)) + " energy (breaks count as energy back) and pays $" + f.revenue
+            + ". She gets " + f.nightly + " back each night" + (f.gain > 0 ? " and " + f.gain + " from her free hours" : "")
+            + (f.net >= 0 ? ", so she keeps up." : ", " + Math.abs(f.net) + " short a day.")
+            + " A task she has no energy for doesn't start.";
+        return `<div class="sf-col" title="${tip}">
+            <span class="sf-line"><span>${f.cost < 0 ? "+" + (-f.cost) : f.cost} energy</span>${f.revenue > 0 ? `<span class="green">+$${f.revenue.toLocaleString("en-US")}</span>` : `<span class="sf-quiet">no pay</span>`}</span>
+            <span class="sf-verdict ${tone}">${verdict}</span>
+        </div>`;
+    }).join("");
+};
+
+window.scheduleFrameRefresh = function () {
+    $("#cmd-schedule-heads").html(window.scheduleHeadHtml());
+    $("#cmd-schedule-foots").html(window.scheduleFootHtml());
 };
 
 window.removeScheduledTask = function (sysName, entryId) {
@@ -143,7 +307,7 @@ window.renderTaskElement = function (taskEntry, isNew) {
     el.style.gridRowStart = taskEntry.startRow + 1;
     el.style.gridRowEnd = "span " + rows;
     el.dataset.row = taskEntry.startRow;
-    el.title = [title, place, rows + (rows === 1 ? " action" : " actions"), energy + " energy",
+    el.title = [title, place, rows + (rows === 1 ? " action" : " actions"), energy < 0 ? "+" + (-energy) + " energy" : energy + " energy",
         revenue > 0 ? "+$" + revenue : "", withMe ? "with me" : "", setup.taskHasReport(live) ? "in her report" : "",
         state === "rest" ? "rests today, " + setup.taskRestText(live) : setup.taskCooldownText(live)].filter(Boolean).join(" · ");
 
@@ -188,7 +352,9 @@ window.renderTaskElement = function (taskEntry, isNew) {
     meta.className = "st-meta";
     meta.innerHTML = (state === "rest"
             ? `<span class="st-rest">Rests today</span>`
-            : `<span class="st-energy">${energy} energy</span>`)
+            : (energy < 0
+                ? `<span class="st-energy st-energy-gain">+${-energy} energy</span>`   /* a break (rest, Define Tasks) */
+                : `<span class="st-energy">${energy} energy</span>`))
         + (revenue > 0 ? `<span class="st-money">+$${revenue}</span>` : "");
     info.appendChild(meta);
     body.appendChild(info);
@@ -538,7 +704,10 @@ window.displaySingleTask = function (task, selectedStart, issue) {
         <span class="tp-side">
             ${task.revenue > 0 ? `<span class="tp-money">+$${task.revenue}</span>` : `<span class="tp-money tp-money-none">no pay</span>`}
             <span class="tp-cost">${task.apCost} ${task.apCost === 1 ? "action" : "actions"}</span>
-            <span class="tp-cost${lowEnergy && !issue ? " tp-cost-warn" : ""}" title="${energyBase} base, ${energyActions} for ${task.apCost === 1 ? "the action" : "the " + task.apCost + " actions"}${energyMorale > 0 ? ", " + energyMorale + " for her missing morale" : ""}">${setup.taskEnergyCost(task, npc)} energy</span>
+            ${setup.taskEnergyCost(task, npc) < 0
+                /* a break gives energy back (rest, Define Tasks) */
+                ? `<span class="tp-cost tp-cost-gain" title="She gets it back when the break ends.">+${-setup.taskEnergyCost(task, npc)} energy</span>`
+                : `<span class="tp-cost${lowEnergy && !issue ? " tp-cost-warn" : ""}" title="${energyBase} base, ${energyActions} for ${task.apCost === 1 ? "the action" : "the " + task.apCost + " actions"}${energyMorale > 0 ? ", " + energyMorale + " for her missing morale" : ""}">${setup.taskEnergyCost(task, npc)} energy</span>`}
         </span>`;
 
     if (!issue) {
@@ -579,8 +748,10 @@ window.updateCurrentTimeLine = function () {
 };
 <</script>>
 
+<<script>>$(output).append('<div id="cmd-schedule-heads" class="cmd-schedule-heads">' + window.scheduleHeadHtml() + '</div>');<</script>>
 <<if $date.today.value >= 5>><div class="cmd-schedule-weekend">Weekend: nobody works today. This is the plan for Monday.</div><</if>>
 <div id="cmd-schedule-grid" class="cmd-schedule-grid"></div>
+<<script>>$(output).append('<div id="cmd-schedule-foots" class="cmd-schedule-foots">' + window.scheduleFootHtml() + '</div>');<</script>>
 
 <<run setTimeout(() => setup.renderScheduler(), 100)>>
 
@@ -589,7 +760,7 @@ window.updateCurrentTimeLine = function () {
 /* laid over the top of the grid: taking up space would push the rows out of line with the time labels */
 .cmd-schedule-weekend {
   position: absolute;
-  top: .4rem;
+  top: calc(var(--sched-head) + .4rem);
   left: .5rem;
   right: .5rem;
   z-index: 5;
@@ -603,6 +774,93 @@ window.updateCurrentTimeLine = function () {
   text-align: center;
 }
 .cmd-schedule-task.st-monday { opacity: .7; }
+
+/* ---- column heads and feet (window.scheduleHeadHtml / scheduleFootHtml), the same two columns as the grid ---- */
+.cmd-schedule-heads, .cmd-schedule-foots {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0 5px;
+  flex-shrink: 0;
+  box-sizing: border-box;
+  font-weight: 400;
+  color: #EBDDC5;
+}
+.cmd-schedule-heads { height: var(--sched-head); border-bottom: 1px solid var(--card-border); }
+.cmd-schedule-foots { height: var(--sched-foot); border-top: 1px solid var(--card-border); }
+
+.sh-col {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  grid-template-rows: 1fr auto;
+  align-items: center;
+  column-gap: .4rem;
+  min-width: 0;
+  padding: .2rem .4rem .25rem;
+}
+.sh-avatar { grid-row: 1 / 3; width: 1.45rem; height: 1.45rem; border-radius: 50%; object-fit: cover; border: 1px solid var(--accent-transparent); }
+.sh-name { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: .75rem; font-weight: 700; }
+.sh-energy { font-size: .68rem; font-weight: 700; font-variant-numeric: tabular-nums; }
+.sh-energy.red { color: #ff6479; }
+.sh-bar { grid-column: 2 / 4; height: 3px; border-radius: 2px; background: rgba(235, 221, 197, .12); overflow: hidden; }
+.sh-bar i { display: block; height: 100%; border-radius: 2px; background: #1cd88d; }
+.sh-bar i.low { background: #ff6479; }
+
+.sf-col {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: .05rem;
+  min-width: 0;
+  padding: 0 .45rem;
+  font-size: .66rem;
+  font-variant-numeric: tabular-nums;
+  cursor: help;
+}
+.sf-line { display: flex; justify-content: space-between; gap: .4rem; white-space: nowrap; color: rgba(235, 221, 197, .8); }
+.sf-quiet { opacity: .5; }
+.sf-verdict { font-size: .6rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.sf-none { align-items: center; font-style: italic; opacity: .45; cursor: default; }
+
+/* ---- the slot column (CMD Schedule Slots): head and foot as tall as the ones above and below the grid ---- */
+.cmd-schedule-slots-head { display: flex; align-items: center; justify-content: center; height: var(--sched-head); flex-shrink: 0; }
+.cmd-schedule-slots-body { display: flex; flex-direction: column; flex: 1 1 0; min-height: 0; }
+.cmd-schedule-slots-foot { height: var(--sched-foot); flex-shrink: 0; }
+.cmd-schedule-plans-btn {
+  appearance: none;
+  margin: 0;
+  padding: .2rem .45rem;
+  font: inherit;
+  font-size: .6rem;
+  font-weight: 700;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+  color: #EBDDC5;
+  background: var(--card-bg);
+  border: 1px solid var(--card-border);
+  border-radius: .45rem;
+  cursor: pointer;
+  transition: background-color .15s ease, border-color .15s ease;
+}
+.cmd-schedule-plans-btn:hover { background: var(--link-bg); border-color: var(--accent-transparent); }
+
+/* ---- the Plans dialog (window.openSchedulePlans) ---- */
+#ui-dialog:has(#ui-dialog-body.schedule-plans) { width: min(30rem, 92vw); }
+.sp { display: flex; flex-direction: column; gap: .8rem; text-align: left; color: #EBDDC5; }
+.sp-list { display: flex; flex-direction: column; gap: .35rem; }
+.sp-row { display: flex; align-items: center; gap: .5rem; padding: .45rem .6rem; border: 1px solid #EBDDC51a; border-radius: .6rem; background: #EBDDC506; }
+.sp-row-text { display: flex; flex-direction: column; flex: 1; min-width: 0; }
+.sp-name { font-weight: 700; font-size: .85rem; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.sp-sub { font-size: .66rem; opacity: .6; }
+.sp-empty { font-size: .78rem; font-style: italic; opacity: .5; }
+.sp-save { display: flex; gap: .5rem; }
+.sp-input { flex: 1; min-width: 0; padding: .4rem .6rem; font: inherit; font-size: .8rem; color: #EBDDC5; background: #EBDDC50a; border: 1px solid #EBDDC535; border-radius: .5rem; }
+.sp-btn { flex-shrink: 0; padding: .35rem .7rem; font: inherit; font-size: .75rem; font-weight: 700; color: #EBDDC5; background: #EBDDC510; border: 1px solid #EBDDC535; border-radius: .5rem; cursor: pointer; transition: background-color .15s, border-color .15s; }
+.sp-btn:hover { border-color: #EBDDC5; background: #EBDDC520; }
+.sp-btn-main { border-color: #EAAF4C; background: #EAAF4C22; }
+.sp-btn-main:hover { border-color: #EAAF4C; background: #EAAF4C40; }
+.sp-btn-quiet { padding: .35rem .55rem; opacity: .6; }
+.sp-btn-quiet:hover { opacity: 1; border-color: #ff6479; }
+.sp-note { font-size: .68rem; line-height: 1.4; opacity: .55; }
 
 /* ====================== Task picker (displayTaskSelectionDialog) ====================== */
 /* frame like the task offer dialog: no SugarCube title bar, a round close button in the corner */
@@ -945,6 +1203,13 @@ window.updateCurrentTimeLine = function () {
   color: #ff6479;
   opacity: 1;
 }
+
+/* a break gives energy back (rest, Define Tasks), in the picker and on its tile */
+.tp-cost-gain {
+  color: #1cd88d;
+  opacity: 1;
+}
+.cmd-schedule-task .st-energy-gain { color: #1cd88d; opacity: .9; }
 
 .tp-divider {
   display: flex;

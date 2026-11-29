@@ -32,7 +32,9 @@ window.cmdEmployeeCards = function () {
     const family = employee.id == 0 || employee.id == 1;
     const portrait = setup.mediaInline("image", ["images/characters/portraits/" + employee.sysName + ".jpg", "", "", "", "", "false"]);
     const energy = family
-      ? '<div class="cmd-management-employee-content-energy ' + color(stats.energy) + '"><div class="energy-icon">&#xf0e7;</div><span style="font-weight: bold">' + stats.energy + '</span></div>'
+      /* Leave empty but as a backup only commeted out */
+      /* ? '<div class="cmd-management-employee-content-energy ' + color(stats.energy) + '"><div class="energy-icon">&#xf0e7;</div><span style="font-weight: bold">' + stats.energy + '</span></div>' */
+      ? ''
       : "";
     const morale = '<div class="cmd-management-employee-content-morale ' + color(stats.morale) + '"><div class="morale-icon">&#xf240;</div><span style="font-weight: bold">' + stats.morale + '</span></div>';
     const skills = Object.entries(live.skills || employee.skills || {})

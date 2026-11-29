@@ -65,7 +65,8 @@ setup.helpTasks = function () {
         starts: setup.helpSlotRange(t.startTime),
         pays: Number(t.revenue) || 0,
         /* the cost at full morale: base plus the per-action part (setup.taskEnergyCost, Define Tasks) */
-        energy: (Number(t.baseEnergyCost) || 0) + setup.taskEnergyTuning.perAction * (Number(t.apCost) || 0),
+        /* a break gives energy back instead (rest, Define Tasks) */
+        energy: Number(t.rest) > 0 ? "+" + Number(t.rest) : (Number(t.baseEnergyCost) || 0) + setup.taskEnergyTuning.perAction * (Number(t.apCost) || 0),
         withMe: setup.isTaskWithPlayer(t),
         report: setup.taskHasReport(t),
         description: t.description || ""
