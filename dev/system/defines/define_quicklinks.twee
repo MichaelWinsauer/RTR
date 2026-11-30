@@ -401,6 +401,16 @@
         label: () => "Go home",
         cost: 0,
         target: () => "Bedroom",
+    },    
+    {
+        /* At the desk. */
+        id: "desk_get_up",
+        where: [ "desk"],
+        priority: 5,
+        when: (ctx) => true,
+        label: () => "Get up from the desk",
+        cost: 0,
+        target: () => setup.getLocationBySysName("companystage1").passage,
     },
     {
         id: "wait",
