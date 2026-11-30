@@ -816,7 +816,7 @@ Macro.add('UpdateStat', {
     if (def.capText && delta > 0 && next === cur) {
       $(this.output).wiki(`<span class="statupdate">${def.capText}</span>`);
       State.temporary.statNotifications = State.temporary.statNotifications || [];
-      State.temporary.statNotifications.push({ msg: Wikifier.wikifyEval(def.capText).textContent, type: Notification.INFORMATION });
+      /*State.temporary.statNotifications.push({ msg: Wikifier.wikifyEval(def.capText).textContent, type: Notification.INFORMATION });*/
       return;
     }
 
@@ -839,7 +839,7 @@ Macro.add('UpdateStat', {
 
     /* Add to temp queue instead of showing immediately */
     State.temporary.statNotifications = State.temporary.statNotifications || [];
-    State.temporary.statNotifications.push({ msg, type });
+    /*State.temporary.statNotifications.push({ msg, type });*/
   }
 });
 
