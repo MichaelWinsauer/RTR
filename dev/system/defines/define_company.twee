@@ -1465,8 +1465,21 @@
    setup.meetingState()                 { ok, reason }: can I hold the meeting now
    setup.meetingRallyProject()          the active project due next, or null
    setup.meetingOptions()               the choices for the meeting page: [ { id, ok, reason, effects: [text] } ]
-   setup.holdMeeting(id [, who])        applies a choice (who: the sysName for praise). The page spends the action
-   setup.meetingRally(project)          the { factor, drain } rally gives this project this week, or null */
+   setup.holdMeeting(id [, who] [, hours])  applies a choice (who: the sysName for praise; hours: the index of new work
+                                        hours, see Work hours below). The page spends the action
+   setup.meetingRally(project)          the { factor, drain } rally gives this project this week, or null
+
+   Work hours: the meeting also sets the office hours from then on ($company.hours, an index into
+   setup.workHourLevels). $company.workHours (21 rows, true while the staff is in) is built from the level by
+   setup.setWorkHours, and everything else keeps reading that array (project work, privacy of tasks, the scheduler,
+   quick links, the CMD header). A level has its rows (first to last action, inclusive) and morale: what everyone on the
+   payroll (not contractors) gains or loses every night after a workday, on top of what the extra or missing work
+   actions cost or save them anyway (moraleDrainPerAction each). Standard is the 8 actions the balance notes in
+   "Company stats" are tuned for, so it holds; Short gives back, Long and Crunch wear them down.
+   setup.workHoursLevel([i])            the level the office runs on (or level i)
+   setup.workHoursText([i])             "Morning 2 to Afternoon 3, 8 actions"
+   setup.setWorkHours(i)                switches the level and rebuilds $company.workHours
+   setup.workHoursMorale()              the nightly morale of the current level (Daily Update, after a workday) */
 <<set $company.mgmt to {
     staff: {},
     week: null,
@@ -1495,6 +1508,37 @@
         praise: { morale: 12, companyMorale: 1, relation: 2 },
     },
 }>>
+
+<<set setup.workHourLevels to [
+    { id: "short",    name: "Short",    first: 4, last: 9,  morale: 2,  line: "Everyone is out the door by the middle of the afternoon." },
+    { id: "standard", name: "Standard", first: 4, last: 11, morale: 0,  line: "The hours they signed up for." },
+    { id: "long",     name: "Long",     first: 3, last: 12, morale: -2, line: "In early, and out after the sun goes down." },
+    { id: "crunch",   name: "Crunch",   first: 3, last: 14, morale: -4, line: "Nobody goes home before the evening is over." },
+]>>
+<<set $company.hours to 1>>
+
+<<set setup.workHoursLevel = (index) => {
+    const i = index === undefined ? State.variables.company.hours : index;
+    return setup.workHourLevels[Math.clamp(Number(i) || 0, 0, setup.workHourLevels.length - 1)];
+}>>
+
+<<set setup.workHoursText = (index) => {
+    const v = State.variables;
+    const level = setup.workHoursLevel(index);
+    const maxAP = v.time.actions.max;
+    const label = (row) => v.timeSlots[Math.floor(row / maxAP)].text + " " + (row % maxAP + 1);
+    const count = level.last - level.first + 1;
+    return label(level.first) + " to " + label(level.last) + ", " + count + " actions";
+}>>
+
+<<set setup.setWorkHours = (index) => {
+    const v = State.variables;
+    v.company.hours = Math.clamp(Number(index) || 0, 0, setup.workHourLevels.length - 1);
+    const level = setup.workHoursLevel();
+    v.company.workHours = v.company.workHours.map((on, row) => row >= level.first && row <= level.last);
+}>>
+
+<<set setup.workHoursMorale = () => (setup.companyStatsActive() ? setup.workHoursLevel().morale : 0)>>
 
 <<set setup.weekKey = () => State.variables.date.dayCount - State.variables.date.today.value>>
 
@@ -1595,6 +1639,7 @@
     }
     if (id === "late") {
         const hint = t.lateRows.length + " more work actions tonight, at extra morale";
+        if (t.lateRows.every((r) => v.company.workHours[r])) { return Object.assign(lock("His hours run through the evening already"), { hint: hint }); }
         if (!workday || now.row >= t.lateRows[0]) { return Object.assign(lock("Only on a workday, before the evening"), { hint: hint }); }
         if (rec.homeDay === v.date.dayCount) { return Object.assign(lock("He went home already"), { hint: hint }); }
         if (rec.lateDay === v.date.dayCount) { return Object.assign(lock("He is staying tonight"), { hint: hint }); }
@@ -1753,7 +1798,7 @@
     ];
 }>>
 
-<<set setup.holdMeeting = (id, who) => {
+<<set setup.holdMeeting = (id, who, hours) => {
     const v = State.variables;
     const m = setup.staffTuning.meeting;
     const mgmt = v.company.mgmt;
@@ -1768,6 +1813,11 @@
     const before = { efficiency: v.company.stats.efficiency, companyMorale: v.company.stats.morale, morale: {} };
     keys.forEach((key) => { before.morale[key] = v[key].stats.morale; });
     const choice = { id: id, week: setup.weekKey(), before: before };
+    /* new work hours from now on (Work hours, above): the old and new level, for the next meeting */
+    if (hours !== undefined && hours !== null && Number(hours) !== Number(v.company.hours)) {
+        choice.hours = { from: v.company.hours, next: Number(hours) };
+        setup.setWorkHours(hours);
+    }
     if (id === "push") {
         setup.changeCompanyStat("efficiency", m.push.efficiency);
         setup.changeCompanyStat("morale", m.push.companyMorale);

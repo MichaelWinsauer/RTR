@@ -52,7 +52,8 @@
 	});
 
 	/* how much morale everyone wins back depends on the company Morale (setup.moraleRecovery, Define Company) */
-	const moraleBack = setup.moraleRecovery(restNight);
+	/* after a workday, the work hours add or take some: Short gives, Long and Crunch take (Work hours, Define Company) */
+	const moraleBack = setup.moraleRecovery(restNight) + (restNight ? 0 : setup.workHoursMorale());
 	$company.employees.forEach((e) => {
 		/* contractors keep their morale (Contractors, Define Company) */
 		if (e.contractor) { return; }

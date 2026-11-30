@@ -4,7 +4,8 @@
    Three columns: who is at the table (with one line of what I notice about each of them), last week (what came of the
    last meeting, the finished projects, the money, a chart of the weeks before) and this week (what is worth bringing up,
    the days ahead, the running projects). Then one decision: setup.meetingOptions() / setup.holdMeeting(). Picking one
-   spends 1 action and goes back to the desk. "Not now" is free. The log behind it: "Managing the staff", Define Company.
+   spends 1 action and goes back to the desk. Under the decision the work hours from now on (setup.workHourLevels):
+   the level picked there is set together with the decision. "Not now" is free. The log behind it: "Managing the staff", Define Company.
    The page is built in JS: it is a dashboard, not a scene, and a dozen macros per row would be slow. */
 <<script>>
 (function () {
@@ -214,7 +215,10 @@
             said = (who ? nameOf(choice.who) : "Someone") + " got the credit in front of everyone.";
             if (who && b.morale && b.morale[choice.who] != null) { came = "Morale " + b.morale[choice.who] + " then, " + who.stats.morale + " now."; }
         }
-        recap = '<div class="mtg-recap"><span class="mtg-sublabel">Since the last meeting</span><b>' + esc(said) + '</b>' + (came ? '<span>' + esc(came) + '</span>' : '') + '</div>';
+        /* new work hours at that meeting (Work hours, Define Company) */
+        const hoursSaid = choice.hours
+            ? '<span>Work hours: ' + esc(setup.workHoursLevel(choice.hours.from).name) + ' &rarr; ' + esc(setup.workHoursLevel(choice.hours.next).name) + '</span>' : '';
+        recap = '<div class="mtg-recap"><span class="mtg-sublabel">Since the last meeting</span><b>' + esc(said) + '</b>' + (came ? '<span>' + esc(came) + '</span>' : '') + hoursSaid + '</div>';
     } else if (last) {
         recap = '<div class="mtg-recap"><span class="mtg-sublabel">Since the last meeting</span><span>There was no meeting last week.</span></div>';
     }
@@ -341,6 +345,28 @@
             + effects + button + '</div>';
     }).join("");
 
+    /* the work hours from now on (setup.workHourLevels, Define Company): picked here, and set when I tell them one of
+       the four things below. The current level is picked to begin with */
+    let hoursPick = v.company.hours;
+    const standard = setup.workHourLevels.find((level) => level.id === "standard") || setup.workHoursLevel();
+    const workActions = standard.last - standard.first + 1;
+    const hoursFx = (level) => {
+        const count = level.last - level.first + 1;
+        const fx = [];
+        fx.push(level.morale > 0 ? "Morale +" + level.morale + " every night" : (level.morale < 0 ? "Morale " + level.morale + " every night" : "No extra morale cost"));
+        if (count !== workActions) { fx.push((count > workActions ? "+" : "") + (count - workActions) + " work actions a day"); }
+        return fx;
+    };
+    const hours = setup.workHourLevels.map((level, i) => '<button type="button" class="mtg-hour' + (i === hoursPick ? ' picked' : '') + (i === v.company.hours ? ' current' : '') + '"'
+        + (state.ok ? '' : ' disabled') + ' data-hours="' + i + '" title="' + esc(level.line) + '">'
+        + '<b>' + esc(level.name) + (i === v.company.hours ? ' <small>now</small>' : '') + '</b>'
+        + '<span>' + esc(setup.workHoursText(i)) + '</span>'
+        + '<span class="mtg-hour-fx ' + (level.morale > 0 ? 'pos' : (level.morale < 0 ? 'neg' : '')) + '">' + esc(hoursFx(level).join(", ")) + '</span>'
+        + '</button>').join("");
+    const hoursHtml = '<div class="mtg-hours"><div class="mtg-hours-label"><b>Work hours</b><span>'
+        + (state.ok ? 'From now on. They change with what I tell them.' : esc(state.reason)) + '</span></div>'
+        + '<div class="mtg-hours-list">' + hours + '</div></div>';
+
     $(output).append('<div class="mtg">'
         + '<div class="mtg-head"><div>'
         + '<div class="mtg-kicker">' + esc(wikifyText(v.company.name)) + '</div>'
@@ -351,6 +377,7 @@
         + '<span class="mtg-stat"><small>Efficiency</small><b>' + eff + (target !== eff ? ' <i>&rarr; ' + target + '</i>' : '') + '</b></span>'
         + '<span class="mtg-stat"><small>Reputation</small><b>' + v.company.stats.reputation + '</b></span>'
         + (v.company.vent.owned ? '<span class="mtg-stat"><small>Vent</small><b>' + esc(setup.ventLevel().name) + '</b></span>' : '')
+        + '<span class="mtg-stat"><small>Work hours</small><b>' + esc(setup.workHoursLevel().name) + '</b></span>'
         + '</div></div>'
         + '<div class="mtg-body">'
         + '<section class="mtg-panel"><div class="mtg-label"><span>Around the table</span><span>' + (keys.length + hires.length) + ' people</span></div>' + team + '</section>'
@@ -360,17 +387,24 @@
         + '<span class="mtg-sublabel">The days ahead</span>' + strip
         + '<span class="mtg-sublabel">Running projects</span>' + ahead + '</section>'
         + '</div>'
-        + '<div class="mtg-decide"><div class="mtg-label"><span>What I tell them</span><span class="mtg-leave">1 action <button type="button" class="mtg-btn ghost" data-mtg="leave">Not now</button></span></div><div class="mtg-options">' + options + '</div></div>'
+        + '<div class="mtg-decide"><div class="mtg-label"><span>What I tell them</span><span class="mtg-leave">1 action <button type="button" class="mtg-btn ghost" data-mtg="leave">Not now</button></span></div><div class="mtg-options">' + options + '</div>' + hoursHtml + '</div>'
         + '</div>');
 
+    $(document).off("click.mtgh").on("click.mtgh", ".mtg [data-hours]", function () {
+        hoursPick = Number(this.dataset.hours);
+        $(".mtg [data-hours]").removeClass("picked");
+        $(this).addClass("picked");
+    });
     $(document).off("click.mtg").on("click.mtg", ".mtg [data-mtg]", function () {
         const id = this.dataset.mtg;
-        $(document).off("click.mtg");
+        $(document).off("click.mtg click.mtgh");
         if (id !== "leave") {
-            if (!setup.holdMeeting(id, this.dataset.who)) { Engine.play("Company Stage 1 Desk"); return; }
+            const hoursBefore = v.company.hours;
+            if (!setup.holdMeeting(id, this.dataset.who, hoursPick)) { Engine.play("Company Stage 1 Desk"); return; }
             const who = this.dataset.who ? nameOf(this.dataset.who) : "";
             const said = { push: "I pushed for the deadlines.", rally: "Everyone is on one project this week.", ease: "We take it easier this week.", praise: who + " got the credit in front of everyone." }[id];
-            Notification.show("Weekly meeting: " + said, { type: Notification.POSITIVE });
+            const hoursSaid = v.company.hours !== hoursBefore ? " Work hours: " + setup.workHoursLevel().name + "." : "";
+            Notification.show("Weekly meeting: " + said + hoursSaid, { type: Notification.POSITIVE });
             $.wiki("<<UseAction>>");
         }
         Engine.play("Company Stage 1 Desk");
@@ -487,6 +521,28 @@
 .mtg .mtg-fx { flex: 1; display: flex; flex-wrap: wrap; align-content: flex-start; gap: 0.25rem 0.3rem; margin: 0.15rem 0 0.35rem; padding: 0; list-style: none; }
 .mtg-fx li { padding: 0.05rem 0.45rem; font-size: 0.68rem; color: #EBDDC5cc; border: 1px solid #EBDDC52a; border-radius: 999px; }
 .mtg-option.locked { opacity: 0.55; }
+
+/* the work hours (setup.workHourLevels): one button per level, the picked one framed in cream; the label on the left */
+.mtg-hours { display: flex; align-items: stretch; gap: 0.8rem; margin-top: 0.6em; padding-top: 0.6em; border-top: 1px solid var(--card-border); }
+.mtg-hours-label { flex: none; width: 10rem; display: flex; flex-direction: column; justify-content: center; gap: 0.15rem; }
+.mtg-hours-label b { font-weight: 700; }
+.mtg-hours-label span { font-size: 0.72rem; line-height: 1.35; color: var(--muted); }
+.mtg-hours-list { flex: 1; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0.6em; }
+.mtg .mtg-hour {
+  display: flex; flex-direction: column; align-items: flex-start; gap: 0.1rem; margin: 0; padding: 0.4rem 0.7rem;
+  font-family: inherit; text-align: left; color: var(--cream); cursor: pointer;
+  border: 1px solid var(--card-border); border-radius: 0.75em; background: rgba(235,221,197,0.04);
+  transition: background-color 0.15s, border-color 0.15s;
+}
+.mtg .mtg-hour:hover:not([disabled]) { background: #EBDDC512; border-color: #EBDDC570; }
+.mtg .mtg-hour.picked { border-color: var(--cream); background: #EBDDC51c; }
+.mtg .mtg-hour[disabled] { cursor: default; opacity: 0.55; }
+.mtg-hour b { font-size: 0.85rem; font-weight: 700; }
+.mtg-hour b small { margin-left: 0.3rem; font-size: 0.62rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); }
+.mtg-hour span { font-size: 0.7rem; color: var(--muted); }
+.mtg-hour .mtg-hour-fx { color: #EBDDC5cc; }
+.mtg-hour .mtg-hour-fx.pos { color: var(--ok); }
+.mtg-hour .mtg-hour-fx.neg { color: var(--warn); }
 .mtg-locked { font-size: 0.75rem; font-style: italic; color: var(--muted); }
 .mtg-who { display: flex; flex-wrap: wrap; gap: 0.35rem; }
 .mtg .mtg-btn {
@@ -505,5 +561,8 @@
   .mtg-body { flex: none; grid-template-columns: 1fr; }
   .mtg-panel { overflow: visible; }
   .mtg-options { grid-template-columns: 1fr 1fr; }
+  .mtg-hours { flex-direction: column; }
+  .mtg-hours-label { width: auto; }
+  .mtg-hours-list { grid-template-columns: 1fr 1fr; }
 }
 </style>

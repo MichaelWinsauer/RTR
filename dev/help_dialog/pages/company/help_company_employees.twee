@@ -49,6 +49,14 @@
 	<dt>Ease off this week</dt><dd>Everyone +<<= setup.staffTuning.meeting.ease.morale>> morale and the company +<<= setup.staffTuning.meeting.ease.companyMorale>> Morale, Efficiency <<= setup.staffTuning.meeting.ease.efficiency>>.</dd>
 	<dt>Single someone out</dt><dd>One of them +<<= setup.staffTuning.meeting.praise.morale>> morale, the company +<<= setup.staffTuning.meeting.praise.companyMorale>> Morale. If you pick $mom.callName or $sister.callName, she also gains <<= setup.staffTuning.meeting.praise.relation>> Relation.</dd>
 </dl>
+<p>Under those four you can also set the <b>work hours</b> from now on. They change together with what you tell them, and stay until a later meeting changes them again. The hours decide when the staff works on projects and when the office is empty, and they show as a dashed frame in the <a href="#" data-help="Help Company Schedule">schedule</a>. Every extra work action already costs them morale; on top of that, every night after a workday:</p>
+<dl class="help-stats">
+	<<for _hceLevel range setup.workHourLevels>>
+	<<set _hceIndex to setup.workHourLevels.indexOf(_hceLevel)>>
+	<dt><<= _hceLevel.name>></dt><dd><<= setup.workHoursText(_hceIndex)>>. <<if _hceLevel.morale > 0>>Everyone on the payroll +<<= _hceLevel.morale>> morale.<<elseif _hceLevel.morale < 0>>Everyone on the payroll <<= _hceLevel.morale>> morale.<<else>>Nothing on top: the hours the rest of the balance is built around.<</if>></dd>
+	<</for>>
+</dl>
+<p>When the hours run through the evening, there is nothing left to stay late for.</p>
 <p>"Not now" costs nothing; the meeting waits until the week is over.</p>
 
 <h3>Contractors</h3>
