@@ -24,13 +24,22 @@
       <</for>>
     </span>
   <</if>>
-  /*Arrow leads to the scene of the clip currently shown*/
+  /*Arrow leads to the scene of the clip currently shown. For a running task (taskEnd, setup.getCCTVSubject) I watch
+    it to the end: the actions up to its endRow pass first, so the task finishes the normal way (pay, effects, her
+    report, the next stage) and I come back to the desk after it. I am watching, not working, so no project work.
+    An activity clip (cctvPassage) costs no time.*/
   <<if _cctvTarget and _cctvTarget.passage>>
     <<set _cctvPassage to _cctvTarget.passage>>
-    <<capture _cctvPassage>>
-      <span class="cctv-arrow-enabled"><<link "->">>
+    <<set _cctvLeft to (_cctvTarget.taskEnd !== undefined ? Math.max(0, _cctvTarget.taskEnd - $time.current.actionSlot) : 0)>>
+    <<set _cctvTip to (_cctvLeft > 0 ? "Watch it from her side, until she is done (" + _cctvLeft + (_cctvLeft === 1 ? " action)" : " actions)") : "Watch it from her side")>>
+    <<capture _cctvPassage, _cctvLeft>>
+      <span class="cctv-arrow-enabled" @title="_cctvTip"><<link "->">>
         <<set $cctv.returnPassage to passage()>>
         <<set $povReturn to passage()>>
+        <<if _cctvLeft > 0>>
+          <<set $playerWorking to false>>
+          <<UseAction _cctvLeft>>
+        <</if>>
         <<goto _cctvPassage>>
       <</link>></span>
     <</capture>>

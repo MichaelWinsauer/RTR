@@ -1390,6 +1390,8 @@ Works out what the camera at $cctv.currentId shows:
 The clip is one of the activity's "cctv" files (images/characters/<sysName>/tasks/<file>), the same
 one for the whole action; activities without any fall back to their "media" files (Define Activities).
 The arrow passage is the task stage's passage, or the activity's cctvPassage when no task runs.
+taskEnd is the endRow of the running task when the arrow leads to its POV passage (undefined otherwise): watching
+it takes the rest of the task, so CMD CCTV spends the actions up to there before it opens the passage.
 */
 setup.getCCTVSubject = function () {
     const sv = State.variables;
@@ -1409,6 +1411,8 @@ setup.getCCTVSubject = function () {
     const activity = setup.getActivity(sysName, activityId);
     /* a task with the player is a scene he is in, not something to watch on the camera */
     let passage = (entry && !setup.isTaskWithPlayer(entry.task)) ? setup.getTaskPassage(entry.task) : undefined;
+    /* the arrow to a task POV watches the task to its end: CMD CCTV spends the actions up to taskEnd first */
+    const taskEnd = (passage && Story.has(passage)) ? entry.endRow : undefined;
     if (!passage && activity) passage = activity.cctvPassage;
 
     return {
@@ -1418,6 +1422,7 @@ setup.getCCTVSubject = function () {
         activity: activity,
         activityId: activityId,
         task: entry ? setup.getLiveTask(entry.task) : undefined,
+        taskEnd: taskEnd,
         passage: (passage && Story.has(passage)) ? passage : undefined,
         media: setup.activityMedia(sysName, activityId, "cctv"),
     };

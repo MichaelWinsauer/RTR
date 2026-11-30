@@ -404,14 +404,17 @@ setup.renderScheduler = function () {
 	grid.innerHTML = "";
     const timeSlots = State.variables.timeSlots;
     const maxAP = State.variables.time.actions.max;
+    const workHours = State.variables.company.workHours || [];
 
     for (let i = 0; i < timeSlots.length; i++) {
        for (let j = 0; j < maxAP; j++) {
             const rowIndex = i * maxAP + j;
             const isMomCellLocked = !setup.isTaskRow("mom", rowIndex, window.schedulePlanDay());
+            /* a little warmer inside the work hours (window.scheduleWorkHours draws the frame around them) */
+            const work = workHours[rowIndex] === true ? " is-work" : "";
 
             const momCell = document.createElement("div");
-            momCell.className = (isMomCellLocked ? "cmd-schedule-action-locked" : "cmd-schedule-action");
+            momCell.className = (isMomCellLocked ? "cmd-schedule-action-locked" : "cmd-schedule-action") + work;
             momCell.dataset.timeslot = timeSlots[i].text;
             momCell.dataset.ap = j + 1;
             momCell.dataset.row = rowIndex;
@@ -433,7 +436,7 @@ setup.renderScheduler = function () {
             
             const isSisterCellLocked = !setup.isTaskRow("sister", rowIndex, window.schedulePlanDay());
             const sisCell = document.createElement("div");
-            sisCell.className = (isSisterCellLocked ? " cmd-schedule-action-locked" : "cmd-schedule-action");
+            sisCell.className = (isSisterCellLocked ? "cmd-schedule-action-locked" : "cmd-schedule-action") + work;
             sisCell.dataset.timeslot = timeSlots[i].text;
             sisCell.dataset.ap = j + 1;
             sisCell.dataset.row = rowIndex;
@@ -464,7 +467,52 @@ setup.renderScheduler = function () {
     }
 
     window.updateCurrentTimeLine();
+    setTimeout(() => window.scheduleWorkHours(), 120);
 };
+
+/* Work hours ($company.workHours: 21 rows, true while the staff is in) =========================
+   window.scheduleWorkHours()   draws a dashed frame with a "Work hours" tag around every run of work-hour rows,
+                                over both columns. It is laid over the grid (position: absolute), so it takes no
+                                grid cell and catches no clicks; its place comes from the row sizes the browser
+                                worked out for the grid. Drawn again on every render and when the window resizes.
+   The cells in those rows also get the class is-work (a slightly warmer background). */
+window.scheduleWorkHours = function () {
+    const grid = document.getElementById("cmd-schedule-grid");
+    if (!grid) return;
+    grid.querySelectorAll(".cmd-schedule-workhours").forEach(el => el.remove());
+    const hours = State.variables.company.workHours || [];
+    const maxAP = State.variables.time.actions.max;
+    const style = getComputedStyle(grid);
+    const tracks = style.gridTemplateRows.split(" ").map(parseFloat);
+    const gap = parseFloat(style.rowGap) || 0;
+    if (tracks.length < hours.length || tracks.some(isNaN)) return;
+    const topOf = r => tracks.slice(0, r).reduce((sum, h) => sum + h, 0) + r * gap;
+    let first = 0;
+    const runs = [];
+    for (let r = 0; r <= hours.length; r++) {
+        const on = hours[r] === true;
+        if (on && (r === 0 || hours[r - 1] !== true)) first = r;
+        if (!on && r > 0 && hours[r - 1] === true) runs.push([first, r - 1]);
+    }
+    /* the last action of a slot has 2px of margin under it (renderScheduler) inside its row, so the space between two
+       cells is the row gap there, plus those 2px under the last action of a slot. The 1px border lines go into the
+       middle of the space above the first row and below the last one, not onto the edge of the cells */
+    const margin = r => (r % maxAP === maxAP - 1 ? 2 : 0);
+    const cellTop = r => topOf(r);
+    const cellBottom = r => topOf(r) + tracks[r] - margin(r);
+    runs.forEach(([start, end]) => {
+        const above = start > 0 ? cellBottom(start - 1) : cellTop(start);
+        const below = end < tracks.length - 1 ? cellTop(end + 1) : cellBottom(end);
+        const top = Math.max(0, (above + cellTop(start)) / 2 - 0.5);
+        const bottom = (cellBottom(end) + below) / 2 + 0.5;
+        const frame = document.createElement("div");
+        frame.className = "cmd-schedule-workhours";
+        frame.style.top = top + "px";
+        frame.style.height = (bottom - top) + "px";
+        grid.appendChild(frame);
+    });
+};
+$(window).off("resize.schedwork").on("resize.schedwork", () => window.scheduleWorkHours());
 
 /* ====================== Task picker ======================================================
    Clicking a free cell opens a large dialog with her unlocked tasks for that action, one column per person
@@ -802,6 +850,38 @@ window.updateCurrentTimeLine = function () {
   text-align: center;
 }
 .cmd-schedule-task.st-monday { opacity: .7; }
+
+/* the work hours (window.scheduleWorkHours): a dashed frame over both columns with a small tag on its top edge,
+   and a warmer background in the free and locked cells inside it. Above the tiles, below the time line, no clicks */
+.cmd-schedule-workhours {
+  position: absolute;
+  left: -2px;
+  right: -2px;
+  z-index: 9;
+  pointer-events: none;
+  border: 1px dashed var(--accent);
+  box-sizing: border-box;
+}
+.cmd-schedule-workhours-tag {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  padding: 0 .45rem;
+  font-size: .5rem;
+  font-weight: 800;
+  letter-spacing: .14em;
+  line-height: 1.5;
+  text-transform: uppercase;
+  white-space: nowrap;
+  color: var(--accent);
+  background: #22222e;
+  border: 1px solid var(--accent);
+  border-radius: 999px;
+}
+.cmd-schedule-action.is-work { background-color: color-mix(in srgb, var(--accent) 7%, var(--card-bg)); }
+.cmd-schedule-action.is-work:hover { background-color: var(--link-bg); }
+.cmd-schedule-action-locked.is-work { background-color: color-mix(in srgb, var(--accent) 7%, var(--link-bg-transparent)); }
 
 /* ---- column heads and feet (window.scheduleHeadHtml / scheduleFootHtml), the same two columns as the grid ---- */
 .cmd-schedule-heads, .cmd-schedule-foots {

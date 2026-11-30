@@ -9,7 +9,7 @@
 
 <h3>Locked and free cells</h3>
 <p><b>Locked cells</b> can't be used. They show where that person is today and what she is doing at that time, for example "Kitchen cooking". Her free time isn't the same every day, so these labels can change from one day to the next. <b>Free cells</b> are empty and clickable.</p>
-<p>Which cells are free depends on her routine, and that changes as the story goes on.<<if $company.stage >= 1>> Right now:<</if>></p>
+<p>Which cells are free depends on her routine, and that changes as the story goes on. A dashed gold frame marks the <b>work hours</b>, when the staff is in the office: tasks that need the office to themselves only fit outside it, and the staff only works on projects inside it.<<if $company.stage >= 1>> Right now:<</if>></p>
 <<set _hcsMomRows to ($company.stage >= 1 ? setup.helpFreeRows("mom") : "")>>
 <<set _hcsSisterRows to ($company.stage >= 1 ? setup.helpFreeRows("sister") : "")>>
 <dl class="help-stats">
