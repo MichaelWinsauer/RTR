@@ -20,7 +20,7 @@ if (!document.getElementById("font-manrope")) {
 /* Every passage change diffs each pair of neighbouring history states against each other (for the session copy),
    synchronously, before the passage is drawn: with five states that is four diffs of the whole state, around
    100 ms on a fast machine. Two keeps one step of Back and needs a single diff. */
-Config.history.maxStates = 2;
+Config.history.maxStates = 5;
 Config.saves.maxAutoSaves = 1;
 
 /* Deferred autosave =====================================================

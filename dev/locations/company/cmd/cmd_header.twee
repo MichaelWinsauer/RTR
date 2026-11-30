@@ -244,7 +244,7 @@ State.temporary.hdrNextHtml = items.map(function (n, i) {
 <</silent>>
 <div class="cmd-header-row">
 	<div class="cmd-header-main">
-		<div class="cmd-header-tag"><<= $company.name>></div>
+		<div class="cmd-header-tag"><span class="cmd-header-day"><<= $date.today.text>></span>  |  <<= $company.name>></div>
 		<div class="cmd-header-greeting"><<= _greeting>> <b class="accent">$player.name $player.surname!</b></div>
 		<div class="cmd-next">
 			<<if _hdrNext.length > 1>>
@@ -376,7 +376,12 @@ $(document).off('click.cmd-avatar').on('click.cmd-avatar', '.cmd-staff-member', 
 	font-weight: 600;
 	letter-spacing: .2em;
 	text-transform: uppercase;
-	opacity: .5;
+	color: #EBDDC580;
+}
+
+/* the weekday next to the company name, at full strength (opacity of the parent would dim it too, so the tag is dimmed by its color) */
+.cmd-header-day {
+	color: var(--accent);
 }
 
 .cmd-header-greeting {
