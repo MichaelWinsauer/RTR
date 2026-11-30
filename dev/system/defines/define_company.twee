@@ -291,9 +291,9 @@
    setup.buyEquipment(id)                  pays and owns it; returns false when it can not be bought
    setup.settleWeek()                      the Monday settlement */
 <<set setup.financeTuning to {
-    taxRate: 0.10,
+    taxRate: 0.13,
     /* the flat utilities bill by $company.stage (0: none) */
-    utilities: [0, 250, 400, 600],
+    utilities: [0, 350, 400, 600],
 }>>
 
 <<set setup.incomeCategories to [
@@ -1510,10 +1510,10 @@
 }>>
 
 <<set setup.workHourLevels to [
-    { id: "short",    name: "Short",    first: 4, last: 9,  morale: 2,  line: "Everyone is out the door by the middle of the afternoon." },
+    { id: "short",    name: "Short",    first: 4, last: 9,  morale: 3,  line: "Everyone is out the door by the middle of the afternoon." },
     { id: "standard", name: "Standard", first: 4, last: 11, morale: 0,  line: "The hours they signed up for." },
-    { id: "long",     name: "Long",     first: 3, last: 12, morale: -2, line: "In early, and out after the sun goes down." },
-    { id: "crunch",   name: "Crunch",   first: 3, last: 14, morale: -4, line: "Nobody goes home before the evening is over." },
+    { id: "long",     name: "Long",     first: 3, last: 12, morale: -4, line: "In early, and out after the sun goes down." },
+    { id: "crunch",   name: "Crunch",   first: 3, last: 14, morale: -8, line: "Nobody goes home before the evening is over." },
 ]>>
 <<set $company.hours to 1>>
 
