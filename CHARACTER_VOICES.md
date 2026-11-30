@@ -71,7 +71,7 @@ Stage 0: broke, frustrated, still mostly the son and brother they know, with the
 
 ### In the current text, don't copy
 - The clipped, all-knowing register of most Stage 1 scenes: chains of "Sit down." / "Close the door." / "Noted." / "That's exactly it." / "You did perfectly."
-- The mirror sentences in `everything.twee` ("You don't have to know. You just have to choose.") and `what_are_we.twee` ("You don't have to tell. You just have to want it.").
+- Mirror sentences like "You don't have to know. You just have to choose." (both examples have since been removed from `everything.twee` and `what_are_we.twee`; don't bring them back).
 - Dry one-liners as his main humor ("Your code needs a priest.", "That's how percents work.").
 - Product pitches that read like ad copy in Stage 0 (`different_approach.twee`, `diner_suggestion.twee`): two balanced sentences explaining what the device does and why people spend more.
 - Villain clichés in the boss confrontations ("I don't think we're that different, you and me.").

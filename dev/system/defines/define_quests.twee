@@ -755,12 +755,15 @@
             /* the report the dean co-signed (prof_deansVisit, 7.4) is the shield in The Morning After, which has to be the
                morning right after this night, so its gate sits here */
             "setup.questDone('prof_deansVisit')",
+            /* if I offered them: in the car outside the club I turn the original on her (Night Shift 2, impact 7) */
+            "$flags.supplierOffered !== true || ($company.devices.valenx.calibration === 'mom' && $company.devices.valenx.calibrationQuality >= 1 && $company.devices.valenx.charge >= $company.impactCost[7])",
         ],
         requirementsText: [
             "Wait until tomorrow",
             "Rehearse the evening with $sister.callName",
             "Send them out with a client together first ({{setup.getTaskById('task_mom_client_evening').count}}/3)",
             "Get the report signed at the college",
+            "If they go: $company.prototype.name calibrated for $mom.callName, with {{$company.impactCost[7]}}% charge",
         ],
         /* the Client Evening POVs assume neither knows about the other: after the back seat it ends */
         set: [ "setup.lockTask('task_mom_client_evening')" ],
@@ -1890,6 +1893,8 @@
         needsEvent: true,
         passage: "What Are We",
         returnPassage: "Kitchen",
+        /* the original in the pocket of my hoodie, from her way out to her hand in mine (DEVICES_PROPOSAL.md) */
+        device: { key: "valenx", target: "sister", impact: 4 },
         requirements: [
             "$date.dayCount > setup.getQuestById('sister_sendMeSomething').doneDay",
         ],
@@ -1945,6 +1950,8 @@
         needsEvent: true,
         passage: "Two Towns Over",
         returnPassage: "Living Room",
+        /* the original in my jacket, switched on when the girl from her lecture walks up (DEVICES_PROPOSAL.md) */
+        device: { key: "valenx", target: "sister", impact: 3 },
         requirements: [
             "$date.dayCount >= setup.getQuestById('main_catalystNight').doneDay + 3",
         ],
@@ -2761,6 +2768,22 @@
         }
     }
     return dev;
+}>>
+
+/* setup.useDeviceOnce(key, target, impact, questId)
+   setup.useDevice for a scene that switches a device on by itself (one branch, or someone who is not mom or sister):
+   once per quest, device and target, so going back or reloading the passage does not spend the charge again. Like
+   <<UseQuestDevice>>, it keeps what it has used in quest.deviceUsedFor ("key:target"). Returns the device, or null when
+   it was already used for that quest */
+<<set setup.useDeviceOnce = (key, target, impact, questId) => {
+    const quest = questId ? setup.getQuestById(questId) : null;
+    if (quest) {
+        if (!Array.isArray(quest.deviceUsedFor)) { quest.deviceUsedFor = []; }
+        const tag = key + ":" + target;
+        if (quest.deviceUsedFor.includes(tag)) { return null; }
+        quest.deviceUsedFor.push(tag);
+    }
+    return setup.useDevice(key, target, impact, questId);
 }>>
 
 /* The device log ==============================================================

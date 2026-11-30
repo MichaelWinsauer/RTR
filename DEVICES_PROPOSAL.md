@@ -99,7 +99,11 @@ its sentence.
 3. Device log in the device dialog. **Done 2026-11-30** (`$company.deviceLog`, `$company.deviceUses`; dev links for the
    pulse of each device in Dev Caption, "Device look").
 4. Retrofit the scenes (stronger writing), the inner voice, the one or two "without" scenes; the vent fading after The
-   Morning After.
+   Morning After. **Retrofit done 2026-11-30/12-01:** Gym Dinner, Souvenirs, The Veil (vent unit on High), Morale (Veil),
+   Retail Pitch (Veil), Night Shift 2 (original, offered branch), What Are We, Two Towns Over (both with a quest device
+   field). No device on purpose, inner voice only: First Real Sale, The Introduction, The Supplier (phone calls, nobody
+   pushed). Branch-only uses go through `setup.useDeviceOnce` (no double charge on reload). Still open: the "without"
+   scenes, the vent fading after The Morning After, The Rooftop (no device yet; candidate for the original on her).
 5. Calibration variants, the task toggle, Veil sites.
 6. The readout.
 
