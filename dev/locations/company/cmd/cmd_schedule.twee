@@ -567,7 +567,9 @@ window.displayTaskSelectionDialog = function (character, selectedStart) {
         (t.issue ? group.blocked : group.fits).push(t);
     });
     groups.sort((a, b) => setup.taskColumnRank(a.key) - setup.taskColumnRank(b.key));
-    groups.forEach(g => g.fits.sort((a, b) => placeOf(a).localeCompare(placeOf(b))));
+    /* a task a current quest waits for comes first (setup.taskQuestNeeds, Define Tasks), then by place */
+    const questFirst = t => (setup.taskQuestNeeds(t.task).length ? 0 : 1);
+    groups.forEach(g => g.fits.sort((a, b) => questFirst(a) - questFirst(b) || placeOf(a).localeCompare(placeOf(b))));
 
     Dialog.setup("Plan a task for " + npc.callName, "task-picker");
 
@@ -645,14 +647,23 @@ window.displayTaskSelectionDialog = function (character, selectedStart) {
 };
 
 /* One row of the picker: picture of the place; title and badges, the place on its own line, then the
-   description (or why it can't go here); on the right the pay, the length and the energy it costs.
-   Who she does it with is the column, so the row doesn't repeat it. issue = why it can't go here, or null */
+   description (or why it can't go here), the quest it counts for, and what a run does as chips in the colors of the
+   stat bars; on the right the pay, the length and the energy it costs.
+   Who she does it with is the column, so the row doesn't repeat it. issue = why it can't go here, or null.
+   The chips, content marks and quest line come from setup.taskEffectChips, setup.taskContent and
+   setup.taskQuestNeeds ("Task picker" in Define Tasks). */
+const TP_CONTENT = {
+    sex: { label: "Sex", now: "Its scene has sex in it.", later: "A later stage of it has sex in it." },
+    sharing: { label: "Sharing", now: "Another man gets his hands on her.", later: "In a later stage another man gets his hands on her." },
+};
 window.displaySingleTask = function (task, selectedStart, issue) {
     const v = State.variables;
     const live = setup.getLiveTask(task);
     const npc = v[task.who.sysName];
     const lowEnergy = !setup.taskHasEnergy(task, npc);
     const withMe = setup.isTaskWithPlayer(task);
+    const questNeeds = setup.taskQuestNeeds(task);
+    const content = setup.taskContent(task);
     /* the tooltip of the energy cost: base, per action, morale surcharge (setup.taskEnergyCost, Define Tasks) */
     const energyBase = Number(task.baseEnergyCost) || 0;
     const energyActions = setup.taskEnergyTuning.perAction * (Number(task.apCost) || 0);
@@ -660,7 +671,7 @@ window.displaySingleTask = function (task, selectedStart, issue) {
 
     const row = document.createElement(issue ? "div" : "button");
     if (!issue) row.type = "button";
-    row.className = "tp-row" + (issue ? " tp-row-blocked" : "") + (withMe ? " tp-row-me" : "");
+    row.className = "tp-row" + (issue ? " tp-row-blocked" : "") + (withMe ? " tp-row-me" : "") + (questNeeds.length ? " tp-row-quest" : "");
 
     const place = wikifyText(v.locations[task.location.id].name);
 
@@ -673,10 +684,17 @@ window.displaySingleTask = function (task, selectedStart, issue) {
     const badges = [];
     /* unlocked but never planned yet, also in the dimmed rows (setup.taskIsNew, Define Tasks) */
     if (setup.taskIsNew(task)) badges.push(`<span class="tp-badge tp-badge-new" title="Unlocked, and I haven't planned it yet.">New</span>`);
+    if (questNeeds.length) badges.push(`<span class="tp-badge tp-badge-quest" title="A quest is waiting for it.">Quest</span>`);
     if (withMe) badges.push(`<span class="tp-badge tp-badge-me" title="${meText}">With me</span>`);
-    /* a task for two, off-site, private, her report, the stage (STAGE1_TASKS.md) */
+    /* a task for two, what its scene shows, off-site, private, her report, the stage (STAGE1_TASKS.md) */
     const partner = setup.taskPartner(task);
     if (partner) badges.push(`<span class="tp-badge tp-badge-me" title="It goes into both columns at once, and only happens when both of them can.">With ${v[partner.who.sysName].callName}</span>`);
+    Object.keys(TP_CONTENT).forEach(key => {
+        const when = content[key];
+        if (!when) return;
+        const info = TP_CONTENT[key];
+        badges.push(`<span class="tp-badge tp-badge-${key}${when === "later" ? " tp-badge-later" : ""}" title="${info[when]}">${info.label}${when === "later" ? `<small>later</small>` : ""}</span>`);
+    });
     if (task.location && v.locations[task.location.id] && v.locations[task.location.id].offsite) badges.push(`<span class="tp-badge" title="There is no camera there. I only hear about it in her end-of-day report.">Off-site</span>`);
     if (live.private) badges.push(`<span class="tp-badge" title="${live.private === "afterHours" ? "Only after work hours, and only while the other one isn't there." : "Only while the other one isn't in the same room."}">Private</span>`);
     if (setup.taskHasReport(task)) badges.push(`<span class="tp-badge tp-badge-report" title="She tells me about it when I ask how her day was.">Report</span>`);
@@ -690,6 +708,14 @@ window.displaySingleTask = function (task, selectedStart, issue) {
     if (cooldownText) badges.push(`<span class="tp-badge" title="On the days in between it rests, and she follows her routine instead.">${cooldownText}</span>`);
     if (lowEnergy && !issue) badges.push(`<span class="tp-badge tp-badge-warn" title="She has less energy than it costs. It won't start until she has enough.">Low energy</span>`);
 
+    /* the quest it counts for, with its live counter ("Flirt duty rounds (1/3)") */
+    const questHtml = questNeeds.map(q => `<span class="tp-quest">${wikifyText(q.text)}</span>`).join("");
+    /* what one run of the current stage does, in the colors of the stat bars */
+    const chips = setup.taskEffectChips(task).map(c => {
+        const title = c.title || (c.tone === "lust" && c.value < 0 ? "It takes the edge off her lust" : "");
+        return `<span class="tp-fx" data-tone="${c.tone}"${title ? ` title="${title}"` : ""}><b>${c.value > 0 ? "+" : "−"}${Math.abs(c.value)}</b>${c.label}</span>`;
+    }).join("");
+
     row.innerHTML = `
         <span class="tp-thumb" style="background-image: url('${v.path + task.location.img}')"></span>
         <span class="tp-main">
@@ -700,6 +726,8 @@ window.displaySingleTask = function (task, selectedStart, issue) {
             <span class="tp-place">${place}</span>
             ${issue ? `<span class="tp-issue">${issue}</span>`
                 : (task.description ? `<span class="tp-desc">${wikifyHTML(task.description)}</span>` : (withMe ? `<span class="tp-desc">${meText}</span>` : ""))}
+            ${questHtml}
+            ${chips ? `<span class="tp-fx-list">${chips}</span>` : ""}
         </span>
         <span class="tp-side">
             ${task.revenue > 0 ? `<span class="tp-money">+$${task.revenue}</span>` : `<span class="tp-money tp-money-none">no pay</span>`}
@@ -1147,6 +1175,64 @@ window.updateCurrentTimeLine = function () {
 .tp-badge-warn { color: #ff6479; border-color: #ff647980; }
 /* filled, so it still stands out in a dimmed row */
 .tp-badge-new { color: #22222e; background: #EAAF4C; border-color: #EAAF4C; }
+
+/* what its scene shows (setup.taskContent): filled while the current stage has it, dashed with "later" when a
+   later stage has it. Lust pink for sex, corruption red for sharing */
+.tp-badge-sex { color: #22222e; background: #E6798F; border-color: #E6798F; }
+.tp-badge-sharing { color: #fff; background: #DB354C; border-color: #DB354C; }
+.tp-badge-later { background: transparent; border-style: dashed; }
+.tp-badge-sex.tp-badge-later { color: #E6798F; }
+.tp-badge-sharing.tp-badge-later { color: #ff6479; border-color: #ff6479; }
+.tp-badge small { margin-left: .35em; font-size: .9em; font-weight: 700; letter-spacing: .06em; opacity: .75; }
+
+/* a task a current quest waits for (setup.taskQuestNeeds): the quest purple of the notifications, on the whole frame */
+.tp-badge-quest { color: #fff; background: #8d1cd8; border-color: #b57bf0; }
+.tp-row-quest { background: #8d1cd81c; border-color: #b57bf0aa; }
+.tp-row-quest:hover, .tp-row-quest:focus-visible { background: #8d1cd833; border-color: #c9a0ff; }
+.tp-row-quest.tp-row-blocked:hover { background: #8d1cd81c; border-color: #b57bf0aa; }
+.tp-quest {
+  margin-top: .3rem;
+  font-size: .72rem;
+  font-weight: 700;
+  line-height: 1.35;
+  color: #c9a0ff;
+}
+.tp-quest::before { content: "Quest: "; opacity: .7; }
+.tp-quest + .tp-quest { margin-top: .1rem; }
+
+/* what one run does (setup.taskEffectChips), in the colors of the stat bars (StoryCaption, [data-tone]) */
+.tp-fx-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .3rem;
+  margin-top: .4rem;
+}
+.tp-fx {
+  --tone: #EBDDC5;
+  display: inline-flex;
+  align-items: baseline;
+  gap: .3rem;
+  padding: .08rem .5rem;
+  font-size: .66rem;
+  font-weight: 600;
+  line-height: 1.45;
+  white-space: nowrap;
+  color: var(--tone);
+  background: color-mix(in srgb, var(--tone) 12%, transparent);
+  border: 1px solid color-mix(in srgb, var(--tone) 50%, transparent);
+  border-radius: 999px;
+}
+.tp-fx b { font-weight: 800; font-variant-numeric: tabular-nums; }
+.tp-fx[data-tone="progress"]   { --tone: #EBDDC5; }
+.tp-fx[data-tone="exhibition"] { --tone: #9F54F5; }
+.tp-fx[data-tone="lust"]       { --tone: #E6798F; }
+.tp-fx[data-tone="relation"]   { --tone: #EAAF4C; }
+.tp-fx[data-tone="morale"]     { --tone: #EAAF4C; }
+.tp-fx[data-tone="resistance"] { --tone: #7FA6D6; }
+.tp-fx[data-tone="reputation"] { --tone: #35DB76; }
+.tp-fx[data-tone="efficiency"] { --tone: #5CC8E8; }
+/* corruption is the bar red, filled, so the darkest stat reads first */
+.tp-fx[data-tone="corruption"] { --tone: #BF2237; color: #fff; background: #DB354Ccc; border-color: #DB354C; }
 
 .tp-place {
   font-size: .76rem;

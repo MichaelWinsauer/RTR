@@ -7,7 +7,12 @@
 
    More optional fields (STAGE1_TASKS.md):
      effects:  { ... }        what one run does, on the task or on a stage (the stage wins key by key). Applied when
-                              it finishes, before onComplete ("Task effects" below)
+                              it finishes, before onComplete ("Task effects" below). The task picker shows them as
+                              colored chips, so keep everything a run does to a stat in here, not in onComplete
+     content:  [ "sex", "sharing" ]
+                              what its scene shows, on the task (every stage) or on a stage: "sex" a sexual act on the
+                              page, "sharing" another man gets his hands on her. The picker marks it ("Content marks")
+     plannedContent: [ ... ]  the same for stages that are not written yet (shown as coming later)
      private:  "room"         only while the other one of mom and sister is not at the same place (the meeting room)
                "afterHours"   that, and only outside the work hours, when the staff has gone home ("Private tasks")
      pair:     "task_..."     a task for two: placing it puts the partner task into the other column at the same time,
@@ -87,21 +92,8 @@
                 "$ethan.name asked me where we keep the stapler. It's on his desk. It's been on his desk since Tuesday.",
             ],
         },
-        onComplete: [
-        	() => {
-            	State.variables.company.projects.forEach((p) => {
-                	if(p.active) {
-                        Object.keys(p.requirements).forEach((catagory) => {
-                            if(p.requirements[catagory] > 0) {
-                                p.progress[catagory] += 2;
-                            }
-                        });
-                    }
-                });
-                /* a one-off boost: it fades again toward the efficiency target (Define Company) */
-                setup.changeCompanyStat("efficiency", 2);
-            },
-        ],
+        /* efficiency is a one-off boost: it fades again toward the efficiency target (Define Company) */
+        effects: { progress: { categories: "all", amount: 2 }, efficiency: 2 },
         revenue: 0,
         baseEnergyCost: 5,
         count: 0,
@@ -136,19 +128,7 @@
         baseEnergyCost: 25,
         count: 0,
         lastCompletedAt: 0,
-        onComplete: [
-        	() => {
-                let projectBossPrototype = setup.getProjectById("project_boss_prototype");
-                if(projectBossPrototype.active) {
-                    Math.clamp(projectBossPrototype.progress.consulting += 3, 0, projectBossPrototype.requirements.consulting);
-                }    
-
-                let projectBossPrototypeRepeat = setup.getProjectById("project_boss_support");
-                if(projectBossPrototypeRepeat.active) {
-                    Math.clamp(projectBossPrototypeRepeat.progress.consulting += 3, 0, projectBossPrototypeRepeat.requirements.consulting);
-                }  
-            },
-        ],
+        effects: { progress: { categories: [ "consulting" ], amount: 3, project: [ "project_boss_prototype", "project_boss_support" ] } },
     },
     {
     	id: "task_mom_help_landlord",
@@ -161,6 +141,9 @@
         startTime: [ 3, 4 ],
         npc: $landlord,
         activity: "helping_landlord0",
+        /* STAGE1-STUB: the tiers of the landlord line (landlord_helpers) are still to be built. Until then the
+           picker marks the task as one that will have sharing later (plannedContent, Content marks below) */
+        plannedContent: [ "sharing" ],
         stage: 0,
         stages: [
         	{ activity: "helping_landlord0", passage: "CCTV Mom Landlord 0" },
@@ -193,6 +176,9 @@
         startTime: [ 3, 4 ],
         npc: $landlord,
         activity: "helping_landlord0",
+        /* STAGE1-STUB: the tiers of the landlord line (landlord_helpers) are still to be built. Until then the
+           picker marks the task as one that will have sharing later (plannedContent, Content marks below) */
+        plannedContent: [ "sharing" ],
         stage: 0,
         stages: [
         	{ activity: "helping_landlord0", passage: "CCTV Sister Landlord 0" },
@@ -297,17 +283,12 @@
                 passage: "Task Mom Massage 4",
                 minCount: 3,
                 quest: "mom_crawl",
-                /* on top of onComplete: it ends under the table now */
-                effects: { corruption: 1, lust: -12, feel: { player: 1 } },
+                /* it ends under the table now: relation stays from the task, lust goes down instead of up */
+                effects: { corruption: 1, lust: -10, feel: { player: 1 } },
+                content: [ "sex" ],
             },
         ],
-        onComplete: [
-        	() => {
-            	const mom = State.variables.mom;
-                mom.stats.relation = Math.clamp(mom.stats.relation + 1, mom.stats.min.relation, mom.stats.max.relation);
-                mom.stats.lust = Math.clamp(mom.stats.lust + 2, mom.stats.min.lust, mom.stats.max.lust);
-            },
-        ],
+        effects: { relation: 1, lust: 2 },
         revenue: 0,
         baseEnergyCost: 5,
         count: 0,
@@ -324,19 +305,7 @@
         startTime: [ 1, 2, 3, 4 ],
         npcLabel: $company.name,
         activity: "working",
-        onComplete: [
-        	() => {
-            	State.variables.company.projects.forEach((p) => {
-                	if (!p.active) { return; }
-                    Object.keys(p.requirements).forEach((category) => {
-                        const need = Number(p.requirements[category]) || 0;
-                        if (need > 0) {
-                            p.progress[category] = Math.min(need, (Number(p.progress[category]) || 0) + 1);
-                        }
-                    });
-                });
-            },
-        ],
+        effects: { progress: { categories: "all", amount: 1 } },
         revenue: 0,
         baseEnergyCost: 10,
         count: 0,
@@ -362,24 +331,9 @@
                 "Somebody took all the good pens. I'm not saying it was me. I'm saying I know where they are.",
             ],
         },
-        onComplete: [
-        	() => {
-            	const v = State.variables;
-                /* the employee entries are copies, so change the live NPCs. Morale, because staff energy never
-                   changes (their project work costs morale, Define Projects) */
-                v.company.employees.forEach((e) => {
-                    const npc = v[e.sysName];
-                    if (!npc || !npc.stats || e.sysName === "sister") { return; }
-                    npc.stats.morale = Math.clamp((Number(npc.stats.morale) || 0) + 3, npc.stats.min.morale, npc.stats.max.morale);
-                });
-
-                /* running around with a tray all afternoon wears her down */
-                v.sister.stats.morale = Math.clamp(v.sister.stats.morale - 10, v.sister.stats.min.morale, v.sister.stats.max.morale);
-
-                /* the office as a whole is in a better mood (company Morale, Define Company) */
-                setup.changeCompanyStat("morale", 2);
-            },
-        ],
+        /* the staff and her mother get a coffee (staffMorale leaves out mom and sister, so mom is named on her own),
+           the office as a whole is in a better mood, and running around with a tray all afternoon wears her down */
+        effects: { staffMorale: 3, npcMorale: { mom: 3 }, companyMorale: 2, morale: -10 },
         revenue: 0,
         baseEnergyCost: 5,
         count: 0,
@@ -407,31 +361,22 @@
             declined: "I called off tonight's test session. $mom.callName packed up her pen and went home early.",
             missedCost: { relation: 1, morale: 2 },
         },
-        /* every stage is a little dirtier than the last, so it also corrupts her more: corruption and lust are what
-           one session on that stage gives (read by onComplete). 10 sessions = 19 corruption, before the follow-up quest */
+        /* every stage is a little dirtier than the last, so it also corrupts her more: the effects of a stage are what
+           one session on it gives. 10 sessions = 19 corruption, before the follow-up quest. She is an untrained test
+           subject, so every session counts as testing for every project that needs it (the effects of the task) */
+        effects: { progress: { categories: [ "testing" ], amount: 3 } },
         stage: 0,
         stages: [
-            { activity: "testing_prototype", passage: "Task Mom Test Session 0", corruption: 1, lust: 2 },
-            { activity: "testing_prototype", passage: "Task Mom Test Session 1", corruption: 2, lust: 3, requirements: [ () => setup.getTaskById("task_mom_test_session").count > 2 ], },
-            { activity: "testing_prototype", passage: "Task Mom Test Session 2", corruption: 2, lust: 4, requirements: [ () => setup.getTaskById("task_mom_test_session").count > 5 ],  },
-            { activity: "testing_prototype", passage: "Task Mom Test Session 3", corruption: 3, lust: 5, requirements: [ () => setup.getTaskById("task_mom_test_session").count > 7 ],  },
+            { activity: "testing_prototype", passage: "Task Mom Test Session 0", effects: { corruption: 1, lust: 2 } },
+            { activity: "testing_prototype", passage: "Task Mom Test Session 1", effects: { corruption: 2, lust: 3 }, requirements: [ () => setup.getTaskById("task_mom_test_session").count > 2 ], },
+            { activity: "testing_prototype", passage: "Task Mom Test Session 2", effects: { corruption: 2, lust: 4 }, requirements: [ () => setup.getTaskById("task_mom_test_session").count > 5 ],  },
+            { activity: "testing_prototype", passage: "Task Mom Test Session 3", effects: { corruption: 3, lust: 5 }, requirements: [ () => setup.getTaskById("task_mom_test_session").count > 7 ], content: [ "sex" ] },
             /* her corruption stage 3: she asks for a session herself, and wants it without the device */
-            { activity: "testing_prototype", passage: "Task Mom Test Session 4", corruption: 2, lust: 5, minCount: 3, corruptionStage: 3 },
+            { activity: "testing_prototype", passage: "Task Mom Test Session 4", effects: { corruption: 2, lust: 5 }, minCount: 3, corruptionStage: 3, content: [ "sex" ] },
         ],
         onComplete: [
         	() => {
             	const v = State.variables;
-            	const mom = v.mom;
-                /* the stage that was just played (onComplete runs before the next stage unlocks) */
-                const played = setup.getTaskStage(setup.getTaskById("task_mom_test_session")) || {};
-                mom.stats.corruption = Math.clamp(mom.stats.corruption + (played.corruption || 1), mom.stats.min.corruption, mom.stats.max.corruption);
-                mom.stats.lust = Math.clamp(mom.stats.lust + (played.lust || 2), mom.stats.min.lust, mom.stats.max.lust);
-                /* she is an untrained test subject, so the sessions count as testing for every project that needs it */
-                v.company.projects.forEach((p) => {
-                    if (p.active && !p.completed && p.requirements.testing > 0) {
-                        p.progress.testing += 3;
-                    }
-                });
                 /* every session tells me more about her: the calibration of the original for her gets a little
                    better, up to 100 (it has to be calibrated for her already) */
                 const vx = v.company.devices && v.company.devices.valenx;
@@ -472,13 +417,7 @@
         stages: [
             { activity: "internship_overview", passage: "Task Sister Internship Overview 0" },
         ],
-        onComplete: [
-        	() => {
-            	const sister = State.variables.sister;
-                sister.stats.relation = Math.clamp(sister.stats.relation + 2, sister.stats.min.relation, sister.stats.max.relation);
-                sister.stats.lust = Math.clamp(sister.stats.lust + 1, sister.stats.min.lust, sister.stats.max.lust);
-            },
-        ],
+        effects: { relation: 2, lust: 1 },
         revenue: 0,
         baseEnergyCost: 5,
         count: 0,
@@ -502,23 +441,23 @@
         startTime: [ 1, 2, 3 ],
         npcLabel: $company.name,
         activity: "flirt_duty0",
-        /* terrible at first, then good, then a little scary. staffMorale: each employee, companyMorale: the company
-           stat, exhibition and corruption: hers, proud: she likes being good at it (a warmer mood toward me) */
+        /* terrible at first, then good, then a little scary. Every round warms her a little to all three of them, and
+           from the second stage on she likes being good at it (a warmer mood toward me, feel player) */
         stage: 0,
         stages: [
             {
                 activity: "flirt_duty0", passage: "Task Mom Flirt Duty 0",
-                staffMorale: 2, companyMorale: 1, exhibition: 1, corruption: 0,
+                effects: { staffMorale: 2, companyMorale: 1, exhibition: 1, feel: { ethan: 1, darius: 1, brian: 1 } },
                 report: { line: "I tried the arm thing on $ethan.name, honey. He was holding his coffee at the time. I don't think his shirt is going to make it.", ask: "Ask how her first round went" },
             },
             {
                 activity: "flirt_duty1", passage: "Task Mom Flirt Duty 1", minCount: 1,
-                staffMorale: 3, companyMorale: 2, exhibition: 1, corruption: 1, proud: true,
+                effects: { staffMorale: 3, companyMorale: 2, exhibition: 1, corruption: 1, feel: { ethan: 1, darius: 1, brian: 1, player: 1 } },
                 report: { line: "$darius.name told me my blouse was an 'objectively good color'. I've decided that counts.", ask: "Ask about $darius.name" },
             },
             {
                 activity: "flirt_duty2", passage: "Task Mom Flirt Duty 2", minCount: 1,
-                staffMorale: 4, companyMorale: 2, exhibition: 2, corruption: 1, proud: true,
+                effects: { staffMorale: 4, companyMorale: 2, exhibition: 2, corruption: 1, feel: { ethan: 1, darius: 1, brian: 1, player: 1 } },
                 report: {
                     line: [
                         "$brian.name walked into the glass door again. I wasn't even trying that time, sweetie. Well. Not very hard.",
@@ -531,7 +470,7 @@
             {
                 /* her corruption stage 2: she sits on the edge of their desks, and the staff start needing help on purpose */
                 activity: "flirt_duty3", passage: "Task Mom Flirt Duty 3", minCount: 4, corruptionStage: 2,
-                staffMorale: 5, companyMorale: 3, exhibition: 2, corruption: 1, proud: true,
+                effects: { staffMorale: 5, companyMorale: 3, exhibition: 2, corruption: 1, feel: { ethan: 1, darius: 1, brian: 1, player: 1 } },
                 report: {
                     line: [
                         "$ethan.name asked me to help him with his chair, sweetie. There is nothing wrong with his chair. I helped him anyway.",
@@ -544,33 +483,12 @@
         ],
         onComplete: [
         	() => {
-            	const v = State.variables;
-                const mom = v.mom;
-                const live = setup.getTaskById("task_mom_flirt_duty");
-                /* the stage that was just played (onComplete runs before the next stage unlocks) */
-                const played = setup.getTaskStage(live) || {};
-
-                /* the staff (copies in the employee list, so change the live NPCs) and the office as a whole */
-                v.company.employees.forEach((e) => {
-                    const npc = v[e.sysName];
-                    if (!npc || !npc.stats || e.sysName === "mom" || e.sysName === "sister") { return; }
-                    npc.stats.morale = Math.clamp(npc.stats.morale + (played.staffMorale || 2), npc.stats.min.morale, npc.stats.max.morale);
-                });
-                setup.changeCompanyStat("morale", played.companyMorale || 1);
-
-                mom.stats.exhibition = Math.clamp(mom.stats.exhibition + (played.exhibition || 0), mom.stats.min.exhibition, mom.stats.max.exhibition);
-                mom.stats.corruption = Math.clamp(mom.stats.corruption + (played.corruption || 0), mom.stats.min.corruption, mom.stats.max.corruption);
-
-                /* what she thinks of each of them (Feelings, Define NPCs). The first round settles it: the joker makes
-                   it easy, and she feels for the hardware guy. Every round warms all three a little */
-                if (live.count === 1) {
+                /* what she thinks of them for good (Feelings, Define NPCs). The first round settles it: the joker makes
+                   it easy, and she feels for the hardware guy */
+                if (setup.getTaskById("task_mom_flirt_duty").count === 1) {
                     setup.feel("mom", "ethan", 1, true);
                     setup.feel("mom", "brian", 1, true);
                 }
-                setup.feel("mom", "ethan", 1);
-                setup.feel("mom", "darius", 1);
-                setup.feel("mom", "brian", 1);
-                if (played.proud) { setup.feel("mom", "player", 1); }
             },
         ],
         revenue: 0,
@@ -589,17 +507,18 @@
         startTime: [ 1, 2, 3, 4 ],
         npcLabel: $company.name,
         activity: "extra_friendly0",
-        /* brianMorale: his, exhibition: hers */
+        /* his morale (npcMorale), the company Efficiency, her Exhibition, and she grows fond of him */
+        effects: { efficiency: 1 },
         stage: 0,
         stages: [
             {
                 activity: "extra_friendly0", passage: "Task Sister Extra Friendly 0",
-                brianMorale: 6, exhibition: 1,
+                effects: { npcMorale: { brian: 6 }, exhibition: 1, feel: { brian: 1 } },
                 report: { line: "He showed me his soldering iron collection. I think where he's from, that's a proposal.", ask: "Ask about $brian.name" },
             },
             {
                 activity: "extra_friendly1", passage: "Task Sister Extra Friendly 1", minCount: 1,
-                brianMorale: 8, exhibition: 1,
+                effects: { npcMorale: { brian: 8 }, exhibition: 1, feel: { brian: 1 } },
                 report: {
                     line: [
                         "I rubbed his shoulders for like two minutes and he apologized to me four times. For what? Having shoulders?",
@@ -611,22 +530,12 @@
         ],
         onComplete: [
         	() => {
-            	const v = State.variables;
-                const live = setup.getTaskById("task_sister_be_nice_to_brian");
-                const played = setup.getTaskStage(live) || {};
-                const brian = v.brian;
-                const sister = v.sister;
-                brian.stats.morale = Math.clamp(brian.stats.morale + (played.brianMorale || 6), brian.stats.min.morale, brian.stats.max.morale);
-                sister.stats.exhibition = Math.clamp(sister.stats.exhibition + (played.exhibition || 0), sister.stats.min.exhibition, sister.stats.max.exhibition);
-                setup.changeCompanyStat("efficiency", 1);
-
                 /* Feelings (Define NPCs): fond of him, a bit sorry for him. And the first time a small sting toward me
                    for asking her to be nice to another man (a mood, it fades) */
-                if (live.count === 1) {
+                if (setup.getTaskById("task_sister_be_nice_to_brian").count === 1) {
                     setup.feel("sister", "brian", 1, true);
                     setup.feel("sister", "player", -1);
                 }
-                setup.feel("sister", "brian", 1);
             },
         ],
         revenue: 0,
@@ -683,6 +592,7 @@
                 /* her corruption stage 2: dessert in the car of the client */
                 activity: "client_lunch3", passage: "Task Mom Client Lunch 3", minCount: 4, corruptionStage: 2,
                 effects: { reputation: 4, exhibition: 3, corruption: 2, lust: 3 },
+                content: [ "sex", "sharing" ],
                 report: { line: "We had dessert in his car. That's all I'm going to say about dessert, sweetie. Unless you ask.", ask: "Ask about dessert" },
             },
         ],
@@ -726,6 +636,7 @@
                 /* her corruption stage 3: a live demonstration, on the meeting room table */
                 activity: "product_demo2", passage: "Task Mom Product Demos 2", minCount: 3, corruptionStage: 3,
                 effects: { progress: { categories: [ "sales", "consulting" ], amount: 6 }, reputation: 4, exhibition: 3, corruption: 2, lust: 5 },
+                content: [ "sex", "sharing" ],
                 report: { line: "They called it a live demonstration. It was very live. Somebody should probably wipe down the meeting room table before tomorrow.", ask: "Ask about the demonstration" },
             },
         ],
@@ -763,6 +674,7 @@
             declined: "I sent $mom.callName back out. She left the paper bag on my desk anyway.",
             missedCost: { relation: 1, morale: 2 },
         },
+        content: [ "sex" ],   /* every stage */
         stage: 0,
         stages: [
             { activity: "lunch_break0", passage: "Task Mom Lunch Break 0", effects: { corruption: 1, lust: -10, relation: 1, feel: { player: 1 } } },
@@ -805,6 +717,7 @@
             declined: "I sent $mom.callName home. She said goodnight from the door, twice.",
             missedCost: { relation: 1, morale: 2 },
         },
+        content: [ "sex" ],   /* every stage */
         stage: 0,
         stages: [
             /* under the desk while I work */
@@ -851,6 +764,7 @@
                 /* the private room at the back of the club */
                 activity: "client_evening1", passage: "Task Mom Client Evening 1", minCount: 2,
                 effects: { reputation: 4, exhibition: 3, corruption: 2, lust: 4 },
+                content: [ "sex", "sharing" ],
                 report: { line: "There's a private room at the back of $club.name. The door locks from the inside. I know, because I checked.", ask: "Ask about the private room" },
             },
         ],
@@ -902,6 +816,7 @@
                 /* her corruption stage 3: the outtakes she sends me first */
                 activity: "socials3", passage: "Task Sister Socials 3", minCount: 3, corruptionStage: 3,
                 effects: { progress: { categories: [ "sales", "marketing" ], amount: 4 }, reputation: 3, exhibition: 3, corruption: 2, lust: 3 },
+                content: [ "sex" ],
                 report: { line: "There are outtakes from today. You get them first, and they're not going on the company page.", lineLater: "There are outtakes from yesterday. You get them first, and they're not going on the company page.", ask: "Ask about the outtakes" },
             },
         ],
@@ -947,12 +862,14 @@
                 /* a trainer corrects her form */
                 activity: "field_test2", passage: "Task Sister Field Test 2", minCount: 4, corruptionStage: 2,
                 effects: { progress: { categories: [ "testing" ], amount: 6, project: "project_gym_veil" }, exhibition: 3, corruption: 1, lust: 3 },
+                content: [ "sharing" ],
                 report: { line: "There's a trainer who keeps correcting my form. My form is fine. He corrects it anyway. With both hands.", ask: "Ask about the trainer" },
             },
             {
                 /* her corruption stage 3: a private session after closing */
                 activity: "field_test3", passage: "Task Sister Field Test 3", minCount: 4, corruptionStage: 3,
                 effects: { progress: { categories: [ "testing" ], amount: 7, project: "project_gym_veil" }, exhibition: 3, corruption: 2, lust: 4 },
+                content: [ "sex", "sharing" ],
                 report: { line: "He gave me a private session after closing. He locked the front door so nobody would bother us. Nobody did.", ask: "Ask about the private session" },
             },
         ],
@@ -990,6 +907,7 @@
             declined: "I told $sister.callName to go home. She said 'fine' in the voice that means the opposite.",
             missedCost: { relation: 1, morale: 3 },
         },
+        content: [ "sex" ],   /* every stage */
         stage: 0,
         stages: [
             { activity: "overtime0", passage: "Task Sister Overtime 0", effects: { corruption: 1, lust: -10, relation: 1, feel: { player: 1 } } },
@@ -1036,7 +954,7 @@
         stages: [
             { activity: "photo_review0", passage: "Task Sister Photo Review 0", effects: { corruption: 1, lust: 3, exhibition: 1, relation: 1 } },
             /* her corruption stage 2: a private shoot, just for me */
-            { activity: "photo_review1", passage: "Task Sister Photo Review 1", minCount: 3, corruptionStage: 2, effects: { corruption: 1, lust: -10, exhibition: 2, relation: 1, feel: { player: 1 } } },
+            { activity: "photo_review1", passage: "Task Sister Photo Review 1", minCount: 3, corruptionStage: 2, effects: { corruption: 1, lust: -10, exhibition: 2, relation: 1, feel: { player: 1 } }, content: [ "sex" ] },
         ],
         revenue: 0,
         baseEnergyCost: 5,
@@ -1060,39 +978,28 @@
             whenTime: [ 1, 2, 3 ],
             requirements: [ "setup.questDoneDaysAgo('main_anchor', 2)" ],
         },
-        /* staffMorale: for the one she picks (setup.teamSpiritTarget, "Team Spirit" below) */
+        /* teamSpiritMorale: for the one she picks (setup.teamSpiritTarget, "Team Spirit" below), who also gets a warmer
+           mood from her */
         stage: 0,
         stages: [
             {
                 /* lunch with him */
-                activity: "team_spirit0", passage: "Task Sister Team Spirit 0", staffMorale: 8,
-                effects: { efficiency: 1, exhibition: 1 },
+                activity: "team_spirit0", passage: "Task Sister Team Spirit 0",
+                effects: { teamSpiritMorale: 8, efficiency: 1, exhibition: 1 },
                 report: { line: "I had lunch with $sister.flags.teamSpiritName today. He talked the whole time. I think he needed that more than the lunch.", lineLater: "I had lunch with $sister.flags.teamSpiritName yesterday. He talked the whole time. I think he needed that more than the lunch.", ask: "Ask about $sister.flags.teamSpiritName" },
             },
             {
                 /* her corruption stage 2: she sits on his desk */
-                activity: "team_spirit1", passage: "Task Sister Team Spirit 1", minCount: 3, corruptionStage: 2, staffMorale: 10,
-                effects: { efficiency: 2, exhibition: 2, corruption: 1 },
+                activity: "team_spirit1", passage: "Task Sister Team Spirit 1", minCount: 3, corruptionStage: 2,
+                effects: { teamSpiritMorale: 10, efficiency: 2, exhibition: 2, corruption: 1 },
                 report: { line: "I sat on the edge of the desk of $sister.flags.teamSpiritName for an hour. He got more done than all week. Don't ask me how that works.", ask: "Ask about $sister.flags.teamSpiritName" },
             },
             {
                 /* her corruption stage 3: employee of the week, a private show in the meeting room */
-                activity: "team_spirit2", passage: "Task Sister Team Spirit 2", minCount: 3, corruptionStage: 3, staffMorale: 12,
-                effects: { efficiency: 2, exhibition: 3, corruption: 2, lust: 3 },
+                activity: "team_spirit2", passage: "Task Sister Team Spirit 2", minCount: 3, corruptionStage: 3,
+                effects: { teamSpiritMorale: 12, efficiency: 2, exhibition: 3, corruption: 2, lust: 3 },
+                content: [ "sex", "sharing" ],
                 report: { line: "$sister.flags.teamSpiritName is employee of the week. He got his prize in the meeting room. With the blinds down.", ask: "Ask about the prize" },
-            },
-        ],
-        onComplete: [
-        	() => {
-            	const v = State.variables;
-                const live = setup.getTaskById("task_sister_team_spirit");
-                const played = setup.getTaskStage(live) || {};
-                const who = setup.teamSpiritTarget();
-                const npc = who ? v[who] : null;
-                if (npc && npc.stats) {
-                    npc.stats.morale = Math.clamp(npc.stats.morale + (played.staffMorale || 8), npc.stats.min.morale, npc.stats.max.morale);
-                    setup.feel("sister", who, 1);
-                }
             },
         ],
         revenue: 0,
@@ -1134,6 +1041,7 @@
                 /* her corruption stage 3: visitors who wait on the couch with her */
                 activity: "front_desk2", passage: "Task Sister Front Desk 2", minCount: 3, corruptionStage: 3,
                 effects: { reputation: 3, exhibition: 3, corruption: 1, lust: 3 },
+                content: [ "sharing" ],
                 report: { line: "One of the retail guys came early, so I kept him company on the couch. He wasn't in any hurry to go in to his meeting.", ask: "Ask about the couch" },
             },
         ],
@@ -1176,6 +1084,7 @@
                 /* her corruption stage 3: after midnight the party moves on to the club */
                 activity: "hostess2", passage: "Task Sister Hostess 2", minCount: 2, corruptionStage: 3,
                 effects: { reputation: 5, exhibition: 3, corruption: 2, lust: 4 },
+                content: [ "sex", "sharing" ],
                 report: { line: "After midnight the whole party moved on to $club.name, and I went with it. I'll tell you about it if you want. You probably want.", ask: "Ask about $club.name" },
             },
         ],
@@ -1206,6 +1115,7 @@
             {
                 activity: "client_evening1", passage: "Task Sister Client Evening 1", minCount: 2,
                 effects: { reputation: 4, exhibition: 3, corruption: 2, lust: 4 },
+                content: [ "sex", "sharing" ],
                 report: { line: "The private room at $club.name has a couch and a lock and no windows. $mom.callName sat on one end and I sat on the other. That's the clean version.", ask: "Ask for the other version" },
             },
         ],
@@ -1372,13 +1282,19 @@
        effects: {
            exhibition, corruption, lust, relation, morale, resistance   her own stats (+/-, kept inside her min/max)
            staffMorale                                                  every employee except mom and sister
+           npcMorale: { brian: 6 }                                      the morale of those people (sysName keys)
+           teamSpiritMorale                                             the morale of the man Team Spirit picks today
+                                                                        (setup.teamSpiritTarget), and her mood toward him
            reputation, efficiency, companyMorale                        company stats (setup.changeCompanyStat)
            progress: { categories: [ "sales" ], amount: 3 [, project: "project_gym_veil"] }
-                                                                        every active project (or only that one) that
-                                                                        needs one of the categories gets the amount
-                                                                        there, never past what it needs
+                                                                        every active project (or only that one, or the
+                                                                        ones in a list of ids) that needs one of the
+                                                                        categories gets the amount there, never past
+                                                                        what it needs. categories: "all" is every
+                                                                        category the project needs
            feel: { player: 1 }                                          her mood toward them (Feelings, Define NPCs)
        }
+   The task picker shows all of it except feel as chips (setup.taskEffectChips, "Task picker" below).
    setup.taskEffects(task)                 the merged effects of the current stage
    setup.applyTaskEffects(sysName, task)   applies them */
 <<set setup.taskEffects = (task) => {
@@ -1396,20 +1312,34 @@
         if (!fx[key] || !npc || !npc.stats) { return; }
         npc.stats[key] = Math.clamp((Number(npc.stats[key]) || 0) + fx[key], npc.stats.min[key], npc.stats.max[key]);
     });
+    /* the employee entries are copies, so the live NPCs are changed */
+    const addMorale = (key, n) => {
+        const staff = v[key];
+        if (!staff || !staff.stats) { return; }
+        staff.stats.morale = Math.clamp((Number(staff.stats.morale) || 0) + n, staff.stats.min.morale, staff.stats.max.morale);
+    };
     if (fx.staffMorale) {
         (v.company.employees || []).forEach((e) => {
-            const staff = v[e.sysName];
-            if (!staff || !staff.stats || e.sysName === "mom" || e.sysName === "sister") { return; }
-            staff.stats.morale = Math.clamp(staff.stats.morale + fx.staffMorale, staff.stats.min.morale, staff.stats.max.morale);
+            if (e.sysName === "mom" || e.sysName === "sister") { return; }
+            addMorale(e.sysName, fx.staffMorale);
         });
+    }
+    Object.keys(fx.npcMorale || {}).forEach((key) => addMorale(key, fx.npcMorale[key]));
+    if (fx.teamSpiritMorale) {
+        const picked = setup.teamSpiritTarget();
+        if (picked) {
+            addMorale(picked, fx.teamSpiritMorale);
+            setup.feel(sysName, picked, 1);
+        }
     }
     if (fx.reputation) { setup.changeCompanyStat("reputation", fx.reputation); }
     if (fx.efficiency) { setup.changeCompanyStat("efficiency", fx.efficiency); }
     if (fx.companyMorale) { setup.changeCompanyStat("morale", fx.companyMorale); }
     if (fx.progress) {
-        const cats = fx.progress.categories || [];
+        const only = fx.progress.project ? [].concat(fx.progress.project) : null;
         v.company.projects.forEach((p) => {
-            if (!p.active || (fx.progress.project && p.id !== fx.progress.project)) { return; }
+            if (!p.active || (only && !only.includes(p.id))) { return; }
+            const cats = fx.progress.categories === "all" ? Object.keys(p.requirements || {}) : (fx.progress.categories || []);
             cats.forEach((cat) => {
                 const need = Number(p.requirements[cat]) || 0;
                 if (need > 0) { p.progress[cat] = Math.min(need, (Number(p.progress[cat]) || 0) + (Number(fx.progress.amount) || 0)); }
@@ -1510,6 +1440,92 @@
     const live = setup.getLiveTask(task);
     if (!live) { return false; }
     return !!live.report || (live.stages || []).some((stage) => !!stage.report);
+}>>
+
+/* Task picker =================================================================
+   What a row of the picker (window.displaySingleTask, CMD Schedule) shows about a task beyond its title and cost.
+   setup.taskEffectChips(task)   the effects of its current stage as chips, in a fixed order (her stats, the staff,
+                                 the company, projects): [ { tone, label, value, title } ]. tone is a stat color
+                                 ([data-tone] in StoryCaption and the picker), value the signed amount. feel is left out
+   setup.taskContent(task)       { sex, sharing }: "now" when the current stage has it, "later" when a later stage
+                                 (or plannedContent) has it, null otherwise ("content" in the field list at the top)
+   setup.taskQuestNeeds(task)    the requirements of the current quests that still wait for runs of this task (or of
+                                 its pair partner): [ { line, text } ], text with its live counter filled in (still to be wikified). Hidden
+                                 quests are left out, so nothing gets spoiled */
+<<set setup.taskEffectChipOrder to [
+    [ "corruption", "corruption", "Corruption" ],
+    [ "exhibition", "exhibition", "Exhibition" ],
+    [ "lust", "lust", "Lust" ],
+    [ "relation", "relation", "Relation" ],
+    [ "resistance", "resistance", "Resistance" ],
+    [ "morale", "morale", "Her morale" ],
+]>>
+
+<<set setup.taskEffectChips = (task) => {
+    const v = State.variables;
+    const fx = setup.taskEffects(task);
+    const chips = [];
+    const add = (tone, label, value, title) => {
+        if (!Number(value)) { return; }
+        chips.push({ tone: tone, label: label, value: Number(value), title: title || "" });
+    };
+    setup.taskEffectChipOrder.forEach((entry) => add(entry[1], entry[2], fx[entry[0]]));
+    add("morale", "Staff morale", fx.staffMorale, "Everyone on the staff");
+    Object.keys(fx.npcMorale || {}).forEach((key) => {
+        const who = v[key];
+        add("morale", (who ? (who.callName || who.name) : key) + "'s morale", fx.npcMorale[key]);
+    });
+    add("morale", "One man's morale", fx.teamSpiritMorale, "Whoever on the staff has the lowest morale that day");
+    add("reputation", "Reputation", fx.reputation, "Company Reputation");
+    add("efficiency", "Efficiency", fx.efficiency, "Company Efficiency, a boost that fades again");
+    add("morale", "Company morale", fx.companyMorale);
+    if (fx.progress && Number(fx.progress.amount)) {
+        const all = fx.progress.categories === "all";
+        const cats = all ? [] : (fx.progress.categories || []);
+        const label = all ? "Projects" : cats.map((cat) => cat.charAt(0).toUpperCase() + cat.slice(1)).join(" / ");
+        const only = fx.progress.project ? [].concat(fx.progress.project) : null;
+        const names = only ? only.map((id) => setup.getProjectById(id)).filter(Boolean).map((p) => wikifyText(p.title)) : [];
+        const title = names.length ? "Only for " + names.join(" and ") : (all ? "Every requirement of every active project" : "Every active project that needs it");
+        add("progress", label, fx.progress.amount, title);
+    }
+    return chips;
+}>>
+
+<<set setup.taskContent = (task) => {
+    const live = setup.getLiveTask(task);
+    const result = { sex: null, sharing: null };
+    if (!live) { return result; }
+    const stages = Array.isArray(live.stages) ? live.stages : [];
+    const index = Number(live.stage) || 0;
+    const current = (live.content || []).concat((stages[index] && stages[index].content) || []);
+    const later = (live.plannedContent || []).concat(...stages.slice(index + 1).map((st) => st.content || []));
+    Object.keys(result).forEach((key) => {
+        if (current.includes(key)) { result[key] = "now"; }
+        else if (later.includes(key)) { result[key] = "later"; }
+    });
+    return result;
+}>>
+
+<<set setup.taskQuestNeeds = (task) => {
+    const live = setup.getLiveTask(task);
+    if (!live) { return []; }
+    const ids = [ live.id ].concat(live.pair ? [ live.pair ] : []);
+    const mentions = (code) => typeof code === "string" && ids.some((id) => code.includes("'" + id + "'") || code.includes('"' + id + '"'));
+    const met = (code) => { try { return !!Scripting.evalTwineScript(code); } catch (e) { return true; } };
+    const needs = [];
+    setup.questLines.forEach((line) => {
+        const owner = State.variables[line];
+        const quest = owner && setup.getCurrentQuest(owner);
+        if (!quest || !quest.active || quest.done || quest.hidden) { return; }
+        (quest.requirements || []).forEach((req, i) => {
+            if (!mentions(req) || met(req)) { return; }
+            needs.push({ line: line, text: setup.questRequirementText(quest, i) || setup.questDisplay(quest).title });
+        });
+        if (mentions(quest.check) && !met(quest.check)) {
+            needs.push({ line: line, text: setup.questDisplay(quest).title });
+        }
+    });
+    return needs;
 }>>
 
 /* New tasks in the picker =========================================================

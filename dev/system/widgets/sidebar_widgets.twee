@@ -45,6 +45,11 @@
 	<<set _sbHere to setup.sameLocation($player.location, _sbNpc.location)>>
 	<<set _sbName to _sbNpc.name + " " + _sbNpc.surname>>
 	<<set _sbStats to [["Relation", "relation"], ["Corruption", "corruption"], ["Lust", "lust"], ["Resistance", "resistance"]]>>
+	/* Exhibition from Stage 1 on, when tasks and scenes start raising it. The bar is measured against her cap right
+	   now (stats.max.exhibition: 40 in Stages 0 and 1, raised by the quests that start Stages 2 and 3) */
+	<<if $company.stage >= 1>>
+		<<run _sbStats.splice(3, 0, ["Exhibition", "exhibition"])>>
+	<</if>>
 
 	<div class="sb-npc" @data-npc="_sbKey" @style="'--corr:' + _sbCorr.toFixed(3)">
 		<div class="sb-npc-head">
