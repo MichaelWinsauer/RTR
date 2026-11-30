@@ -23,12 +23,17 @@
        chunks                          pieces a tendril is drawn in (each one thinner, and faded on its own)
        shadow, line                    [r, g, b] of the wide dark stroke and the thin bright one
        alpha                           overall strength
+       wobble                          how much they curl as they grow (0 = straight)
+       branchDepth, branchRate         how many levels of side branches, and how often one starts (per second)
 
    setup.devicePulseTendrils(el)       starts the tendrils inside the device pulse layer (setup.devicePulse in
                                        Define Company calls it when it creates #device-pulse). They follow the
                                        layer on their own: its power and color (data-power, data-color), its
                                        heartbeat (the dp-beat animation), and they stop once the layer is gone.
-                                       Not with prefers-reduced-motion. */
+                                       The device decides how they grow (data-tendrils, from setup.deviceLooks in
+                                       Define Company): creep (the crimson lines of the original), none, bloom (the
+                                       Catalyst: short, curling, branching again and again), spike (the Anchor: a few
+                                       thick straight lines that stab in fast and hold). Not with prefers-reduced-motion. */
 (function () {
 	'use strict';
 
@@ -46,7 +51,10 @@
 		chunks: 3,
 		shadow: [114, 24, 36],
 		line: [219, 53, 76],
-		alpha: 1
+		alpha: 1,
+		wobble: 1.1,
+		branchDepth: 2,
+		branchRate: 0.35
 	};
 
 	function between(range) { return range[0] + Math.random() * (range[1] - range[0]); }
@@ -111,14 +119,14 @@
 					d = Math.atan2(Math.sin(d), Math.cos(d));
 					steer = Math.max(-1, Math.min(1, d)) * 0.35;
 				}
-				t.ang += (Math.sin(this.clock * 0.9 + t.seed + t.grown * 0.012) * 1.1 + steer) * dt;
+				t.ang += (Math.sin(this.clock * 0.9 + t.seed + t.grown * 0.012) * o.wobble + steer) * dt;
 				t.head.x += Math.cos(t.ang) * move;
 				t.head.y += Math.sin(t.ang) * move;
 				t.grown += move;
 				t.alpha = Math.min(1, t.alpha + dt * 0.5);
 				var lp = t.pts[t.pts.length - 1];
 				if ((t.head.x - lp.x) * (t.head.x - lp.x) + (t.head.y - lp.y) * (t.head.y - lp.y) > 36) { t.pts.push({ x: t.head.x, y: t.head.y }); }
-				if (t.depth < 2 && t.grown > 40 && list.length < o.maxTendrils - 6 && Math.random() < dt * 0.35 * (1 + this.boost)) {
+				if (t.depth < o.branchDepth && t.grown > 40 && list.length < o.maxTendrils - 6 && Math.random() < dt * o.branchRate * (1 + this.boost)) {
 					list.push(this.spawn(t));
 				}
 				if (t.grown >= t.max || t.head.x < -80 || t.head.x > W + 80 || t.head.y < -80 || t.head.y > H + 80
@@ -180,10 +188,18 @@
 	setup.Tendrils = Tendrils;
 
 	/* ——— the device pulse ———
-	   The heartbeat of the glow is the CSS animation dp-beat (StoryStylesheet). Its keyframes as 0-1, so the
-	   tendrils surge on the same beat: a strong beat, a short dip, a weaker second beat, then rest */
-	var BEAT = [ [0, 0], [0.10, 1], [0.22, 0.29], [0.32, 0.79], [0.60, 0], [1, 0] ];
-	function beatAt(phase) {
+	   The beat of the glow is a CSS animation (StoryStylesheet: dp-beat, and dp-tick, dp-breath, dp-build for the other
+	   devices). Their keyframes as 0-1, so the tendrils surge on the same beat. heart: a strong beat, a short dip, a
+	   weaker second beat, then rest. The Anchor (strike) holds still, so it has no beat */
+	var BEATS = {
+		heart:  [ [0, 0], [0.10, 1], [0.22, 0.29], [0.32, 0.79], [0.60, 0], [1, 0] ],
+		tick:   [ [0, 0], [0.06, 1], [0.18, 0], [1, 0] ],
+		breath: [ [0, 0], [0.5, 1], [1, 0] ],
+		build:  [ [0, 0], [0.06, 1], [0.16, 0], [0.40, 0], [0.45, 1], [0.54, 0], [0.66, 0], [0.70, 1], [0.77, 0], [0.84, 1], [0.89, 0], [0.93, 1], [1, 0] ],
+		strike: [ [0, 0], [1, 0] ]
+	};
+	function beatAt(phase, beat) {
+		var BEAT = BEATS[beat] || BEATS.heart;
 		for (var i = 1; i < BEAT.length; i++) {
 			if (phase <= BEAT[i][0]) {
 				var a = BEAT[i - 1], b = BEAT[i];
@@ -235,23 +251,54 @@
 				field.H = h;
 			}
 
-			/* the stronger the dial, the more of them, the faster and the farther in they reach */
+			/* the stronger the dial, the more of them, the faster and the farther in they reach. How they grow is the
+			   device's (data-tendrils): see the header */
 			var power = Number(el.dataset.power) || 0, p = power / 10, m = Math.min(w, h), o = field.o;
-			o.minRoots = Math.round(5 + 17 * p);
-			o.maxTendrils = o.minRoots * 2 + 10;
-			o.length = [m * (0.10 + 0.16 * p), m * (0.20 + 0.30 * p)];
-			o.width = [1.8 + 1.2 * p, 3.2 + 2 * p];
-			o.speed = [20 + 26 * p, 36 + 46 * p];
-			o.reach = m * (0.08 + 0.22 * p);
-			o.edgeFade = o.reach * 1.6;
+			var mode = el.dataset.tendrils || 'creep';
+			if (mode === 'bloom') {
+				o.minRoots = Math.round(4 + 12 * p);
+				o.maxTendrils = o.minRoots * 4 + 12;
+				o.length = [m * (0.06 + 0.10 * p), m * (0.12 + 0.18 * p)];
+				o.width = [1.4 + 1 * p, 2.6 + 1.6 * p];
+				o.speed = [14 + 18 * p, 26 + 30 * p];
+				o.reach = m * (0.10 + 0.25 * p);
+				o.hold = [3, 8];
+				o.wobble = 2.2;
+				o.branchDepth = 4;
+				o.branchRate = 1.4;
+			} else if (mode === 'spike') {
+				o.minRoots = 1 + Math.round(2 * p);
+				o.maxTendrils = o.minRoots + 1;
+				o.length = [m * (0.30 + 0.20 * p), m * (0.45 + 0.25 * p)];
+				o.width = [5 + 4 * p, 8 + 6 * p];
+				o.speed = [120 + 80 * p, 180 + 120 * p];
+				o.reach = m * (0.25 + 0.25 * p);
+				o.hold = [6, 12];
+				o.wobble = 0.12;
+				o.branchDepth = 0;
+				o.branchRate = 0;
+			} else {
+				o.minRoots = Math.round(5 + 17 * p);
+				o.maxTendrils = o.minRoots * 2 + 10;
+				o.length = [m * (0.10 + 0.16 * p), m * (0.20 + 0.30 * p)];
+				o.width = [1.8 + 1.2 * p, 3.2 + 2 * p];
+				o.speed = [20 + 26 * p, 36 + 46 * p];
+				o.reach = m * (0.08 + 0.22 * p);
+				o.hold = [3, 8];
+				o.wobble = 1.1;
+				o.branchDepth = 2;
+				o.branchRate = 0.35;
+			}
+			o.edgeFade = o.reach * (mode === 'spike' ? 1.3 : 1.6);
 
-			var hex = String(el.dataset.color || '#ff6479').replace('#', '');
+			var hex = String(el.dataset.color || '#d4142f').replace('#', '');
 			var rgb = [0, 2, 4].map(function (k) { return parseInt(hex.substr(k, 2), 16) || 0; });
 			o.line = rgb;
 			o.shadow = rgb.map(function (v) { return Math.round(v * 0.45); });
 
-			var beat = beatAt(phaseNow(now));
-			field.spawning = power > 0;
+			var beatName = (el.className.match(/dp-beat-(\w+)/) || [])[1] || 'heart';
+			var beat = beatAt(phaseNow(now), beatName);
+			field.spawning = power > 0 && mode !== 'none';
 			field.grow = 0.45 + 1.6 * beat;
 			o.alpha = (0.9 + 0.7 * p) * (0.65 + 0.35 * beat);
 			field.step(dt);

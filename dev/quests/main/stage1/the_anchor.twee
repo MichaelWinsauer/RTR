@@ -2,7 +2,7 @@
 /* Quest "The Anchor" (main_anchor), STAGE1_PROPOSAL.md 4.8. After a week of $sister.callName's attention (Be Nice to $brian.name),
    $brian.name is easy to talk to. I ask him for a small handheld: one emitter, a short burst at full strength, a profile I
    write myself. He's flustered and eager and doesn't ask a single question about what it's for. His only worry is the coil:
-   two bursts, maybe, before it cooks (the device's two uses, maxUses in Define Company). $ethan.name sees the parts order on
+   it has to settle for a week after every burst (the device works once a week, perWeek in Define Company). $ethan.name sees the parts order on
    the shared sheet and says nothing. The quest's set unlocks project_company_anchor (only $brian.name works on it) and ends
    her Extra Friendly task. */
 <<silent>><<SetBackground $locations[14].img>><</silent>>
@@ -33,9 +33,11 @@ Instead, $brian.name pushes his glasses up his nose, pulls a notepad toward him 
 <<silently>>
 <<set _msgs = [
 { who: $brian, text: "Okay. So one emitter at full output is a lot of current through a very small coil. It's going to get hot, like, really hot." },
-{ who: $brian, text: "You'd need a capacitor bank to dump it all at once, and that's most of the charge gone in one burst. Maybe two bursts if the coil holds up. Ehh, I wouldn't count on more than two before it cooks, though." },
-{ who: $player, text: "Two would be enough." },
-{ who: $brian, text: "Okay, two. Then the bank goes here, the coil here, and a ceramic shield on this side so it doesn't... hm. So it points the right way." },
+{ who: $brian, text: "You'd need a capacitor bank to dump it all at once, and that's the whole charge gone in one burst. And then the coil has to, um, settle. The windings shift when they get that hot." },
+{ who: $player, text: "Settle for how long?" },
+{ who: $brian, text: "A week? Ehh. Call it a week. Fire it again before that and it cooks, and then you're waiting on me and a new coil." },
+{ who: $player, text: "Once a week is fine." },
+{ who: $brian, text: "Okay. Then the bank goes here, the coil here, and a ceramic shield on this side so it doesn't... hm. So it points the right way." },
 { text: "He draws an arrow on the sketch, pointing away from the handle. He doesn't draw anything at the other end of the arrow, and he doesn't ask what goes there." },
 ]>>
 <</silently>>

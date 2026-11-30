@@ -6,7 +6,13 @@
    The choice sets $flags.dariusBroughtIn:
      true   a half-truth ("it's a nudge, it's in the brochure"), a title and a small stake ($darius.equity): a Stage 2 ally
      false  shut out: he stays suspicious, and the log pull in The Crack 2 looks guilty
-   A line changes with how the gym dinner went ($mom.flags.gymDinner). */
+   A line changes with how the gym dinner went ($mom.flags.gymDinner).
+   The device (DEVICES_PROPOSAL.md): a sharp analyst swallowing a cover story he can see the crack in is past his limit,
+   so the half-truth branch takes him from my desk (the one spot the vent unit does not reach) into the meeting room
+   and runs the in-house Veil on the room (impact 4, setup.useDevice on "darius", because only this branch uses it and
+   he is not mom or sister). The Veil cannot single him out, so it hits me too. No device on the women: dressing up
+   for their rounds is something they already do (Flirt Duty, the sister rounds), and they agree on their own. The
+   shut-out branch has no device, because nobody is pushed there: he stays where he was. */
 <<silent>><<SetBackground $locations[13].img>><</silent>>
 <<if $mom.flags.gymDinner === true>>
 $gymOwner.name signed the full contract the morning after his dinner with $mom.callName, eleven locations and a twelfth next spring, and sent a fruit basket the size of a car tire.
@@ -90,12 +96,28 @@ He's the first one to put any of it together, and while he doesn't have all of i
 <<link "Bring him in with a half-truth">><<replace "#morale-choice">>
 <<silently>>
 <<set _msgs = [
-{ who: $player, text: "Can you, uh, close the door for a second?" },
-{ text: "He closes it and sits down for the first time." },
-{ who: $player, text: "Okay, so, you basically found the Veil. Well, a low-power version of it. It's in the ventilation, and it's been running since we moved in. It's the same nudge we sell, honestly, the stuff that's in the brochure, calm and focus and a bit of warmth. And I guess when somebody walks through and makes people smile, the unit sort of... amplifies that? That's kind of what it's built to do. So what you're seeing is probably that." },
+{ who: $player, text: "Can we, uh, take this to the meeting room? I don't really want to do this across a desk, like I'm about to give you a performance review." },
+{ who: $darius, text: "You are, technically, in a position to give me one." },
+{ who: $player, text: "Yeah, well. Humor me." },
+]>>
+<</silently>>
+<<Chat _msgs>>
+
+<<silently>><<SetBackground $locations[15].img>><</silently>>
+The in-house $company.devices.valenxVeil.name is still on $brian.name's borrowed cart in the corner of the meeting room, where it lives now so we have something to show clients, and it's the one room in the building we've mapped properly. $darius.name has walked past it fifty times. To him it's a demo unit with a cable tie around its power cord.
+
+He closes the door and sits down for the first time. I sit across from him, take my phone out to put it on silent, and while it's in my hand I open the Veil's page and slide it up to the profile we built for nervous buyers, the one that makes a room feel like it's on your side. Then I put the phone face down on the table. <<run setup.useDevice("valenxVeil", "darius", 4, "main_morale")>><<DevicePulse 4 "veil">>
+
+Nothing happens that he could point at. The disk doesn't light up and the eight emitters don't make a sound. The air in the room just changes a little, the way it does before rain, and since the Veil can't pick anybody out, it gets to me first. The dry mouth goes. The knot I've had under my ribs since he squared that printout against my desk loosens, and the lie I've been putting together in my head starts to sound, even to me, like a reasonable thing for a reasonable person to say.
+
+Across the table, $darius.name's finger stops tapping the printout and just rests on it.
+
+<<silently>>
+<<set _msgs = [
+{ who: $player, text: "Okay, so, you basically found the Veil. Well, a low-power version of it. It's in the ventilation, and it's been running since we moved in. It's the same nudge we sell, honestly, the stuff that's in the brochure, calm and focus and a bit of warmth, the same for everybody in the room. And I guess when the whole room is already that relaxed, somebody walking through and being nice to people just sort of... lands harder? So what you're seeing is probably that." },
 { who: $darius, text: "In our own office, without telling anyone." },
 { who: $player, text: "I mean, where else was I supposed to test it? And if I'd told everyone, it's not really a pilot anymore, is it, it's a... placebo thing. Everybody would just feel whatever they expected to feel." },
-{ text: "He thinks about that. I can see him turning it over, looking for the crack, and finding one, and deciding it's small enough to live with." },
+{ text: "He thinks about that. I can see him turning it over, looking for the crack, and finding one. Then he leans back in his chair, which I've never seen him do in a meeting, and lets it go, the way you'd let go of a small bill you're too comfortable to argue about." },
 { who: $darius, text: "Strictly speaking, not telling people is a flaw in the study design as well, just a different one. Though I'll concede it's the more common one." },
 { who: $player, text: "Yeah, well, that's kind of why I need someone around who notices that stuff. How about Head of Analytics? An actual title, and a stake in the company, a small one, but a real one. And from now on you get the raw data, all of it, including ours." },
 ]>>
@@ -109,12 +131,16 @@ The raw data from the office vent is going to have to look like a low-power Veil
 { who: $darius, text: "Including ours." },
 { who: $player, text: "Yeah. Everything." },
 { text: "He stands up, picks up his printout, and for the first time since he started here he offers me his hand like an equal." },
-{ who: $darius, text: "Then I accept, gladly. And thank you for being straight with me. I suspect that wasn't an easy conversation to have." },
+{ who: $darius, text: "Then I accept, gladly. And thank you for being straight with me. I suspect that wasn't an easy conversation to have, though I'll admit it went far more pleasantly than I'd braced myself for." },
 ]>>
 <</silently>>
 <<Chat _msgs>>
 
-He means it, too. I wait until he's back at his desk before I let my shoulders down, and then I open a blank spreadsheet and start building him a history.
+He means it, too. He leaves the door open behind him, and I sit there until I've watched him all the way back to his desk before I turn the phone over and slide the Veil back down to nothing. <<DevicePulse "off" "3s">>
+
+The room takes a minute to become an ordinary room again, and me with it. The Veil's page says the last twenty minutes cost the disk about a third of its charge. I look at that number for a while and try to work out what $darius.name would have cost me without it, across a table in a room that was just a room, and I don't much like any of the answers I come up with.
+
+Then I go back to my desk, open a blank spreadsheet and start building him a history.
 
 <<set $flags.dariusBroughtIn to true>>
 <<set $darius.equity to 1>>

@@ -8,7 +8,11 @@
      plain    wait two weeks for his board dinner (main_retailPitch waits 14 days)
      family   $sister.callName hosts the rooftop evening, level 2 (Entertain); locked until her line has reached sister_rooftop
      stall    think about it: it comes back in a few days, and the fee goes up
-   Sets $flags.retailIntro ("broker", "wait" or "sister"). */
+   Sets $flags.retailIntro ("broker", "wait" or "sister").
+   The device (DEVICES_PROPOSAL.md): none is used here. It is a phone call, nothing reaches over a phone line, the
+   hostess deal is the investor's own idea, and she is not asked until The Rooftop (sister_rooftop), which is where her
+   step past her limit happens. Her card only gets the inner voice: I check her profile in the app and do not turn
+   anything. */
 <<silent>>
 	<<SetBackground $locations[14].img>>
 	<<set _riStalls to setup.offerStalls("main_retailIntroduction")>>
@@ -97,7 +101,9 @@ I write <i>two weeks</i> on a sticky note and put it next to the other one, and 
 
 He hangs up. I sit there with the phone in my hand and look across the office at her again. She catches me looking and makes a face, and waves, and goes back to her screen.
 
-I haven't even asked her yet. I'm fairly sure I know what she'll say, though, and I notice that I'm not worried about it at all.
+I haven't even asked her yet. Without really deciding to, I open the app and tap her profile, the way other people check the weather before they go outside. I don't turn anything. <<set _riUses to setup.deviceUseCounts("valenx").sister || 0>><<if _riUses >= 3>>The counter under her name says the original has been on her _riUses times, and the baseline it keeps for her, the one it started from, is so far below the line she sits on today that the app has rescaled the chart twice to fit them both on one screen.<<else>>The baseline it keeps for her, the one it started from, sits so far below the line she's on today that the app has rescaled the chart to fit them both on one screen.<</if>>
+
+I put the phone away. I'm fairly sure I know what she'll say when I do, and I notice that I'm not worried about it at all.
 
 <<UpdateStat "+" "Corruption" 2>>
 <<NextQuest $player>>

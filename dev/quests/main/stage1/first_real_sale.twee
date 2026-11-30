@@ -3,7 +3,12 @@
    ($company.mails[4]), $marketingOwner.name calls me at my desk. She asked about the official unit for one desk; over the phone
    I sell her the room version for her conference room. A clean sale: no favors, no family, and for once no $company.prototype.name
    in my pocket either, because there's nothing to point it at on a phone line. It ends with my text to $ethan.name.
-   Part 2: First Real Sale 2, the bar (the link jumps the clock to the Night, like It Makes A Difference 2). The quest's set unlocks project_marketing_veil and sets $flags.pressClient. */
+   Part 2: First Real Sale 2, the bar (the link jumps the clock to the Night, like It Makes A Difference 2). The quest's set unlocks project_marketing_veil and sets $flags.pressClient.
+   The device (DEVICES_PROPOSAL.md): none on purpose. A stranger buying over the phone isn't pushed past anything, and the
+   original only reads one person in the same room. What the scene shows is the habit: when she laughs at the price
+   my thumb is on the dial before I know it, with nobody on the line it could read. Afterwards I scroll the device log,
+   and today has no line in it. Keeping her clean also matters later: she's the one client I never steered
+   ($flags.pressClient, the rival launch). */
 <<silent>><<SetBackground $locations[14].img>><</silent>>
 The call comes in at 10:02. She said whenever it suits her, and apparently what suits her is two minutes after the hour, so nobody could ever accuse her of being early.
 
@@ -59,7 +64,7 @@ There's a pause on the line, long enough that I check the screen to make sure th
 <<Chat _msgs>>
 
 <<linkreplace "Talk numbers">>
-She asks about installation, and I tell her: one day, after hours, nobody has to move a desk. She asks about the contract, and I tell her: a pilot, three months, and if her close rate doesn't go up she can send it back and keep the coffee machine we'll throw in because $ethan.name says every installation needs a coffee machine. She asks about the price, and I tell her, and she laughs once, short and dry.
+She asks about installation, and I tell her: one day, after hours, nobody has to move a desk. She asks about the contract, and I tell her: a pilot, three months, and if her close rate doesn't go up she can send it back and keep the coffee machine we'll throw in because $ethan.name says every installation needs a coffee machine. She asks what it looks like, and I tell her it'll look like a smoke detector, because nobody in the history of offices has ever looked twice at one of those. She asks about the price, and I tell her, and she laughs once, short and dry.
 
 <<silently>>
 <<set _msgs = [
@@ -73,6 +78,8 @@ She asks about installation, and I tell her: one day, after hours, nobody has to
 <<Chat _msgs>>
 
 There's another pause, and the tapping stops.
+
+Somewhere in that pause I find my thumb on my other phone, the one lying next to the keyboard, with the app open and the dial right under it. I don't remember picking it up. The original is in my desk drawer, a foot from my knee, and the readout on the screen is still the last profile I used: a pulse from somebody who isn't on this call, and nothing at all about the woman who is. The box reads one person, in the same room, and she's in another building, tapping a pen on her glass desk. I lock the screen and put the phone face down, and I wait for her answer the way everybody else has to.
 
 <<silently>>
 <<set _msgs = [

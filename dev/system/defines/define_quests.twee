@@ -541,7 +541,7 @@
     {
     	/* 4.8 Needs a week of her attention for the hardware engineer (sister_beNiceToBrian, task_sister_be_nice_to_brian).
     	   Unlocks the Anchor project (only the hardware engineer works on it, its staff list). Its onComplete makes the
-    	   Anchor device owned ($company.devices.valenxAnchor, two uses) */
+    	   Anchor device owned ($company.devices.valenxAnchor, once a week) */
     	id: "main_anchor",
     	next: "main_profitParty",
     	title: "The Anchor",
@@ -1413,7 +1413,7 @@
         ],
         requirementsText: [
             "Finish the Anchor project",
-            "The $company.devices.valenxAnchor.name has a use left",
+            "The $company.devices.valenxAnchor.name hasn't been used this week",
             "Give her a few days after the Catalyst",
             "$mom.callName's corruption is full",
         ],
@@ -1822,6 +1822,8 @@
         needsEvent: true,
         passage: "Souvenirs",
         returnPassage: "Bedroom",
+        /* the original from the drawer of my desk, from her panic to her question (DEVICES_PROPOSAL.md) */
+        device: { key: "valenx", target: "sister", impact: 5 },
         requirements: [
             "$date.dayCount >= setup.getQuestById('sister_theAsk').doneDay + 7",
             "$sister.flags.photoTaken == true",
@@ -2311,8 +2313,8 @@
     {
     	/* 7.2, 4: more support hours on site, at a rate that hurts, and he knows about the clip. Pay, offer mom
     	   (Thursdays after hours), or break him with the Anchor. Sets $flags.bossArrangement ("pay", "mom" or "anchor")
-    	   and $mom.flags.offeredToBoss (mom_afterHours plays or is skipped). The Anchor branch needs a use left
-    	   (setup.deviceUsesLeft) and costs a spike in the logs (setup.useDevice). Should use the Offer macro */
+    	   and $mom.flags.offeredToBoss (mom_afterHours plays or is skipped). The Anchor branch needs it unused this
+    	   week (setup.deviceUsesLeft) and costs a spike in the logs (setup.useDevice). Should use the Offer macro */
     	id: "boss_arrangement",
     	next: "boss_introduction",
     	title: "The Arrangement",
@@ -2662,7 +2664,7 @@
    A scene that uses the device on two people gives a list instead: device: [ { key, target, impact }, { ... } ]
    (the Catalyst Night). Every entry costs its own charge (entries on the same device add up), and the scene
    switches each one on with <<UseQuestDevice $player "sister">> / <<UseQuestDevice $player "mom">>.
-   A device with maxUses (the Anchor) also needs a use left.
+   A device with perWeek (the Anchor, once a week) also needs a use left this week.
    Checked separately from "requirements" (event check, eligible glow) and shown as pills on the sidebar quest.
    The scene spends the charge itself with <<UseQuestDevice $mom>> (see "Quest Widgets").
 
@@ -2670,17 +2672,26 @@
    setup.questDevice(device)          { dev, cost, calOk, chargeOk, usesOk, ok, entries } for the current state.
                                       dev is the device of the first entry, cost the charge it needs for all its entries
    setup.questDeviceTarget(device)    who it is for, as the player reads it ("$mom.callName & $sister.callName")
-   setup.deviceUsesLeft(dev)          uses left on a device with maxUses, Infinity without
+   setup.deviceUsesLeft(dev)          uses left this week on a device with perWeek (read from its spikes since Monday,
+                                      setup.weekKey), Infinity without
+   setup.deviceWeekText(dev)          for the UI: "Ready" or "Used this week, ready on Monday" ("" without perWeek)
    setup.useDevice(key, target, impact [, questId])
                                       switches a device on outside the quest check (the Anchor in The Calendar) and
                                       inside it (UseQuestDevice calls it): spends the charge, counts a use and writes a
-                                      spike on a device with maxUses, sets lastUsed, and raises the resistance of mom or
+                                      spike on a device with perWeek, sets lastUsed, and raises the resistance of mom or
                                       sister by impact * $statInfluence.resistancePerImpact. Returns the device */
 <<set setup.questDeviceEntries = (device) => (!device ? [] : (Array.isArray(device) ? device : [ device ]))>>
 
 <<set setup.deviceUsesLeft = (dev) => {
-    if (!dev || !dev.maxUses) { return Infinity; }
-    return Math.max(0, dev.maxUses - (Number(dev.uses) || 0));
+    if (!dev || !dev.perWeek) { return Infinity; }
+    const monday = setup.weekKey();
+    const used = (dev.spikes || []).filter((s) => Number(s.day) >= monday).length;
+    return Math.max(0, dev.perWeek - used);
+}>>
+
+<<set setup.deviceWeekText = (dev) => {
+    if (!dev || !dev.perWeek) { return ""; }
+    return setup.deviceUsesLeft(dev) > 0 ? "Ready" : "Used this week, ready on Monday";
 }>>
 
 <<set setup.questDevice = (device) => {
@@ -2733,7 +2744,8 @@
     dev.charge = Math.max(0, dev.charge - cost);
     dev.lastUsedAtDay = v.date.dayCount;
     dev.lastUsedOnWho = target;
-    if (dev.maxUses) {
+    setup.logDeviceUse(key || "prototype", target, impact, questId);
+    if (dev.perWeek) {
         dev.uses = (Number(dev.uses) || 0) + 1;
         if (!Array.isArray(dev.spikes)) { dev.spikes = []; }
         dev.spikes.push({ day: v.date.dayCount, target: target, quest: questId || null });
@@ -2749,6 +2761,58 @@
         }
     }
     return dev;
+}>>
+
+/* The device log ==============================================================
+   Every use of a device, for the log in its CMD dialog (openValenxDialog, CMD Other) and later for the old friend who
+   reads the logs (DEVICES_PROPOSAL.md). setup.useDevice writes it, so quest scenes, micro events and the Anchor all count.
+   $company.deviceLog = [ { key, day, target, impact, quest, where } ]   the latest uses, newest last, at most
+                         setup.deviceLogMax. key "prototype" is the Stage 0 prototype, which is the original
+                         (valenx) of Stage 1. quest: the quest id or null; where: the location id I was at
+   $company.deviceUses = { <key>: { <target>: n } }   every use ever, counted (never cut)
+   setup.logDeviceUse(key, target, impact [, questId])   adds one (setup.useDevice calls it)
+   setup.deviceLogKeys(key)        the log keys that belong to a device: the original is "valenx" and "prototype"
+   setup.deviceLogFor(key [, n])   its last n entries (default all kept), newest first
+   setup.deviceUseCounts(key)      { <target>: n } over all its uses, the original with the prototype
+   setup.deviceLogPlace(entry)     what the log shows for it: the quest title, or the place */
+<<set $company.deviceLog to []>>
+<<set $company.deviceUses to {}>>
+<<set setup.deviceLogMax to 60>>
+
+<<set setup.logDeviceUse = (key, target, impact, questId) => {
+    const v = State.variables;
+    if (!Array.isArray(v.company.deviceLog)) { v.company.deviceLog = []; }
+    if (!v.company.deviceUses) { v.company.deviceUses = {}; }
+    const here = v.player && v.player.location ? v.player.location.id : null;
+    v.company.deviceLog.push({ key: key, day: v.date.dayCount, target: target, impact: Number(impact) || 0, quest: questId || null, where: here });
+    while (v.company.deviceLog.length > setup.deviceLogMax) { v.company.deviceLog.shift(); }
+    const counts = v.company.deviceUses[key] || (v.company.deviceUses[key] = {});
+    counts[target] = (Number(counts[target]) || 0) + 1;
+}>>
+
+<<set setup.deviceLogKeys = (key) => (key === "valenx" || key === "prototype" ? [ "valenx", "prototype" ] : [ key ])>>
+
+<<set setup.deviceLogFor = (key, n) => {
+    const keys = setup.deviceLogKeys(key);
+    const list = (State.variables.company.deviceLog || []).filter((e) => keys.includes(e.key)).reverse();
+    return n ? list.slice(0, n) : list;
+}>>
+
+<<set setup.deviceUseCounts = (key) => {
+    const all = State.variables.company.deviceUses || {};
+    const result = {};
+    setup.deviceLogKeys(key).forEach((k) => {
+        Object.keys(all[k] || {}).forEach((target) => { result[target] = (result[target] || 0) + all[k][target]; });
+    });
+    return result;
+}>>
+
+<<set setup.deviceLogPlace = (entry) => {
+    const v = State.variables;
+    const quest = entry.quest ? setup.getQuestById(entry.quest) : null;
+    if (quest) { return wikifyText(quest.title); }
+    const loc = entry.where !== null && entry.where !== undefined ? v.locations[entry.where] : null;
+    return loc ? wikifyText(loc.name) : "";
 }>>
 
 /* Family offers ===============================================================

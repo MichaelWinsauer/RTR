@@ -120,6 +120,19 @@
 <</link>>
 </div>
 
+/* Device look: the screen pulse of each device at power 6 (the Anchor at 10), kept until Off, and the dial turned by 2.
+   setup.devTestPulse and setup.deviceLooks (Define Company) */
+<div class="sb-dev-group"><span class="sb-dev-h">Device look</span>
+<<link "Original">><<run setup.devTestPulse("valenx")>><</link>>
+<<link "Official">><<run setup.devTestPulse("valenxOfficial")>><</link>>
+<<link "Veil">><<run setup.devTestPulse("valenxVeil")>><</link>>
+<<link "Catalyst">><<run setup.devTestPulse("valenxCatalyst")>><</link>>
+<<link "Anchor">><<run setup.devTestPulse("valenxAnchor", 10)>><</link>>
+<<link "Dial +2">><<run setup.devicePulse("+2")>><</link>>
+<<link "Dial -2">><<run setup.devicePulse("-2")>><</link>>
+<<link "Off">><<run setup.devTestPulse("off")>><</link>>
+</div>
+
 <div class="sb-dev-group"><span class="sb-dev-h">Company</span>
 /* Unlock All Tasks: every locked task is active, its intro event counts as played (setup.unlockAllTasks, Define Tasks).
    Complete Projects: fills every requirement of the active projects and lets setup.checkProjects finish them the normal way (reward,

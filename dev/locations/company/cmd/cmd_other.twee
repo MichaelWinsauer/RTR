@@ -7,8 +7,8 @@
           <div class="cmd-valenx-device-name"><<print _proto.name>></div>
           <<= _proto.design>>
           <div @class="'cmd-valenx-device-charge ' + (_proto.charge > 66 ? 'green' : (_proto.charge > 33 ? 'yellow' : 'red'))"><<print _proto.charge>>%</div>
-          /* a device with a limited number of uses (the Anchor): how many are left */
-          <<if _proto.maxUses>><div class="cmd-valenx-device-uses"><<= setup.deviceUsesLeft(_proto)>> of <<= _proto.maxUses>> uses left</div><</if>>
+          /* a device that works once a week (the Anchor): ready, or used this week */
+          <<if _proto.perWeek>><div class="cmd-valenx-device-uses"><<= setup.deviceWeekText(_proto)>></div><</if>>
         </div>
       <</capture>>
     <</if>>
@@ -40,6 +40,23 @@ window.openValenxDialog = function(key) {
   proto.calibrationPresets.forEach(preset => {
     presetsHTML += `<option value="${preset}">${setup.presetLabel(preset)}</option>`;
   });
+
+  /* the log: how often it was used on whom, all time, and the latest uses ("The device log", Define Quests).
+     The original counts its Stage 0 prototype days too */
+  const today = State.variables.date.dayCount;
+  const when = (day) => (day === today ? "Today" : (today - day === 1 ? "Yesterday" : (today - day) + " days ago"));
+  const counts = setup.deviceUseCounts(key);
+  const people = Object.keys(counts).sort((a, b) => counts[b] - counts[a]);
+  const entries = setup.deviceLogFor(key, 12);
+  const logHTML = people.length
+    ? `<div class="dlog-totals">${people.map(t => `<span class="dlog-total"><b>${counts[t]}</b>${setup.presetLabel(t)}</span>`).join("")}</div>
+       <div class="dlog-list">${entries.map(e => `<div class="dlog-row">
+         <span class="dlog-when">${when(e.day)}</span>
+         <span class="dlog-who">${setup.presetLabel(e.target)}</span>
+         <span class="dlog-where">${setup.deviceLogPlace(e)}</span>
+         <span class="dlog-impact${proto.perWeek ? " dlog-spike" : ""}">${proto.perWeek ? "full output" : "level " + e.impact}</span>
+       </div>`).join("")}</div>`
+    : `<div class="dlog-empty">Never used.</div>`;
 
   const content = `
     <div class="valenx-dialog glass-panel">
@@ -73,15 +90,20 @@ window.openValenxDialog = function(key) {
                 <span class="stat-label">Last Used</span>
                 <span class="stat-value">${lastUsedText}</span>
               </div>
-              ${proto.maxUses ? `<div class="stat-item">
-                <span class="stat-label">USES LEFT</span>
-                <span class="stat-value">${setup.deviceUsesLeft(proto)} of ${proto.maxUses}</span>
+              ${proto.perWeek ? `<div class="stat-item">
+                <span class="stat-label">THIS WEEK</span>
+                <span class="stat-value">${setup.deviceWeekText(proto)}</span>
               </div>` : ""}
               <div class="stat-item">
                 <span class="stat-label">CHARGE</span>
                 <span class="charge-num ${proto.charge > 66 ? 'green' : proto.charge > 33 ? 'yellow' : 'red'}">${proto.charge}%</span>
               </div>
             </div>
+          </div>
+
+          <div class="info-section">
+            <div class="section-label">LOG</div>
+            ${logHTML}
           </div>
         </div>
       </div>
@@ -188,7 +210,7 @@ window.openVentDialog = function() {
         <div class="device-info">
           <div class="info-section">
             <div class="section-label">DESCRIPTION</div>
-            <div class="description">The full-strength ${sv.company.prototype.name} behind the ceiling vent of the main room. It runs off the building's power, so it never needs charging, and nobody who works under it knows it's there.</div>
+            <div class="description">The same technology as the ${sv.company.prototype.name} at full strength, behind the ceiling vent in the far corner of the main room. It runs off the building's power, so it never needs charging. Nobody who works under it knows it's there, and my own desk is the one spot it doesn't reach.</div>
           </div>
 
           <div class="info-section">
@@ -396,6 +418,19 @@ setTimeout(() => {
   grid-template-columns: 1fr 1fr 1fr;
   gap: .75rem;
 }
+
+/* the device log (openValenxDialog): totals per person, then the latest uses */
+.dlog-totals { display: flex; flex-wrap: wrap; gap: .4rem; margin-bottom: .6rem; }
+.dlog-total { display: inline-flex; align-items: baseline; gap: .35rem; padding: .15rem .6rem; font-size: .8rem; border: 1px solid rgba(235, 221, 197, 0.2); border-radius: 999px; }
+.dlog-total b { font-size: .95rem; font-variant-numeric: tabular-nums; color: #fff; }
+.dlog-list { display: flex; flex-direction: column; max-height: 11rem; overflow-y: auto; scrollbar-width: thin; }
+.dlog-row { display: grid; grid-template-columns: 6.5rem 6rem 1fr auto; gap: .6rem; align-items: baseline; padding: .3rem 0; font-size: .8rem; border-bottom: 1px solid rgba(235, 221, 197, 0.08); }
+.dlog-row:last-child { border-bottom: none; }
+.dlog-when { opacity: .6; }
+.dlog-where { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; opacity: .85; }
+.dlog-impact { font-size: .7rem; letter-spacing: .06em; text-transform: uppercase; opacity: .6; white-space: nowrap; }
+.dlog-impact.dlog-spike { color: #ff6479; opacity: 1; }
+.dlog-empty { font-size: .85rem; font-style: italic; opacity: .5; }
 
 .stat-item {
   display: flex;

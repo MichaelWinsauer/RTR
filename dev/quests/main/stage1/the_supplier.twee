@@ -9,7 +9,11 @@
      family   both of them, level 3 (Handed over), for one evening at his club; locked until both lines have reached
               their optional quests (mom_lastNight, sister_rehearsal)
      stall    think about it: it comes back in a few days, and the price goes up
-   Sets $flags.supplierOffered (true: they go, Rehearsal and The Last Night play; false: I pay). */
+   Sets $flags.supplierOffered (true: they go, Rehearsal and The Last Night play; false: I pay).
+   The device (DEVICES_PROPOSAL.md): no use here. Everyone who says yes in this scene is on the phone, he says yes on his
+   own, and the two people who will be pushed past their limit for it are not in the room (that happens later, in
+   Rehearsal and The Last Night). The family card gets the inner voice instead: after the call I open the log of the
+   original and read what it has got me (setup.deviceUseCounts). */
 <<silent>>
 	<<SetBackground $locations[14].img>>
 	<<set _suStalls to setup.offerStalls("main_supplier")>>
@@ -17,7 +21,7 @@
 	<<set _suLock to ((setup.questReached("mom_lastNight") and setup.questReached("sister_rehearsal")) ? "" : "They aren't there yet")>>
 <</silent>>
 <<if _suStalls == 0>>
-Since the night at $diner.name I've read everything I could find: papers, forums, and a used textbook on neurochemistry that I've annotated in three colors by now. As far as I can tell, the Veil doesn't create anything, it amplifies. In most people that comes out as calm, but in a few, the wrong few, it's whatever they were already carrying, only sharper. If I've understood it right, the fix isn't in the device at all. It's in the people in the room, and in a handful of compounds you can't buy in a pharmacy.
+Since the night at $diner.name I've read everything I could find: papers, forums, and a used textbook on neurochemistry that I've annotated in three colors by now. As far as I can tell, the Veil doesn't make anybody feel anything new. It loosens the grip people keep on themselves, the same for everyone in the room. In most people what's under that grip is tired and friendly, and it comes out as calm. In a few, the wrong few, it's the thing they've been holding down all day. If I've understood it right, the fix isn't in the device at all. It's in what the people in the room walk in carrying, and in a handful of compounds you can't buy in a pharmacy.
 
 $boss.callName gave me the name over a whiskey he didn't offer me: a man who sells to people who don't ask questions, and who owns a club downtown called $club.name.
 
@@ -103,6 +107,17 @@ Every Monday for ten weeks I'll be paying the man who used to yell at $mom.callN
 <<Chat _msgs>>
 
 He hangs up. I sit there for a while with the phone in my hand and the account balance on the screen, untouched.
+
+<<silently>>
+<<set _suUses to setup.deviceUseCounts("valenx")>>
+<<set _suMom to (_suUses.mom || 0)>>
+<<set _suSis to (_suUses.sister || 0)>>
+<</silently>>
+Then I close the bank and open the app instead. The original keeps a line for every time I've switched it on, with the date and the name and how far I turned the dial, and I scroll through it the way other people scroll through old vacation photos. <<if _suMom > 0 and _suSis > 0>>$mom.callName has <<= _suMom>> lines in there, $sister.callName <<= _suSis>>.<<else>>Their two names fill most of it.<</if>> None of them looks like much on its own: a third of the dial on a weekday morning, a notch more on a Friday night, once all the way up in the dark. I scroll down as far back as it goes and then up again to today, where there's nothing yet.
+
+A year ago, if a man on the phone had asked me for an evening with the two of them, I'd have told him where he could put his club. And if I'd somehow said yes anyway, they would both have laughed at me, and then not spoken to me for a month, and they'd have been right.
+
+I put the phone face down on the desk next to the textbook.
 
 I haven't told either of them yet, and neither of them knows the other one is going. Before the night comes I'll take $sister.callName into the meeting room and rehearse it with her, and I'll tell $mom.callName what to wear, and I'm hoping neither of them asks why.
 

@@ -3,8 +3,11 @@
    The Ask I show her the photos from the night of the party (Party Animal, $sister.flags.photoTaken): her on her bed under the
    fairy lights, after. She remembers that night only as dreams. I don't threaten her. I call them special memories. She
    feels sick, and then touched that I kept them, and then she asks if she can touch me like that night. Her first
-   handjob she'll remember. Afterwards: "Can I do this more often?" No device.
-   EXPLICIT blocks: the act itself is left for the author, each block says what happens in it and what's around it. */
+   handjob she'll remember. Afterwards: "Can I do this more often?"
+   The device (DEVICES_PROPOSAL.md): the step from horror to asking is past her limit. When she drops the phone I turn on
+   the original in my desk drawer (the quest's device, impact 5); it turns her attention away from the photos and toward
+   me. One more notch while she works up to the question. Once she has asked, I turn it all the way off before I answer,
+   and her pulse doesn't drop with it: what she does after that is hers. */
 <<silent>><<SetBackground $locations[1].img>><</silent>>
 I text her at eleven: <i>you up? come over for a sec</i>
 
@@ -46,7 +49,11 @@ Then she swipes, and the shape is her.
 She drops the phone on the comforter like it's hot and presses both sleeves over her mouth. For a second I think she's going to be sick right there on my bed.
 
 <<linkreplace "Wait">>
-I don't touch her, and I don't take the phone back. I sit in my desk chair and let her breathe into her sleeves. Part of me wants to go over there and say something soothing, and I'm fairly sure that would ruin it. I want her to get to the bottom of this on her own and look around for something to hold on to, and find me sitting there.
+I don't touch her, and I don't take the phone back. I sit back in my desk chair and let her breathe into her sleeves, and while she does, I nudge the drawer of my desk open an inch with my knee. The original is in there, where it lives at night, already set for her. I turn the dial on my phone up until the ring glows red against the wood. <<UseQuestDevice $sister>>
+
+On the screen her heart rate is a mess, a hundred and thirty and jumping around. I didn't set it to calm her down. It reads her, tries a setting, reads her again, and every time it moves its own calibration a little, it pulls a little more of her attention off the photos and onto the only other person in the room.
+
+Part of me wants to go over there and say something soothing, and I'm fairly sure that would ruin it. I want her to get to the bottom of this on her own and look around for something to hold on to, and find me sitting there. With the dial where it is, there isn't much else in this room for her to find.
 
 <<silently>>
 <<set _msgs = [
@@ -74,6 +81,8 @@ It's close enough to the truth that I almost believe it myself. I watch it reach
 <<Chat _msgs>>
 
 <<linkreplace "Let her ask">>
+I give the dial another notch while she's busy with the mask. <<DevicePulse "+2">>
+
 She picks the phone back up. She doesn't swipe this time. She just looks at the one on the screen, the one where she's turned toward the camera, half asleep and smiling.
 
 <<silently>>
@@ -90,23 +99,28 @@ She picks the phone back up. She doesn't swipe this time. She just looks at the 
 
 I don't answer right away. I let her hear herself say it, and sit in it, until her ears go red under the hair.
 
-Then I get up from the chair and sit down next to her on the bed.
+While she's looking at her hands, I turn the dial all the way down, and the ring in the drawer goes dark. I want her to be able to remember tomorrow that this was hers. <<DevicePulse "off" "3s">>
+
+I watch her pulse on the screen, waiting for it to drop with the dial. It doesn't. If anything it climbs.
+
+Then I put the phone away, get up from the chair and sit down next to her on the bed.
 
 <<linkreplace "Let her">>
 She's slow about it, and shaky, and completely serious. She pushes the sleeves of the hoodie up to her elbows first, like someone about to wash dishes. She asks if it's okay twice. When she finally opens my jeans her fingers are cold, and she says sorry for that too, and rubs her hands together to warm them, and I almost laugh.
 
-/* EXPLICIT 1, the start. Her hand only, sober, the first time she'll remember. Slow, shaky, very serious about it, the
-   way she is about an exam. She looks down at what she's doing a lot, then up at his face to check. She kneels on the
-   bed beside him in the hoodie and sleep shorts. He sits still and lets her find her way. The Chat below runs during. */
+She gets up on her knees on the bed beside me, takes a breath like she's about to jump into cold water, and wraps her hand around my cock.
+
 <<Media "images/characters/sister/events/souvenirs/hj_0.mp4" 600>>
 /* Sister kneeling on the bed beside him in the hoodie, sleeves pushed up, looking down, her hand on him */
+
+For the first few strokes she holds me like something that might break, much too light, her fingers barely closing around me, and she moves so slowly that it's almost not moving at all. She watches her own hand the whole time, frowning a little, the way she frowns at a problem set, and every few strokes her eyes come up to my face to check what it did to me before they go back down. I don't help her. I sit still with my hands flat on the comforter and let her find her way.
 
 <<silently>>
 <<set _msgs = [
 { who: $sister, text: "Is this right? I can't remember if I was any good at it that night. I was probably terrible, I was drunk." },
 { who: $player, text: "You're doing fine." },
 { who: $sister, text: "Fine. Wow. I'll take fine, I guess." },
-{ text: "But she watches my face the whole time, the way she watched it when she read her grades out loud, and every time I breathe a little differently she adjusts, and learns, and gets better. She's always been a fast learner when it's something she cares about." },
+{ text: "But after that she watches my face instead of her hand, the way she watched it when she read her grades out loud, and every time I breathe a little differently she adjusts, and learns, and gets better. She's always been a fast learner when it's something she cares about." },
 ]>>
 <</silently>>
 <<Chat _msgs>>
@@ -136,11 +150,12 @@ After that she stops talking. Her breathing has changed. She's leaning against m
 <</silently>>
 <<Chat _msgs>>
 
-/* EXPLICIT 2, the middle and the finish. More sure of herself now that she's laughed, faster, her forehead against his
-   shoulder and her free hand holding a fistful of his shirt. She doesn't look down much anymore, she goes by his
-   breathing. When he comes she gasps as if she's the one who did, and doesn't let go. The line below picks up after. */
+She tightens her grip, and this time she doesn't ask whether it's okay.
+
 <<Media "images/characters/sister/events/souvenirs/hj_1.mp4" 600>>
 /* Close, faster, her forehead against his shoulder */
+
+She's faster now and much surer of herself, with her forehead pressed into my shoulder and her breath coming hot through my shirt. She doesn't look down anymore. She goes by my breathing instead, easing off when it catches and picking up again when it steadies, and the fist in my shirt pulls tighter every time I make a sound. When I come it runs over her knuckles and onto the pushed-up sleeve of her hoodie, and she gasps against my arm as if it happened to her, and she doesn't let go until I'm done.
 
 Afterwards she stares down at her hand with an expression I can't quite read. Wonder, maybe, like someone who has just watched something hatch.
 

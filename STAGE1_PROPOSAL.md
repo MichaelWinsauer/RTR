@@ -113,6 +113,10 @@ Each level checks her corruption (`setup.corruptionTotal`) and **exhibition**. E
 
 ### 3.2 The device is scaffolding
 
+**Dropped (2026-11-30).** The devices are the focus now: see `DEVICES_PROPOSAL.md`. The device changes people and is
+needed for every step past their limit; it doesn't fade out of the story. The Anchor part below is replaced too (once a
+week instead of two uses). The original text stays for reference:
+
 The mechanic to show over Stage 1:
 - **Start:** the device is on for every step ("turn the dial, she says yes").
 - **Middle:** scenes where it's off and she still says yes. (*No stimulus* was the first one. Make it a recurring beat, not a one-off.)

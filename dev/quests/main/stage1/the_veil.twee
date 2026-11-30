@@ -3,8 +3,16 @@
    $prof.callName a unit for a whole lecture hall and told him it would take months. Now I have to build it.
    A team meeting: one unit for a whole room, the hall at the college as the first site. $brian.name wants an antenna array,
    $ethan.name loves it and names it, $darius.name asks for the raw logs and gets cleaned numbers, and writes that down.
-   The quest's set unlocks project_company_veil. The router look comes later, with the gym (Gym Meeting 2). */
-<<silent>><<SetBackground $locations[15].img>><</silent>>
+   The quest's set unlocks project_company_veil. The router look comes later, with the gym (Gym Meeting 2).
+   The device (DEVICES_PROPOSAL.md): taking cleaned numbers instead of the raw logs is the deal $darius.name would never
+   take, so when he asks for them I push the vent unit up to High from my phone (the duct runs over the meeting room
+   table, Finishing Renovations). It does the whole room the same, me included, and it can't pick him out: he lets it go
+   and still writes his line. Nobody here is mom or sister, so there is no quest device and no charge (the vent runs on
+   the building power). The level goes back to what it was (_vlVent) once the team has left, like The Late Night. */
+<<silent>>
+	<<SetBackground $locations[15].img>>
+	<<set _vlVent to $company.vent.level>>
+<</silent>>
 I've drawn it on the whiteboard before anyone comes in, because a drawing gets people arguing about the drawing instead of the idea. There's a rectangle for the lecture hall with rows of little circles for the students, and in the middle of the ceiling one box, with wavy lines coming out of it in every direction like a kid's picture of the sun.
 
 $ethan.name is first through the door, as usual, and stops dead.
@@ -64,6 +72,8 @@ For ten minutes I barely have to say anything. $brian.name draws his array next 
 <</silently>>
 <<Chat _msgs>>
 
+Nobody at this table looks up at the duct that runs over it, and I make very sure I don't either.
+
 $darius.name doesn't write that down. He's been writing the whole time, slowly and evenly, and he finally lifts his pen.
 
 <<linkreplace "Hear $darius.name out">>
@@ -79,8 +89,13 @@ $darius.name doesn't write that down. He's been writing the whole time, slowly a
 
 The raw logs from $boss.callName's office would show him a curve that looks like the official unit's, because it is the official unit. The logs from the diner would show him something else: spikes on the days I sat in a booth with my coat on, my real $company.prototype.name in the inside pocket, nudging $manager.callName toward yes. Nobody looks at those days and sees a gentle product.
 
+My phone is lying on the table next to the marker. I pick it up and frown at it as if a client just wrote, open the device strip and <<if _vlVent lt 3>>slide the vent unit from <<print setup.ventLevels[_vlVent].name>> all the way up to High<<else>>check the vent unit, which is already on High, and leave it there<</if>>.<<silently>><<run setup.setVentLevel(3)>><</silently>> <<DevicePulse 2 "vent">>
+
+The week we moved in I stood under this duct with the readout open and watched the number. It's weaker in here than out in the main room, but at High weaker is still plenty, and none of them has any reason to look at the ceiling. Over the next minute $ethan.name stops bouncing his knee. $brian.name finally pulls out the chair nearest the board and sits down in it, and the room gets the thick, comfortable feel of the hour after a big lunch. It can't pick $darius.name out of the four of us. Whatever it does to him, it does to all of us the same.
+
 <<silently>>
 <<set _msgs = [
+{ text: "It reaches me too. I'm sitting under the same duct as everybody else, and the warm, easy thing to do right now would be to slide my laptop across the table and let him have every log I own. I say the next part slowly, so it comes out the way I planned it and not the way the room would like it to." },
 { who: $player, text: "Sure, I'll put a dataset together for you. I'll clean it up first, though, so you've got what you need for distance and decay." },
 { who: $darius, text: "Cleaned up in what sense?" },
 { who: $player, text: "Well, they were prototypes, so a lot of the raw stuff is, you know, calibration noise, sensor drift, that kind of thing. You'd spend a week throwing out garbage, and I've already done most of that." },
@@ -92,7 +107,9 @@ The raw logs from $boss.callName's office would show him a curve that looks like
 <</silently>>
 <<Chat _msgs>>
 
-He writes one more line in his notebook. It's short. I'd give a lot to know what it says, and I'm not going to ask, because asking is exactly what would make it interesting to him.
+He caps his pen and sits back, and for a moment he looks almost relieved, like a man who's just been told he can go home early. This is the same $darius.name who sent $mom.callName's expense sheet back last week because the dates were in two different formats. I watch him let it go. Under the edge of the table I turn my phone over, check that the strip still says High, and turn it face down again.
+
+Then he uncaps the pen again, without any hurry, and writes one more line in his notebook. It's short. I'd give a lot to know what it says, and I'm not going to ask, because asking is exactly what would make it interesting to him.
 
 <<linkreplace "Wrap it up">>
 <<silently>>
@@ -109,7 +126,9 @@ He writes one more line in his notebook. It's short. I'd give a lot to know what
 
 They leave in the order they came, and $brian.name takes a photo of the whiteboard on his way out, from three different angles, in case one of them is blurry.
 
-I'm the last one in the room. I wipe off my sun and leave his array where it is. Then I go to my desk, pull up the diner logs, every session of every day, and start going through them one at a time, picking out the days I'd rather nobody ever saw. It takes most of the evening, and I'm still not sure I got all of them.
+I'm the last one in the room. <<if _vlVent lt 3>>Before anything else I turn the vent back down to <<print setup.ventLevels[_vlVent].name>>.<<silently>><<run setup.setVentLevel(_vlVent)>><</silently>> High is for the week before a deadline. A whole afternoon of it out there and they'd fly through their work today and drag themselves in on Thursday looking like they'd pulled a night shift, and $darius.name is exactly the kind of person who would notice that too.<<else>>I leave the vent where it is. It was on High before the meeting, for the deadline, and it can stay there until the deadline is done.<</if>> <<DevicePulse "off" "3s">>
+
+I wipe off my sun and leave his array where it is. Then I go to my desk, pull up the diner logs, every session of every day, and start going through them one at a time, picking out the days I'd rather nobody ever saw. It takes most of the evening, and I'm still not sure I got all of them.
 
 <<UpdateStat "+" "Morale" 3>>
 <<UpdateStat "+" "Corruption" 1>>

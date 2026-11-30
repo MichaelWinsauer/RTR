@@ -6,12 +6,26 @@
               Before she leaves I tell her how far to let it go: $mom.flags.gymDinnerLetHim. Her report that night is
               Was That Right? (mom_gymDinner)
      stall    ask him to move the dinner: it comes back in a few days, and the discount he expects grows
-   Sets $mom.flags.gymDinner (false: I went, true: she went). The quest's set unlocks project_gym_veil. */
+   Sets $mom.flags.gymDinner (false: I went, true: she went). The quest's set unlocks project_gym_veil.
+   The device (DEVICES_PROPOSAL.md): asking her to sit across a dinner table from a client for me is past her limit, so
+   her card uses the original on her (impact 5, setup.useDevice, like the Anchor in The Calendar, because only this card
+   uses it). The card is locked while the original isn't calibrated for her or lacks the charge. "Let him" turns the
+   dial up the rest of the way. */
 <<silent>>
 	<<SetBackground $locations[14].img>>
 	<<set _gdStalls to setup.offerStalls("main_gymDinner")>>
 	<<set _gdDiscount to 20 + 5 * _gdStalls>>
-	<<set _gdLock to (setup.questReached("mom_gymDinner") ? "" : "She isn't there yet")>>
+	<<set _gdVx to $company.devices.valenx>>
+	<<set _gdCost to $company.impactCost[5]>>
+	<<if !setup.questReached("mom_gymDinner")>>
+		<<set _gdLock to "She isn't there yet">>
+	<<elseif _gdVx.calibration !== "mom" or _gdVx.calibrationQuality < 1>>
+		<<set _gdLock to _gdVx.name + " isn't calibrated for " + $mom.callName>>
+	<<elseif _gdVx.charge < _gdCost>>
+		<<set _gdLock to _gdVx.name + " needs " + _gdCost + "% charge">>
+	<<else>>
+		<<set _gdLock to "">>
+	<</if>>
 <</silent>>
 <<if _gdStalls == 0>>
 The email from $gymOwner.name's assistant has three exclamation marks in the subject line and a reservation already in it: tonight, eight o'clock, a steakhouse downtown with a name that's just a surname and an ampersand. Underneath, $gymOwner.name has added one line himself.
@@ -74,6 +88,10 @@ On the drive home I do the math on what I gave away, and then, because I can't h
 
 She lowers the tablet very slowly.
 
+My phone is lying face down next to the keyboard. I turn it over as if I'm checking the time. Her profile has been open since the email came in, and I turn the dial about a third of the way up. <<run setup.useDevice("valenx", "mom", 5, "main_gymDinner")>><<DevicePulse 5 "original">>
+
+The box itself is in the inside pocket of my jacket, on the back of my chair, three feet from her. On the screen her pulse is a little high and still climbing, which is fair enough, and underneath it the curve the app keeps for her starts to move. The original reads her, tries a setting, reads her again, and every time it shifts its own calibration a hair, looking for the version of tonight she can say yes to. I keep my eyes on her face and let it look.
+
 <<silently>>
 <<set _msgs = [
 { who: $mom, text: "Me? You want me to have dinner with him, just the two of us?" },
@@ -99,8 +117,12 @@ She goes pink so fast it's almost funny. The last time she wore that dress, she 
 
 It takes me a second to understand that she's asking me how far she should let it go, and that she would much rather I decide that than her.
 
+A month ago she'd have laughed, told me to wear the blue shirt and gone back to her call, and that would have been the end of it. I glance down at my phone. The battery on the box has dropped into the yellow, and the curve under her pulse has settled into a shape I've never seen on her before.
+
 <div id="gd-choice" class="choices">
 <div><<link "Let him">><<replace "#gd-choice">>
+I don't answer right away. With my thumb on the edge of the phone I give the dial the rest of what it has, all the way up, and wait until her shoulders come down before I say anything. <<DevicePulse "+3">>
+
 <<silently>>
 <<set _msgs = [
 { who: $player, text: "Then let him be friendly, within reason. A hand on your knee isn't going to kill you, and if it keeps the price where it is, I think that's worth it." },
@@ -136,6 +158,8 @@ She goes back to her desk and sits there for a while, perfectly still, and then 
 ]>>
 <</silently>>
 <<Chat _msgs>>
+
+While she's still laughing, I let the dial back down to nothing under the edge of the desk. <<DevicePulse "off" "2s">>
 
 She spends the rest of the afternoon working a little faster than usual and humming, and at five she leaves early to go home and change.
 

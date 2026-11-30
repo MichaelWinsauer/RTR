@@ -1,12 +1,18 @@
 :: Two Towns Over [event sister_quest] {"position":"4525,1775","size":"100,100"}
 /* Quest "Two Towns Over" (sister_twoTownsOver), STAGE1_PROPOSAL.md 6.6b. A few days after the Catalyst night she asks for one
    real date, somewhere nobody knows us. An Italian place two towns over, candles in wine bottles. For an hour it works: the
-   waiter calls her my girlfriend, she orders for both of us and gets it wrong on purpose so she can steal from my plate. No
-   device. Then a girl from her statistics class (Kayla, a one-off extra) walks in with her boyfriend. "Who's this?"
+   waiter calls her my girlfriend, she orders for both of us and gets it wrong on purpose so she can steal from my plate. The
+   original is in my jacket on the back of my chair, and for that hour I don't touch it (the date is hers, the Catalyst
+   already did that work). Then a girl from her statistics class (Kayla, a one-off extra) walks in with her boyfriend. "Who's this?"
    The choice, who answers first, sets $sister.flags.datePhoto:
      true   "Her boyfriend": she glows all the way home, and Kayla posts a photo of the four of them (The Friend reads it)
      false  "Her <playerRelation>": flat, friendly, true. She laughs along and says nothing in the car. Her feelings toward
             me take a small hit: I decide when we're allowed to be a couple, and she just learned that.
+   The device (DEVICES_PROPOSAL.md): either answer is past her limit, out loud and in front of someone who knows her (her
+   face in a photo that will be posted, or swallowing the sibling word with a smile). So before I answer I turn on the original
+   in my jacket (the quest's device, impact 3); it steers her toward going along with whatever I say. In the boyfriend
+   branch one more notch when she hears "picture". In both branches it goes off once the classmate is gone, and what she
+   does after that (the hand on the gearshift, or the silent dessert) is hers.
    The evening ends at home at Night. */
 <<silent>><<SetBackground $locations[2].img>><</silent>>
 She's been ready since six. I know, because she's come downstairs four times to ask me if she's overdressed, and gone back up three times to change her earrings.
@@ -50,7 +56,7 @@ The restaurant is exactly what she wanted: small, dim and a little shabby, with 
 <<linkreplace "Let her order">>
 She orders me the mushroom risotto, which she knows I don't like, and herself the lasagna, and when the food comes she looks at my plate in mock horror, says oh no, there must have been a mistake, and starts eating off it before I can answer.
 
-It's the easiest hour I've had with her in months. There's no office and no coffee tray, and for once there's no device in my pocket either. She tells me about a professor who wears the same sweater every day and might be a ghost. She steals all my mushrooms and then complains about the mushrooms. Halfway through dessert she reaches across the table, puts her hand on mine and leaves it there on the checkered cloth, in a room full of strangers, and nobody looks twice, because to them we're just a couple on a date.
+It's the easiest hour I've had with her in months. There's no office and no coffee tray. The original is in the inside pocket of my jacket on the back of my chair, because these days it goes wherever I go, but I don't need it for any of this, and I only notice that around dessert, when my hand goes to my phone out of habit and stops halfway. She tells me about a professor who wears the same sweater every day and might be a ghost. She steals all my mushrooms and then complains about the mushrooms. Halfway through dessert she reaches across the table, puts her hand on mine and leaves it there on the checkered cloth, in a room full of strangers, and nobody looks twice, because to them we're just a couple on a date.
 
 <<silently>>
 <<set _msgs = [
@@ -80,6 +86,10 @@ A girl about her age is standing in the doorway, shaking rain off her umbrella, 
 
 $sister.callName starts to answer as easily as she said hi. She gets as far as "This is my...", and stops, and looks at me. For half a second I can see her deciding, and failing to decide, and waiting for me.
 
+My phone is in my hand under the edge of the table, and I don't remember taking it out. I turn the dial about a third of the way up. Behind me, in the lining of the jacket where nobody can see it, the ring on the box glows red. <<UseQuestDevice $sister>>
+
+Her pulse on the screen is all over the place, which is fair. Under it the curve the app keeps for her starts to shift, the original reading her and retuning and reading her again. It has no idea which word I'm about to use, and it doesn't have to. Whichever one I pick, it's pulling her toward going along with it, with a smile, in front of a girl from her statistics class.
+
 I answer first.
 
 <div id="ttw-choice" class="choices">
@@ -96,7 +106,15 @@ I answer first.
 
 $sister.callName is staring at me. She doesn't say anything at all, and she's smiling so hard she has to look down at the tablecloth to get it under control.
 
+Then the word "picture" catches up with her. I can almost watch her do the math: a picture goes on Kayla's phone, and from Kayla's phone to everyone who has ever sat next to her in a lecture hall, and half of those people have been to our house. Her hand starts back toward her lap.
+
+I give the dial two more notches with my thumb. <<DevicePulse "+2">>
+
+The hand stops on the edge of the table. On my screen the curve dips, catches, and comes back up, and her hand comes back with it and finds mine on the tablecloth.
+
 Tyler takes the picture: the four of us crammed together behind the candle, Kayla making a peace sign, $sister.callName with her head on my shoulder and a smile so big it looks like it hurts.
+
+While Kayla checks how she looks in it, I let the dial back down to nothing under the table. <<DevicePulse "off" "3s">>
 
 On the drive home she doesn't let go of my hand once. She holds it on the gearshift the whole forty minutes, and every few miles she says it under her breath, testing it, "boyfriend", like a word in a language she's just started learning. Near the exit to our town her phone buzzes. Kayla has posted the picture. $sister.callName looks at it for a very long time, then turns the screen off and holds the phone against her chest.
 
@@ -123,7 +141,9 @@ On the drive home she doesn't let go of my hand once. She holds it on the gearsh
 <</silently>>
 <<Chat _msgs>>
 
-She laughs along. She laughs at everything Kayla says, at the umbrella story and the varsity jacket and the professor who might be a ghost, whom Kayla also has, and she keeps laughing until Kayla and Tyler have been seated across the room and she's waved at them twice.
+For a second, right after I say it, her eyes go bright. On my screen the curve under her pulse drops, the original reaches after it and retunes, and the curve comes back up. Then she laughs along. She laughs at everything Kayla says, at the umbrella story and the varsity jacket and the professor who might be a ghost, whom Kayla also has, and she keeps laughing until Kayla and Tyler have been seated across the room and she's waved at them twice.
+
+I let the dial down to nothing under the table. <<DevicePulse "off" "3s">>
 
 Then she eats the rest of her dessert without a word.
 

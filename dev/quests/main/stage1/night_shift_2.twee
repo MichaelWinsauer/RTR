@@ -4,12 +4,47 @@
    office, alone. Either way, at 11:40 p.m. $ethan.name calls. The choice sets $flags.answeredEthan:
      true   "Where are you? I need to talk to you. Come to the office." "Tomorrow."
      false  a voicemail I don't listen to until morning
-   The way home is Night Shift 3. */
+   The way home is Night Shift 3.
+   The device (DEVICES_PROPOSAL.md): in the car outside the club $mom.callName tries to keep her daughter out of it and go in
+   alone. Walking her own daughter through that door is past her limit, so I turn the original on her (impact 7,
+   setup.useDevice, because only this branch uses it; I took it out of my desk drawer at home before we left). It reads
+   only one person, so it is her: $sister.callName follows her through the door. I switch it off once the door has closed
+   (the first lines of "Wait"); what happens inside is theirs (Last Night Mom POV, Last Night Sister POV). If I paid, the
+   original stays in my desk drawer at home (Night Shift 3). */
 <<silent>><<SetBackground "images/locations/cluboutside.jpg">><</silent>>
 $club.name doesn't have a sign. It has a black door between a closed bank and a shoe repair shop, a doorman in a dark coat, and a small brass plate with a number on it that you'd only notice if you were looking for it.
 
 <<if $flags.supplierOffered === true>>
 I park across the street. Neither of them has said a word the whole way, and in the rearview mirror I can see their hands, still linked on the seat between them.
+
+I turn the engine off. The wipers stop halfway up the glass, and within a few seconds the rain has blurred the black door into a dark smear with a lamp beside it.
+
+<<silently>>
+<<set _msgs = [
+{ who: $mom, text: "Honey, I've been thinking about it the whole way here, and she doesn't have to go in. I'll go. I'll be twice as nice, he won't even notice there's only one of us, I'll make sure he doesn't notice." },
+{ who: $sister, text: "$mom.callName..." },
+{ who: $mom, text: "No, sweetheart, I mean it. You stay here in the car with your $sister.playerRelation, it's warm, there's the radio, and I'll be back out before you've even missed me." },
+]>>
+<</silently>>
+<<Chat _msgs>>
+
+She says it to the back of my head, very reasonably, the way she'd suggest taking the highway instead of the bridge. In the mirror her knuckles on $sister.callName's hand have gone white.
+
+I don't answer her. My phone is lying on my knee, and the original is in the inside pocket of my coat, where it's been since I took it out of my desk drawer before we left the house. It only ever reads one person, and there was never any question which one it would be tonight. It has known her longer than it has known anybody, since the first night I tested it on her, back when it still had real knobs and hummed like an old fridge. I open her profile and turn the dial most of the way up.<<run setup.useDevice("valenx", "mom", 7, "main_nightShift")>><<DevicePulse 7 "original">>
+
+On the screen her heart rate is a hundred and twelve, higher than I've ever seen it on her, higher than the night she knocked on my door. Under it the line the app keeps for her starts to move. The original doesn't shove against the part of her that wants to drive her daughter home, because there's far too much of it. It tries something beside it, reads her, and shifts its own calibration a hair and tries again, the way you work a key in a stiff lock until you feel it catch. I watch the rain run down the windshield and let it work.
+
+It takes about a minute. The white goes out of her knuckles first. Then her thumb starts moving over the back of $sister.callName's hand, back and forth, slowly, the way she rubs a bruise she's telling you is nothing. When she looks across the street at the black door again, she studies it the way she studies a parking spot she's going to have to back into: carefully, measuring the distance, already decided.
+
+<<silently>>
+<<set _msgs = [
+{ who: $mom, text: "Then I go in first. And I stay right next to her the whole evening, honey, every single minute of it. That's the only way I'm doing this." },
+{ who: $player, text: "That's all I asked you for." },
+]>>
+<</silently>>
+<<Chat _msgs>>
+
+<<set _nsUses to (setup.deviceUseCounts("valenx").mom || 1)>>The battery on the box is down to <<= $company.devices.valenx.charge>> percent. Under her name the app keeps count of every time I've turned this dial for her, all the way back to the knobs and the hum, and tonight the count says _nsUses. I put the phone face down on the passenger seat.
 
 <<silently>>
 <<set _msgs = [
@@ -46,6 +81,10 @@ I sit in the car outside for a while with the case on the passenger seat, not st
 
 <<linkreplace "Wait">>
 <<silently>><<AdvanceTimeTo 6>><<SetBackground "images/locations/car.jpg">><</silently>>
+<<if $flags.supplierOffered === true>>
+As soon as the black door is shut I pick up the phone again and turn the dial down to nothing, and the ring on the box goes dark inside my coat. <<DevicePulse "off" "3s">> For a minute longer the app still has her, a steady fast line going up some stairs. Then it loses her somewhere inside the building, and the screen says <i>no signal</i>, and I put the phone back down on the seat.
+
+<</if>>
 The rain gets heavier, the doorman stands under the awning and smokes, and nobody comes out. The clock on the dashboard says 11:39, and then it says 11:40.
 
 My phone lights up on the seat beside me.
@@ -115,6 +154,8 @@ I drive home through empty streets, under the orange lights, with the rain on th
 Nobody says a single word the whole way home.
 
 At the house they go upstairs together, and I hear $mom.callName's door close, and then, after a minute, $sister.callName's door doesn't close at all, because she's in $mom.callName's room.
+
+I hang my coat over the back of a kitchen chair. The original is still in the inside pocket, its ring dark since the black door closed, and if I asked it, the app would show me her pulse right now, through the ceiling.
 
 I sit at the kitchen table in the dark for a long time. My phone is still face down, and I don't turn it over.
 

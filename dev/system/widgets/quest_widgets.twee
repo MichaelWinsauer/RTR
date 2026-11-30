@@ -92,7 +92,8 @@
 	entry and quest, through setup.useDevice in Define Quests), and sets _vxQuality (the calibration quality) for text
 	variants. A quest with a device list (two targets) names the entry to use by its target: <<UseQuestDevice $player "mom">>.
 	It also starts the screen pulse (<<DevicePulse>>) with the entry's impact, or with power if given
-	(a number 0-10, "+1"/"-1", or 0 for no pulse). Turn the dial later in the scene with <<DevicePulse "+2">>.
+	(a number 0-10, "+1"/"-1", or 0 for no pulse), in the look of the entry's device (setup.deviceLooks: the color,
+	beat and tendrils of the original, the Catalyst, ...). Turn the dial later in the scene with <<DevicePulse "+2">>.
 	"keep" keeps the pulse over passage changes (multi-part scenes) until <<DevicePulse "off">>.
 	Like <<DevicePulse>>, the pulse starts when the player has scrolled this far. The charge is spent at once.
 */
@@ -123,18 +124,22 @@
 		<<set _uqdDevice to (_uqdEntry.key ? $company.devices[_uqdEntry.key] : $company.prototype)>>
 		<<set _vxQuality to _uqdDevice.calibrationQuality>>
 		<<if _uqdPower === null>><<set _uqdPower to _uqdEntry.impact>><</if>>
-		<<print setup.devicePulseMark(_uqdPower, { keep: _uqdKeep })>>
+		<<print setup.devicePulseMark(_uqdPower, { keep: _uqdKeep, look: _uqdEntry.key || "valenx" })>>
 	<</if>>
 <</widget>>
 
 /* Usage: =====================================================================
-	<<DevicePulse power ["keep"] ["#rrggbb"] ["3s"]>>
+	<<DevicePulse power ["device"] ["keep"] ["#rrggbb"] ["3s"]>>
 	A heartbeat glow over the whole screen while the device runs (setup.devicePulse in "Define Company").
 	It never blocks clicks. power: 0-10, the same scale as a quest device impact (stronger and faster as it rises).
 	A quoted "+2"/"-1" turns the dial from where it is now; 0 or "off" switches it off.
 	It fades out on the next passage change. "keep" keeps it running across passages until <<DevicePulse "off">>.
 	"3s" waits that many seconds before the change, e.g. <<DevicePulse "off" "3s">> for a device that sputters out.
 	"cut" fades in or out almost at once instead of slowly (everything switched off in one go).
+	"device" is the device it belongs to: "original", "official", "veil", "catalyst" or "anchor" (or its key in
+	$company.devices). It sets the color, the beat and the tendrils (setup.deviceLooks, Define Company). Without it
+	the pulse keeps the device it already has, or starts as the original. Use it where a scene switches on a device
+	without <<UseQuestDevice>> (that one picks the device of the quest by itself).
 	The change happens when the player has scrolled this far, not when the passage is shown (setup.devicePulseMark),
 	and scrolling back up above it takes it back. Inside <<silent>> it happens at once.
 		<<DevicePulse 3>> ... <<DevicePulse "+2">> ... <<DevicePulse "off">>
@@ -146,6 +151,8 @@
 			<<set _dpOpts.keep to true>>
 		<<elseif $args[_dpI] == "cut">>
 			<<set _dpOpts.fade to 150>>
+		<<elseif setup.deviceLookAliases[String($args[_dpI]).toLowerCase()] or setup.deviceLooks[$args[_dpI]]>>
+			<<set _dpOpts.look to $args[_dpI]>>
 		<<elseif String($args[_dpI]).startsWith("#")>>
 			<<set _dpOpts.color to $args[_dpI]>>
 		<<elseif /^[0-9.]+s$/.test(String($args[_dpI]))>>

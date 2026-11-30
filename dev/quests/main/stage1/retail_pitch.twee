@@ -8,7 +8,11 @@
      true   I leave the footage alone
      false  I watch: he's doing exactly what I asked, and I feel a little stupid
    A line changes with how we got the introduction ($flags.retailIntro: "broker", "wait" or "sister").
-   The pitch itself is tomorrow, off screen. The scene ends at home, Late Night. */
+   The pitch itself is tomorrow, off screen. The scene ends at home, Late Night.
+   The device (DEVICES_PROPOSAL.md): shutting my oldest friend out of the vault is a deal he would never take quietly. I
+   have him run the demo Veils "for a test" before I ask, two steps above the demo level (setup.useDevice on the Veil,
+   impact 4, because the target is a room with him in it, not mom or sister). It hits me too, and the readout on the big
+   screen shows the two of us settle as one line. I turn it back down when I leave the room. */
 <<silent>><<SetBackground $locations[13].img>><</silent>>
 <<if $flags.retailIntro === "sister">>
 Tomorrow at ten, four people from $retailChain.name are coming up to our meeting room, because $investor.callName asked them to, because of a rooftop evening $sister.callName still hasn't really told me about.
@@ -20,7 +24,7 @@ Tomorrow at ten, four people from $retailChain.name are coming up to our meeting
 
 That's four hundred stores and, according to $darius.name, who actually counted, about eleven hundred conference rooms. If tomorrow goes well, we stop being a startup and turn into a supplier.
 
-Everything has to work: three Veil units on stands in the meeting room, a live readout on the big screen showing the room settle in real time, $darius.name's charts, and a short video $sister.callName cut together from the gym installations. All of it has to be set up and tested, and then tested again, tonight, so that tomorrow nobody has to touch a single cable.
+Everything has to work: three Veil units in the housing we built for conference rooms, white plastic that passes for the ceiling speaker every office already has, up on stands in the meeting room for now; a live readout on the big screen showing the room settle in real time; $darius.name's charts; and a short video $sister.callName cut together from the gym installations. All of it has to be set up and tested, and then tested again, tonight, so that tomorrow nobody has to touch a single cable, and the four of them can sit under the thing we're selling them and watch themselves relax on the screen while I talk.
 
 <<linkreplace "Find $ethan.name">>
 He's in the meeting room already, on his knees under the table, feeding a cable through a hole in the floor with his tongue between his teeth.
@@ -34,6 +38,24 @@ He's in the meeting room already, on his knees under the table, feeding a cable 
 ]>>
 <</silently>>
 <<Chat _msgs>>
+
+I don't tell him what the favor is yet. The three units are already up on their stands at the corners of the table, angled in at the chairs. On the big screen the readout is waiting, a line across an empty graph with nobody under it yet to measure.
+
+<<silently>>
+<<set _msgs = [
+{ who: $player, text: "Are they mapped already?" },
+{ who: $ethan, text: "Mapped, aimed, and only arguing with each other a little. $brian.name left me his meter and a sticky note that just says 'don't'. No idea what it's about, so I'm choosing to respect it." },
+{ who: $player, text: "Run them for a minute? I want to see the line move with actual people in the room." },
+{ who: $ethan, text: "Two people. Very representative sample. Go ahead, they're on your app too." },
+]>>
+<</silently>>
+<<Chat _msgs>>
+
+He's left them at the level we'll use tomorrow, which is low and polite, the setting for four strangers who'd notice anything more. I open the app, take it two steps past that, and put my phone face down on the table before he can see the number. <<run setup.useDevice("valenxVeil", "ethan", 4, "main_retailPitch")>><<DevicePulse 4 "veil">>
+
+There's no sound. The air in the room just gets heavier and friendlier, the way it does before rain, and on the screen the line, which is him and me averaged into one, starts down in a long, lazy slope. It works on me too. A Veil can't tell the man asking for a favor from the man he's asking, so my own shoulders come down with his, and for a moment I have to remember what I walked in here to say.
+
+$ethan.name stretches out on the carpet with his hands behind his head and watches the line come down like it's a sunset.
 
 <<silently>>
 <<set _msgs = [
@@ -52,11 +74,13 @@ A month ago I'd have written the master password on a napkin and slid it across 
 { who: $ethan, text: "A guest pass. Wow. I've been here since there was one chair, man, and I built half the chair." },
 { who: $player, text: "Don't take it personally. After that thing with the logs I'm not giving the vault to anybody. I'd take it away from myself if I could figure out how." },
 { who: $ethan, text: "No, sure. Makes sense." },
-{ text: "He says it lightly, and turns the laptop so I can type in the expiry myself, and he's back under the table before I can tell whether that was a joke or not." },
+{ text: "He says it lightly, and turns the laptop so I can type in the expiry myself. On the big screen the line doesn't so much as twitch. He's back under the table before I can tell whether that was a joke or not, and the readout can't tell me either. All it knows is what the room feels like, and the room feels fine." },
 { who: $ethan, text: "If it breaks at three in the morning, I'm taping your name to it." },
 ]>>
 <</silently>>
 <<Chat _msgs>>
+
+The $ethan.name I went to school with would have argued about that for an hour, about the guest pass and the logs and what his two percent is supposed to be worth if he can't open the doors, and somewhere around minute forty he'd have won. I pick my phone up off the table on my way out and take the units back down to where he left them. <<DevicePulse "off" "3s">>
 
 Out in the main office $mom.callName is still at her desk, building the folders for tomorrow, one for each of the four people from $retailChain.name, with their names printed on the tabs and a pen clipped to each one, because she says nobody ever has a pen at a meeting.
 
@@ -82,7 +106,7 @@ I take a sticky note off the pad on her desk and write it down, by hand, all of 
 
 She actually crosses it, with one finger, the way she used to when we were little and she promised to come to the school play. Then she puts the note in the top drawer of her desk, under the stapler, and locks it with the little key on her keyring, the one between the house key and the one for her car.
 
-I watch her drop the keyring back into her bag. In the meeting room, $ethan.name is humming under the table, and out here, behind the vent, the unit he has never seen hums along with him.
+I watch her drop the keyring back into her bag. In the meeting room, $ethan.name is humming under the table, and out here, behind the vent, the unit he has never seen keeps working on him without making a sound.
 
 <div class="navigation-link"><<link "Go home" "Retail Pitch 2">><<AdvanceTimeTo 6>><</link>></div>
 <</linkreplace>>
@@ -112,6 +136,8 @@ I lock the phone and put it face down on the nightstand.
 
 He's my friend. He's been my friend since junior year, when we spent half our nights in the physics lab with a bike helmet full of wires. He's the guy who told me not to tell him what the dial does. If I start watching him through the ceiling the night before the most important day of the company's life, then I don't really have a friend anymore, just one more person I keep an eye on.
 
+The meeting room I leave out of it, the line on the big screen and how flat it stayed while he said it made sense. That was a test run. We were testing the units.
+
 So I don't. I lie there and listen to the house, and at some point I fall asleep.
 
 <<set $flags.trustedEthan to true>>
@@ -124,7 +150,7 @@ So I don't. I lie there and listen to the house, and at some point I fall asleep
 <<link "Check the footage">><<replace "#rp-choice">>
 I tap it.
 
-The meeting room, from the corner camera, grainy and green. The three units are on their stands. The screen is on, showing the readout: a calm blue line across the bottom. $ethan.name is sitting at the head of the table with his laptop and a cold slice of pizza, typing, with his headphones on. As I watch, he gets up, walks to the middle unit, adjusts its angle by a centimeter, walks back, checks the readout and nods to himself.
+The meeting room, from the corner camera, grainy and green. The three units are on their stands. The screen is on, showing the readout: a calm amber line along the bottom, nearly as flat as it went for the two of us this evening, with only him under the units now. $ethan.name is sitting at the head of the table with his laptop and a cold slice of pizza, typing, with his headphones on. As I watch, he gets up, walks to the middle unit, adjusts its angle by a centimeter, walks back, checks the readout and nods to himself.
 
 I switch to the main office, which is empty, $mom.callName's cardigan over the back of her chair and her drawer shut, and then to the server corner, empty too, the lights blinking the way they always blink.
 

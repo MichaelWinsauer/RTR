@@ -660,13 +660,14 @@
             </svg>`,
         owned: false,
     },
-    /* The Anchor (STAGE1_PROPOSAL.md 3.2): plants one belief, nothing else. Built by the project project_company_anchor
-       (only the hardware engineer works on it), whose onComplete makes it owned. Two uses in all of Stage 1 (maxUses),
-       each takes the whole charge, and each leaves a spike in its log (spikes: { day, target, quest }) that the old
-       friend finds later. setup.useDevice (Define Quests) counts the uses and writes the spikes. */
+    /* The Anchor (DEVICES_PROPOSAL.md): plants one belief, nothing else. Built by the project project_company_anchor
+       (only the hardware engineer works on it), whose onComplete makes it owned. Once a week (perWeek: the coil has to
+       settle), each use takes the whole charge, and each leaves a spike in its log (spikes: { day, target, quest }) that
+       the old friend finds later. setup.useDevice (Define Quests) counts the uses and writes the spikes, and
+       setup.deviceUsesLeft reads this week from the spikes. */
     valenxAnchor: {
     	name: $company.prototype.name + " Anchor",
-        description: "A handheld that plants one idea and keeps it planted. Two uses, and each one empties it completely.",
+        description: "A handheld that plants one idea and keeps it planted. Every burst empties it, and the coil needs a week to settle before the next one.",
     	charge: 100,
         maxCharge: 100,
         calibration: "mom",
@@ -679,7 +680,7 @@
         ],
         lastUsedAtDay: -1,
         lastUsedOnWho: "",
-        maxUses: 2,
+        perWeek: 1,
         uses: 0,
         spikes: [],
         design: `<svg viewBox="0 0 200 240" width="100%" height="100%" preserveAspectRatio="xMidYMid meet">
@@ -957,7 +958,9 @@
        opts.keep    true: keep it running across passage changes until it is switched off (multi-part scenes).
                     Without it, the pulse fades out on the next passage change. Once kept, later calls without
                     keep stay kept; keep: false drops it again.
-       opts.color   "#rrggbb" for this pulse (kept by later "+1" calls), default setup.devicePulseStyle.color
+       opts.look    the device it belongs to ("valenx", "valenxCatalyst" or short "catalyst", ... setup.deviceLooks): its
+                    color, beat and tendrils. Kept by later "+1" calls; without one, the original
+       opts.color   "#rrggbb" for this pulse (kept by later "+1" calls), default the color of the look
        opts.fade    fade in/out time in ms, default setup.devicePulseStyle.fade
        opts.delay   ms to wait before the change happens (a device that sputters out a few seconds after it
                     was switched on). A passage change or any other call in the meantime cancels it.
@@ -973,16 +976,51 @@
    back up above a marker takes its change back. Markers resolve in the order of the text, from the pulse the
    passage started with (a kept pulse from the passage before, or none), so "+1" counts from the marker above it.
    A marker that never reaches the page (inside <<silent>>) applies at once and counts as part of that start.
-   setup.devicePulseMark(power [, opts])  the HTML of a marker, opts as for setup.devicePulse (keep, color, delay, fade)
+   setup.devicePulseMark(power [, opts])  the HTML of a marker, opts as for setup.devicePulse (keep, look, color, delay, fade)
    setup.devicePulseScan()                looks at the markers again and applies the one that is reached now. Runs
                                           on scroll, resize and whenever a new marker is printed
    A direct setup.devicePulse call still works at once, but the next marker that is reached overrides it. */
 <<set setup.devicePulseStyle to {
-    color: "#ff6479",   /* the default glow color */
+    color: "#d4142f",   /* the default glow color: the crimson of the original (setup.deviceLooks) */
     fade: 900,          /* ms to fade in and out */
     slowest: 3.2,       /* seconds per heartbeat at power 1 */
     fastest: 0.85,      /* seconds per heartbeat at power 10 */
     reach: 0.85,        /* a marker counts once its top is above this share of the window height */
+}>>
+
+/* Every device has its own pulse (the device bible, DEVICES_PROPOSAL.md): blue is what he sells, crimson is what he
+   keeps. setup.deviceLooks.<key> = { color, beat, tendrils, period }
+       color      the glow and the tendrils, also the in-world light of the device
+       beat       the CSS beat of the glow (StoryStylesheet, #device-pulse.dp-beat-...):
+                  heart (lub-dub), tick (a flat even metronome), breath (slow in and out), build (beats that come
+                  faster and faster, then start over), strike (one hard flash, then the screen goes still)
+       tendrils   what grows in from the edges (Tendrils Script): creep (crimson lines), none, bloom (branching and
+                  curling), spike (a few straight thick lines that stab in)
+       period     a factor on the beat length of the power (breath and build need longer cycles)
+   The prototype of Stage 0 and the vent unit look like the original. Keys may be given short: "original", "official",
+   "veil", "catalyst", "anchor", "prototype".
+   setup.deviceLook(key)   the look of a device (the original for an unknown or empty key), with its full key */
+<<set setup.deviceLooks to {
+    valenx:         { color: "#d4142f", beat: "heart",  tendrils: "creep", period: 1 },
+    valenxOfficial: { color: "#8ec5ff", beat: "tick",   tendrils: "none",  period: 0.9 },
+    valenxVeil:     { color: "#f0a640", beat: "breath", tendrils: "none",  period: 2.4 },
+    valenxCatalyst: { color: "#a24bff", beat: "build",  tendrils: "bloom", period: 3 },
+    valenxAnchor:   { color: "#eae6ff", beat: "strike", tendrils: "spike", period: 1 },
+}>>
+<<set setup.deviceLookAliases to { original: "valenx", prototype: "valenx", vent: "valenx", official: "valenxOfficial", veil: "valenxVeil", catalyst: "valenxCatalyst", anchor: "valenxAnchor" }>>
+
+<<set setup.deviceLook = (key) => {
+    const name = setup.deviceLookAliases[String(key || "").toLowerCase()] || key;
+    const full = setup.deviceLooks[name] ? name : "valenx";
+    return Object.assign({ key: full }, setup.deviceLooks[full]);
+}>>
+
+/* setup.devTestPulse(look [, power])   debug (Dev Caption): shows the pulse of a device from scratch (so the Anchor
+   flashes again and old tendrils go), kept over passage changes until setup.devTestPulse("off") */
+<<set setup.devTestPulse = (look, power) => {
+    setup.devicePulse(0, { fade: 0 });
+    if (look === "off") { return; }
+    setTimeout(() => setup.devicePulse(power || 6, { look: look, keep: true }), 120);
 }>>
 
 <<set setup.devicePulsePower = () => {
@@ -1051,14 +1089,22 @@
     }
     clearTimeout(Number(el.dataset.timer));
 
-    const hex = String(options.color || el.dataset.color || style.color).replace("#", "");
+    /* the device decides the beat, the tendrils and (unless a color is given) the color: setup.deviceLooks */
+    const look = setup.deviceLook(options.look || el.dataset.look || "valenx");
+    const hex = String(options.color || (options.look ? look.color : (el.dataset.color || look.color))).replace("#", "");
     const full = hex.length === 3 ? hex.split("").map((c) => c + c).join("") : hex.slice(0, 6);
     const rgb = [0, 2, 4].map((i) => parseInt(full.substr(i, 2), 16) || 0).join(", ");
     const p = power10 / 10;
-    const period = Math.max(style.fastest, style.slowest - (style.slowest - style.fastest) * (power10 - 1) / 9);
+    const period = Math.max(style.fastest, style.slowest - (style.slowest - style.fastest) * (power10 - 1) / 9) * (Number(look.period) || 1);
 
     el.dataset.power = power10;
     el.dataset.color = "#" + full;
+    if (el.dataset.look !== look.key) {
+        Object.keys(setup.deviceLooks).forEach((k) => el.classList.remove("dp-beat-" + setup.deviceLooks[k].beat));
+        el.classList.add("dp-beat-" + look.beat);
+        el.dataset.look = look.key;
+        el.dataset.tendrils = look.tendrils;
+    }
     if (options.keep === true) { el.dataset.keep = "1"; }
     if (options.keep === false) { el.dataset.keep = ""; }
 
@@ -1092,16 +1138,19 @@
         power = from.power;
     }
     power = Math.max(0, Math.min(10, power));
-    if (power <= 0) { return { power: 0, keep: false, color: null }; }
+    if (power <= 0) { return { power: 0, keep: false, color: null, look: null }; }
+    /* a marker with a device starts that device fresh: its own color, unless the marker gives one */
+    const look = mark.look || from.look || null;
     return {
         power: power,
         keep: mark.keep === true ? true : mark.keep === false ? false : from.keep,
-        color: mark.color || from.color || null,
+        color: mark.color || (mark.look ? null : from.color) || null,
+        look: look,
     };
 }>>
 
 <<set setup.devicePulseApply = (state, opts) => setup.devicePulse(state.power > 0 ? state.power : "off",
-    Object.assign({ keep: state.keep, color: state.color || setup.devicePulseStyle.color }, opts || {}))>>
+    Object.assign({ keep: state.keep, look: state.look || "valenx", color: state.color || setup.deviceLook(state.look).color }, opts || {}))>>
 
 /* The pulse the current passage started with lives on the page (body data), like the pulse itself */
 <<set setup.devicePulseBase = () => {
@@ -1109,7 +1158,7 @@
         const base = JSON.parse(document.body.dataset.dpBase);
         if (base && typeof base.power === "number") { return base; }
     } catch (error) { /* no base yet */ }
-    return { power: 0, keep: false, color: null };
+    return { power: 0, keep: false, color: null, look: null };
 }>>
 <<set setup.devicePulseSetBase = (base) => { document.body.dataset.dpBase = JSON.stringify(base); }>>
 
@@ -1117,6 +1166,7 @@
     power: el.dataset.dpPower,
     keep: el.dataset.dpKeep === "1" ? true : el.dataset.dpKeep === "0" ? false : undefined,
     color: el.dataset.dpColor || null,
+    look: el.dataset.dpLook || null,
     delay: Number(el.dataset.dpDelay) || 0,
     fade: el.dataset.dpFade !== undefined ? Number(el.dataset.dpFade) : undefined,
 })>>
@@ -1131,14 +1181,14 @@
     /* The marker is on the page by the time this runs, unless it was printed inside silent */
     setTimeout(() => {
         if (!document.getElementById(id)) {
-            const next = setup.devicePulseResolve(setup.devicePulseBase(), { power: power, keep: o.keep, color: o.color });
+            const next = setup.devicePulseResolve(setup.devicePulseBase(), { power: power, keep: o.keep, color: o.color, look: o.look });
             setup.devicePulseSetBase(next);
             setup.devicePulseApply(next, { delay: o.delay, fade: o.fade });
         }
         setup.devicePulseScan();
     }, 0);
     return '<span class="dp-mark" aria-hidden="true" id="' + id + '"' + attr("power", power === false ? "off" : power)
-        + attr("keep", keep) + attr("color", o.color) + attr("delay", o.delay) + attr("fade", o.fade) + "></span>";
+        + attr("keep", keep) + attr("color", o.color) + attr("look", o.look) + attr("delay", o.delay) + attr("fade", o.fade) + "></span>";
 }>>
 
 <<set setup.devicePulseScan = () => {
@@ -1178,8 +1228,8 @@
     const el = document.getElementById("device-pulse");
     const power = setup.devicePulsePower();
     setup.devicePulseSetBase(power > 0
-        ? { power: power, keep: !!(el && el.dataset.keep), color: el ? el.dataset.color || null : null }
-        : { power: 0, keep: false, color: null });
+        ? { power: power, keep: !!(el && el.dataset.keep), color: el ? el.dataset.color || null : null, look: el ? el.dataset.look || null : null }
+        : { power: 0, keep: false, color: null, look: null });
 })>>
 <<run (() => {
     if (document.body.dataset.dpScroll) { return; }

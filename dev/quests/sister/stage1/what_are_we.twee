@@ -3,7 +3,11 @@
    has been rehearsing over her cereal. With $mom.callName in the shower upstairs she asks: what are we? She can't say the
    sibling word anymore, and she can't say anything else either. I tell her that what we have can be beautiful, if we both want
    it. Relieved and terrified. From here on she stops using $sister.callPlayerShort in private (a note for later scenes, nothing
-   reads a flag for it). */
+   reads a flag for it).
+   The device (DEVICES_PROPOSAL.md): saying yes to us, out loud, is past her limit, and she has a way out ready (the guy in
+   the tailored shirt). When she offers it I turn on the original in the pocket of my hoodie (the quest's device, impact
+   4); it steers her away from the way out. One more notch while she stares at our hands. Once she has said yes, I turn
+   it off before $mom.callName comes down: acting normal, and mouthing my name, she does on her own. */
 <<silent>><<SetBackground $locations[3].img>><</silent>>
 She's at the kitchen table when I come down, already dressed, which never happens before eight. There's a bowl of cereal in front of her that she hasn't touched, the flakes gone soft and sunk to the bottom, and her phone is face down next to it. She's turning her spoon over and over between her fingers like a coin.
 
@@ -55,7 +59,11 @@ When she finally looks up at me, her eyes are already wet, and she's furious at 
 <</silently>>
 <<Chat _msgs>>
 
-I don't think she could stop if she tried. But she needs to believe she could, and she needs to hear from me that she doesn't have to.
+She means it, too. Her eyes are wet, but her voice went flat and careful for that last part, the way it does when she has already made a decision and only needs someone to sign off on it, and I can see the whole plan behind it: the guy in the tailored shirt, Thanksgiving at the far end of the table from me, the photos deleted one at a time some night when she can't sleep.
+
+The original is in the front pocket of my hoodie. I took it out of the drawer on my way down without thinking about it, the same way I took my phone. Now I put the phone on the table next to my mug, face up, like anybody checking the time, and turn the dial with my thumb until it sits a little under halfway. <<UseQuestDevice $sister>>
+
+The box gets warm against my stomach. On the screen her pulse is high and very even, the pulse of somebody holding herself together on purpose, and under it the curve the app keeps for her starts to move. The original reads her, tries a setting, reads her again, and every time it shifts its own calibration a hair, it moves her a little further from the exit she just held open for both of us.
 
 <<linkreplace "Answer her">>
 I reach across the table and take the spoon out of her hand before she bends it, and hold her hand instead.
@@ -73,6 +81,8 @@ I reach across the table and take the spoon out of her hand before she bends it,
 
 She stares at our hands for a long time. Her thumb moves over my knuckles, back and forth.
 
+With my free hand I give the dial one more notch, and I watch her thumb instead of the screen. It slows down. On the third or fourth pass it stops trying to get anywhere and just stays there, pressed into the back of my hand. <<DevicePulse "+1">>
+
 <<silently>>
 <<set _msgs = [
 { who: $sister, text: "So much it's scary. I'm so scared and so happy at the same time, and I honestly can't tell which one is louder." },
@@ -84,6 +94,8 @@ She stares at our hands for a long time. Her thumb moves over my knuckles, back 
 <<Chat _msgs>>
 
 <<linkreplace "Upstairs, the shower stops">>
+While she's wiping her eyes with the heel of her hand, I thumb the dial back down to nothing and slide the phone into my pocket next to the box, which is still warm. Whatever she does with her face when $mom.callName walks in, I want to watch her do it on her own. <<DevicePulse "off" "3s">>
+
 The pipes knock as the shower turns off. $sister.callName yanks her hand back so fast her elbow hits the bowl and slops milk across the table, and she's mopping it up with a paper towel by the time $mom.callName's footsteps cross the landing.
 
 <<silently>>

@@ -107,7 +107,7 @@ She drops the folded calendar in my wastebasket on her way back to her desk, wit
 <<Chat _msgs>>
 
 <<run setup.useDevice("valenxAnchor", "mom", 10, "mom_calendar")>>
-<<DevicePulse 10>>
+<<DevicePulse 10 "anchor">>
 
 I take it out and point it at her and press the button, and say the sentence I've been carrying around for two weeks, slowly, so every word goes in.
 
@@ -138,7 +138,7 @@ She folds the printout in half and puts it in the recycling on her way out, and 
 
 Back at my desk, my hands are still not completely steady. I take out my phone and text $ethan.name, who is sitting forty feet away with his headphones on.
 
-<i>Ever wonder what the dial really does at the top?</i>
+<i>Ever wonder what the stuff we build would do with the limits off?</i>
 
 The answer takes four minutes.
 
@@ -152,7 +152,7 @@ He sends a whale emoji. I look across the office. He's looking at his screen. Hi
 <<AdvanceCorruptionStage $mom "She worked out the pattern on her own and asked me if it was the box. I took her into the meeting room and used the Anchor. Now she believes it's her choice, and that she loves it.">>
 <<ProfileLog $mom "The Calendar" "She found the pattern in the company calendar on her own and asked me if it was the box. I took her into the meeting room and used the Anchor: this is your choice, and you love it. Her nose bled. She said she hadn't been drinking enough water, threw the printout away and told me she'd choose this again.">>
 <div class="navigation-link"><<link "That night" "The Calendar 2">><<AdvanceTimeTo 5>><</link>></div>
-<</replace>><</link>><<else>><span class="offer-card locked" style="display:inline-flex"><span class="offer-label">Use the Anchor</span><span class="offer-lock"><<if !_calAnchor.owned>>I don't have it yet<<elseif setup.deviceUsesLeft(_calAnchor) <= 0>>It has no uses left<<else>>It needs a full charge<</if>></span></span><</if>></div>
+<</replace>><</link>><<else>><span class="offer-card locked" style="display:inline-flex"><span class="offer-label">Use the Anchor</span><span class="offer-lock"><<if !_calAnchor.owned>>I don't have it yet<<elseif setup.deviceUsesLeft(_calAnchor) <= 0>>I already used it this week<<else>>It needs a full charge<</if>></span></span><</if>></div>
 </div>
 <</linkreplace>>
 <</linkreplace>>
