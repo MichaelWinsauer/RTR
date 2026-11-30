@@ -248,6 +248,15 @@
 	.mm-release ul { margin: 0; padding: 0; list-style: none; }
 	.mm-release li { position: relative; padding: .3rem 0 .3rem 1.2rem; font-size: .95rem; color: rgba(235,221,197,.88); }
 	.mm-release li::before { content: ''; position: absolute; left: .1rem; top: .85em; width: 5px; height: 5px; border-radius: 50%; background: var(--gold); }
+	/* a longer release: an intro line, a row of numbers, and its changes in groups */
+	.mm-release-intro { margin: 0 0 1rem; font-size: .95rem; line-height: 1.5; color: rgba(235,221,197,.75); }
+	.mm-release-group { margin: 1.3rem 0 .4rem; font-size: .68rem; font-weight: 700; letter-spacing: .3em; text-transform: uppercase; color: var(--gold); opacity: .85; }
+	.mm-release li { line-height: 1.45; }
+	.mm-release li b { color: var(--cream); font-weight: 600; }
+	.mm-stats { display: grid; grid-template-columns: repeat(auto-fill, minmax(118px, 1fr)); gap: .6rem; margin: 0 0 .4rem; }
+	.mm-stat { display: flex; flex-direction: column; gap: .15rem; padding: .65rem .75rem; border: 1px solid rgba(235,221,197,.14); border-radius: .5rem; background: rgba(235,221,197,.04); }
+	.mm-stat b { font-size: 1.25rem; font-weight: 700; color: var(--gold); font-variant-numeric: tabular-nums; }
+	.mm-stat span { font-size: .72rem; line-height: 1.3; color: rgba(235,221,197,.65); }
 
 	.mm-gallery { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: .8rem; }
 	.mm-tile {
