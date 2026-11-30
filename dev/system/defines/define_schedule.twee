@@ -91,7 +91,7 @@
             rows: [
                 /* Early Morning */
                 [ { location: "momroom", activity: [ "sleeping" ] } ],
-                [ { location: "momroom", activity: [ "sleeping", "getting_dressed" ] } ],
+                [ { location: "momroom", activity: [ "getting_dressed" ] } ],
                 [ { location: "kitchen", activity: [ "cooking" ] } ],
                 /* Morning */
                 [ { location: "kitchen", activity: [ "cooking" ] } ], /* Breakfast */
@@ -114,13 +114,13 @@
                 [ { location: "momroom", weight: 2 }, { location: "livingroom", activity: [ "watching_tv" ] } ],
                 [ { location: "momroom" } ],
                 /* Late Night */
-                [ { location: "momroom", activity: [ "sleeping" ] } ],
+                [ { location: "momroom", } ],
                 [ { location: "momroom", activity: [ "sleeping" ] } ],
                 [ { location: "momroom", activity: [ "sleeping" ] } ],
             ],
             tasks: [ { first: 4, last: 11 } ],
             extras: [
-                { location: "bathroom", activity: [ "peeing" ], times: [0, 2], from: [ "home" ] },
+                { location: "bathroom", activity: [ "peeing" ], times: [0, 1], from: [ "home" ] },
                 { location: "bathroom", activity: [ "showering" ], times: [0, 1], when: [4, 5], from: [ "home" ] },
             ],
         },
@@ -170,7 +170,7 @@
                 /* Early Morning */
                 [ { location: "momroom", activity: [ "sleeping" ] } ],
                 [ { location: "momroom", activity: [ "sleeping" ] } ],
-                [ { location: "momroom", activity: [ "sleeping", "getting_dressed" ] }, { location: "kitchen", activity: [ "cooking" ] } ],
+                [ { location: "momroom", activity: [ "getting_dressed" ] }, { location: "kitchen", activity: [ "cooking" ] } ],
                 /* Morning: breakfast */
                 [ { location: "kitchen", activity: [ "cooking" ] } ],
                 [ { location: "bathroom", activity: [ "showering" ] }, { location: "momroom", activity: [ "getting_dressed" ] }, { location: "livingroom", activity: [ "watching_tv" ] } ],
@@ -178,7 +178,7 @@
                 /* Noon */
                 [ { location: "kitchen", activity: [ "cleaning_kitchen" ] }, { location: "livingroom", activity: [ "watching_tv" ] }, { location: "momroom" } ],
                 [ { location: "kitchen", activity: [ "cooking" ] } ],
-                [ { location: "kitchen", activity: [ "cooking" ] } ],
+                [ { location: "kitchen", activity: [ "cleaning_kitchen" ] }, { location: "livingroom", activity: [ "watching_tv" ] }, { location: "momroom" } ],
                 /* Afternoon: lunch */
                 [ { location: "momroom", weight: 2 }, { location: "livingroom", activity: [ "watching_tv" ] } ],
                 [ { location: "livingroom", activity: [ "watching_tv" ], weight: 2 }, { location: "kitchen", activity: [ "cleaning_kitchen" ] }, { location: "momroom" } ],
@@ -192,7 +192,7 @@
                 [ { location: "momroom", weight: 2 }, { location: "livingroom", activity: [ "watching_tv" ] } ],
                 [ { location: "momroom" } ],
                 /* Late Night */
-                [ { location: "momroom", activity: [ "sleeping" ] } ],
+                [ { location: "momroom" } ],
                 [ { location: "momroom", activity: [ "sleeping" ] } ],
                 [ { location: "momroom", activity: [ "sleeping" ] } ],
             ],
@@ -215,7 +215,7 @@
                 /* Early Morning */
                 [ { location: "sisterroom", activity: [ "sleeping" ] } ],
                 [ { location: "sisterroom", activity: [ "sleeping" ] } ],
-                [ { location: "sisterroom", activity: [ "sleeping", "watching_reels" ] } ],
+                [ { location: "sisterroom", activity: [ "watching_reels" ] } ],
                 /* Morning: breakfast */
                 [ { location: "kitchen", activity: [ "doing_chores" ] } ],
                 [ { location: "sisterroom", activity: [ "watching_reels" ], weight: 2 }, { location: "bathroom", activity: [ "showering" ] } ],
@@ -245,7 +245,7 @@
                 [ { location: "livingroom", activity: [ "watching_tv" ] }, { location: "sisterroom", activity: [ "watching_reels" ] } ],
                 [ { location: "livingroom", activity: [ "watching_tv" ] }, { location: "sisterroom", activity: [ "watching_reels" ] } ],
                 /* Late Night */
-                [ { location: "sisterroom", activity: [ "sleeping" ] } ],
+                [ { location: "sisterroom", } ],
                 [ { location: "sisterroom", activity: [ "sleeping" ] } ],
                 [ { location: "sisterroom", activity: [ "sleeping" ] } ],
             ],
