@@ -231,676 +231,585 @@ window.cmdEmployeeCards = function () {
 }
 </style>
 
+/* The employee file: the dialog behind a card (window.openEmployeeDialog). Built in JS like the other desk dialogs.
+   Header: portrait, name, job, where they are right now, and the numbers that cost or earn money (day rate, project
+   work this week, tasks for mom and the sister). Left: how they are doing (morale, her energy, what tonight gives back)
+   and the skills, a radar on a fixed 0 to 100 scale next to the list. Right: the staff actions (Managing the staff,
+   Define Company) or, for mom and the sister, her personal stats; then the projects they are on (a click opens the
+   project file). A staff action that costs no time redraws the file and the desk panels behind it in place; one that
+   spends an action plays the desk again (the clock moved) and reopens the file. */
 <<script>>
-(function() {
-  const COLOR = { fg: '#EBDDC5', track: '#EBDDC51f', mid: '#DBAF35', low: '#DB354C' };
-  const charts = [];
+(function () {
+  const COLOR = { fg: '#EBDDC5', grid: '#EBDDC51c', tick: '#EBDDC566' };
+  let radarChart = null;
 
-  const cap   = (s) => s.charAt(0).toUpperCase() + s.slice(1);
-  const money = (n) => '$' + Number(n).toLocaleString('en-US');
-  const pctOf = (v, max) => max > 0 ? Math.round(Math.min(Math.max(v / max, 0), 1) * 100) : 0;
-  const level = (p) => p >= 66 ? 'ok' : (p >= 34 ? 'mid' : 'low');
-  const gaugeColor = (p) => ({ ok: COLOR.fg, mid: COLOR.mid, low: COLOR.low })[level(p)];
-  const energyLabel = (p) => p >= 66 ? 'Well rested' : (p >= 34 ? 'Tired' : 'Exhausted');
-  const moraleLabel = (p) => p >= 66 ? 'Motivated' : (p >= 34 ? 'Neutral' : 'Unhappy');
+  const esc = (text) => String(text == null ? '' : text).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/"/g, '&quot;');
+  const money = (n) => (n < 0 ? '-$' : '$') + Math.abs(Math.round(Number(n) || 0)).toLocaleString('en-US');
+  const signed = (n) => (n > 0 ? '+' : (n < 0 ? '−' : '')) + Math.abs(n);
+  const skillName = (key) => key === 'hr' ? 'HR' : window.capitalize(key);
+  const pctOf = (value, max) => max > 0 ? Math.round(Math.min(Math.max(value / max, 0), 1) * 100) : 0;
+  const tone = (pct) => pct >= 66 ? 'ok' : (pct >= 34 ? 'mid' : 'low');
+  const isFamily = (sysName) => sysName === 'mom' || sysName === 'sister';
+  const round1 = (n) => Math.round((Number(n) || 0) * 10) / 10;
 
-  setTimeout(() => {
-    document.querySelectorAll('.cmd-management-employee-card:not(.cmd-hire-card)').forEach(card => {
-      card.addEventListener('click', function() {
-        const sysName = this.getAttribute('@id') || this.getAttribute('id');
-        openEmployeeDialog(sysName);
-      });
+  /* the job on the door: mom and the sister have theirs, the staff are named after what they are best at */
+  const FAMILY_TITLES = { mom: 'Office Manager', sister: 'Intern' };
+  const SKILL_TITLES = {
+    software: 'Software Developer', hardware: 'Hardware Engineer', analysis: 'Data Analyst', testing: 'QA Tester',
+    consulting: 'Consultant', management: 'Operations Manager', hr: 'HR Coordinator', sales: 'Sales Associate',
+    marketing: 'Marketing Associate'
+  };
+  function jobTitle(sysName, skills) {
+    if (FAMILY_TITLES[sysName]) return FAMILY_TITLES[sysName];
+    const best = skills.slice().sort((a, b) => b[1] - a[1])[0];
+    return best && best[1] > 0 ? SKILL_TITLES[best[0]] || 'Employee' : 'Employee';
+  }
+
+  /* the cards on the desk open the file; the call button on her card calls her instead */
+  $(document).off('click.empCard')
+    .on('click.empCard', '.cmd-management-employee-card:not(.cmd-hire-card)', function () {
+      openEmployeeDialog(this.getAttribute('id'));
+    })
+    .on('click.empCard', '.cmd-call-btn', function (e) {
+      e.stopPropagation();
+      window.callFamilyToDesk(this.dataset.call);
     });
-    /* the call button sits on the card, so its click must not open the dialog too */
-    document.querySelectorAll('.cmd-call-btn').forEach(btn => {
-      btn.addEventListener('click', function (e) {
-        e.stopPropagation();
-        callFamilyToDesk(this.dataset.call);
-      });
-    });
-  }, 100);
 
-  /* projects this employee is assigned to, with overall completion in % */
-  function getProjects(employee) {
-    return State.variables.company.projects
-      .filter(p => p.assigned.some(e => e.sysName === employee.sysName))
-      .map(p => {
-        let need = 0, done = 0;
-        Object.keys(p.requirements || {}).forEach(k => {
-          need += p.requirements[k];
-          done += Math.min((p.progress && p.progress[k]) || 0, p.requirements[k]);
-        });
+  /* ——— what the header says about today ——— */
+  function statusOf(sysName, live) {
+    const v = State.variables;
+    if (isFamily(sysName)) {
+      const place = live.location && live.location.name ? window.wikifyMaybe(live.location.name) : 'Unknown';
+      return { text: place, tone: 'neutral', title: 'Where she is right now' };
+    }
+    if (v.date.today.value >= 5) return { text: 'Weekend', tone: 'neutral' };
+    const tag = setup.staffTag(sysName);
+    if (tag === 'Home') return { text: 'Sent home', tone: 'mid' };
+    const now = setup.staffRowsLeft();
+    if (tag === 'Staying late') return { text: v.company.workHours[now.row] ? 'At work, staying late' : 'Staying late', tone: 'ok' };
+    if (setup.staffWorksRow(sysName, now.row)) return { text: 'At work', tone: 'ok' };
+    if (now.left > 0) return { text: 'Not in yet', tone: 'neutral' };
+    return { text: 'Gone for the day', tone: 'neutral' };
+  }
+
+  /* ——— the projects they are on ——— */
+  function projectsOf(sysName, live) {
+    const v = State.variables;
+    const skills = live.skills || {};
+    return (v.company.projects || [])
+      .filter((p) => (p.assigned || []).some((e) => e.sysName === sysName))
+      .map((p) => {
+        const req = p.requirements || {};
+        const prog = p.progress || {};
+        const needed = Object.keys(req).filter((k) => Number(req[k]) > 0);
+        const fits = needed.filter((k) => (Number(skills[k]) || 0) > 0);
+        const open = fits.filter((k) => (Number(prog[k]) || 0) < Number(req[k]));
+        const left = setup.getProjectDaysLeft(p);
+        const client = p.client ? (State.variables[p.client.sysName] || p.client) : null;
+        let note, noteTone = '';
+        if (!setup.projectAllows(p, sysName)) { note = 'Not on the staff list for this one'; noteTone = 'warn'; }
+        else if (!fits.length) { note = 'Needs nothing from these skills'; noteTone = 'warn'; }
+        else if (!open.length) { note = 'Their part is done'; }
+        else { note = 'Works on ' + open.map((k) => skillName(k) + ' ' + skills[k]).join(' · '); }
         return {
-          title: p.title,
-          /* p.client is a copy from StoryInit: read the live NPC, so a renamed client shows his new name */
-          client: p.client ? ((c) => c.name + ' ' + (c.surname || ''))(State.variables[p.client.sysName] || p.client) : '',
-          pct: need > 0 ? Math.round(done / need * 100) : 0
+          id: p.id,
+          title: window.wikifyMaybe(p.title),
+          client: client ? esc(((client.name || '') + ' ' + (client.surname || '')).trim()) : '',
+          pct: setup.projectPercent(p),
+          active: p.active === true,
+          deadline: p.active === true ? setup.getProjectDeadlineText(p) : 'Not started',
+          deadlineTone: p.active !== true ? '' : (left < 0 ? 'low' : (left <= 1 ? 'mid' : '')),
+          note: note,
+          noteTone: noteTone,
+          needed: needed
         };
       });
   }
 
-  function statBar(label, value, max) {
-    return `<div class="emp-bar">
-      <div class="emp-bar-head"><span>${label}</span><span class="emp-bar-val">${value}<small>/${max}</small></span></div>
-      <div class="emp-bar-track"><div class="emp-bar-fill" style="width:${pctOf(value, max)}%"></div></div>
+  /* ——— tonight: what the Daily Update will give back (daily_update.twee) ——— */
+  function tonight(sysName, live) {
+    const v = State.variables;
+    /* the night after a Saturday or a Sunday is a rest night (setup.isRestNight runs after the day changed) */
+    const rest = v.date.today.value === 5 || v.date.today.value === 6;
+    const et = setup.taskEnergyTuning;
+    const out = {};
+    if (isFamily(sysName)) {
+      out.energy = Number(((rest ? et.restNight : et.nightly) || {})[sysName]) || 0;
+      if (!rest && live.stats.energy < et.exhausted.below) { out.morale = -et.exhausted.morale; out.exhausted = true; }
+    }
+    if (out.morale == null) {
+      out.morale = setup.moraleRecovery(rest) + (rest ? 0 : setup.workHoursMorale()) + setup.staffMoraleBonus(sysName);
+    }
+    return out;
+  }
+
+  /* ——— building blocks ——— */
+  function meter(o) {
+    const pct = pctOf(o.value, o.max);
+    const t = tone(pct);
+    return `<div class="ef-meter">
+      <div class="ef-meter-top"><span>${o.label}</span><span class="ef-tag ${t}">${o.state(pct)}</span></div>
+      <div class="ef-meter-val"><b>${Math.round(o.value)}</b><small>/ ${o.max}</small></div>
+      <div class="ef-track"><div class="ef-fill ${t}" style="width:${pct}%"></div></div>
+      <div class="ef-meter-foot">${o.foot.filter(Boolean).join('')}</div>
     </div>`;
   }
 
-  function openEmployeeDialog(sysName) {
-    const employee = State.variables[sysName];
-    if (!employee) return;
+  const footItem = (label, value, cls, title) =>
+    `<span${title ? ` title="${esc(title)}"` : ''}><small>${label}</small><b class="${cls || ''}">${value}</b></span>`;
 
-    const isFamily = (sysName === "mom" || sysName === "sister");
-    const projects = getProjects(employee);
-    const stats = employee.stats;
-    const energyPct = pctOf(stats.energy, stats.max.energy);
-    const moralePct = pctOf(stats.morale, stats.max.morale);
+  function bar(label, value, max) {
+    return `<div class="ef-stat">
+      <div class="ef-stat-top"><span>${esc(label)}</span><b>${Math.round(value)}<small>/${max}</small></b></div>
+      <div class="ef-track"><div class="ef-fill" style="width:${pctOf(value, max)}%"></div></div>
+    </div>`;
+  }
 
-    const skills = Object.entries(employee.skills || {}).filter(([, v]) => v > 0).sort((a, b) => b[1] - a[1]);
-    const topChips = skills.slice(0, 3).map(([k, v]) => `<span class="emp-chip">${cap(k)} <b>${v}</b></span>`).join('');
+  function build(sysName) {
+    const v = State.variables;
+    const live = v[sysName];
+    const stats = live.stats;
+    const family = isFamily(sysName);
+    const skills = Object.entries(live.skills || {});
+    const projects = projectsOf(sysName, live);
+    const status = statusOf(sysName, live);
+    const mgmt = v.company.mgmt || {};
+    const week = mgmt.week;
+    const last = mgmt.last;
+    const night = tonight(sysName, live);
+    const wage = Number(live.wage) || 0;
 
-    const facts = [];
-    if (employee.age != null)  facts.push(['Age', employee.age]);
-    facts.push(['Location', (employee.location ? employee.location.name : 'Unknown')]);
-    if (employee.wage != null) {
-      facts.push(['Wage', money(employee.wage) + ' / day']);
-      facts.push(['Weekly cost', money(employee.wage * 7)]);
-    }
-    facts.push(['Projects', projects.length]);
-    if (skills.length) facts.push(['Best skill', cap(skills[0][0]) + ' (' + skills[0][1] + ')']);
-    const factsHtml = facts.map(([k, v]) => `<div class="emp-fact"><span>${k}</span><b>${v}</b></div>`).join('');
+    /* header numbers */
+    const workNow = week && week.work ? round1(week.work[sysName]) : 0;
+    const workLast = last && last.work ? round1(last.work[sysName]) : null;
+    const tasks = week && week.tasks && week.tasks[sysName] ? week.tasks[sysName] : null;
+    const kpis = [
+      `<div class="ef-kpi"><small>Day rate</small><b>${money(wage)}</b><i>${money(wage * 7)} a week</i></div>`,
+      `<div class="ef-kpi" title="Points of project work since Monday"><small>Project work</small><b>${workNow}</b><i>${workLast == null ? 'this week' : 'last week ' + workLast}</i></div>`,
+      family ? `<div class="ef-kpi"><small>Tasks this week</small><b>${tasks ? tasks.count : 0}</b><i>${money(tasks ? tasks.revenue : 0)} earned</i></div>` : '',
+      `<div class="ef-kpi"><small>Projects</small><b>${projects.length}</b><i>${projects.length === 1 ? 'assignment' : 'assignments'}</i></div>`
+    ].join('');
 
-    const canCall = isFamily && window.canCallToDesk(sysName);
-
-    /* what I can do for him (Managing the staff, Define Company): one button per setup.staffActions entry,
-       locked with the reason. The staff only; mom and the sister have tasks and the interaction screen */
-    const tag = isFamily ? '' : setup.staffTag(sysName);
-    const manageHtml = isFamily ? '' : `
-      <div class="emp-card emp-span2">
-        <div class="emp-card-head"><span class="emp-label">Manage</span>${tag ? `<span class="emp-badge mid">${tag}</span>` : ''}</div>
-        <div class="emp-acts">${setup.staffActions.map((act) => {
-          const st = setup.staffActionState(sysName, act.id);
-          return `<button type="button" class="emp-act" data-staff-act="${act.id}"${st.ok ? '' : ' disabled'}><span>${act.label}</span><small>${st.ok ? st.hint : st.reason}</small></button>`;
-        }).join('')}</div>
-      </div>`;
-
-    const projectsHtml = projects.length ? projects.map(p => `
-        <div class="emp-project">
-          <div class="emp-project-head"><span class="emp-project-title">${p.title}</span><span class="emp-bar-val">${p.pct}%</span></div>
-          <div class="emp-bar-track"><div class="emp-bar-fill" style="width:${p.pct}%"></div></div>
-          ${p.client ? `<div class="emp-project-client">Client: ${p.client}</div>` : ''}
-        </div>`).join('') : `<div class="emp-empty">Not assigned to any project.</div>`;
-
-    const statsHtml = isFamily ? `
-      <div class="emp-card">
-        <div class="emp-label">Personal stats</div>
-        <div class="emp-bars">
-          ${statBar('Relation',   stats.relation,   stats.max.relation)}
-          ${statBar(setup.corruptionLabel(employee), stats.corruption, stats.max.corruption)}
-          ${statBar('Lust',       stats.lust,       stats.max.lust)}
-          ${statBar('Resistance', stats.resistance, stats.max.resistance)}
-          ${statBar('Exhibition', stats.exhibition, stats.max.exhibition)}
-        </div>
+    const headActions = family ? `<div class="ef-head-actions">
+        ${window.canCallToDesk(sysName) ? `<button type="button" class="ef-btn" data-ef-call="${sysName}">Call to my desk</button>` : ''}
+        <button type="button" class="ef-btn ghost" data-ef-profile="${sysName}">Open profile</button>
       </div>` : '';
 
-    const content = `
-      <div class="emp-wrap">
-        <div class="emp-head">Employee file</div>
-        <div class="emp-dlg">
+    /* condition */
+    const moraleStart = week && week.morale && week.morale[sysName] != null ? Number(week.morale[sysName]) : null;
+    const trend = moraleStart == null ? null : Math.round(stats.morale - moraleStart);
+    const floor = setup.companyStatTuning.workAtNoMorale;
+    const workRate = Math.round((floor + (1 - floor) * stats.morale / stats.max.morale) * 100);
+    const moraleMeter = meter({
+      label: 'Morale', value: stats.morale, max: stats.max.morale,
+      state: (p) => p >= 66 ? 'Motivated' : (p >= 34 ? 'Steady' : 'Unhappy'),
+      foot: [
+        trend == null ? '' : footItem('Since Monday', signed(trend), trend > 0 ? 'pos' : (trend < 0 ? 'neg' : '')),
+        footItem('Tonight', signed(night.morale), night.morale > 0 ? 'pos' : (night.morale < 0 ? 'neg' : ''),
+          night.exhausted ? 'Going to bed this tired costs morale instead of giving some back' : 'What the night gives back'),
+        family ? footItem('Work rate', workRate + '%', '', 'How much of the skill reaches project work at this morale') : ''
+      ]
+    });
+    const secondMeter = family
+      ? meter({
+          label: 'Energy', value: stats.energy, max: stats.max.energy,
+          state: (p) => p >= 66 ? 'Rested' : (p >= 34 ? 'Tired' : 'Exhausted'),
+          foot: [ footItem('Tonight', signed(night.energy), 'pos', 'Energy for tasks comes back overnight') ]
+        })
+      : meter({
+          label: 'Work rate', value: workRate, max: 100,
+          state: (p) => p >= 85 ? 'Full speed' : (p >= 60 ? 'Slowing down' : 'Dragging'),
+          foot: [ footItem('At 0 morale', Math.round(floor * 100) + '%', '', 'Even a burnt-out employee still gets this much done') ]
+        });
 
-          <aside class="emp-card emp-profile">
-            <div class="emp-avatar"><<Media "images/characters/portraits/${employee.sysName}.jpg" "" "" "false">></div>
-            <div class="emp-name">${employee.name} ${employee.surname}</div>
-            <div class="emp-role">${employee.relation || employee.callName}</div>
-            <div class="emp-facts">${factsHtml}</div>
-            ${canCall ? `<button class="emp-call-btn" onclick="callFamilyToDesk('${sysName}')">Call to desk</button>` : ''}
-          </aside>
+    /* skills: all of them, best first; a dot on the ones a current assignment needs */
+    const neededKeys = new Set();
+    projects.forEach((p) => p.needed.forEach((k) => neededKeys.add(k)));
+    const skillRows = skills.slice().sort((a, b) => b[1] - a[1]).map(([key, value]) => {
+      const n = Number(value) || 0;
+      return `<div class="ef-skill${n > 0 ? '' : ' zero'}">
+        <span>${skillName(key)}${neededKeys.has(key) && n > 0 ? '<i class="ef-dot" title="Needed on a current assignment"></i>' : ''}</span>
+        <div class="ef-track"><div class="ef-fill" style="width:${pctOf(n, 100)}%"></div></div>
+        <b>${n}</b>
+      </div>`;
+    }).join('');
 
-          <section class="emp-main">
-            <div class="emp-card">
-              <div class="emp-card-head"><span class="emp-label">Energy</span><span class="emp-badge ${level(energyPct)}">${energyLabel(energyPct)}</span></div>
-              <div class="emp-gauge"><canvas id="empEnergy"></canvas></div>
-            </div>
-            <div class="emp-card">
-              <div class="emp-card-head"><span class="emp-label">Morale</span><span class="emp-badge ${level(moralePct)}">${moraleLabel(moralePct)}</span></div>
-              <div class="emp-gauge"><canvas id="empMorale"></canvas></div>
-            </div>
-
-            ${manageHtml}
-            <div class="emp-card emp-span2">
-              <div class="emp-card-head"><span class="emp-label">Skills</span><span class="emp-chips">${topChips}</span></div>
-              <div class="emp-radar"><canvas id="empSkills"></canvas></div>
-            </div>
-
-            <div class="emp-card ${isFamily ? '' : 'emp-span2'}">
-              <div class="emp-label">Assigned projects</div>
-              <div class="emp-projects">${projectsHtml}</div>
-            </div>
-            ${statsHtml}
-          </section>
-
+    /* right column, first panel */
+    let sidePanel;
+    if (family) {
+      sidePanel = `<section class="ef-panel">
+        <div class="ef-panel-head"><span>Personal</span><span>Only I see this</span></div>
+        <div class="ef-stats">
+          ${bar('Relation', stats.relation, stats.max.relation)}
+          ${bar(setup.corruptionLabel(live), stats.corruption, stats.max.corruption)}
+          ${bar('Lust', stats.lust, stats.max.lust)}
+          ${bar('Resistance', stats.resistance, stats.max.resistance)}
+          ${bar('Exhibition', stats.exhibition, stats.max.exhibition)}
         </div>
-      </div>`.replace(/\n\s*/g, '');
+      </section>`;
+    } else {
+      const rec = (mgmt.staff || {})[sysName];
+      const raises = rec ? rec.raises : 0;
+      const acts = setup.staffActions.map((act) => {
+        const st = setup.staffActionState(sysName, act.id);
+        return `<button type="button" class="ef-act${st.ok ? '' : ' locked'}" data-staff-act="${act.id}"${st.ok ? '' : ' disabled'}>
+          <span class="ef-act-main"><b>${esc(act.label)}</b><small>${esc(st.hint)}</small></span>
+          <span class="ef-act-state">${st.ok ? '<span class="ef-act-go">&rsaquo;</span>' : esc(st.reason)}</span>
+        </button>`;
+      }).join('');
+      sidePanel = `<section class="ef-panel">
+        <div class="ef-panel-head"><span>Manage</span><span>Raises ${raises} of ${setup.staffTuning.maxRaises}</span></div>
+        <div class="ef-acts">${acts}</div>
+      </section>`;
+    }
 
-    Dialog.setup("", "glass-employee-dialog");
-    Dialog.wiki(content);
-    Dialog.open();
+    const projectRows = projects.length ? projects.map((p) => `
+      <button type="button" class="ef-proj" data-ef-project="${esc(p.id)}">
+        <div class="ef-proj-top">
+          <span class="ef-proj-title">${p.title}</span>
+          <span class="ef-tag ${p.deadlineTone || 'neutral'}">${esc(p.deadline)}</span>
+        </div>
+        ${p.client ? `<div class="ef-proj-client">for ${p.client}</div>` : ''}
+        <div class="ef-proj-bar"><div class="ef-track"><div class="ef-fill" style="width:${p.pct}%"></div></div><b>${p.pct}%</b></div>
+        <div class="ef-proj-note ${p.noteTone}">${esc(p.note)}</div>
+      </button>`).join('')
+      : `<div class="ef-empty">No assignments. People go on projects in the project file.</div>`;
 
-    /* a management button: the action runs, the desk is drawn again (money, morale, the clock) and the file reopens */
-    $('#ui-dialog-body').off('click.staffAct').on('click.staffAct', '[data-staff-act]', function () {
-      const result = setup.staffAction(sysName, this.dataset.staffAct);
-      if (!result.ok) return;
-      if (result.spentAction) $.wiki('<<UseAction>>');
-      Dialog.close();
-      Engine.play(State.passage);
-      setTimeout(() => { if (window.openEmployeeDialog) window.openEmployeeDialog(sysName); }, 150);
-    });
+    return `<div class="ef">
+      <header class="ef-head">
+        <div class="ef-id">
+          <div class="ef-avatar">${setup.portraitHtml(sysName)}</div>
+          <div class="ef-id-text">
+            <div class="ef-kicker">Employee file</div>
+            <div class="ef-name">${esc(live.name)} ${esc(live.surname)}</div>
+            <div class="ef-sub">
+              <span class="ef-role">${esc(jobTitle(sysName, skills))}</span>
+              ${family ? `<span class="ef-tag neutral">${esc(window.capitalize(live.relation))}</span>` : ''}
+              ${live.age != null ? `<span class="ef-muted">Age ${esc(live.age)}</span>` : ''}
+              <span class="ef-status ${status.tone}"${status.title ? ` title="${esc(status.title)}"` : ''}><i></i>${status.text}</span>
+            </div>
+            ${headActions}
+          </div>
+        </div>
+        <div class="ef-kpis">${kpis}</div>
+      </header>
 
-    setTimeout(() => initCharts(employee), 50);
+      <div class="ef-body">
+        <div class="ef-col">
+          <section class="ef-panel">
+            <div class="ef-panel-head"><span>Condition</span><span>Out of 100</span></div>
+            <div class="ef-meters">${moraleMeter}${secondMeter}</div>
+          </section>
+          <section class="ef-panel">
+            <div class="ef-panel-head"><span>Skills</span><span>Scale 0 to 100</span></div>
+            <div class="ef-skills">
+              <div class="ef-radar"><canvas id="efRadar"></canvas></div>
+              <div class="ef-skill-list">${skillRows}
+                ${neededKeys.size ? '<div class="ef-legend"><i class="ef-dot"></i>Needed on a current assignment</div>' : ''}
+              </div>
+            </div>
+          </section>
+        </div>
+        <div class="ef-col">
+          ${sidePanel}
+          <section class="ef-panel">
+            <div class="ef-panel-head"><span>Assignments</span><span>${projects.length ? 'Click one to open it' : ''}</span></div>
+            <div class="ef-projs">${projectRows}</div>
+          </section>
+        </div>
+      </div>
+    </div>`;
   }
 
-  window.openEmployeeDialog = openEmployeeDialog;
-
-  function gauge(canvasId, value, max) {
-    const color = gaugeColor(pctOf(value, max));
-    return new Chart(document.getElementById(canvasId), {
-      type: 'doughnut',
-      data: { datasets: [{
-        data: [value, Math.max(max - value, 0)],
-        backgroundColor: [color, COLOR.track],
-        borderWidth: 0,
-        borderRadius: 999,
-        cutout: '82%'
-      }] },
-      options: {
-        responsive: true,
-        maintainAspectRatio: false,
-        rotation: -135,
-        circumference: 270,
-        animation: { duration: 700 },
-        plugins: { legend: { display: false }, tooltip: { enabled: false } }
-      },
-      plugins: [{
-        id: 'centerText',
-        afterDraw(chart) {
-          const a = chart.chartArea;
-          const cx = (a.left + a.right) / 2, cy = (a.top + a.bottom) / 2;
-          const size = Math.min(a.right - a.left, a.bottom - a.top);
-          const ctx = chart.ctx;
-          ctx.save();
-          ctx.textAlign = 'center';
-          ctx.textBaseline = 'middle';
-          ctx.fillStyle = '#FFFFFF';
-          ctx.font = `800 ${Math.round(size * 0.28)}px Manrope, sans-serif`;
-          ctx.fillText(value, cx, cy - size * 0.03);
-          ctx.fillStyle = '#EBDDC599';
-          ctx.font = `600 ${Math.round(size * 0.1)}px Manrope, sans-serif`;
-          ctx.fillText('of ' + max, cx, cy + size * 0.2);
-          ctx.restore();
-        }
-      }]
-    });
-  }
-
-  function radar(canvasId, employee) {
-    if (!employee.skills) return null;
-    const labels = Object.keys(employee.skills).map(cap);
-    const values = Object.values(employee.skills);
-    /* scale follows the data so low skill values are still readable */
-    const scaleMax = Math.max(20, Math.ceil(Math.max(...values, 0) * 1.25 / 10) * 10);
-
-    return new Chart(document.getElementById(canvasId), {
+  function drawRadar(sysName) {
+    if (radarChart) { radarChart.destroy(); radarChart = null; }
+    const canvas = document.getElementById('efRadar');
+    const live = State.variables[sysName];
+    if (!canvas || !live || !live.skills || typeof Chart === 'undefined') return;
+    const keys = Object.keys(live.skills);
+    radarChart = new Chart(canvas, {
       type: 'radar',
-      data: { labels, datasets: [{
-        label: 'Skill level',
-        data: values,
-        fill: true,
-        backgroundColor: '#EBDDC52e',
-        borderColor: COLOR.fg,
-        borderWidth: 2,
-        pointRadius: 3,
-        pointHoverRadius: 5,
-        pointBackgroundColor: COLOR.fg,
-        pointBorderColor: '#22222e',
-        pointBorderWidth: 1
-      }] },
+      data: {
+        labels: keys.map(skillName),
+        datasets: [{
+          data: keys.map((k) => Number(live.skills[k]) || 0),
+          fill: true,
+          backgroundColor: '#EBDDC533',
+          borderColor: COLOR.fg,
+          borderWidth: 1.5,
+          pointRadius: 2.5,
+          pointHoverRadius: 4,
+          pointBackgroundColor: COLOR.fg,
+          pointBorderWidth: 0
+        }]
+      },
       options: {
         responsive: true,
         maintainAspectRatio: false,
+        animation: { duration: 500 },
+        /* a fixed scale, so two files can be compared at a glance */
         scales: { r: {
           min: 0,
-          max: scaleMax,
-          ticks: { display: false, stepSize: scaleMax / 4 },
-          grid: { color: '#EBDDC51c' },
-          angleLines: { color: '#EBDDC51c' },
-          pointLabels: { color: '#EBDDC5cc', font: { size: 11, weight: '600', family: 'Manrope, sans-serif' } }
+          max: 100,
+          beginAtZero: true,
+          ticks: { stepSize: 25, display: true, color: COLOR.tick, backdropColor: 'transparent', showLabelBackdrop: false, font: { size: 9, family: 'Manrope, sans-serif' } },
+          grid: { color: COLOR.grid },
+          angleLines: { color: COLOR.grid },
+          pointLabels: { color: '#EBDDC5bb', font: { size: 10, weight: '600', family: 'Manrope, sans-serif' } }
         } },
         plugins: {
           legend: { display: false },
           tooltip: {
-            backgroundColor: '#1d1e28ee',
-            titleColor: '#EBDDC5',
-            bodyColor: '#FFFFFF',
-            borderColor: '#EBDDC540',
-            borderWidth: 1,
-            padding: 8,
-            displayColors: false
+            backgroundColor: '#1d1e28ee', titleColor: '#EBDDC5', bodyColor: '#FFFFFF',
+            borderColor: '#EBDDC540', borderWidth: 1, padding: 8, displayColors: false,
+            callbacks: { label: (ctx) => ctx.formattedValue + ' / 100' }
           }
         }
       }
     });
   }
 
-  function initCharts(employee) {
-    charts.splice(0).forEach(c => c.destroy());
-    charts.push(gauge('empEnergy', employee.stats.energy, employee.stats.max.energy));
-    charts.push(gauge('empMorale', employee.stats.morale, employee.stats.max.morale));
-    const r = radar('empSkills', employee);
-    if (r) charts.push(r);
+  function render(sysName) {
+    const $ef = $('#ui-dialog-body .ef');
+    if (!$ef.length) return;
+    const top = $('#ui-dialog-body').scrollTop();
+    $ef.replaceWith(build(sysName));
+    $('#ui-dialog-body').scrollTop(top);
+    drawRadar(sysName);
   }
+
+  /* the desk panels behind the dialog that a staff action can change (money, morale, the tags on the cards) */
+  function refreshBehind() {
+    $('.cmd-management').empty().wiki('<<include "CMD Management">>');
+    $('.cmd-finances').empty().wiki('<<include "CMD Finances">>');
+    if (window.cmdRefreshHeader) window.cmdRefreshHeader();
+    if ($('#cmd-stats').length) $('#cmd-stats').empty().wiki('<<include "CMD Stats">>');
+  }
+
+  function openEmployeeDialog(sysName) {
+    if (!State.variables[sysName]) return;
+    Dialog.setup('', 'employee-file-dialog');
+    const holder = document.createElement('div');
+    holder.innerHTML = build(sysName);
+    Dialog.append(holder.firstElementChild);
+    Dialog.open();
+    requestAnimationFrame(() => drawRadar(sysName));
+
+    $('#ui-dialog-body').off('click.ef')
+      .on('click.ef', '[data-staff-act]', function () {
+        const result = setup.staffAction(sysName, this.dataset.staffAct);
+        if (!result.ok) return;
+        if (result.spentAction) {
+          /* the clock moved: the whole desk has to be drawn again */
+          $.wiki('<<UseAction>>');
+          Dialog.close();
+          Engine.play(State.passage);
+          setTimeout(() => { if (window.openEmployeeDialog) window.openEmployeeDialog(sysName); }, 150);
+          return;
+        }
+        render(sysName);
+        refreshBehind();
+      })
+      .on('click.ef', '[data-ef-project]', function () {
+        if (window.openProjectDialog) window.openProjectDialog(this.dataset.efProject);
+      })
+      .on('click.ef', '[data-ef-call]', function () {
+        window.callFamilyToDesk(this.dataset.efCall);
+      })
+      .on('click.ef', '[data-ef-profile]', function () {
+        const v = State.variables;
+        v.profileNpc = this.dataset.efProfile;
+        v.returnFromProfile = State.passage;
+        Dialog.close();
+        Engine.play('Profile');
+      });
+
+    $(document).one(':dialogclosed', () => {
+      $('#ui-dialog-body').off('click.ef');
+      if (radarChart) { radarChart.destroy(); radarChart = null; }
+    });
+  }
+
+  window.openEmployeeDialog = openEmployeeDialog;
 })();
 <</script>>
 
 <style>
 /* ==========================================================================
-   Employee dialog
+   Employee file (window.openEmployeeDialog)
    ========================================================================== */
-#ui-dialog:has(#ui-dialog-body.glass-employee-dialog) {
-  width: min(1040px, 94vw);
-  max-width: none;
+#ui-dialog:has(#ui-dialog-body.employee-file-dialog) { width: min(68rem, 94vw); max-width: none; max-height: none; top: 5vh; }
+#ui-dialog:has(#ui-dialog-body.employee-file-dialog) #ui-dialog-titlebar { position: absolute; top: 1rem; right: 1rem; z-index: 3; width: 1.9rem; height: 1.9rem; min-height: 0; padding: 0; background: transparent; }
+#ui-dialog:has(#ui-dialog-body.employee-file-dialog) #ui-dialog-title { display: none; }
+#ui-dialog:has(#ui-dialog-body.employee-file-dialog) #ui-dialog-close { inset: 0; width: 100%; height: 100%; font-size: .75rem; color: #EBDDC5; border: 1px solid #EBDDC535; border-radius: 50%; background-color: #EBDDC510; transition: background-color .15s ease, border-color .15s ease; }
+#ui-dialog:has(#ui-dialog-body.employee-file-dialog) #ui-dialog-close:hover { background-color: #EBDDC530; border-color: #EBDDC5; }
+#ui-dialog-body.employee-file-dialog {
+  box-sizing: border-box; width: auto; height: auto !important; max-height: 90vh; overflow-y: auto;
+  padding: 1.3rem 1.4rem 1.4rem; font-family: "Manrope", sans-serif; color: #EBDDC5;
+  background-color: rgba(34, 34, 46, .82); box-shadow: 0 24px 60px rgba(0, 0, 0, .45);
+  scrollbar-width: thin; scrollbar-color: rgba(235, 221, 197, .3) transparent;
 }
 
-/* title bar only carries the close button, floating in the top right corner */
-#ui-dialog:has(#ui-dialog-body.glass-employee-dialog) #ui-dialog-titlebar {
-  position: absolute;
-  top: .8rem;
-  right: 1.1rem;
-  z-index: 3;
-  width: 2rem;
-  height: 2rem;
-  min-height: 0;
-  padding: 0;
-  background: transparent;
+.ef { --cream: #EBDDC5; --muted: rgba(235, 221, 197, .6); --faint: rgba(235, 221, 197, .42); --line: #EBDDC51a; --ok: #1cd88d; --mid: #DBAF35; --warn: #ff6479;
+  display: flex; flex-direction: column; gap: 1rem; text-align: left; }
+.ef *, .ef *::before, .ef *::after { box-sizing: border-box; }
+.ef .pos { color: var(--ok); }
+.ef .neg { color: var(--warn); }
+.ef-muted { font-size: .78rem; color: var(--muted); }
+
+/* ——— header ——— */
+.ef-head { display: flex; justify-content: space-between; align-items: flex-end; gap: 2rem; padding: 0 2.6rem 1rem 0; border-bottom: 1px solid var(--line); }
+.ef-id { display: flex; align-items: center; gap: 1.1rem; min-width: 0; }
+.ef-avatar { flex: none; width: 5.25rem; height: 5.25rem; border-radius: 50%; overflow: hidden; border: 2px solid #EBDDC5cc; box-shadow: 0 0 0 4px #EBDDC512; background: #EBDDC51a; }
+.ef-avatar > *, .ef-avatar .media, .ef-avatar .media-wrapper, .ef-avatar img, .ef-avatar video {
+  display: block; width: 100%; height: 100%; max-width: none; max-height: none; object-fit: cover; border: 0; padding: 0; margin: 0; }
+.ef-id-text { min-width: 0; display: flex; flex-direction: column; gap: .15rem; }
+.ef-kicker { font-size: .66rem; font-weight: 800; letter-spacing: .22em; text-transform: uppercase; color: var(--accent); }
+.ef-name { font-size: 1.75rem; font-weight: 300; line-height: 1.15; color: #fff; }
+.ef-sub { display: flex; flex-wrap: wrap; align-items: center; gap: .35rem .7rem; margin-top: .2rem; }
+.ef-role { font-size: .85rem; font-weight: 600; }
+.ef-status { display: inline-flex; align-items: center; gap: .4rem; font-size: .78rem; color: var(--muted); }
+.ef-status i { width: .5rem; height: .5rem; border-radius: 50%; background: var(--faint); }
+.ef-status.ok i { background: var(--ok); box-shadow: 0 0 0 3px #1cd88d26; }
+.ef-status.mid i { background: var(--mid); }
+.ef-head-actions { display: flex; flex-wrap: wrap; gap: .45rem; margin-top: .6rem; }
+
+.ef-kpis { flex: none; display: flex; gap: 1.8rem; }
+.ef-kpi { display: flex; flex-direction: column; align-items: flex-end; line-height: 1.2; }
+.ef-kpi small { font-size: .62rem; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: var(--faint); }
+.ef-kpi b { margin-top: .15rem; font-size: 1.35rem; font-weight: 700; color: #fff; font-variant-numeric: tabular-nums; }
+.ef-kpi i { font-style: normal; font-size: .72rem; color: var(--muted); font-variant-numeric: tabular-nums; }
+
+/* ——— buttons and tags ——— */
+.ef .ef-btn {
+  margin: 0; padding: .38rem .9rem; font-family: inherit; font-size: .78rem; font-weight: 700; color: #fff; cursor: pointer;
+  background: var(--accent-transparent, #EBDDC520); border: 1px solid var(--cream); border-radius: .6rem;
+  transition: background-color .15s ease, color .15s ease, border-color .15s ease;
+}
+.ef .ef-btn:hover { background: var(--cream); color: #1a1408; }
+.ef .ef-btn.ghost { background: transparent; border-color: #EBDDC535; color: #EBDDC5cc; }
+.ef .ef-btn.ghost:hover { background: #EBDDC512; border-color: #EBDDC570; color: var(--cream); }
+
+.ef-tag { flex: none; padding: .08rem .55rem; font-size: .68rem; font-weight: 600; white-space: nowrap; border-radius: 999px; border: 1px solid #EBDDC530; color: #EBDDC5cc; }
+.ef-tag.ok { color: var(--cream); border-color: #EBDDC555; background: #EBDDC512; }
+.ef-tag.mid { color: var(--mid); border-color: #DBAF3560; background: #DBAF3512; }
+.ef-tag.low { color: var(--warn); border-color: #DB354C70; background: #DB354C14; }
+
+/* ——— layout ——— */
+.ef-body { display: grid; grid-template-columns: minmax(0, 1.12fr) minmax(0, 1fr); gap: .9rem; align-items: start; }
+.ef-col { display: flex; flex-direction: column; gap: .9rem; min-width: 0; }
+.ef-panel { padding: .75rem .95rem .9rem; background: #EBDDC506; border: 1px solid var(--line); border-radius: .9rem; }
+.ef-panel-head { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; margin-bottom: .7rem; padding-bottom: .45rem; border-bottom: 1px solid var(--line); }
+.ef-panel-head span:first-child { font-size: 1rem; font-weight: 500; color: var(--cream); }
+.ef-panel-head span + span { font-size: .72rem; color: var(--faint); }
+
+/* ——— bars ——— */
+.ef-track { height: .4rem; border-radius: 999px; background: #EBDDC51c; overflow: hidden; }
+.ef-fill { height: 100%; border-radius: inherit; background: var(--cream); transition: width .4s ease; }
+.ef-fill.mid { background: var(--mid); }
+.ef-fill.low { background: var(--warn); }
+
+/* ——— condition ——— */
+.ef-meters { display: grid; grid-template-columns: 1fr 1fr; gap: 1.1rem; }
+.ef-meter { display: flex; flex-direction: column; gap: .35rem; min-width: 0; }
+.ef-meter-top { display: flex; justify-content: space-between; align-items: center; gap: .5rem; font-size: .8rem; color: var(--muted); }
+.ef-meter-val { display: flex; align-items: baseline; gap: .3rem; }
+.ef-meter-val b { font-size: 2rem; font-weight: 700; line-height: 1; color: #fff; font-variant-numeric: tabular-nums; }
+.ef-meter-val small { font-size: .78rem; color: var(--faint); }
+.ef-meter-foot { display: flex; flex-wrap: wrap; gap: .3rem 1.1rem; margin-top: .15rem; }
+.ef-meter-foot span { display: flex; flex-direction: column; line-height: 1.25; }
+.ef-meter-foot small { font-size: .66rem; color: var(--faint); }
+.ef-meter-foot b { font-size: .85rem; font-weight: 700; font-variant-numeric: tabular-nums; }
+
+/* ——— skills ——— */
+.ef-skills { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); gap: 1rem; align-items: center; }
+.ef-radar { position: relative; height: 15rem; }
+.ef-skill-list { display: flex; flex-direction: column; gap: .4rem; }
+.ef-skill { display: grid; grid-template-columns: 6.2rem minmax(0, 1fr) 1.8rem; align-items: center; gap: .55rem; font-size: .78rem; }
+.ef-skill span { display: flex; align-items: center; gap: .35rem; white-space: nowrap; }
+.ef-skill b { text-align: right; font-weight: 700; font-variant-numeric: tabular-nums; color: #fff; }
+.ef-skill.zero { color: var(--faint); }
+.ef-skill.zero b { color: var(--faint); font-weight: 500; }
+.ef-dot { display: inline-block; width: .4rem; height: .4rem; border-radius: 50%; background: var(--accent); }
+.ef-legend { display: flex; align-items: center; gap: .4rem; margin-top: .3rem; font-size: .68rem; color: var(--faint); }
+
+/* ——— personal (mom and the sister) ——— */
+.ef-stats { display: flex; flex-direction: column; gap: .7rem; }
+.ef-stat-top { display: flex; justify-content: space-between; align-items: baseline; gap: .8rem; margin-bottom: .3rem; font-size: .82rem; }
+.ef-stat-top b { font-weight: 700; color: #fff; font-variant-numeric: tabular-nums; }
+.ef-stat-top b small { margin-left: .1rem; font-weight: 500; color: var(--faint); }
+
+/* ——— manage (the staff) ——— */
+.ef-acts { display: flex; flex-direction: column; gap: .4rem; }
+.ef .ef-act {
+  display: flex; align-items: center; justify-content: space-between; gap: 1rem; width: 100%; margin: 0; padding: .5rem .75rem;
+  font-family: inherit; text-align: left; color: var(--cream); cursor: pointer;
+  background: #EBDDC508; border: 1px solid #EBDDC524; border-radius: .65rem;
+  transition: background-color .15s ease, border-color .15s ease;
+}
+.ef .ef-act:hover:not(:disabled) { background: #EBDDC514; border-color: #EBDDC580; }
+.ef .ef-act:hover:not(:disabled) .ef-act-go { color: var(--cream); transform: translateX(2px); }
+.ef .ef-act:disabled { cursor: default; background: transparent; border-color: #EBDDC514; }
+.ef-act-main { display: flex; flex-direction: column; gap: .1rem; min-width: 0; }
+.ef-act-main b { font-size: .86rem; font-weight: 700; }
+.ef-act-main small { font-size: .72rem; color: var(--muted); }
+.ef-act.locked .ef-act-main { opacity: .5; }
+.ef-act-state { flex: none; max-width: 45%; font-size: .7rem; font-style: italic; text-align: right; color: var(--faint); }
+.ef-act-go { display: inline-block; font-size: 1.3rem; font-style: normal; line-height: 1; color: var(--faint); transition: transform .15s ease, color .15s ease; }
+
+/* ——— assignments ——— */
+.ef-projs { display: flex; flex-direction: column; gap: .45rem; }
+.ef .ef-proj {
+  display: flex; flex-direction: column; gap: .3rem; width: 100%; margin: 0; padding: .6rem .75rem;
+  font-family: inherit; text-align: left; color: var(--cream); cursor: pointer;
+  background: #EBDDC508; border: 1px solid #EBDDC524; border-radius: .65rem;
+  transition: background-color .15s ease, border-color .15s ease;
+}
+.ef .ef-proj:hover { background: #EBDDC514; border-color: #EBDDC580; }
+.ef-proj-top { display: flex; justify-content: space-between; align-items: center; gap: .8rem; }
+.ef-proj-title { font-size: .88rem; font-weight: 700; }
+.ef-proj-client { margin-top: -.2rem; font-size: .72rem; color: var(--faint); }
+.ef-proj-bar { display: grid; grid-template-columns: minmax(0, 1fr) 2.4rem; align-items: center; gap: .6rem; }
+.ef-proj-bar b { font-size: .75rem; font-weight: 700; text-align: right; font-variant-numeric: tabular-nums; }
+.ef-proj-note { font-size: .72rem; color: var(--muted); }
+.ef-proj-note.warn { color: var(--mid); }
+.ef-empty { padding: .9rem 0 .4rem; font-size: .84rem; font-style: italic; text-align: center; color: var(--faint); }
+
+/* ——— narrow screens ——— */
+@media (max-width: 900px) {
+  .ef-head { flex-direction: column; align-items: flex-start; gap: 1rem; }
+  .ef-kpis { flex-wrap: wrap; gap: 1.2rem; }
+  .ef-kpi { align-items: flex-start; }
+  .ef-body { grid-template-columns: 1fr; }
+}
+@media (max-width: 560px) {
+  .ef-skills, .ef-meters { grid-template-columns: 1fr; }
 }
 
-#ui-dialog:has(#ui-dialog-body.glass-employee-dialog) #ui-dialog-title {
-  display: none;
-}
-
-#ui-dialog:has(#ui-dialog-body.glass-employee-dialog) #ui-dialog-close {
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  font-size: .8rem;
-  color: #EBDDC5;
-  border: 1px solid #EBDDC535;
-  border-radius: 50%;
-  background-color: #EBDDC510;
-}
-
-#ui-dialog:has(#ui-dialog-body.glass-employee-dialog) #ui-dialog-close:hover {
-  background-color: #EBDDC530;
-  border-color: #EBDDC5;
-}
-
+/* ==========================================================================
+   Shared with the contractor dialog (CMD Contractors): the old glass dialog and its emp-* pieces
+   ========================================================================== */
+#ui-dialog:has(#ui-dialog-body.glass-employee-dialog) { width: min(1040px, 94vw); max-width: none; }
+#ui-dialog:has(#ui-dialog-body.glass-employee-dialog) #ui-dialog-titlebar { position: absolute; top: .8rem; right: 1.1rem; z-index: 3; width: 2rem; height: 2rem; min-height: 0; padding: 0; background: transparent; }
+#ui-dialog:has(#ui-dialog-body.glass-employee-dialog) #ui-dialog-title { display: none; }
+#ui-dialog:has(#ui-dialog-body.glass-employee-dialog) #ui-dialog-close { inset: 0; width: 100%; height: 100%; font-size: .8rem; color: #EBDDC5; border: 1px solid #EBDDC535; border-radius: 50%; background-color: #EBDDC510; }
+#ui-dialog:has(#ui-dialog-body.glass-employee-dialog) #ui-dialog-close:hover { background-color: #EBDDC530; border-color: #EBDDC5; }
 #ui-dialog-body.glass-employee-dialog {
-  width: auto;
-  height: auto !important;
-  max-height: 88vh;
-  padding: 1.1rem 1.4rem 1.4rem;
-  overflow: auto;
-  font-family: "Manrope", sans-serif;
-  color: #EBDDC5;
-  background-color: rgba(34, 34, 46, .6);
-  scrollbar-width: thin;
+  width: auto; height: auto !important; max-height: 88vh; padding: 1.1rem 1.4rem 1.4rem; overflow: auto;
+  font-family: "Manrope", sans-serif; color: #EBDDC5; background-color: rgba(34, 34, 46, .6); scrollbar-width: thin;
 }
-
-.emp-wrap {
-  display: flex;
-  flex-direction: column;
-  gap: .9rem;
-}
-
-.emp-head {
-  display: flex;
-  align-items: center;
-  gap: .9rem;
-  padding-right: 3rem;
-  font-size: .78rem;
-  font-weight: 800;
-  letter-spacing: .2em;
-  text-transform: uppercase;
-  color: var(--accent);
-}
-
-.emp-head::after {
-  content: "";
-  flex: 1;
-  height: 1px;
-  background: linear-gradient(90deg, #EBDDC540, transparent);
-}
-
-.emp-dlg {
-  display: grid;
-  grid-template-columns: 290px 1fr;
-  gap: .9rem;
-}
-
-.emp-main {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: .9rem;
-  align-content: start;
-  min-width: 0;
-}
-
-.emp-span2 {
-  grid-column: 1 / -1;
-}
-
-.emp-card {
-  min-width: 0;
-  padding: 1rem 1.1rem;
-  background-color: #EBDDC50d;
-  border: 1px solid #EBDDC51f;
-  border-radius: 1rem;
-}
-
-.emp-label {
-  font-size: .68rem;
-  font-weight: 700;
-  letter-spacing: .16em;
-  text-transform: uppercase;
-  color: #EBDDC5;
-  opacity: .6;
-}
-
-.emp-card-head {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: .6rem;
-  min-height: 1.5rem;
-}
-
-/* ——— profile ——— */
-.emp-profile {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  text-align: center;
-}
-
-.emp-avatar {
-  width: 132px;
-  height: 132px;
-  margin-top: .3rem;
-  border-radius: 50%;
-  overflow: hidden;
-  border: 3px solid #EBDDC5;
-  box-shadow: 0 0 0 6px #EBDDC51a, 0 10px 30px rgba(0, 0, 0, .35);
-  background-color: #EBDDC51a;
-}
-
-.emp-avatar > *,
-.emp-avatar .media,
-.emp-avatar .media-wrapper,
-.emp-avatar img,
-.emp-avatar video {
-  display: block;
-  width: 100%;
-  height: 100%;
-  max-width: none;
-  max-height: none;
-  object-fit: cover;
-  border: none;
-  padding: 0;
-}
-
-.emp-name {
-  margin-top: 1rem;
-  font-size: 1.4rem;
-  font-weight: 800;
-  line-height: 1.15;
-  color: #EBDDC5;
-}
-
-.emp-role {
-  margin-top: .45rem;
-  padding: .2rem .8rem;
-  font-size: .68rem;
-  font-weight: 700;
-  letter-spacing: .16em;
-  text-transform: uppercase;
-  color: #EBDDC5;
-  border: 1px solid #EBDDC540;
-  border-radius: 999px;
-}
-
-.emp-facts {
-  width: 100%;
-  margin: 1.2rem 0;
-  padding-top: .5rem;
-  border-top: 1px solid #EBDDC51f;
-}
-
-.emp-fact {
-  display: flex;
-  align-items: baseline;
-  justify-content: space-between;
-  gap: 1rem;
-  padding: .5rem 0;
-  font-size: .85rem;
-  border-bottom: 1px solid #EBDDC512;
-}
-
-.emp-fact:last-child {
-  border-bottom: none;
-}
-
-.emp-fact span {
-  color: #EBDDC5;
-  opacity: .6;
-}
-
-.emp-fact b {
-  font-weight: 700;
-  text-align: right;
-  color: #fff;
-}
-
-.emp-call-btn {
-  width: 100%;
-  margin-top: auto;           /* pinned to the bottom of the profile card */
-  padding: .75rem 1rem;
-  font-family: inherit;
-  font-size: .8rem;
-  font-weight: 800;
-  letter-spacing: .14em;
-  text-transform: uppercase;
-  color: #fff;
-  background-color: #EBDDC520;
-  border: 1px solid #EBDDC5;
-  border-radius: 999px;
-  cursor: pointer;
-  transition: background-color .15s ease, color .15s ease;
-}
-
-.emp-call-btn:hover {
-  background-color: #EBDDC5;
-  color: #1a1408;
-}
-
-/* ——— status badges ——— */
-.emp-badge {
-  padding: .15rem .6rem;
-  font-size: .68rem;
-  font-weight: 700;
-  letter-spacing: .06em;
-  border-radius: 999px;
-  border: 1px solid transparent;
-}
-
+.emp-wrap { display: flex; flex-direction: column; gap: .9rem; }
+.emp-head { display: flex; align-items: center; gap: .9rem; padding-right: 3rem; font-size: .78rem; font-weight: 800; letter-spacing: .2em; text-transform: uppercase; color: var(--accent); }
+.emp-head::after { content: ""; flex: 1; height: 1px; background: linear-gradient(90deg, #EBDDC540, transparent); }
+.emp-card { min-width: 0; padding: 1rem 1.1rem; background-color: #EBDDC50d; border: 1px solid #EBDDC51f; border-radius: 1rem; }
+.emp-label { font-size: .68rem; font-weight: 700; letter-spacing: .16em; text-transform: uppercase; color: #EBDDC5; opacity: .6; }
+.emp-card-head { display: flex; align-items: center; justify-content: space-between; gap: .6rem; min-height: 1.5rem; }
+.emp-badge { padding: .15rem .6rem; font-size: .68rem; font-weight: 700; letter-spacing: .06em; border-radius: 999px; border: 1px solid transparent; }
 .emp-badge.ok  { color: #EBDDC5; background: #EBDDC51a; border-color: #EBDDC540; }
 .emp-badge.mid { color: #DBAF35; background: #DBAF3518; border-color: #DBAF3550; }
 .emp-badge.low { color: #ff6479; background: #DB354C18; border-color: #DB354C60; }
-
-/* ——— gauges / radar ——— */
-.emp-gauge {
-  position: relative;
-  height: 135px;
-  margin-top: .3rem;
-}
-
-.emp-radar {
-  position: relative;
-  height: 240px;
-  margin-top: .3rem;
-}
-
-.emp-chips {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: flex-end;
-  gap: .35rem;
-}
-
-.emp-chip {
-  padding: .15rem .6rem;
-  font-size: .7rem;
-  font-weight: 600;
-  color: #EBDDC5;
-  background: #EBDDC51a;
-  border-radius: 999px;
-}
-
-.emp-chip b {
-  margin-left: .2rem;
-  color: #fff;
-}
-
-/* ——— bars (personal stats + project progress) ——— */
-.emp-bars {
-  display: flex;
-  flex-direction: column;
-  gap: .8rem;
-  margin-top: .9rem;
-}
-
-.emp-bar-head,
-.emp-project-head {
-  display: flex;
-  align-items: baseline;
-  justify-content: space-between;
-  gap: .8rem;
-  margin-bottom: .35rem;
-  font-size: .85rem;
-  color: #f0e9dc;
-}
-
-.emp-bar-val {
-  font-size: .8rem;
-  font-weight: 700;
-  font-variant-numeric: tabular-nums;
-  color: #fff;
-}
-
-.emp-bar-val small {
-  margin-left: .1rem;
-  font-weight: 500;
-  opacity: .5;
-}
-
-.emp-bar-track {
-  height: 6px;
-  overflow: hidden;
-  background-color: #EBDDC51f;
-  border-radius: 999px;
-}
-
-.emp-bar-fill {
-  height: 100%;
-  background-color: #EBDDC5;
-  border-radius: 999px;
-  transition: width .5s ease;
-}
-
-/* ——— projects ——— */
-.emp-projects {
-  display: flex;
-  flex-direction: column;
-  gap: .9rem;
-  margin-top: .9rem;
-}
-
-.emp-project-title {
-  font-weight: 600;
-}
-
-.emp-project-client {
-  margin-top: .3rem;
-  font-size: .72rem;
-  color: #EBDDC5;
-  opacity: .55;
-}
-
-.emp-empty {
-  padding: 1rem 0 .4rem;
-  font-size: .85rem;
-  text-align: center;
-  color: #EBDDC5;
-  opacity: .5;
-}
-
-/* ——— manage (the staff only) ——— */
-.emp-acts {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(11rem, 1fr));
-  gap: .5rem;
-  margin-top: .8rem;
-}
-
-.emp-act {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  gap: .2rem;
-  margin: 0;
-  padding: .55rem .7rem;
-  font-family: inherit;
-  font-size: .85rem;
-  font-weight: 700;
-  text-align: left;
-  color: #EBDDC5;
-  background-color: #EBDDC50a;
-  border: 1px solid #EBDDC52a;
-  border-radius: .6rem;
-  cursor: pointer;
-  transition: background-color .15s ease, border-color .15s ease;
-}
-
-.emp-act small {
-  font-size: .72rem;
-  font-weight: 400;
-  line-height: 1.3;
-  color: #EBDDC5;
-  opacity: .65;
-}
-
-.emp-act:hover:not(:disabled) {
-  background-color: #EBDDC51f;
-  border-color: #EBDDC5aa;
-}
-
-.emp-act:disabled {
-  cursor: not-allowed;
-  opacity: .5;
-}
-
-/* ——— narrow screens ——— */
-@media (max-width: 860px) {
-  .emp-dlg {
-    grid-template-columns: 1fr;
-  }
-}
+.emp-chips { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: .35rem; }
+.emp-chip { padding: .15rem .6rem; font-size: .7rem; font-weight: 600; color: #EBDDC5; background: #EBDDC51a; border-radius: 999px; }
+.emp-chip b { margin-left: .2rem; color: #fff; }
+.emp-empty { padding: 1rem 0 .4rem; font-size: .85rem; text-align: center; color: #EBDDC5; opacity: .5; }
 </style>

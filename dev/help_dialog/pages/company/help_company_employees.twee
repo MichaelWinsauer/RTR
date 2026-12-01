@@ -15,17 +15,16 @@
 <h3>The employee file</h3>
 <p>Click a card to open the employee file.</p>
 <dl class="help-stats">
-	<dt>Facts</dt><dd>Age, current location, the wage per day and what they cost per week (the daily wage times seven), how many projects they are on, and their best skill.</dd>
-	<dt>Energy gauge</dt><dd>Well rested from two thirds up, Tired from one third, Exhausted below that.</dd>
-	<dt>Morale gauge</dt><dd>Motivated, Neutral or Unhappy.</dd>
-	<dt>Skills</dt><dd>A radar chart of all nine skills, and chips for the top three.</dd>
-	<dt>Projects</dt><dd>The projects they are assigned to, with how far along each is.</dd>
-	<dt>Personal stats</dt><dd>For $mom.callName and $sister.callName only: Relation, Corruption, Lust, Resistance and Exhibition. See <a href="#" data-help="Help Npc Stats">Stats</a>.</dd>
-	<dt>Call to desk</dt><dd>For $mom.callName and $sister.callName, while they are in the office, at your desk or in the meeting room: opens the <a href="#" data-help="Help Npc Interaction">interaction screen</a> with her right there.</dd>
+	<dt>Header</dt><dd>Portrait, name, job, age, and where they are right now: at work, not in yet, gone for the day, sent home or staying late (for $mom.callName and $sister.callName, the place she is at). On the right: the wage per day and per week (the daily wage times seven), the project work they have put in since Monday next to last week's, the tasks $mom.callName and $sister.callName have finished this week and what they earned, and how many projects they are on.</dd>
+	<dt>Condition</dt><dd>Morale (Motivated from 66, Steady from 34, Unhappy below that) with how much it moved since Monday and what tonight will give back. For the staff next to it the <b>work rate</b>: how much of their skill reaches the projects at this morale, from <<= Math.round(setup.companyStatTuning.workAtNoMorale * 100)>>% when they are empty up to 100%. For $mom.callName and $sister.callName her energy for <a href="#" data-help="Help Company Tasks">tasks</a> instead (Rested, Tired, Exhausted) and what the night refills.</dd>
+	<dt>Skills</dt><dd>A radar chart of all nine skills, always on the same scale from 0 to 100, so two files compare at a glance, and the list of the skills from best to worst. A dot marks the skills one of their current projects needs.</dd>
+	<dt>Assignments</dt><dd>The projects they are on, with the deadline, how far along each is, and which of their skills it uses. A click opens the project.</dd>
+	<dt>Personal</dt><dd>For $mom.callName and $sister.callName only: Relation, Corruption, Lust, Resistance and Exhibition. See <a href="#" data-help="Help Npc Stats">Stats</a>. Her file also opens her profile.</dd>
+	<dt>Call to my desk</dt><dd>For $mom.callName and $sister.callName, while they are in the office, at your desk or in the meeting room: opens the <a href="#" data-help="Help Npc Interaction">interaction screen</a> with her right there.</dd>
 </dl>
 
 <h3>Looking after the staff</h3>
-<p>The employee file of everyone except $mom.callName and $sister.callName has a <b>Manage</b> card. A button that can't be used right now says why.</p>
+<p>The employee file of everyone except $mom.callName and $sister.callName has a <b>Manage</b> panel. Each line says what it costs and what it does; one that can't be used right now says why.</p>
 <dl class="help-stats">
 	<dt>Take him aside</dt><dd>One action, once a week, while he is at work. He wins back <<= setup.staffTuning.talkMorale>> morale, and more the lower he is.</dd>
 	<dt>Hand him a bonus</dt><dd>$<<= setup.staffTuning.bonusPrice>> from the company account, once a week: +<<= setup.staffTuning.bonusMorale>> morale.</dd>
