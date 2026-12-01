@@ -10,6 +10,8 @@
        field.boost                     0-1, faster growth, more branches, brighter (a hovered menu item)
        field.grow                      speed factor (the heartbeat of the pulse), default 1
        field.spawning                  false: no new tendrils, the growing ones wither and fade out
+       field.bloom                     0-1, how far the buds open (only with buds: the Catalyst at full power)
+       field.pulse                     0-1, the beat right now: buds swell on it, open flowers flare
        field.step(dt)                  advance by dt seconds
        field.draw(ctx, glitch)         draw on ctx (already scaled to CSS pixels), glitch 0-1 flares them up
        field.o                         the options below, may be changed between frames
@@ -25,6 +27,10 @@
        alpha                           overall strength
        wobble                          how much they curl as they grow (0 = straight)
        branchDepth, branchRate         how many levels of side branches, and how often one starts (per second)
+       buds                            chance of a bud at the tip of a grown tendril (and half that where a side
+                                       branch starts), 0 = none (the Catalyst). A bud waits until the growth has
+                                       passed, swells, swells on the beat, and opens into a flower as field.bloom
+                                       rises
 
    setup.devicePulseTendrils(el)       starts the tendrils inside the device pulse layer (setup.devicePulse in
                                        Define Company calls it when it creates #device-pulse). They follow the
@@ -32,7 +38,8 @@
                                        heartbeat (the dp-beat animation), and they stop once the layer is gone.
                                        The device decides how they grow (data-tendrils, from setup.deviceLooks in
                                        Define Company): creep (the crimson lines of the original), none, bloom (the
-                                       Catalyst: short, curling, branching again and again), spike (the Anchor: a few
+                                       Catalyst: violet lines like the original's, with closed buds that only
+                                       open at high power, BLOOM_POWER), spike (the Anchor: a few
                                        thick straight lines that stab in fast and hold). Not with prefers-reduced-motion. */
 (function () {
 	'use strict';
@@ -54,7 +61,8 @@
 		alpha: 1,
 		wobble: 1.1,
 		branchDepth: 2,
-		branchRate: 0.35
+		branchRate: 0.35,
+		buds: 0
 	};
 
 	function between(range) { return range[0] + Math.random() * (range[1] - range[0]); }
@@ -69,6 +77,8 @@
 		this.grow = 1;
 		this.target = null;
 		this.spawning = true;
+		this.bloom = 0;
+		this.pulse = 0;
 	}
 
 	/* distance from a point to the nearest edge of the canvas */
@@ -78,7 +88,7 @@
 
 	Tendrils.prototype.spawn = function (parent) {
 		var o = this.o, W = this.W, H = this.H;
-		var t = { pts: [], head: null, ang: 0, grown: 0, max: 0, speed: 0, w: 0, state: 0, alpha: 0, hold: 0, seed: Math.random() * 100, depth: 0 };
+		var t = { pts: [], head: null, ang: 0, grown: 0, max: 0, speed: 0, w: 0, state: 0, alpha: 0, hold: 0, seed: Math.random() * 100, depth: 0, buds: [], budA: 1 };
 		var x, y;
 		if (parent) {
 			x = parent.head.x; y = parent.head.y;
@@ -101,6 +111,15 @@
 		t.head = { x: x, y: y };
 		t.pts.push({ x: x, y: y });
 		return t;
+	};
+
+	/* A closed bud at the head of t, pointing the way t grows. It waits a moment (the growth passes on first), then
+	   swells. How far it is open follows field.bloom, every bud at its own pace */
+	Tendrils.prototype.addBud = function (t, scale) {
+		t.buds.push({
+			x: t.head.x, y: t.head.y, ang: t.ang, r: (5 + t.w * 1.8) * scale,
+			grow: 0, delay: 0.2 + Math.random() * 0.9, open: 0, rate: 0.35 + Math.random() * 0.5
+		});
 	};
 
 	Tendrils.prototype.step = function (dt) {
@@ -128,17 +147,27 @@
 				if ((t.head.x - lp.x) * (t.head.x - lp.x) + (t.head.y - lp.y) * (t.head.y - lp.y) > 36) { t.pts.push({ x: t.head.x, y: t.head.y }); }
 				if (t.depth < o.branchDepth && t.grown > 40 && list.length < o.maxTendrils - 6 && Math.random() < dt * o.branchRate * (1 + this.boost)) {
 					list.push(this.spawn(t));
+					if (Math.random() < o.buds * 0.5) { this.addBud(t, 0.55); }
 				}
 				if (t.grown >= t.max || t.head.x < -80 || t.head.x > W + 80 || t.head.y < -80 || t.head.y > H + 80
 					|| (o.reach > 0 && this.edgeDist(t.head) > o.reach)) {
 					t.state = 1;
+					if (Math.random() < o.buds) { this.addBud(t, 1); }
 				}
 			} else if (t.state === 1) {
 				t.hold -= dt;
 				if (t.hold <= 0) { t.state = 2; }
 			} else {
 				t.alpha -= dt * 0.3;
-				if (t.alpha <= 0) { list.splice(i, 1); }
+				t.budA = Math.max(0, t.budA - dt * 0.8);   /* the buds go first, then the stems */
+				if (t.alpha <= 0) { list.splice(i, 1); continue; }
+			}
+			for (var b = 0; b < t.buds.length; b++) {
+				var bud = t.buds[b];
+				if (bud.delay > 0) { bud.delay -= dt; continue; }
+				bud.grow = Math.min(1, bud.grow + dt * 0.6);
+				var want = this.bloom * bud.grow - bud.open;   /* a bud only opens once it has swollen */
+				bud.open += Math.max(-dt * bud.rate, Math.min(dt * bud.rate, want));
 			}
 		}
 		if (this.spawning && roots < o.minRoots && list.length < o.maxTendrils && Math.random() < dt * o.spawnRate) {
@@ -183,7 +212,74 @@
 				stroke(t, from, to);
 			}
 		}
+
+		/* the buds, over all stems, and not faded toward the middle like the stems */
+		var light = o.line.map(function (v) { return Math.round(v + (255 - v) * 0.65); }).join(',');
+		for (var j = 0; j < list.length; j++) {
+			var tb = list[j];
+			if (!tb.buds || !tb.buds.length) { continue; }
+			var ba = Math.min(1, tb.alpha * tb.budA * o.alpha);
+			if (ba < 0.01) { continue; }
+			for (var q = 0; q < tb.buds.length; q++) {
+				if (tb.buds[q].grow > 0) { drawBud(ctx, tb.buds[q], ba, line, shadow, light, this.pulse); }
+			}
+		}
 	};
+
+	/* one petal (or sepal) from (bx, by) along ang: two curves that meet at its tip */
+	function petal(ctx, bx, by, ang, len, wid) {
+		var cx = Math.cos(ang), sy = Math.sin(ang);
+		var mx = bx + cx * len * 0.45, my = by + sy * len * 0.45, nx = -sy * wid, ny = cx * wid;
+		ctx.moveTo(bx, by);
+		ctx.quadraticCurveTo(mx + nx, my + ny, bx + cx * len, by + sy * len);
+		ctx.quadraticCurveTo(mx - nx, my - ny, bx, by);
+	}
+
+	/* A bud: two dark sepals, five petals folded together with a faint light at the tip. As it opens, the petals
+	   spread all the way around a bright core, with a soft glow that flares on the beat */
+	var PETAL_ORDER = [0, 4, 1, 3, 2];   /* the outer petals first, the middle one on top */
+	function drawBud(ctx, bud, a, line, shadow, light, pulse) {
+		var g = 1 - (1 - bud.grow) * (1 - bud.grow);
+		var e = bud.open * bud.open * (3 - 2 * bud.open);
+		var r = bud.r * g * (1 + 0.16 * pulse * (1 - 0.5 * e));
+		if (r < 0.5) { return; }
+		var ux = Math.cos(bud.ang), uy = Math.sin(bud.ang);
+		var bx = bud.x + ux * r * 0.5 * e, by = bud.y + uy * r * 0.5 * e;
+
+		ctx.fillStyle = 'rgba(' + shadow + ',' + (a * 0.9).toFixed(3) + ')';
+		ctx.beginPath();
+		petal(ctx, bud.x, bud.y, bud.ang - 0.55 - 0.9 * e, r * 0.6, r * 0.55);
+		petal(ctx, bud.x, bud.y, bud.ang + 0.55 + 0.9 * e, r * 0.6, r * 0.55);
+		ctx.fill();
+
+		if (e > 0.02) {
+			var gr = ctx.createRadialGradient(bx, by, 0, bx, by, r * 2.4);
+			gr.addColorStop(0, 'rgba(' + light + ',' + (a * e * (0.22 + 0.3 * pulse)).toFixed(3) + ')');
+			gr.addColorStop(1, 'rgba(' + line + ',0)');
+			ctx.fillStyle = gr;
+			ctx.beginPath();
+			ctx.arc(bx, by, r * 2.4, 0, Math.PI * 2);
+			ctx.fill();
+		}
+
+		ctx.fillStyle = 'rgba(' + line + ',' + (a * 0.85).toFixed(3) + ')';
+		ctx.strokeStyle = 'rgba(' + shadow + ',' + (a * 0.8).toFixed(3) + ')';
+		ctx.lineWidth = 0.8;
+		for (var k = 0; k < PETAL_ORDER.length; k++) {
+			var i = PETAL_ORDER[k];
+			var closed = (i - 2) * 0.16, open = (i - 2) * (Math.PI * 2 / 5) + 0.1;
+			ctx.beginPath();
+			petal(ctx, bx, by, bud.ang + closed + (open - closed) * e, r * (1.05 + 0.25 * e), r * (0.75 + 0.3 * e));
+			ctx.fill();
+			ctx.stroke();
+		}
+
+		ctx.fillStyle = 'rgba(' + light + ',' + (a * (e > 0.02 ? e : (1 - e) * (0.3 + 0.5 * pulse))).toFixed(3) + ')';
+		ctx.beginPath();
+		if (e > 0.02) { ctx.arc(bx, by, r * 0.28 * e + 0.5, 0, Math.PI * 2); }
+		else { ctx.arc(bud.x + ux * r * 0.95, bud.y + uy * r * 0.95, r * 0.16 + 0.4, 0, Math.PI * 2); }
+		ctx.fill();
+	}
 
 	setup.Tendrils = Tendrils;
 
@@ -210,6 +306,7 @@
 	}
 
 	var PULSE_FRAME_MS = 1000 / 30;   /* 30 frames a second are enough for slow lines, and it runs over the game */
+	var BLOOM_POWER = 8;               /* the Catalyst's buds open from this power on */
 
 	setup.devicePulseTendrils = function (el) {
 		if (!el || el.querySelector('.dp-tendrils')) { return; }
@@ -255,18 +352,8 @@
 			   device's (data-tendrils): see the header */
 			var power = Number(el.dataset.power) || 0, p = power / 10, m = Math.min(w, h), o = field.o;
 			var mode = el.dataset.tendrils || 'creep';
-			if (mode === 'bloom') {
-				o.minRoots = Math.round(4 + 12 * p);
-				o.maxTendrils = o.minRoots * 4 + 12;
-				o.length = [m * (0.06 + 0.10 * p), m * (0.12 + 0.18 * p)];
-				o.width = [1.4 + 1 * p, 2.6 + 1.6 * p];
-				o.speed = [14 + 18 * p, 26 + 30 * p];
-				o.reach = m * (0.10 + 0.25 * p);
-				o.hold = [3, 8];
-				o.wobble = 2.2;
-				o.branchDepth = 4;
-				o.branchRate = 1.4;
-			} else if (mode === 'spike') {
+			o.buds = 0;
+			if (mode === 'spike') {
 				o.minRoots = 1 + Math.round(2 * p);
 				o.maxTendrils = o.minRoots + 1;
 				o.length = [m * (0.30 + 0.20 * p), m * (0.45 + 0.25 * p)];
@@ -288,6 +375,12 @@
 				o.wobble = 1.1;
 				o.branchDepth = 2;
 				o.branchRate = 0.35;
+				if (mode === 'bloom') {
+					/* the original's lines, with buds at the tips and some branch points. They stay a little longer,
+					   so a bud has time to open before its tendril fades */
+					o.buds = 0.6;
+					o.hold = [5, 10];
+				}
 			}
 			o.edgeFade = o.reach * (mode === 'spike' ? 1.3 : 1.6);
 
@@ -300,6 +393,8 @@
 			var beat = beatAt(phaseNow(now), beatName);
 			field.spawning = power > 0 && mode !== 'none';
 			field.grow = 0.45 + 1.6 * beat;
+			field.pulse = beat;
+			field.bloom = mode === 'bloom' && power >= BLOOM_POWER ? 1 : 0;
 			o.alpha = (0.9 + 0.7 * p) * (0.65 + 0.35 * beat);
 			field.step(dt);
 
