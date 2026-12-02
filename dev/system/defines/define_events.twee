@@ -110,7 +110,12 @@
    whenTime  slots 0 Early Morning, 1 Morning, 2 Noon, 3 Afternoon, 4 Evening, 5 Night, 6 Late Night (empty = any time)
    eval      list of functions, all must return true. Day-of-week (today.value 0-4 = Mon-Fri, 5-6 = weekend) and the
              NPC's presence (isHome / location.name) are checked here, always against the live State.variables.
-   npc       "mom" / "sister" (a key, not a copy of the character), null if the event does not belong to one */
+   npc       "mom" / "sister" (a key, not a copy of the character), null if the event does not belong to one
+   npcHere   optional true: she is in the room with me, so her plan (setup.npcNow, a task included) must put her at
+             the place I am in right now (setup.sameLocation, so My Desk counts as the office). For moments where she
+             sits there doing something. Leave it out for visits and moments across a wall: she passes me in the
+             hallway, brings my laundry, comes to the sink, showers behind the door. Those check isHome or
+             npcLocation instead. Reads conditions.npc, or visitor.who for a desk visitor */
 <<set $microEvents to [
     {
         id: 0,
@@ -280,10 +285,11 @@
         where: [ "Living Room" ],
         conditions: {
             npc: "sister",
+            npcHere: true,
             npcLocation: [],
             npcPreviousLocation: [],
             whenTime: [ 2, 3, 4 ],
-            eval: [ () => State.variables.sister.location.name == "Living Room" ],
+            eval: [],
         },
         chance: 18,
         oncePerDay: false,
@@ -298,10 +304,11 @@
         where: [ "Living Room" ],
         conditions: {
             npc: "mom",
+            npcHere: true,
             npcLocation: [],
             npcPreviousLocation: [],
             whenTime: [ 2, 3, 4 ],
-            eval: [ () => State.variables.mom.location.name == "Living Room" ],
+            eval: [],
         },
         chance: 16,
         oncePerDay: false,
@@ -334,10 +341,11 @@
         where: [ "Kitchen" ],
         conditions: {
             npc: "sister",
+            npcHere: true,
             npcLocation: [],
             npcPreviousLocation: [],
             whenTime: [ 2, 3, 4, 5 ],
-            eval: [ () => State.variables.sister.location.name == "Kitchen" ],
+            eval: [],
         },
         chance: 20,
         oncePerDay: false,
@@ -352,10 +360,11 @@
         where: [ "Kitchen" ],
         conditions: {
             npc: "mom",
+            npcHere: true,
             npcLocation: [],
             npcPreviousLocation: [],
             whenTime: [ 4, 5 ],
-            eval: [ () => State.variables.mom.location.name == "Kitchen" ],
+            eval: [],
         },
         chance: 14,
         oncePerDay: false,
@@ -406,10 +415,11 @@
         where: [ "Living Room" ],
         conditions: {
             npc: "mom",
+            npcHere: true,
             npcLocation: [],
             npcPreviousLocation: [],
             whenTime: [ 4 ],
-            eval: [ () => State.variables.mom.location.name == "Living Room" ],
+            eval: [],
         },
         chance: 12,
         oncePerDay: false,
@@ -424,10 +434,11 @@
         where: [ "Living Room" ],
         conditions: {
             npc: "sister",
+            npcHere: true,
             npcLocation: [],
             npcPreviousLocation: [],
             whenTime: [ 1, 2, 3, 4 ],
-            eval: [ () => State.variables.sister.location.name == "Living Room", () => State.variables.date.today.value >= 5 || State.variables.time.current.value >= 2 ],
+            eval: [ () => State.variables.date.today.value >= 5 || State.variables.time.current.value >= 2 ],
         },
         chance: 14,
         oncePerDay: false,
@@ -503,10 +514,11 @@
         },
         conditions: {
             npc: "sister",
+            npcHere: true,
             npcLocation: [],
             npcPreviousLocation: [],
             whenTime: [ 1, 2, 3 ],
-            eval: [ () => State.variables.date.today.value < 5, () => setup.npcIsAt("sister", "companystage1") ],
+            eval: [ () => State.variables.date.today.value < 5 ],
         },
         chance: 30,
         oncePerDay: true,
@@ -551,10 +563,11 @@
         },
         conditions: {
             npc: "sister",
+            npcHere: true,
             npcLocation: [],
             npcPreviousLocation: [],
             whenTime: [ 2, 3 ],
-            eval: [ () => setup.sisterSeeksExcuses(), () => State.variables.date.today.value < 5, () => setup.npcIsAt("sister", "companystage1") ],
+            eval: [ () => setup.sisterSeeksExcuses(), () => State.variables.date.today.value < 5 ],
         },
         chance: 35,
         oncePerDay: true,
@@ -575,10 +588,11 @@
         },
         conditions: {
             npc: "sister",
+            npcHere: true,
             npcLocation: [],
             npcPreviousLocation: [],
             whenTime: [ 2, 3 ],
-            eval: [ () => setup.sisterSeeksExcuses(), () => State.variables.date.today.value < 5, () => setup.npcIsAt("sister", "companystage1") ],
+            eval: [ () => setup.sisterSeeksExcuses(), () => State.variables.date.today.value < 5 ],
         },
         chance: 35,
         oncePerDay: true,
@@ -618,10 +632,11 @@
         tier: [ 0, 1 ],      /* her early crush: the text stops fitting once she has touched me (Souvenirs) */
         conditions: {
             npc: "sister",
+            npcHere: true,
             npcLocation: [],
             npcPreviousLocation: [],
             whenTime: [ 2, 3 ],
-            eval: [ () => setup.sisterSeeksExcuses(), () => !State.variables.sister.flags.movedDesk, () => State.variables.date.today.value < 5, () => setup.npcIsAt("sister", "companystage1") ],
+            eval: [ () => setup.sisterSeeksExcuses(), () => !State.variables.sister.flags.movedDesk, () => State.variables.date.today.value < 5 ],
         },
         chance: 60,
         oncePerDay: true,
@@ -637,10 +652,11 @@
         tier: [ 0, 1 ],      /* her early crush: the text stops fitting once she has touched me (Souvenirs) */
         conditions: {
             npc: "sister",
+            npcHere: true,
             npcLocation: [],
             npcPreviousLocation: [],
             whenTime: [ 2, 3 ],
-            eval: [ () => setup.sisterSeeksExcuses(), () => State.variables.date.today.value < 5, () => setup.npcIsAt("sister", "companystage1") ],
+            eval: [ () => setup.sisterSeeksExcuses(), () => State.variables.date.today.value < 5 ],
         },
         chance: 30,
         oncePerDay: true,
@@ -656,6 +672,7 @@
         where: [ "companystage1" ],
         conditions: {
             npc: "sister",
+            npcHere: true,
             npcLocation: [],
             npcPreviousLocation: [],
             whenTime: [ 2, 3 ],
@@ -674,6 +691,7 @@
         where: [ "companystage1" ],
         conditions: {
             npc: "sister",
+            npcHere: true,
             npcLocation: [],
             npcPreviousLocation: [],
             whenTime: [ 2, 3 ],
@@ -692,6 +710,7 @@
         where: [ "companystage1" ],
         conditions: {
             npc: "sister",
+            npcHere: true,
             npcLocation: [],
             npcPreviousLocation: [],
             whenTime: [ 2, 3 ],
@@ -710,6 +729,7 @@
         where: [ "companystage1" ],
         conditions: {
             npc: "sister",
+            npcHere: true,
             npcLocation: [],
             npcPreviousLocation: [],
             whenTime: [ 2, 3 ],
@@ -734,6 +754,7 @@
         },
         conditions: {
             npc: "mom",
+            npcHere: true,
             npcLocation: [],
             npcPreviousLocation: [],
             whenTime: [ 2 ],
@@ -758,6 +779,7 @@
         },
         conditions: {
             npc: "mom",
+            npcHere: true,
             npcLocation: [],
             npcPreviousLocation: [],
             whenTime: [ 1, 2, 3 ],
@@ -782,6 +804,7 @@
         },
         conditions: {
             npc: "mom",
+            npcHere: true,
             npcLocation: [],
             npcPreviousLocation: [],
             whenTime: [ 1, 2, 3 ],
@@ -852,10 +875,11 @@
         },
         conditions: {
             npc: "sister",
+            npcHere: true,
             npcLocation: [],
             npcPreviousLocation: [],
             whenTime: [ 2, 3 ],
-            eval: [ () => setup.officeWorkday("brian"), () => setup.npcIsAt("sister", "companystage1") ],
+            eval: [ () => setup.officeWorkday("brian") ],
         },
         chance: 25,
         oncePerDay: true,
@@ -871,6 +895,7 @@
         where: [ "companystage1" ],
         conditions: {
             npc: "mom",
+            npcHere: true,
             npcLocation: [],
             npcPreviousLocation: [],
             whenTime: [ 1, 2, 3 ],
@@ -890,6 +915,7 @@
         where: [ "companystage1" ],
         conditions: {
             npc: "mom",
+            npcHere: true,
             npcLocation: [],
             npcPreviousLocation: [],
             whenTime: [ 2, 3 ],
@@ -909,6 +935,7 @@
         where: [ "companystage1" ],
         conditions: {
             npc: "mom",
+            npcHere: true,
             npcLocation: [],
             npcPreviousLocation: [],
             whenTime: [ 1, 2, 3 ],
@@ -928,6 +955,7 @@
         where: [ "companystage1" ],
         conditions: {
             npc: "mom",
+            npcHere: true,
             npcLocation: [],
             npcPreviousLocation: [],
             whenTime: [ 1, 2, 3 ],
@@ -947,10 +975,11 @@
         where: [ "companystage1" ],
         conditions: {
             npc: "sister",
+            npcHere: true,
             npcLocation: [],
             npcPreviousLocation: [],
             whenTime: [ 2, 3 ],
-            eval: [ () => setup.officeWorkday("brian"), () => setup.npcIsAt("sister", "companystage1") ],
+            eval: [ () => setup.officeWorkday("brian") ],
         },
         chance: 15,
         oncePerDay: true,
@@ -966,10 +995,11 @@
         where: [ "companystage1" ],
         conditions: {
             npc: "sister",
+            npcHere: true,
             npcLocation: [],
             npcPreviousLocation: [],
             whenTime: [ 2, 3 ],
-            eval: [ () => setup.momWorksHere(), () => setup.npcIsAt("sister", "companystage1") ],
+            eval: [ () => setup.momWorksHere() ],
         },
         chance: 18,
         oncePerDay: true,
@@ -1026,7 +1056,8 @@
         where: [ "Living Room" ],
         conditions: {
             npc: "mom",
-            npcLocation: [ "Living Room" ],
+            npcHere: true,
+            npcLocation: [],
             npcPreviousLocation: [],
             whenTime: [ 5, 6 ],
             eval: [ () => setup.momCanBeCaught(), () => setup.momCatchRoll() ],
@@ -1045,7 +1076,8 @@
         where: [ "Kitchen" ],
         conditions: {
             npc: "mom",
-            npcLocation: [ "Kitchen" ],
+            npcHere: true,
+            npcLocation: [],
             npcPreviousLocation: [],
             whenTime: [ 5 ],
             eval: [ () => setup.momCanBeCaught(), () => setup.momCatchRoll() ],
@@ -1089,6 +1121,7 @@
         },
         conditions: {
             npc: "mom",
+            npcHere: true,
             npcLocation: [],
             npcPreviousLocation: [],
             whenTime: [ 1, 2, 3 ],
@@ -1113,6 +1146,7 @@
         },
         conditions: {
             npc: "mom",
+            npcHere: true,
             npcLocation: [],
             npcPreviousLocation: [],
             whenTime: [ 2, 3 ],
@@ -1304,6 +1338,9 @@
                                   only play while her tier lies in it, and tierChance replaces chance.
                                   The debug menu can force one ($debugMicroEvent, Dev Caption): it is taken without
                                   any check, wherever I am.
+   setup.microEventNpcHere(ev [, place])   conditions.npcHere: is its npc (setup.microEventNpc) at that place (default:
+                                  where I am)? Mom and the sister are read through setup.npcNow, anyone else
+                                  through their location field (false without one)
    setup.isOfficeWorkTime()       a weekday and the current action lies in $company.workHours: the staff is in */
 <<set setup.pickMicroEvent = (kind) => {
     const v = State.variables;
@@ -1340,6 +1377,7 @@
             if (c.npcLocation && c.npcLocation.length > 0 && !c.npcLocation.includes((npc.location || {}).name)) { continue; }
             if (c.npcPreviousLocation && c.npcPreviousLocation.length > 0 && !c.npcPreviousLocation.includes((npc.previousLocation || {}).name)) { continue; }
         }
+        if (c.npcHere && !setup.microEventNpcHere(ev, here)) { continue; }
         if (!setup.microEventTierOk(ev)) { continue; }
         if ((c.eval || []).some((fn) => !fn())) { continue; }
         candidates.push(ev);
@@ -1354,6 +1392,14 @@
         return ev;
     }
     return null;
+}>>
+
+<<set setup.microEventNpcHere = (ev, place) => {
+    const v = State.variables;
+    const who = setup.microEventNpc(ev);
+    if (!who || !v[who]) { return false; }
+    const at = setup.scheduleNpcs.includes(who) ? setup.npcNow(who).location : v[who].location;
+    return !!at && setup.sameLocation(at, place || v.player.location);
 }>>
 
 <<set setup.isOfficeWorkTime = () => {
