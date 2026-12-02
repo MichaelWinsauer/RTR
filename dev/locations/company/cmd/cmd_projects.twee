@@ -295,12 +295,15 @@
     /* project.task is the id of the task the project unlocks (Define Tasks) */
     const pTask = project.task ? setup.getTaskById(project.task) : null;
     const pTaskWho = pTask && pTask.who ? State.variables[pTask.who.sysName] : null;
+    /* runs of the task the project waits for on top of its requirements (taskRuns, Define Projects) */
+    const taskRuns = setup.projectTaskRuns(project);
     const task = pTask ? `
       <div class="prj-task">
         <div class="prj-label">Special task</div>
         <div class="prj-task-title">${wikifyText(pTask.title)}</div>
         ${pTaskWho ? `<div class="prj-task-who">${pTaskWho.callName || pTaskWho.name}</div>` : ''}
         ${pTask.description ? `<div class="prj-task-desc">${wikifyHTML(pTask.description)}</div>` : ''}
+        ${taskRuns.need ? `<div class="prj-task-runs ${taskRuns.done >= taskRuns.need ? 'ok' : ''}">${project.taskRunsLabel || 'Runs'} <b>${taskRuns.done}</b>/${taskRuns.need}${taskRuns.done < taskRuns.need ? ' <small>needed before it counts as finished</small>' : ''}</div>` : ''}
       </div>` : '';
 
     const bars = cats.map(c => {
@@ -932,6 +935,21 @@
   font-size: .78rem;
   line-height: 1.4;
   opacity: .85;
+}
+
+/* runs of the task the project waits for (taskRuns): amber until enough, then green */
+.prj-task-runs {
+  margin-top: .5rem;
+  font-size: .78rem;
+  color: var(--accent);
+}
+
+.prj-task-runs.ok {
+  color: #1cd88d;
+}
+
+.prj-task-runs small {
+  opacity: .7;
 }
 
 /* ——— avatars ——— */

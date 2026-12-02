@@ -245,6 +245,8 @@ Each chart is one line. The currency is what the player ends up holding, the ven
 
 ### 7.1 Landlord (currency: the building, venue: his apartment, card nights, outings)
 
+> **Out of date since 2026-12-02** ([STAGE1_TASKS.md](STAGE1_TASKS.md) 4b): Card Night is dropped for now (his friends appear on The Walk), the weekly rule is the landlord deal (each visit lowers the rent, a week without one costs extra; no `visitedLandlordThisWeek`), The Review brings no rent raise but the shopping task, and The Walk becomes a task. Mom and Sister do the same at his place.
+
 ```mermaid
 flowchart TD
   S0(["Done: mail 0 confirmed<br/>weekly help tasks active, rent 3750"]):::done

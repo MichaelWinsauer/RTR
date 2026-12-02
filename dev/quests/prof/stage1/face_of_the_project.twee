@@ -1,9 +1,129 @@
 :: Face of the Project [event prof_quest] {"position":"3400,1450","size":"100,100"}
-/* STAGE1-STUB: empty scene. Quest "The Face of the Project" (prof_faceOfProject), STAGE1_PROPOSAL.md 7.4.
-   Her room, evening. I tell her she is the face of the research project and prep her for it. She asks if he "looks". "A little." She tugs her hem: "Fine, but tights." Short and funny, and it makes my Stage 0 promise real.
-   STAGE1-STUB: her college tutoring task (task_sister_tutoring_college) gets its scenes with this. */
+/* Quest "The Face of the Project" (prof_faceOfProject), STAGE1_PROPOSAL.md 7.4. The evening after The Proposition
+   (prof_researchProject), in her room. I tell her that $prof.callName wants her as the face of his research project: a
+   study group on campus, the students he picks, her name on the flyers. She knows nothing about the deal I made with him
+   in Faking It; to her he is still the man who wrote "much improved" on her exam like it hurt him. She is flattered, then
+   wary of him, and says yes because I am the one asking. She asks if he "looks". "A little." She tugs her hem: "Fine, but
+   tights." It makes my Stage 0 promise to him real without her knowing there was one.
+   The quest set unlocks her Study Group task (task_sister_tutoring_college). */
 <<silent>><<SetBackground setup.getLocationBySysName("sisterroom").img>><</silent>>
-''STAGE1-STUB:'' this scene isn't written yet (The Face of the Project, STAGE1_PROPOSAL.md 7.4).
+$sister.callName's door is open about a hand's width, which in this house means visitors are tolerated but should still knock. I knock. She's sitting cross-legged on her bed in an old college T-shirt and the shorts she only ever wears for studying, with her laptop propped on a pillow and four highlighters uncapped around her like she's planning a heist. She doesn't look up.
 
+<<silently>>
+<<set _msgs = [
+{ who: $sister, text: "If this is about the dishes, I did them. If it's about the hair in the bathroom drain, that was $mom.callName's, and I'll swear to it in front of a judge." },
+{ who: $player, text: "It's about work, actually. Good news, I think." },
+{ who: $sister, text: "You think." },
+{ text: "She caps the yellow highlighter and finally looks at me over the top of the screen." },
+{ who: $sister, text: "Go on, then. You have my full attention, which is more than this chapter on supply chains has gotten all evening." },
+]>>
+<</silently>>
+<<Chat _msgs>>
+
+<<linkreplace "Tell her about the project">>
+I sit down on her desk chair, backwards, the way she hates, and she lets it go, which tells me she really is bored of supply chains.
+
+<<silently>>
+<<set _msgs = [
+{ who: $player, text: "$prof.callName came by the office this afternoon." },
+{ who: $sister, text: "$prof.callName? Calculus $prof.callName? The man who looks at students as if we tracked mud into his office?" },
+{ who: $player, text: "That's the one. He's starting a research project for the college, about how students study and whether you can help a whole room stay focused, and we're building the equipment for it." },
+{ who: $sister, text: "Wait, the college is paying us? That's huge, $player.name. That's a real client with a real letterhead." },
+{ who: $player, text: "It's a pilot, so don't spend it yet. But it comes with a study group on campus, and he wants somebody to run it. Somebody the students actually like." },
+]>>
+<</silently>>
+<<Chat _msgs>>
+
+It takes her about two seconds.
+
+<<silently>>
+<<set _msgs = [
+{ who: $sister, text: "Me? He wants me? He wrote 'much improved' on my exam like every letter cost him a pint of blood." },
+{ who: $player, text: "He heard about your tutoring. One of his sophomores passed his midterm with a B-minus and told him it was all you." },
+{ who: $sister, text: "That's Danny. Danny still owes me forty dollars, so it's nice to know he's at least telling people." },
+]>>
+<</silently>>
+<<Chat _msgs>>
+
+She's trying very hard to look unimpressed, and she's bad at it. She picks the highlighter back up, puts it down again, and her free hand has found the edge of her blanket and is folding it into neat little pleats.
+
+<<silently>>
+<<set _msgs = [
+{ who: $sister, text: "What would I actually have to do?" },
+{ who: $player, text: "Run the group twice a week and get people to come. He has a list of students he wants in it, and he wants your face on the flyers. You'd be the face of the whole project." },
+{ who: $sister, text: "The face of a research project." },
+{ text: "She says it slowly, as if she's trying it on in front of a mirror." },
+{ who: $sister, text: "That goes on my evaluation form. Honestly, it goes on everything, I'm going to start introducing myself with it at parties and watch people slowly back away." },
+]>>
+<</silently>>
+<<Chat _msgs>>
+
+<<linkreplace "Ask her if she's in">>
+<<silently>>
+<<set _msgs = [
+{ who: $sister, text: "Why didn't he ask me himself, though? He has my email. He has the email of every human being who ever sat in his class, and he uses all of them to remind us about the syllabus at six in the morning." },
+{ who: $player, text: "Because it's our project, so he came to me. And I think you scare him a little." },
+{ who: $sister, text: "Nobody who grades me is scared of me. That's sort of the whole point of grading." },
+{ text: "But the corner of her mouth has already given her away, and she knows it, because she looks at her laptop to fix it." },
+]>>
+<</silently>>
+<<Chat _msgs>>
+
+Then she goes quiet for a moment, and when she speaks again she's looking at the pleats in her blanket instead of at me.
+
+<<silently>>
+<<set _msgs = [
+{ who: $sister, text: "Can I ask you something kind of weird? You've sat in a room with him now, so you'd know." },
+{ who: $player, text: "Sure." },
+{ who: $sister, text: "When I was in his class, I always had this feeling, and I could never tell if I was making it up... Does he look? At the girls, I mean." },
+]>>
+<</silently>>
+<<Chat _msgs>>
+
+I think about the leather folder and the names in it underlined twice, and about him peering at me over his glasses this afternoon to say that she does dress rather well these days.
+
+<<silently>>
+<<set _msgs = [
+{ who: $player, text: "A little." },
+]>>
+<</silently>>
+<<Chat _msgs>>
+
+It's the honest answer, and she takes it like one. She glances down at herself and gives the hem of her shorts a tug toward her knees, which gets it nowhere near her knees.
+
+<<silently>>
+<<set _msgs = [
+{ who: $sister, text: "Fine. But tights." },
+{ who: $player, text: "Tights are good. Tights are very professional." },
+{ who: $sister, text: "Tights are armor, little $sister.callPlayerShort. Ask any woman who ever had to sit in the front row of a lecture hall." },
+]>>
+<</silently>>
+<<Chat _msgs>>
+
+<<linkreplace "Prep her for him">>
+I give her what I've got, which is mostly what I learned about him in one meeting and a lot of guessing. He likes to be early and pretends nobody else is on time. He says "hm" instead of yes. He'll want numbers, so she should count everybody who walks through the door, even the ones who only come for the free coffee.
+
+<<silently>>
+<<set _msgs = [
+{ who: $player, text: "And when he's in the room, let him talk. He likes to be agreed with, and you're really good at letting people think you agree with them." },
+{ who: $sister, text: "That's the meanest nice thing you've ever said to me." },
+{ who: $player, text: "It's a compliment. You've been doing it to $mom.callName since you were twelve." },
+{ who: $sister, text: "Fine, I'll let him talk. I'll nod and wear tights and nod some more. Is there anything else, or can I go back to pretending to read?" },
+{ text: "She pulls the laptop back onto her knees, but she doesn't look at it. Her eyes have gone somewhere past the screen, to a room with rows of chairs and a flyer with her face on it." },
+{ who: $sister, text: "Thank you, by the way, for thinking of me. I know he's the one who asked, but you could have told him to find somebody else." },
+]>>
+<</silently>>
+<<Chat _msgs>>
+
+He didn't need to find anybody else. He picked her the night I stood in his office while she was still failing his class, and she's thanking me for it with her face pink and her hand back on the hem of her shorts. I tell her she's welcome.
+
+On my way out I leave the door open a hand's width, the way she likes it. Before I'm at the stairs I hear the highlighter caps come off again, one after another, and then the sound of her typing something that is definitely not about supply chains.
+
+<<UpdateStat "+" "SisterRelation" 2>>
+<<UpdateStat "+" "SisterCorruption" 1>>
+<<ProfileLog $sister "Fine, But Tights" "I told her she'll be the face of $prof.callName's research project and run a study group on campus with the students he picks. She asked if he looks at the girls. I told her a little. She said fine, but tights, and then she thanked me.">>
 <<NextQuest $prof>>
 <<ReturnFromEvent>>
+<</linkreplace>>
+<</linkreplace>>
+<</linkreplace>>

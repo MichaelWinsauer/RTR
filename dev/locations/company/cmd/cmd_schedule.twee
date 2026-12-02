@@ -745,6 +745,7 @@ window.displaySingleTask = function (task, selectedStart, issue) {
     });
     if (task.location && v.locations[task.location.id] && v.locations[task.location.id].offsite) badges.push(`<span class="tp-badge" title="There is no camera there. I only hear about it in her end-of-day report.">Off-site</span>`);
     if (live.private) badges.push(`<span class="tp-badge" title="${live.private === "afterHours" ? "Only after work hours, and only while the other one isn't there." : "Only while the other one isn't in the same room."}">Private</span>`);
+    if (live.exclusive) badges.push(`<span class="tp-badge" title="Only one of them at a time: not while the other one has a task with the same person.">One at a time</span>`);
     if (setup.taskHasReport(task)) badges.push(`<span class="tp-badge tp-badge-report" title="She tells me about it when I ask how her day was.">Report</span>`);
     const stageInfo = setup.taskStageInfo(task);
     if (stageInfo) {

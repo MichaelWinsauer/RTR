@@ -1,0 +1,58 @@
+:: Mom Landlord Shop [micro_event event nobr] {"position":"1925,3400","size":"100,100"}
+/* Inline micro event at the Shop (micro event 54, Define Events): I walk in while $mom.callName does the groceries of
+   $landlord.callName with him (task Groceries with the landlord, after The Review). He is on her arm, the cart in front,
+   reading prices out loud. A small choice: carry the bags, leave them to it, or put a little bite into it.
+   Clip: images/characters/mom/events/landlord shop/aisle.jpg, the narrow aisle, her arm hooked through his, the cart */
+<<Image "images/characters/mom/events/landlord shop/aisle.jpg" "" "" 500>>
+<p>The bell over the door jingles, and the first thing I hear over it is $landlord.callName, at full volume, informing the entire shop that a box of cereal costs more than his first car. He's halfway down the middle aisle with one hand on a cart and the other hooked through $mom.callName's arm, and she's holding the cereal box out at a safe distance like it might go off.</p>
+<<silently>>
+<<set _msgs to [
+	{ who: $mom, text: "Oh, honey, hi! What are you doing here? Did you need something? We're just doing the shopping, aren't we, $landlord.callName?" },
+	{ who: $landlord, text: "Kid. Come to check on your investment?" },
+	{ text: "He pats her hand where it sits on his arm, twice, slowly, looking at me the whole time." },
+	{ who: $landlord, text: "She's doing fine. Real fine. Got a good grip on her." },
+]>>
+<</silently>>
+<<Chat _msgs>>
+<br>
+<div id="mls-choice" class="choices">
+	<div><<link "Take the bags off her hands">><<replace "#mls-choice">>
+		<<silently>>
+		<<set _msgs to [
+			{ who: $player, text: "Here, give me those. You've got enough to carry with him on your arm." },
+			{ who: $mom, text: "Oh, you don't have to, sweetie, they're not heavy, it's mostly bread and something he's going to complain about..." },
+			{ text: "She hands them over anyway, and I can see her shoulders come down a little." },
+			{ who: $landlord, text: "Hey, I was enjoying the view. She carries 'em on the way home, it's a whole thing. Swing in the hips." },
+			{ who: $player, text: "I'll take them as far as the corner. You can have your view back after that." },
+		]>>
+		<</silently>>
+		<<Chat _msgs>>
+		<p>I walk them as far as the corner with the bags and the old man grumbling about the price of milk the whole way. At the corner she takes the bags back with a little squeeze of my wrist, and he takes her arm again, and the two of them turn toward his building at his speed, which is roughly the speed of the seasons changing.</p>
+		<<UpdateStat "+" "MomRelation" 1>>
+	<</replace>><</link>></div>
+	<div><<link "Say hi and leave them to it">><<replace "#mls-choice">>
+		<<silently>>
+		<<set _msgs to [
+			{ who: $player, text: "Just grabbing something for the office. Don't let me hold you up." },
+			{ who: $mom, text: "Oh. All right, honey. I'll see you at dinner, then?" },
+			{ who: $landlord, text: "She'll see you when she sees you, kid. We still got the whole dairy section." },
+		]>>
+		<</silently>>
+		<<Chat _msgs>>
+		<p>I grab a pack of printer paper I don't need and pay for it. On my way out I hear him two aisles over, reading the price of butter out loud like a verdict, and her voice under it, bright and soothing, agreeing that yes, it's a scandal, it really is.</p>
+	<</replace>><</link>></div>
+	<div><<link "Tell him to mind his hands">><<replace "#mls-choice">>
+		<<silently>>
+		<<set _msgs to [
+			{ who: $player, text: "Careful with that arm, $landlord.callName. I need it back in one piece on Monday. She does all my scheduling with it." },
+			{ who: $landlord, text: "Ha! You hear that, sweetheart? He's jealous." },
+			{ who: $mom, text: "He's teasing, $landlord.callName. Aren't you, honey?" },
+			{ text: "She says it to me, and there's a little crease between her eyebrows that wants me to say yes." },
+			{ who: $player, text: "Mostly." },
+			{ who: $landlord, text: "Mostly. I like that. Don't worry, kid, I'll bring her back. Might keep her a little longer, though. Rent's high." },
+		]>>
+		<</silently>>
+		<<Chat _msgs>>
+		<p>He laughs at his own joke all the way to the dairy section. She glances back at me once over her shoulder before they turn the corner, and I can't tell if she's apologizing for him or asking me something.</p>
+	<</replace>><</link>></div>
+</div>

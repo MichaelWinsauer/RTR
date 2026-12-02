@@ -1,0 +1,108 @@
+:: Task Mom Client Consultant 0 [scene pov] {"position":"3150,4050","size":"100,100"}
+/* POV passage, her side of the task Client Consultant (task_mom_client_consultant): a progress meeting with $boss.callName
+   about his unit while it is still being built, before The Handover. Effects are in the task data.
+   Below the handover: his comments, "kid", at most a hand on her shoulder. His hands on her come first at The Handover.
+   She is afraid of him and has been for years; the professional surface is how she gets through it.
+   Two versions (setup.povVariant), the same order as the report lines of the stage:
+     0  the timeline twice, and then why it isn't finished yet
+     1  "the kid" eleven times, counted in tally marks. In the garage, years ago, she laughed along (PLAYER_BACKSTORY.md);
+        this time she doesn't, and doesn't correct him either
+   Clips (images/characters/mom/tasks/, activity working_boss): his office on floor 6, her across the desk with a folder */
+<<silent>>
+	<<SetBackground $locations[12].img>>
+	<<set _v to setup.povVariant(2)>>
+<</silent>>
+<<PovHeader $mom>>
+<<if _v === 0>>
+I printed the timeline in color this morning, on the good printer at the office, because $boss.callName never in nine years read anything that came to him in black and white, and I wasn't going to give him that excuse. Hardware in blue, software in green, testing in orange, and the handover at the very end in a little gold box, which was $player.name's idea, and which I think is a bit much, but he's proud of it, so the gold box stays.
+
+<<Media "images/characters/mom/tasks/working_boss_0.mp4" 600>>
+/* Mom across the desk from the boss, the color timeline spread between them, her finger on it */
+
+He makes me stand while he reads it. There are two chairs on my side of the desk and he doesn't offer me either of them, and I don't take one, because the last time I sat down in this office without being asked he spent the first five minutes of the meeting talking about it.
+
+<<silently>>
+<<set _msgs = [
+{ who: $boss, text: "Walk me through it." },
+{ who: $mom, text: "Of course. So this first block here is the hardware, that's the casing and the sensors, and that part is nearly done, $brian.name says another four or five days at the most, and then the software goes in on top, which is the green, and that runs a little in parallel, you see, so we don't lose any time..." },
+{ who: $boss, text: "Slower. I'm not one of your engineers." },
+]>>
+<</silently>>
+<<Chat _msgs>>
+
+So I go slower. I go through every color and every week, and he nods along with his eyes half closed like a man listening to a song he doesn't care for, and when I get to the gold box at the end he holds up one finger.
+
+<<silently>>
+<<set _msgs = [
+{ who: $boss, text: "Again. From the top." },
+{ who: $mom, text: "From the... yes. All right." },
+]>>
+<</silently>>
+<<Chat _msgs>>
+
+The second time he gets up halfway through and comes around the desk to look at the paper over my shoulder, and he puts his hand on my shoulder to lean on while he does it. It's only my shoulder, and it's only for a minute, and I keep talking the whole time about sensor calibration in the same voice I'd use to read a recipe out loud, because that's what you do with him. You keep talking. You keep your voice nice. I learned that in my first year on this floor, and I have apparently not unlearned it, even though I don't work here anymore and he can't fire me twice.
+
+When I'm done he goes back to his chair, sits down, and looks at the timeline for a long time.
+
+<<silently>>
+<<set _msgs = [
+{ who: $boss, text: "So why isn't it finished?" },
+{ who: $mom, text: "Well, because it's a timeline, $boss.callName. It shows the things that haven't happened yet. That's sort of the whole point of one." },
+{ text: "He looks at me over the top of the paper. I smile, very nicely, because I heard what I said a moment after I said it." },
+{ who: $boss, text: "Somebody's gotten mouthy since she went to work for the kid." },
+{ who: $mom, text: "I only meant it's right on schedule. It really is. You'll have it in the third week, just like we promised, with the gold box and everything." },
+]>>
+<</silently>>
+<<Chat _msgs>>
+
+He keeps the color copy. He says he'll want to look at it again, which means he'll want me to explain it to him again next week, standing up.
+
+He signs my hours at the end, though. He has to. He signs them with the face of a man paying a parking ticket, and I put the sheet in my folder and say thank you, and I don't let myself smile about it until the elevator doors have closed.
+<<else>>
+Our progress meeting is booked for one hour, and it takes him nine minutes to say "the kid" for the first time.
+
+<<silently>>
+<<set _msgs = [
+{ who: $boss, text: "So. What's the kid got for me this week?" },
+]>>
+<</silently>>
+<<Chat _msgs>>
+
+<<Media "images/characters/mom/tasks/working_boss_1.mp4" 600>>
+/* Mom at the edge of the desk with her notepad on her knee, pen moving in the margin while he talks */
+
+I tell him what $player.name has for him this week, which is a working sensor board and a test reading from our own office that I printed out for him, with the numbers circled. He holds the page at arm's length as if it might be contagious.
+
+By the third time I've started making little marks in the margin of my notepad, the way I used to keep score of the kids' chores on the fridge, four lines and one across. I don't really decide to. My pen just starts doing it.
+
+<<silently>>
+<<set _msgs = [
+{ who: $boss, text: "And the kid really thinks this is worth twenty-five grand." },
+{ who: $mom, text: "He thinks it's worth a good deal more than that, actually, but he gave you a very fair price because you were his first big client." },
+{ who: $boss, text: "First big client. He tell you to say that?" },
+{ who: $mom, text: "No, $boss.callName, I came up with that one all on my own." },
+]>>
+<</silently>>
+<<Chat _msgs>>
+
+Somewhere around the sixth one it's the kid's little box, and whether the kid's going to show up himself one of these days or keep sending his... and then he stops, and smiles at me, and doesn't finish the sentence. He says "the kid" again right after, to cover the place where the rest of it should have been, and I make another mark.
+
+I remember the parking garage. I remember it all the time, if I'm being honest, and I'm trying to be honest with myself lately. My $mom.playerRelation had come to pick me up, and this man asked him whether he was selling lemonade, and I laughed. I laughed and I told myself it was the price of a quiet afternoon, and in the car I told $player.name that you have to pick your battles, and he didn't say a single word to me the whole way home.
+
+<<silently>>
+<<set _msgs = [
+{ who: $boss, text: "Tell the kid the casing looks cheap. Tell him I want it in black." },
+{ who: $mom, text: "I'll tell him. I think black would look very smart." },
+{ who: $boss, text: "Of course you do. You'd tell the kid his drawings belong on the fridge." },
+]>>
+<</silently>>
+<<Chat _msgs>>
+
+He waits after that one. He waits for me to laugh, the way I always used to, the little laugh that keeps the meeting moving and costs me nothing but the rest of the afternoon.
+
+I write down "black casing" on my notepad. Then I make another mark in the margin. Then I ask him whether he'd like the delivery in the morning or after lunch, as if he hadn't said anything at all.
+
+I know that isn't exactly brave. Brave would be asking him to call my $mom.playerRelation by his name, and I'm never going to do that, not in this office, with that door behind me and half the floor listening through the glass. But I don't laugh. He says it eleven times before the hour is up, and I don't laugh once, and when he signs my hours at the end he presses so hard with the pen that it goes through to the sheet underneath.
+<</if>>
+
+<<EndPov>>

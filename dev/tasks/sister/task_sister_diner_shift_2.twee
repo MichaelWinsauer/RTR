@@ -1,0 +1,81 @@
+:: Task Sister Diner Shift 2 [scene pov] {"position":"3150,4900","size":"100,100"}
+/* POV passage, her side of the task Diner Shift (task_sister_diner_shift), stage 2: after the Sales Report
+   (manager_salesReport). $manager.callName showed me the numbers, eighteen percent more on her days, and she knows. She
+   works the room on purpose now, and she is good at it, and she likes being good at it a little more than she would say.
+   Opened with the CCTV arrow or from her end-of-day report. No effects.
+   Two versions, the same order as the report lines of the stage (setup.povVariant, "Task variants" in Define Tasks):
+     0  the tips are absurd, and she has worked out that the trick is her
+     1  $manager.callName keeps her on the counter through the whole lunch rush so the booths can see her: "visibility"
+   Still the old uniform (jeans, polo, apron); the new one comes with The Uniform. The box over the pie case is only
+   furniture to her, nothing here depends on it.
+   Clips (images/characters/sister/tasks/, activity working_diner2): working_diner2_0, working_diner2_1 */
+<<silent>>
+	<<SetBackground setup.getLocationBySysName("diner").img>>
+	<<set _v to setup.povVariant(2)>>
+<</silent>>
+<<PovHeader $sister>>
+<<if _v === 0>>
+Ever since $manager.name came back from his meeting with $player.name waving a printout around, he's been looking at me differently. He doesn't say anything about it. He just puts me on the schedule first now, before he does anyone else, and twice this week I've caught him standing in the kitchen door during the lunch rush, watching the room the way you watch a pot to see if it boils.
+
+Eighteen percent. That's the number $player.name told me, sitting on the edge of my bed with his phone, like it was a grade. Eighteen percent more on the days I work.
+
+So today I try something. I don't change anything big. I just stop treating it like a job I'm putting up with.
+
+<<Media "images/characters/sister/tasks/working_diner2_0.mp4" 600>>
+/* She leans on the end of a booth table with one hip, laughing at something a customer said, the order pad forgotten in her hand */
+
+I learn the names of the two guys from the tire shop and use them. I tell the lady with the poodle sweater that the coconut cream is the best pie in the case, which is true, and that I'm not allowed to say that, which isn't. I lean on the booths instead of standing at them. I laugh when people are funny, and I also laugh when they're not, which turns out to be most of the job. When a table of college guys asks if I'm a student, I say "not here" in a way that makes all four of them sit up a little.
+
+<<silently>>
+<<set _msgs = [
+{ who: "Tire shop guy", text: "You're in a good mood today." },
+{ who: $sister, text: "I'm always in a good mood. You're just usually too busy looking at your phone to notice." },
+{ who: "Tire shop guy", text: "Well, I noticed today." },
+{ who: $sister, text: "Then I guess I'm doing it right. More coffee?" },
+]>>
+<</silently>>
+<<Chat _msgs>>
+
+At the end of the shift I empty my apron on the break room table and count it. Then I count it again, because the first number is stupid. It's more than double a normal Tuesday, and I didn't work a single minute longer.
+
+I sit there with the pile of crumpled ones and think about it, and wherever I start, I end up in the same place: none of that money was for the coffee, or the pie, or my excellent knowledge of the specials. They were paying for me.
+
+That should probably feel worse than it does. Mostly it feels like I found a cheat code. I fold the money into my wallet, and I decide I'm going to tell $player.name the number exactly, so he has to make the face he makes when I'm better at something than he expected.
+<<else>>
+The lunch rush starts at twelve fifteen and $manager.name is waiting for it, standing behind the counter with his arms crossed and the schedule clipboard under one of them.
+
+<<silently>>
+<<set _msgs = [
+{ who: $manager, text: "You're on the counter today. The whole rush." },
+{ who: $sister, text: "I have booths three to six. Marisol's on counter." },
+{ who: $manager, text: "Marisol has booths. You have counter. You stand right there, by the register, where people can see you from the booths and from the door." },
+{ who: $sister, text: "Why do people need to see me from the door?" },
+{ who: $manager, text: "Visibility. Look it up. It's a business word, your $sister.playerRelation taught it to me." },
+]>>
+<</silently>>
+<<Chat _msgs>>
+
+He says it like he's quoting from a textbook he doesn't believe in. Then he goes into the office and leaves the door open, so he can see the register, which means he can see me.
+
+<<Media "images/characters/sister/tasks/working_diner2_1.mp4" 600>>
+/* She stands behind the counter by the old register, a full diner behind her, every booth with a clear view of her */
+
+So I stand by the register for two hours. I make the coffee and ring people up and hand out the little mints. The counter is the worst station at $diner.name, everybody knows it, you make no money on counter because counter people are in a hurry. But today the booths keep calling me over anyway, for a refill or the check or a question about the soup, and Marisol keeps looking at me across the room with her eyebrows getting higher and higher.
+
+Somewhere around one o'clock I get it. He put me by the door for the same reason the pie case is by the door, so that people walking past look in and see something they'd like to be served by.
+
+When the rush is over $manager.name comes out with his calculator.
+
+<<silently>>
+<<set _msgs = [
+{ who: $manager, text: "Booths did eleven percent better than last Tuesday." },
+{ who: $sister, text: "The booths I wasn't working." },
+{ who: $manager, text: "Funny how that goes." },
+]>>
+<</silently>>
+<<Chat _msgs>>
+
+He goes back into the office. He doesn't look at me any differently than he looks at the calculator. I'm not sure if that makes it better or worse, and I spend the rest of my shift trying to decide.
+<</if>>
+
+<<EndPov>>

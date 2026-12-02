@@ -1,0 +1,70 @@
+:: Task Sister Prof Review 0 [scene pov] {"position":"2775,5150","size":"100,100"}
+/* POV passage, her side of the task Results with the prof (task_sister_prof_review), stage 0: after The Pilot
+   (prof_pilot) she goes over the numbers of the research project with $prof.callName in his office, around noon, with
+   the door open and the department down the hall. He watches more than he reads. Nothing more: the Fridays alone are what
+   he asks for at The Dean's Visit, and they belong to Stage 2. Opened with the CCTV arrow while the task runs (the
+   college camera), or from her end-of-day report. No effects here (task data).
+   Two versions, one per report line (setup.povVariant, "Task variants" in Define Tasks):
+     0  the attendance charts: he makes her explain every bar twice and is not looking at the bars
+     1  the candy dish that has been empty for years, and he offers her one anyway */
+<<silent>><<SetBackground $locations[11].img>><</silent>>
+<<set _v to setup.povVariant(2)>>
+<<PovHeader $sister>>
+<<if _v === 0>>
+$prof.callName's office still has the laminated sign on the door, OFFICE HOURS TUE 2-3, and it still isn't Tuesday. The door is open, the way he always leaves it when I'm in there, and down the hall I can hear the department secretary on the phone telling somebody that no, the professor does not take walk-ins.
+
+I printed the attendance charts in color, because he complained last time that gray bars "lack conviction". Since the unit went into the ceiling of the lecture hall, the bars have conviction. Week by week they climb, a little staircase going up and to the right, and on the last two the lecture is almost full.
+
+<<silently>>
+<<set _msgs = [
+{ who: $prof, text: "Again. The third column." },
+{ who: $sister, text: "That's week three. Attendance in the Tuesday lecture, eighty-one percent, up from sixty-four. That's the week after the unit went in." },
+{ who: $prof, text: "Hm. And the one beside it." },
+{ who: $sister, text: "Same week, the Thursday lecture. You asked about that one already." },
+{ who: $prof, text: "I'm aware of what I asked, Miss $sister.surname. Again." },
+]>>
+<</silently>>
+<<Chat _msgs>>
+
+So I explain it again. I lean forward to point at the bar with my pen, because he's holding the page at an angle where he can't possibly read it, and while I talk, he doesn't look at the page once. He looks at my hand on the edge of his desk, and then at my knee, and then at the hem of my skirt, where it has ridden up a little against the chair.
+
+I don't pull it down. I thought I would, the first time, and then I thought about $player.name telling me to let him talk, and how much the college is paying us, and how this man used to make me want to cry over a quiz. Now he's asking me to explain a bar chart twice so he can look at my legs for another minute, and the strange thing is, it doesn't make me want to cry at all. It makes me feel like I'm the one holding the page.
+
+<<silently>>
+<<set _msgs = [
+{ who: $sister, text: "Do you want me to go through the fourth column, or should I leave you a copy so you can read it when I'm not in the way?" },
+{ who: $prof, text: "Leave a copy." },
+{ text: "He clears his throat and finally looks at the chart, at the actual chart, as if he's only just noticed it's there." },
+{ who: $prof, text: "These are excellent numbers. The dean will want to see them." },
+]>>
+<</silently>>
+<<Chat _msgs>>
+
+I leave a copy on his desk, squared to the edge, and he says "hm" when I go. Down the hall the secretary is still on the phone, still telling somebody no.
+<<else>>
+There's a candy dish on the corner of $prof.callName's desk, cut glass with a little lid shaped like a pinecone. It's been empty every time I've been in here. Today it's still empty, and there's a fine layer of dust inside it that looks like it has been there since before I was born.
+
+We go over the survey answers first: how focused the students felt, from one to five, which he thinks is "a vulgar scale". Then the comments, which he makes me read out loud. Somebody wrote that the hall "feels like the air before it rains", and he asks me what that means, and I don't really know, so I tell him it's a good thing.
+
+He listens with his fingertips pressed together and his eyes on me, and when I stop reading, they're still there.
+
+<<silently>>
+<<set _msgs = [
+{ who: $prof, text: "Would you care for a candy?" },
+{ text: "He slides the dish toward me across the desk, with the lid still on. I lift the lid. There's nothing in there but dust." },
+{ who: $sister, text: "I think somebody beat me to them, $prof.callName." },
+{ who: $prof, text: "Hm. Lemon drops. There used to be lemon drops. The departmental secretary bought them, a long time ago, before she retired." },
+{ who: $sister, text: "I could bring some next time, if you like." },
+{ who: $prof, text: "That won't be necessary." },
+]>>
+<</silently>>
+<<Chat _msgs>>
+
+He puts the lid back on very carefully, as if the dish were full and he didn't want anything to fall out. It's the most human I've ever seen him, and I'm not sure what to do with that, so I gather up the surveys and stand up to go.
+
+He watches me do it. Every page, every step to the door, all the way into the hallway. I can feel it between my shoulder blades the whole length of the corridor, past the secretary, who doesn't look up, to the stairs.
+
+I'm going to buy him lemon drops anyway. I'm not entirely sure why.
+<</if>>
+
+<<EndPov>>

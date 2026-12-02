@@ -1,0 +1,113 @@
+:: Task Mom Onsite Support 2 [scene pov] {"position":"3525,4050","size":"100,100"}
+/* POV passage, her side of the task On-site Support (task_mom_onsite_support), stage 2, after The Support Review: he wants
+   to see what his unit does to a person, and picks her. His office, door open. His unit is the sold one, blue and weak.
+   What makes her breathe hard and go red is her fear of him and what the test sessions with me have taught her body
+   about the word "test" (a number and nothing else, both hands flat on the table). She and he both think it is the box:
+   "it's only the weak one". On him it does nothing anyone can see; neither of them knows why, and her POV never says.
+   The most that happens: her heavy breathing and her red face. Effects are in the task data.
+   Two versions (setup.povVariant), the same order as the report lines of the stage:
+     0  he tries it on her, and she gets warm
+     1  she sits across his desk while he turns the dial and writes things down
+   Clips (images/characters/mom/tasks/, activity onsite_support2): her in the chair across his desk, flushed */
+<<silent>>
+	<<SetBackground $locations[12].img>>
+	<<set _v to setup.povVariant(2)>>
+<</silent>>
+<<PovHeader $mom>>
+<<if _v === 0>>
+He has the tablet today, not me. That's the first thing that's different. He's had it since I came in, and he's been turning it over in his hands like a new toy, and when I reach for it to start the morning check, he pulls it back.
+
+<<silently>>
+<<set _msgs = [
+{ who: $boss, text: "I've seen what it does to a room. I want to see what it does to a person." },
+{ who: $mom, text: "Well, it really isn't made for one person, it's meant for the whole floor, so on just one you'd hardly..." },
+{ who: $boss, text: "So we test it. Sit down." },
+]>>
+<</silently>>
+<<Chat _msgs>>
+
+It's that word. I know it's silly. I'm sitting down before I've decided to, in the chair across from his desk, and my hands are flat on the wood on either side of my folder, both of them, fingers spread, the way they have to be. Nobody told me to put them there. Nobody in this room, anyway.
+
+<<Media "images/characters/mom/tasks/onsite_support2_0.mp4" 600>>
+/* Mom in the chair across his desk, hands flat on the wood, the blue light of the unit behind her */
+
+The door is open. I can hear the floor out there, the phones and the printer and somebody laughing near the kitchen, and I hold on to those sounds while he slides his finger up the screen.
+
+The blue light behind me doesn't change. They never do, those lights, $brian.name says people like them because they don't change. But I feel it come up anyway, slowly, starting at my collar, the warmth I know from the meeting room, from the sheet of questions and my $mom.playerRelation's voice asking me for a number, and I don't understand why it's here, in this office, with this man.
+
+<<silently>>
+<<set _msgs = [
+{ who: $boss, text: "Well? How's that?" },
+{ who: $mom, text: "Six." },
+{ text: "It's out before I can stop it. He frowns at me." },
+{ who: $boss, text: "Six what?" },
+{ who: $mom, text: "Nothing, I'm sorry, I mean it's... it's fine. It's very gentle. I'm a little warm, that's all, it's warm in here." },
+]>>
+<</silently>>
+<<Chat _msgs>>
+
+It isn't warm in here. He keeps his office cold, he always has, it's one of the things I used to bring a cardigan for.
+
+He slides his finger up again. My breath goes short, and then shorter, and I can hear it, which is worse, because if I can hear it so can he. I'm afraid of him. I have been for nine years, I think, and I've been so good at not looking at that, and now it's sitting in my chest next to the warmth and I honestly can't tell which of the two is making my face burn.
+
+He leans back and looks at me like I'm his tablet.
+
+<<silently>>
+<<set _msgs = [
+{ who: $boss, text: "Look at your face. The kid's box works after all." },
+{ who: $mom, text: "It's only the weak one. It's the one we sell, it isn't supposed to do much of anything." },
+{ who: $boss, text: "Sure. Tell that to your face." },
+]>>
+<</silently>>
+<<Chat _msgs>>
+
+He turns it off after a while, when he's had enough of looking. My hands come off the desk and leave two damp prints on the wood that take a long time to fade, and I sit there and wait for them to go, and I don't know why that's what I'm waiting for.
+<<else>>
+He's got a legal pad today. In nine years I never once saw him write anything down himself, there was always somebody to do it for him, and usually that somebody was me. Now there's a yellow pad on his desk, and a pen, and the tablet beside it, and he points at the chair across from him with the pen.
+
+<<Media "images/characters/mom/tasks/onsite_support2_1.mp4" 600>>
+/* The boss writing on a legal pad, the tablet in his other hand; across the desk mom with her eyes down, breathing hard */
+
+<<silently>>
+<<set _msgs = [
+{ who: $boss, text: "Did it on myself last week. Nothing. Not a damn thing, all afternoon." },
+{ text: "He says it like it's a compliment to himself." },
+{ who: $boss, text: "So either the kid sold me a toaster, or it's me. Sit down. Let's find out which." },
+]>>
+<</silently>>
+<<Chat _msgs>>
+
+The door stays open, because I left it open when I came in and he hasn't told me to close it, and I'm so grateful for that door I could cry.
+
+He turns the dial on the screen up a little, and writes something. He looks at me, and writes something. He's watching for something in particular, the way $player.name watches in our sessions, only $player.name watches me like he wants to know, and this man watches me like he's deciding what he'll pay for.
+
+<<silently>>
+<<set _msgs = [
+{ who: $boss, text: "Breathing's up. Write that down for me, you'd know how to spell it." },
+{ who: $mom, text: "I'm sorry, $boss.callName, I don't think I should be writing my own..." },
+{ who: $boss, text: "Joking, sweetheart. I've got it." },
+]>>
+<</silently>>
+<<Chat _msgs>>
+
+He writes it down himself, and it makes it worse, it makes it so much worse that he's doing it himself.
+
+My hands are flat on my knees under the desk where he can't see them. I keep them there. My breathing isn't mine anymore, it comes up fast and high in my chest like I've run up the stairs to the sixth floor, all six of them, and the heat goes up my neck into my face and stays, and he writes that down too, I can see the pen move.
+
+He asks me questions. Easy ones, how do I feel, is it pleasant, would I say I'm relaxed. I answer every one in a whole sentence, nicely, the way you answer a client. I don't give him a single number, not one, even though they're right there in my mouth.
+
+When he's done he tears the page off and folds it and puts it in his inside pocket, next to his pen. Not in a file. In his pocket.
+
+<<silently>>
+<<set _msgs = [
+{ who: $boss, text: "Same time next week. Wear something lighter. You look like you're about to pass out in that." },
+{ who: $mom, text: "It's only the weak one, you know. It really shouldn't do that much." },
+{ who: $boss, text: "And yet." },
+]>>
+<</silently>>
+<<Chat _msgs>>
+
+I fix my face in the elevator mirror between six and the lobby. It takes me all five floors, and it still isn't quite right when the doors open.
+<</if>>
+
+<<EndPov>>

@@ -99,104 +99,409 @@
         count: 0,
         lastCompletedAt: 0,
     },
+	/* ---- The side lines (STAGE1_PROPOSAL.md 7, the plan agreed on 2026-12-02 in STAGE1_TASKS.md, section 4b) ----
+	   The diner (manager line): one task that grows with the line. Every stage opens with a quest of the line, so
+	   the uniform is The Uniform (manager_uniform), not a task of its own. From Three Shifts on she has to work a
+	   minimum each week ("The diner deal" below). Its report lines are variants: the one picked when the shift
+	   starts is the one its POV passage plays (setup.povVariant, "Task variants" below). */
 	{
     	id: "task_sister_diner_shift",
     	who: $sister,
         title: "Diner Shift",
+        description: "A shift at $diner.name for $manager.callName. The diner pays the company for her hours.",
         location: $locations[8], /*Diner*/
         apCost: 2,
         active: false,
         startTime: [ 1, 2, 3, 4 ],
         npc: $manager,
         activity: "working_diner",
+        stage: 0,
+        stages: [
+            {
+                /* behind the counter: coffee, the register, the regulars as background */
+                activity: "working_diner", passage: "Task Sister Diner Shift 0",
+                report: {
+                    line: [
+                        "Diner was dead. I refilled the same guy's coffee six times and he tipped me a quarter. One quarter. I'm framing it.",
+                        "Somebody sent back a grilled cheese because it was 'too cheesy'. I didn't know that was a thing you could be.",
+                    ],
+                    ask: "Ask about the diner",
+                },
+            },
+            {
+                /* after The Regulars (manager_regulars): out on the floor, with her tables and her regulars */
+                activity: "working_diner1", passage: "Task Sister Diner Shift 1", minCount: 3, quest: "manager_regulars",
+                report: {
+                    line: [
+                        "The construction guys took the corner booth again. They ordered for me. Like, they told me what I was going to bring them, and they were right.",
+                        "A trucker left me a twenty on a nine-dollar check and said to buy myself something pretty. I bought gas.",
+                        "The old guy in booth four asked how my exams went. He remembered which ones. Nobody remembers which ones.",
+                    ],
+                    ask: "Ask about her tables",
+                },
+            },
+            {
+                /* after the Sales Report (manager_salesReport): she knows the numbers go up on her days, and works the room */
+                activity: "working_diner2", passage: "Task Sister Diner Shift 2", minCount: 3, quest: "manager_salesReport", corruptionStage: 1,
+                effects: { exhibition: 1 },
+                report: {
+                    line: [
+                        "Tips were stupid good. I think I figured out the trick. The trick is me. Don't make that face.",
+                        "$manager.callName put me on the counter for the whole lunch rush so the guys at the booths could see me. He called it 'visibility'.",
+                    ],
+                    ask: "Ask about the tips",
+                },
+            },
+            {
+                /* after The Uniform (manager_uniform): the new uniform, shorter and tighter, "the brand" */
+                activity: "working_diner3", passage: "Task Sister Diner Shift 3", minCount: 3, quest: "manager_uniform",
+                effects: { exhibition: 2 },
+                report: {
+                    line: [
+                        "New uniform, day whatever. I've stopped bending over for anything below the counter. I just let the forks live on the floor now.",
+                        "The old guy in booth four doesn't look at me anymore. He looks at his eggs the whole time. That's worse, somehow.",
+                    ],
+                    ask: "Ask about the uniform",
+                },
+            },
+        ],
+        onComplete: [ () => setup.dinerShift() ],
         revenue: 80,
         baseEnergyCost: 10,
         count: 0,
         lastCompletedAt: 0,
     },
     {
+    	/* after the Sales Report: $manager.callName asks her to close up on some evenings. The floor, the kitchen, the
+    	   bathrooms, and him checking her work. The seed for The Closing Keys and for what "closing" means in Stage 2 */
+    	id: "task_sister_diner_cleaning",
+    	who: $sister,
+        title: "Closing Up",
+        description: "After the diner closes she stays to clean up: the floor, the kitchen and the bathrooms, while $manager.callName counts the register.",
+        location: $locations[8], /*Diner*/
+        apCost: 2,
+        active: false,
+        startTime: [ 4 ],
+        npc: $manager,
+        activity: "cleaning_diner0",
+        intro: {
+            passage: "Task Intro Closing Up",
+            where: [ 2, 3 ],
+            whenTime: [ 4, 5 ],
+            whenDay: [ 0, 1, 2, 3, 4, 5, 6 ],
+            requirements: [ "setup.questDoneDaysAgo('manager_salesReport', 1)", "setup.questDone('sister_whatAreWe')", "$sister.flags.isHome" ],
+        },
+        stage: 0,
+        stages: [
+            {
+                activity: "cleaning_diner0", passage: "Task Sister Closing Up 0",
+                report: {
+                    line: [
+                        "I mopped the whole diner. Twice, because $manager.callName walked through it with his shoes on. On purpose. I'm almost sure on purpose.",
+                        "Never ask me about the men's room. I'm serious. I'm going to need you to never ask me about the men's room.",
+                        "$manager.callName sat at the counter with the register tape the whole time and watched me do the booths. He didn't count a single thing.",
+                    ],
+                    ask: "Ask about closing up",
+                },
+            },
+        ],
+        revenue: 50,
+        baseEnergyCost: 10,
+        count: 0,
+        lastCompletedAt: 0,
+    },
+    /* The boss line, mom. While his prototype is built: progress meetings in person at his office. The project only
+       counts as finished after setup.getProjectById("project_boss_prototype").taskRuns of them (Define Projects), and
+       its onComplete ends this task. Below the handover: his comments, "kid", at most a hand on her shoulder. His
+       hands on her come first at The Handover (mom_briefing) */
+    {
     	id: "task_mom_client_consultant",
     	who: $mom,
         title: "Client Consultant",
-        description: "Adds <b class='accent'>+3</b> to the consulting requirement of $boss.callName's active projects.",
+        description: "A progress meeting with $boss.callName about his unit, in person at his office. His prototype only counts as finished after <b class='accent'>3</b> of them. Adds <b class='accent'>+3</b> to its consulting requirement.",
         location: $locations[12],
-        apCost: 4,
+        apCost: 3,
         startTime: [ 1, 2 ],
         npc: $boss,
         activity: "working_boss",
+        stage: 0,
+        stages: [
+            {
+                activity: "working_boss", passage: "Task Mom Client Consultant 0",
+                report: {
+                    line: [
+                        "He made me go through the whole timeline twice, honey, and then he asked why it isn't finished yet. Because it's a timeline, that's why.",
+                        "He called you 'the kid' eleven times. I counted. I had to count something, or I would have said something.",
+                    ],
+                    ask: "Ask about the meeting",
+                },
+            },
+        ],
         revenue: 100,
-        baseEnergyCost: 25,
+        baseEnergyCost: 20,
         count: 0,
         lastCompletedAt: 0,
-        effects: { progress: { categories: [ "consulting" ], amount: 3, project: [ "project_boss_prototype", "project_boss_support" ] } },
+        effects: { progress: { categories: [ "consulting" ], amount: 3, project: "project_boss_prototype" }, feel: { boss: -1 } },
     },
+    /* After The Handover: the weekly support project (project_boss_support) has her back on his floor. She shows him
+       how to use the unit and answers his questions (stage 0), trains the woman who has her old desk (stage 1, after
+       Floor Six), and after The Support Review he wants to see what it does to a person, and picks her (stage 2).
+       The unit he has is a sold one, blue and weak: what makes her breathe hard and go red is her fear of him and the
+       test sessions with me, and he thinks it is his box. Her readings go far above what that unit can do, which is
+       the first sign that what is in her blood matters as much as the dial (see The Support Review). On him it does
+       nothing anyone can see: there is nothing left in him for it to push. */
+    {
+    	id: "task_mom_onsite_support",
+    	who: $mom,
+        title: "On-site Support",
+        description: "She looks after $boss.callName's unit on his floor and shows him how to use it. Pushes the support project for him.",
+        location: $locations[12],
+        apCost: 3,
+        active: false,
+        startTime: [ 1, 2 ],
+        npc: $boss,
+        activity: "onsite_support0",
+        stage: 0,
+        stages: [
+            {
+                /* the tablet, the room overview, his questions. She talks, he does not listen */
+                activity: "onsite_support0", passage: "Task Mom Onsite Support 0",
+                report: {
+                    line: [
+                        "I showed him the room overview again. He asked me to show him again. Then he asked what perfume I wear, which isn't in the manual.",
+                        "Three hours of support, honey, and the only thing he wanted supported was his coffee. Black, two sugars, the way I used to make it.",
+                    ],
+                    ask: "Ask about his unit",
+                },
+            },
+            {
+                /* after Floor Six (boss_floorSix): she trains the woman who has her old desk on the unit */
+                activity: "onsite_support1", passage: "Task Mom Onsite Support 1", minCount: 2, quest: "boss_floorSix",
+                effects: { feel: { boss: -1 } },
+                report: {
+                    line: [
+                        "I'm training the girl who has my old desk on the unit now. She's sweet. She's so sweet. She sits in my chair and asks me where things are.",
+                        "He made her sit in on my session and take notes. On me. 'So she can do it when you're gone,' he said. Gone where, I'd like to know.",
+                    ],
+                    ask: "Ask about her old desk",
+                },
+            },
+            {
+                /* after The Support Review (boss_supportReview): he tests the unit on her, in his office, with the door
+                   open. Her heavy breathing and her red face are all that happens */
+                activity: "onsite_support2", passage: "Task Mom Onsite Support 2", minCount: 3, quest: "boss_supportReview", corruptionStage: 1,
+                effects: { lust: 3, feel: { boss: -1 } },
+                report: {
+                    line: [
+                        "He wanted to see what it does to a person, so he tried it on me. It's fine, sweetie. It's only the weak one. I don't know why I got so warm.",
+                        "He had me sit across the desk while he turned the dial and wrote things down. He never wrote anything down for me before.",
+                    ],
+                    ask: "Ask about the test",
+                },
+            },
+        ],
+        revenue: 100,
+        baseEnergyCost: 20,
+        count: 0,
+        lastCompletedAt: 0,
+        effects: { progress: { categories: [ "consulting", "testing" ], amount: 3, project: "project_boss_support" } },
+    },
+    /* The landlord line, mom and sister alike. The rent deal: they go over to "help" him, which in Stage 1 means
+       cleaning, cooking and keeping him company, nothing more. Every visit takes money off the next Monday rent, a
+       week without one costs extra ("The landlord deal" in Define Misc), and only one of them can be with him at a
+       time (exclusive). Stage 0 and 1 have three variants each (cleaning, cooking, talking: the report line picked
+       when the visit starts is the one its POV plays). Stage 1 is the same help, only easier between them: she has
+       stopped minding the smell, he has stopped pretending he needs the help. Later, The Review and The Walk add the
+       shopping and the walk as tasks of their own */
     {
     	id: "task_mom_help_landlord",
     	who: $mom,
         title: "Helping $landlord.callName",
-        description: "$landlord.callName demands to be visited at least <b class='red'>once per week</b>!",
+        description: "She goes over to help $landlord.callName at his place: cleaning, cooking, keeping him company. Every visit takes <b class='accent'>$" + setup.landlordTuning.perVisit + "</b> off the next rent. A week without any visit adds <b class='red'>$" + setup.landlordTuning.missedWeek.toLocaleString("en-US") + "</b>.",
         location: $locations[19],
         active: false,
         apCost: 3,
         startTime: [ 3, 4 ],
         npc: $landlord,
         activity: "helping_landlord0",
-        /* STAGE1-STUB: the tiers of the landlord line (landlord_helpers) are still to be built. Until then the
-           picker marks the task as one that will have sharing later (plannedContent, Content marks below) */
-        plannedContent: [ "sharing" ],
+        exclusive: "landlord",
         stage: 0,
         stages: [
-        	{ activity: "helping_landlord0", passage: "CCTV Mom Landlord 0" },
-            /* Next stage, unlocked after finishing the task 3 more times with enough corruption:
-            {
-            	activity: "helping_landlord1",
-                passage: "CCTV Mom Landlord 1",
-                minCount: 3,
-                requirements: [ () => setup.corruptionTotal("mom") >= 30 ],
-                requirementsText: [ "$mom.callName needs 30 corruption" ],
+        	{
+                activity: "helping_landlord0", passage: "Task Mom Landlord 0",
+                report: {
+                    line: [
+                        "I scrubbed $landlord.callName's kitchen floor, honey. There was a floor under there. Nobody had seen it since the eighties.",
+                        "I made him a pot roast. He ate the whole thing standing at the stove and told me his wife used to make it drier. I think that was a compliment.",
+                        "Mostly I just sat with him. He talked about the building for two hours. Did you know the boiler has a name? It's Gus.",
+                    ],
+                    ask: "Ask about $landlord.callName",
+                },
             },
-            */
+            {
+                /* after The Helpers (landlord_helpers): she has stopped minding him, and does a little more than she was asked */
+                activity: "helping_landlord1", passage: "Task Mom Landlord 1", minCount: 3, quest: "landlord_helpers", corruptionStage: 1,
+                report: {
+                    line: [
+                        "I did his laundry too, since I was there anyway. Don't look at me like that, sweetie. Somebody had to, and it wasn't going to be him.",
+                        "I'm teaching him to cook. He's terrible. He burned the rice and then he blamed the rice.",
+                        "He fell asleep in his chair with the TV on, so I sat there until the show was over. It felt rude to leave in the middle.",
+                    ],
+                    ask: "Ask about $landlord.callName",
+                },
+            },
         ],
-        onComplete: [
-        	() => State.variables.flags.visitedLandlordThisWeek = true,
-        ],
+        onComplete: [ () => setup.landlordVisit() ],
         revenue: 0,
         baseEnergyCost: 15,
         count: 0,
         lastCompletedAt: 0,
-    },    
+    },
     {
     	id: "task_sister_help_landlord",
     	who: $sister,
         title: "Helping $landlord.callName",
-        description: "$landlord.callName demands to be visited at least <b class='red'>once per week</b>!",
-        location: $locations[19], 
+        description: "She goes over to help $landlord.callName at his place: cleaning, cooking, keeping him company. Every visit takes <b class='accent'>$" + setup.landlordTuning.perVisit + "</b> off the next rent. A week without any visit adds <b class='red'>$" + setup.landlordTuning.missedWeek.toLocaleString("en-US") + "</b>.",
+        location: $locations[19],
         active: false,
         apCost: 3,
         startTime: [ 3, 4 ],
         npc: $landlord,
         activity: "helping_landlord0",
-        /* STAGE1-STUB: the tiers of the landlord line (landlord_helpers) are still to be built. Until then the
-           picker marks the task as one that will have sharing later (plannedContent, Content marks below) */
-        plannedContent: [ "sharing" ],
+        exclusive: "landlord",
         stage: 0,
         stages: [
-        	{ activity: "helping_landlord0", passage: "CCTV Sister Landlord 0" },
-            /* Next stage, unlocked after finishing the task 3 more times with enough corruption:
-            {
-            	activity: "helping_landlord1",
-                passage: "CCTV Sister Landlord 1",
-                minCount: 3,
-                requirements: [ () => setup.corruptionTotal("sister") >= 30 ],
-                requirementsText: [ "$sister.callName needs 30 corruption" ],
+        	{
+                activity: "helping_landlord0", passage: "Task Sister Landlord 0",
+                report: {
+                    line: [
+                        "I cleaned $landlord.callName's bathroom. I have seen things. I want hazard pay and a hug, in that order.",
+                        "He made me cook him eggs and then explained how I'd made them wrong. They were scrambled. You can't make scrambled eggs wrong.",
+                        "He made me sit and watch a game show with him and yelled the answers at the TV. He got, like, half of them. Which honestly is more than me.",
+                    ],
+                    ask: "Ask about $landlord.callName",
+                },
             },
-            */
+            {
+                /* after The Helpers (landlord_helpers): she has stopped minding him, and does a little more than she was asked */
+                activity: "helping_landlord1", passage: "Task Sister Landlord 1", minCount: 3, quest: "landlord_helpers", corruptionStage: 1,
+                report: {
+                    line: [
+                        "I reorganized his whole fridge. I threw out a jar that was older than me. He held a little funeral for it. I'm not kidding.",
+                        "I taught him to make pancakes. He flipped one onto the ceiling and laughed so hard he had to sit down. He's kind of okay when he laughs.",
+                        "We did a crossword together. He knows every river in Europe and nothing that happened after nineteen ninety.",
+                    ],
+                    ask: "Ask about $landlord.callName",
+                },
+            },
         ],
-        onComplete: [
-        	() => State.variables.flags.visitedLandlordThisWeek = true,
-        ],
+        onComplete: [ () => setup.landlordVisit() ],
         revenue: 0,
         baseEnergyCost: 15,
+        count: 0,
+        lastCompletedAt: 0,
+    },
+    /* after The Review (landlord_review): the weekly groceries at the shop, with him on her arm and the cart in front.
+       I can run into them there (micro events 54 and 55, Define Events). Counts as a visit */
+    {
+    	id: "task_mom_landlord_shopping",
+    	who: $mom,
+        title: "Groceries with $landlord.callName",
+        description: "She takes $landlord.callName to the shop for his groceries. Counts as a visit: <b class='accent'>$" + setup.landlordTuning.perVisit + "</b> off the next rent.",
+        location: $locations[9], /*Shop*/
+        active: false,
+        apCost: 2,
+        startTime: [ 1, 2, 3 ],
+        npc: $landlord,
+        activity: "shopping_landlord0",
+        exclusive: "landlord",
+        stage: 0,
+        stages: [
+            {
+                activity: "shopping_landlord0", passage: "Task Mom Landlord Shopping 0",
+                report: { line: "I took $landlord.callName grocery shopping. He read me every price out loud like they were personal insults.", ask: "Ask about the shopping" },
+            },
+        ],
+        onComplete: [ () => setup.landlordVisit() ],
+        revenue: 0,
+        baseEnergyCost: 10,
+        count: 0,
+        lastCompletedAt: 0,
+    },
+    {
+    	id: "task_sister_landlord_shopping",
+    	who: $sister,
+        title: "Groceries with $landlord.callName",
+        description: "She takes $landlord.callName to the shop for his groceries. Counts as a visit: <b class='accent'>$" + setup.landlordTuning.perVisit + "</b> off the next rent.",
+        location: $locations[9], /*Shop*/
+        active: false,
+        apCost: 2,
+        startTime: [ 1, 2, 3 ],
+        npc: $landlord,
+        activity: "shopping_landlord0",
+        exclusive: "landlord",
+        stage: 0,
+        stages: [
+            {
+                activity: "shopping_landlord0", passage: "Task Sister Landlord Shopping 0",
+                report: { line: "Took $landlord.callName shopping. He tried to pay with a coupon from two thousand and nine. The guy at the register took it. I think $landlord.callName scares him.", ask: "Ask about the shopping" },
+            },
+        ],
+        onComplete: [ () => setup.landlordVisit() ],
+        revenue: 0,
+        baseEnergyCost: 10,
+        count: 0,
+        lastCompletedAt: 0,
+    },
+    /* after The Walk (landlord_walk): his knee, the pharmacy across the park, her arm. Off-site (the park has no
+       passage), so her report is the only door. His friends on the bench by the pond see them. Counts as a visit */
+    {
+    	id: "task_mom_landlord_walk",
+    	who: $mom,
+        title: "A Walk with $landlord.callName",
+        description: "She walks $landlord.callName across the park and back, slowly, on her arm. Counts as a visit: <b class='accent'>$" + setup.landlordTuning.perVisit + "</b> off the next rent. Off-site: no camera there, I only hear about it from her.",
+        location: $locations[24], /* the park, off-site */
+        active: false,
+        apCost: 2,
+        startTime: [ 2, 3 ],
+        npc: $landlord,
+        activity: "walking_landlord0",
+        exclusive: "landlord",
+        stage: 0,
+        stages: [
+            {
+                activity: "walking_landlord0", passage: "Task Mom Landlord Walk 0",
+                report: { line: "I walked $landlord.callName to the pharmacy and back. His friends on the bench by the pond all stood up when we passed. For me, I think. Not for him.", ask: "Ask about the walk" },
+            },
+        ],
+        onComplete: [ () => setup.landlordVisit() ],
+        revenue: 0,
+        baseEnergyCost: 10,
+        count: 0,
+        lastCompletedAt: 0,
+    },
+    {
+    	id: "task_sister_landlord_walk",
+    	who: $sister,
+        title: "A Walk with $landlord.callName",
+        description: "She walks $landlord.callName across the park and back, slowly, on her arm. Counts as a visit: <b class='accent'>$" + setup.landlordTuning.perVisit + "</b> off the next rent. Off-site: no camera there, I only hear about it from her.",
+        location: $locations[24], /* the park, off-site */
+        active: false,
+        apCost: 2,
+        startTime: [ 2, 3 ],
+        npc: $landlord,
+        activity: "walking_landlord0",
+        exclusive: "landlord",
+        stage: 0,
+        stages: [
+            {
+                activity: "walking_landlord0", passage: "Task Sister Landlord Walk 0",
+                report: { line: "Walked $landlord.callName through the park. He introduced me to three old guys on a bench as 'the girl who helps'. One of them saluted me.", ask: "Ask about the walk" },
+            },
+        ],
+        onComplete: [ () => setup.landlordVisit() ],
+        revenue: 0,
+        baseEnergyCost: 10,
         count: 0,
         lastCompletedAt: 0,
     },
@@ -215,18 +520,126 @@
         count: 0,
         lastCompletedAt: 0,
     },
+    /* The prof line, sister. The study group of his research project (unlocked by The Face of the Project). At first
+       nothing much happens (stage 0). After The List she gets the students he calls troublesome, one group per
+       session (stage 1, three variants: the athletes, the STEM club, the outsiders) */
     {
     	id: "task_sister_tutoring_college",
     	who: $sister,
-        title: "Tutoring",
+        title: "Study Group",
+        description: "She runs the study group of $prof.callName's research project at the college.",
         location: $locations[11], /*College*/
         apCost: 3,
         active: false,
         startTime: [ 1, 2, 3, 4 ],
         npc: $prof,
         activity: "tutor_college",
+        stage: 0,
+        stages: [
+            {
+                activity: "tutor_college", passage: "Task Sister Study Group 0",
+                report: {
+                    line: [
+                        "Study group was fine. Four people came, two stayed awake, one of them learned something. That's a seventy-five percent success rate if you squint.",
+                        "Somebody asked if calculus is 'still a thing'. I didn't know how to answer that, so I gave him extra homework.",
+                    ],
+                    ask: "Ask about the study group",
+                },
+            },
+            {
+                /* after The List (prof_theList): the students the prof picked, one group per session */
+                activity: "tutor_college1", passage: "Task Sister Study Group 1", quest: "prof_theList",
+                effects: { exhibition: 1 },
+                report: {
+                    line: [
+                        "I had the athletes. They call me 'teach'. They sit in the back with their legs on the chairs and they say 'teach' like it's a dirty word.",
+                        "I had the STEM club. They corrected my notation three times and then apologized for correcting my notation. Sweetest people alive.",
+                        "I had the ones nobody notices. One of them stayed after and asked if he could come again. He was so quiet I almost missed it.",
+                    ],
+                    ask: "Ask about her students",
+                },
+            },
+        ],
         revenue: 60,
         baseEnergyCost: 10,
+        count: 0,
+        lastCompletedAt: 0,
+    },
+    /* After a few sessions with the list students she asks for one-on-one time with them, at home, where she has done
+       her private tutoring since Stage 0 (it takes over task_sister_tutoring_home, onUnlock). One student per session,
+       from one of the three groups (the same three variants) */
+    {
+    	id: "task_sister_private_tutoring",
+    	who: $sister,
+        title: "Private Tutoring",
+        description: "One of the students from $prof.callName's list comes over to our living room for an hour of one-on-one tutoring.",
+        location: $locations[2], /*Living Room*/
+        apCost: 2,
+        active: false,
+        startTime: [ 3, 4 ],
+        npc: $prof,
+        activity: "private_tutoring0",
+        intro: {
+            passage: "Task Intro Private Tutoring",
+            where: [ 2, 3, 13, 14 ],
+            whenTime: [ 3, 4 ],
+            whenDay: [ 0, 1, 2, 3, 4 ],
+            requirements: [
+                "setup.questDone('prof_theList')",
+                "setup.getTaskById('task_sister_tutoring_college').stage >= 1 && setup.getTaskById('task_sister_tutoring_college').count - (setup.getTaskById('task_sister_tutoring_college').stageStartCount || 0) >= 3",
+                "setup.sameLocation($sister.location, $player.location)",
+            ],
+        },
+        onUnlock: [ () => setup.lockTask("task_sister_tutoring_home") ],
+        stage: 0,
+        stages: [
+            {
+                activity: "private_tutoring0", passage: "Task Sister Private Tutoring 0",
+                report: {
+                    line: [
+                        "One of the athletes came over. He spent the first ten minutes looking at our house and the last fifty looking at me. We did two problems.",
+                        "The STEM guy came over. He brought his own pencils. Labeled. He asked if he could see your workshop and I said you don't have one. You don't have one, right?",
+                        "The quiet one came. He did every problem right and still didn't want to leave. I made him tea. He held the cup the whole time and never drank it.",
+                    ],
+                    ask: "Ask about her student",
+                },
+            },
+        ],
+        revenue: 40,
+        baseEnergyCost: 10,
+        count: 0,
+        lastCompletedAt: 0,
+    },
+    /* After The Pilot (prof_pilot): she goes over the numbers of the study with $prof.callName in his office, around
+       noon, with the door open and the department down the hall. He watches more than he reads. The Fridays alone,
+       which he asks for at the visit of the dean (prof_deansVisit), belong to Stage 2 */
+    {
+    	id: "task_sister_prof_review",
+    	who: $sister,
+        title: "Results with $prof.callName",
+        description: "She goes over the numbers of the research project with $prof.callName in his office.",
+        location: $locations[11], /*College*/
+        apCost: 2,
+        active: false,
+        startTime: [ 2, 3 ],
+        npc: $prof,
+        activity: "prof_review0",
+        stage: 0,
+        stages: [
+            {
+                activity: "prof_review0", passage: "Task Sister Prof Review 0",
+                report: {
+                    line: [
+                        "I went through the attendance charts with $prof.callName. He made me explain every bar twice. I don't think he was looking at the bars.",
+                        "He has a candy dish in his office that's been empty since before I was born. He offered me one anyway. From the empty dish.",
+                    ],
+                    ask: "Ask about $prof.callName",
+                },
+            },
+        ],
+        effects: { reputation: 1 },
+        revenue: 0,
+        baseEnergyCost: 5,
         count: 0,
         lastCompletedAt: 0,
     },
@@ -1350,9 +1763,91 @@
 }>>
 
 
+/* Task variants ===============================================================
+   A stage whose report line is a list plays one of several versions: the cleaning, the cooking or the talk at the
+   landlord, the athletes or the STEM club in the study group. The version is picked once, when the run starts, and
+   stored on the schedule entry (entry.variant). When it ends, its report entry gets the same index as its line
+   (setup.logTaskReport, Define NPCs), so the summary, the POV from the report and the POV from the CCTV arrow all
+   tell the same story. A POV passage asks which one to play with setup.povVariant(n):
+       <<set _v to setup.povVariant(3)>>
+       <<if _v === 0>>...the cleaning...<<elseif _v === 1>>...<<else>>...<</if>>
+   The index is the position in report.line. $povVariant is set by the door the POV was opened from (CMD CCTV from
+   the running entry, Day Report from the entry) and cleared by <<EndPov>>.
+   setup.pickTaskVariant(task)   checkTaskProgression, when a run starts: a random index into the report line list of
+                                 its current stage, or undefined when that is a single line
+   setup.povVariant(n)           in a POV passage: the version to play, 0 to n - 1 (a random one when the passage was
+                                 opened without one, from the debug menu) */
+<<set $povVariant to null>>
+
+<<set setup.pickTaskVariant = (task) => {
+    const live = setup.getLiveTask(task);
+    if (!live) { return undefined; }
+    const stage = setup.getTaskStage(live);
+    const report = (stage && stage.report) || live.report;
+    return (report && Array.isArray(report.line) && report.line.length > 1) ? random(0, report.line.length - 1) : undefined;
+}>>
+
+<<set setup.povVariant = (n) => {
+    const x = State.variables.povVariant;
+    const count = Math.max(1, Number(n) || 1);
+    return (typeof x === "number" && x >= 0 && x < count) ? x : random(0, count - 1);
+}>>
+
+
+/* The diner deal ==============================================================
+   The manager line, Three Shifts (manager_threeShifts): from then on $sister.callName works at least
+   setup.dinerTuning.minShifts diner shifts a week (task_sister_diner_shift), or $manager.callName charges a fine
+   with the Monday bills (category "fines", setup.weeklyBills in Define Company). Weekdays only: there is no weekend
+   schedule in Stage 1. The week the deal starts in is not fined.
+   $dinerWeek = { shifts, monday, since }   like $landlordWeek (Define Misc)
+   setup.startDinerDeal()     the set of Three Shifts
+   setup.dinerDealActive()    the deal runs (and the company pays its bills, Stage 1 on)
+   setup.dinerShift()         onComplete of the diner shift: one more this week
+   setup.dinerFine()          what the next Monday charges for it: the fine, or 0
+   setup.dinerWeekText()      "1 of 3 shifts", for the bill label
+   setup.closeDinerWeek(day)  the settlement on that dayCount: a new week starts, with a notification for a fine */
+<<set setup.dinerTuning to { minShifts: 3, fine: 400 }>>
+
+<<set $dinerWeek to { shifts: 0, monday: 0, since: null }>>
+
+<<set setup.startDinerDeal = () => {
+    const v = State.variables;
+    if (v.dinerWeek.since !== null) { return; }
+    v.dinerWeek.since = v.date.dayCount;
+    v.dinerWeek.monday = v.date.dayCount - v.date.today.value;
+    v.dinerWeek.shifts = 0;
+}>>
+
+<<set setup.dinerDealActive = () => State.variables.dinerWeek.since !== null && setup.rentAutomatic()>>
+
+<<set setup.dinerShift = () => {
+    State.variables.dinerWeek.shifts = (Number(State.variables.dinerWeek.shifts) || 0) + 1;
+}>>
+
+<<set setup.dinerFine = () => {
+    const w = State.variables.dinerWeek;
+    if (!setup.dinerDealActive() || w.since > w.monday) { return 0; }
+    return w.shifts < setup.dinerTuning.minShifts ? setup.dinerTuning.fine : 0;
+}>>
+
+<<set setup.dinerWeekText = () => State.variables.dinerWeek.shifts + " of " + setup.dinerTuning.minShifts + " shifts">>
+
+<<set setup.closeDinerWeek = (day) => {
+    const v = State.variables;
+    const fine = setup.dinerFine();
+    if (fine > 0) {
+        Notification.show(v.sister.callName + " only worked " + setup.dinerWeekText() + " at " + wikifyText(v.diner.name) + " last week. " + v.manager.callName + " charged $" + fine + ".", { type: Notification.NEGATIVE });
+    }
+    v.dinerWeek.shifts = 0;
+    v.dinerWeek.monday = Number(day);
+}>>
+
+
 /* Private tasks, tasks for two, starting a task ==================================
    private: "room"         the other one of mom and sister has no task at the same place at the same time
    private: "afterHours"   that, and every action of it lies outside $company.workHours (the staff has gone home)
+   exclusive: "landlord"   only one of them at a time: the other one has no task with the same key at the same time,
+                           wherever it is (the visits to the landlord: his place, the shop, the park)
    pair: "task_..."        placing it places the partner task in the other column at the same rows (CMD Schedule); the
                            two entries share a pairId, are taken off the schedule together, and only start together
 
@@ -1364,7 +1859,19 @@
 <<set setup.taskPrivacyIssue = (task, sysName, startRow, endRow) => {
     const v = State.variables;
     const live = setup.getLiveTask(task);
-    if (!live || !live.private) { return null; }
+    if (!live) { return null; }
+    if (live.exclusive) {
+        const otherKey = sysName === "mom" ? "sister" : "mom";
+        for (const e of (State.variables.activeTasks[otherKey] || [])) {
+            if (!(e.startRow < endRow && e.endRow > startRow)) { continue; }
+            if (e.missedDay === State.variables.date.dayCount || setup.taskRestsToday(e.task)) { continue; }
+            const t = setup.getLiveTask(e.task);
+            if (t && t.exclusive === live.exclusive) {
+                return "Only one of them at a time: " + State.variables[otherKey].callName + " has " + wikifyText(t.title) + " then";
+            }
+        }
+    }
+    if (!live.private) { return null; }
     if (live.private === "afterHours") {
         for (let r = startRow; r < endRow; r++) {
             if (v.company.workHours[r] === true) { return "Only after work hours, when the staff has gone home"; }

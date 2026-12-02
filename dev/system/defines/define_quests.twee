@@ -2120,7 +2120,8 @@
         check: "$company.mails[3].answered == true",
     },
     {
-    	/* He comes to the office on the Thursday afternoon after I answered his mail. Unlocks her college tutoring */
+    	/* He comes to the office on the Thursday afternoon after I answered his mail. She does not know yet: The Face of
+    	   the Project tells her that evening, and unlocks her study group */
     	id: "prof_researchProject",
     	next: "prof_faceOfProject",
     	title: "The Proposition",
@@ -2134,16 +2135,16 @@
         returnPassage: setup.getLocationBySysName("companystage1desk").passage,
         requirements: [ "$date.dayCount > ($company.mails[3].answeredDay || 0)" ],
         requirementsText: [ "Wait for the day of the meeting" ],
-        set: [ "setup.getTaskById('task_sister_tutoring_college').active = true" ],
-        notify: [ "New task for $sister.callName: Tutoring at the college" ],
     },
     /* ==== Stage 1, after The Proposition (STAGE1_PROPOSAL.md 7.4) ====================================================
-       STAGE1-STUB: everything from here to prof_end is structure only. The scene passages are empty stubs, and the
+       STAGE1-STUB: everything from The List to prof_end is structure only. The scene passages are empty stubs, and the
        requirements and timings are first guesses from the timeline (proposal section 8). The Letter (7.4, 7) is no quest
-       of its own: it is part of The Morning After (main_morningAfter). The Night Shift waits for prof_deansVisit. */
+       of its own: it is part of The Morning After (main_morningAfter). The Night Shift waits for prof_deansVisit.
+       Her tasks of this line (Define Tasks): the Study Group (from here; its second stage after The List), Private
+       Tutoring (a few sessions later, its own intro) and the Results with him (after The Pilot) */
     {
-    	/* 7.4, 2: she is told she is the face of the project. "Fine, but tights." Also gives her college tutoring task
-    	   (task_sister_tutoring_college) its scenes */
+    	/* 7.4, 2: the evening after The Proposition I tell her she is the face of the project. "Fine, but tights."
+    	   Unlocks her study group at the college (task_sister_tutoring_college) */
     	id: "prof_faceOfProject",
     	next: "prof_theList",
     	title: "The Face of the Project",
@@ -2155,11 +2156,13 @@
         needsEvent: true,
         passage: "Face of the Project",
         returnPassage: "Sister Room",
-        requirements: [ "setup.questDone('main_firstSale')" ],
-        requirementsText: [ "Make the first real sale" ],
+        set: [ "setup.unlockTask('task_sister_tutoring_college', true)" ],
+        notify: [ "New task for $sister.callName: Study Group" ],
     },
     {
-    	/* 7.4, 3: the study group on campus takes off. Introduces the athletes, the STEM club, the outsider, and the dean */
+    	/* 7.4, 3: the study group on campus takes off. Introduces the athletes, the STEM club, the outsider, and the dean.
+    	   He gives her a list of the students he calls troublesome: her study group moves to its second stage (one
+    	   group per session, task_sister_tutoring_college) */
     	id: "prof_theList",
     	next: "prof_pilot",
     	title: "The List",
@@ -2195,6 +2198,10 @@
         returnPassage: "College",
         requirements: [ "setup.questDone('main_catalystNight')" ],
         requirementsText: [ "Wait for the next unit to be ready" ],
+        /* with the unit in the hall there are numbers to go over: she does that with him around noon (the scene
+           should set it up) */
+        set: [ "setup.unlockTask('task_sister_prof_review', true)" ],
+        notify: [ "New task for $sister.callName: Results with $prof.callName" ],
     },
     {
     	/* 7.4, 5: mom gives one guest lecture on running projects, and the students respect her. Only after The Crawl
@@ -2248,7 +2255,9 @@
 ]>>
 
 /* The boss (STAGE1_PROPOSAL.md 7.2, venue: his office tower, floor 6 and upstairs). The first person the device does
-   not work on. Starts hidden and shows up after the handover (mom_briefing), when mom is his on-site consultant.
+   not visibly work on. Starts hidden and shows up after the handover (mom_briefing), when mom is his on-site consultant.
+   Her tasks with him (Define Tasks): the progress meetings while his unit is built (Client Consultant), then On-site
+   Support with its stages (Floor Six, The Support Review), and his status calls in the evening (micro event 56).
    Gates: The Arrangement sets $mom.flags.offeredToBoss (mom_afterHours waits for it), The Introduction comes before
    The Supplier (main_supplier waits for it). The sister stays out of this line in Stage 1.
    STAGE1-STUB: everything in this line is structure only. The scene passages are empty stubs, and the requirements
@@ -2281,12 +2290,18 @@
         needsEvent: true,
         passage: "Floor Six",
         returnPassage: "Living Room",
-        requirements: [ "setup.getTaskById('task_mom_client_consultant').count >= 1" ],
-        requirementsText: [ "$mom.callName works a day at $boss.callName's office" ],
+        requirements: [ "setup.getTaskById('task_mom_onsite_support').count >= 1" ],
+        requirementsText: [ "$mom.callName does a day of support at $boss.callName's office" ],
     },
     {
-    	/* 7.2, 2: he shows the unit to his staff as his secret weapon, and the data says he is the only one it does not
-    	   reach. The pills, the afternoon drink. I start a file on him. Plays at his office (background $locations[12]) */
+    	/* 7.2, 2: he shows the unit to his staff as his secret weapon. On everybody else in the room the readings move;
+    	   his line stays flat. I put it down to the pills on his desk and the drink in the afternoon, and start a file on
+    	   him. The real reason stays unseen for now: he has corrupted himself so far that there is nothing left in him
+    	   for it to push. Then he wants to see what it does to one person, and picks her. That opens the third stage of
+    	   her support task (task_mom_onsite_support): her readings on his weak unit go far above what it can do, because
+    	   she is afraid of him and my test sessions have taught her body what a test is. The scene should end with me
+    	   noticing that: what is in her blood does more than the dial, the next step after the brain chemistry I read
+    	   about after The Diner Incident, and the reason substances matter later. Plays at his office ($locations[12]) */
     	id: "boss_supportReview",
     	next: "boss_clip",
     	title: "The Support Review",
@@ -2384,8 +2399,8 @@
         check: "setup.questDone('main_officialProductMeeting') && setup.taskUnlocked('task_sister_diner_shift')",
     },
     {
-    	/* 7.3, 1: the weekly rule, three shifts or a fine. STAGE1-STUB: the rule itself (a weekly count in the Weekly
-    	   Update, the fine, a {{...}} counter in a requirement text) is not built yet */
+    	/* 7.3, 1: the weekly rule, three shifts or a fine. Its set starts the rule ("The diner deal" in Define Tasks): the
+    	   count of the week and the fine show in the finance forecast, the fine is charged with the Monday bills */
     	id: "manager_threeShifts",
     	next: "manager_debrief",
     	title: "Three Shifts",
@@ -2399,6 +2414,8 @@
         returnPassage: "Diner",
         requirements: [ "setup.getTaskById('task_sister_diner_shift').count >= 1" ],
         requirementsText: [ "$sister.callName works her first shift at $diner.name" ],
+        set: [ "setup.startDinerDeal()" ],
+        notify: [ "$sister.callName works at least three shifts a week at $diner.name now, or $manager.callName charges a fine" ],
     },
     {
     	/* 7.3, 2: he has read the whole analysis and argued with every point. I pitch the Veil for the diner, he says
@@ -2425,7 +2442,7 @@
     },
     {
     	/* 7.3, 3: one shift told through her report or a short POV passage. The construction crew, the trucker, the old
-    	   regular who has known her since her first shift */
+    	   regular who has known her since her first shift. Her diner shift moves to the floor with them (stage 1) */
     	id: "manager_regulars",
     	next: "manager_salesReport",
     	title: "The Regulars",
@@ -2441,7 +2458,9 @@
         requirementsText: [ "Wait for a few more shifts" ],
     },
     {
-    	/* 7.3, 4: after The Diner Incident he comes in with the numbers. Eighteen percent more on her days */
+    	/* 7.3, 4: after The Diner Incident he comes in with the numbers. Eighteen percent more on her days, so her shifts
+    	   pay more (set), her diner shift reaches stage 2, and a day later she starts closing up for him in the evening
+    	   (task_sister_diner_cleaning, its own intro) */
     	id: "manager_salesReport",
     	next: "manager_uniform",
     	title: "Sales Report",
@@ -2455,10 +2474,12 @@
         returnPassage: "Company Stage 1",
         requirements: [ "setup.questDone('main_dinerIncident') && $date.dayCount >= setup.getQuestById('main_dinerIncident').doneDay + 3" ],
         requirementsText: [ "Let the numbers come in" ],
+        set: [ "setup.getTaskById('task_sister_diner_shift').revenue = 95" ],
     },
     {
-    	/* 7.3, 5: a new uniform for the brand. I negotiate seven shifts a week and a cut.
-    	   STAGE1-STUB: the new uniform needs its own media for the diner shift activity (a task stage or stageMedia) */
+    	/* 7.3, 5: a new uniform for the brand. It is a scene, not a task: her diner shift reaches its stage 3 (the
+    	   uniform, working_diner3, with its own media). I negotiate her on every weekday and a cut (set: the shifts pay
+    	   more). Weekdays only: weekends are The Closing Keys and Stage 2 */
     	id: "manager_uniform",
     	next: "manager_coverShift",
     	title: "The Uniform",
@@ -2472,6 +2493,7 @@
         returnPassage: "Company Stage 1",
         requirements: [ "setup.questDone('main_profitParty')" ],
         requirementsText: [ "Wait for $manager.callName to come up with something" ],
+        set: [ "setup.getTaskById('task_sister_diner_shift').revenue = 120" ],
     },
     {
     	/* 7.3, 6: the sister is sick and mom covers a shift in the new uniform. The seed for mom joining later.
@@ -2492,7 +2514,8 @@
     },
     {
     	/* 7.3, 7: end of Stage 1. He asks for her on closing shifts on weekends and offers me a share of those nights.
-    	   The Stage 2 doorway: closing */
+    	   The Stage 2 doorway: closing. Builds on her weekday Closing Up (task_sister_diner_cleaning): he has watched her
+    	   close for weeks, and now he wants the weekends, when nobody else is in */
     	id: "manager_closingKeys",
     	next: "manager_end",
     	title: "The Closing Keys",
@@ -2518,8 +2541,9 @@
     },
 ]>>
 
-/* The landlord (STAGE1_PROPOSAL.md 7.1, venue: his apartment, his card nights, outings on his arm). Lonely, petty and
-   vain: he wants his friends to see what he has. Starts hidden and shows up once they go over to help him.
+/* The landlord (STAGE1_PROPOSAL.md 7.1, venue: his apartment and outings on his arm). Lonely, petty and vain: he
+   wants his friends to see what he has. Starts hidden and shows up once they go over to help him. Mom and the sister
+   are treated alike here: the same tasks, the same stages (Define Tasks), and the rent deal in Define Misc.
    The Sale ends together with the main line (main_morningAfter): both are the Stage 2 openers.
    STAGE1-STUB: everything in this line is structure only. The scene passages are empty stubs, and the requirements
    and timings are first guesses from the timeline (proposal section 8). */
@@ -2538,10 +2562,8 @@
         check: "setup.getTaskById('task_mom_help_landlord').count + setup.getTaskById('task_sister_help_landlord').count >= 1",
     },
     {
-    	/* 7.1, 1: no scene of its own. The visits get their tiers (mom keeps house for him, the sister is shown off),
-    	   each with a POV passage behind the CCTV arrow.
-    	   STAGE1-STUB: the tiers are stages of task_mom_help_landlord / task_sister_help_landlord, still to be built
-    	   (they replace the one-line clips in CCTV Landlord) */
+    	/* 7.1, 1: no scene of its own. Four visits, and their help moves to its second stage (task_mom_help_landlord,
+    	   task_sister_help_landlord, both alike: cleaning, cooking, keeping him company, a POV per stage and version) */
     	id: "landlord_helpers",
     	next: "landlord_whatHeSaw",
     	title: "The Helpers",
@@ -2556,7 +2578,7 @@
     	/* 7.1, 2: he has his own cameras in the building and shows me a clip of the helpers on his old laptop, like a
     	   home video he is proud of. Not blackmail: sharing. The footage exists, and it is worth something */
     	id: "landlord_whatHeSaw",
-    	next: "landlord_cardNight",
+    	next: "landlord_review",
     	title: "What He Saw",
         task: "$landlord.callName wants to show me something on his laptop. He says I'll like it.",
         where: [ setup.getLocationBySysName("landlordapartment") ],
@@ -2570,25 +2592,10 @@
         requirementsText: [ "Let $landlord.callName get comfortable with his helpers" ],
     },
     {
-    	/* 7.1, 3: Thursday, his three buddies, one of the helpers serves. The loudmouth, the quiet widower (his warning
-    	   on the way out) and the ex-military one */
-    	id: "landlord_cardNight",
-    	next: "landlord_review",
-    	title: "Card Night",
-        task: "$landlord.callName's card night is on Thursday, and he'd like one of his helpers to bring the drinks around.",
-        where: [ setup.getLocationBySysName("landlordapartment") ],
-        whenTime: [4],
-        whenDay: [3],
-        active: false,
-        needsEvent: true,
-        passage: "Card Night",
-        returnPassage: "Landlord Apartment",
-        requirements: [ "setup.questDone('main_anchor')" ],
-        requirementsText: [ "Wait for $landlord.callName's next card night" ],
-    },
-    {
-    	/* 7.1, 4: the company has outgrown the broom-closet discount. Pay more, or the visits go up. He also wants a Veil
-    	   for his lobby. STAGE1-STUB: the weekly rule reads $flags.visitedLandlordThisWeek (set, never read so far) */
+    	/* 7.1, 4 (Card Night is dropped for now, it may come back later): he comes up to the office, counts the desks,
+    	   and decides the company owes him a little more of their time. The weekly rule is the deal itself ("The
+    	   landlord deal" in Define Misc), so this is no rent raise: he wants them to take him out, groceries first (set:
+    	   the shopping task for both). He also sees the Veil and wants one for his lobby */
     	id: "landlord_review",
     	next: "landlord_walk",
     	title: "The Review",
@@ -2602,10 +2609,16 @@
         returnPassage: "Company Stage 1",
         requirements: [ "setup.questDone('main_profitParty')" ],
         requirementsText: [ "Wait for $landlord.callName to notice how well we're doing" ],
+        set: [
+            "setup.unlockTask('task_mom_landlord_shopping', true)",
+            "setup.unlockTask('task_sister_landlord_shopping', true)",
+        ],
+        notify: [ "New task for $mom.callName and $sister.callName: Groceries with $landlord.callName" ],
     },
     {
-    	/* 7.1, 5: his knee, the pharmacy across the park, an arm to lean on. Past the benches where his friends sit.
-    	   The first public outing */
+    	/* 7.1, 5: his knee, the pharmacy across the park, an arm to lean on. Past the bench by the pond where his three
+    	   friends sit: the loudmouth, the quiet widower and the ex-military one, introduced here now that Card Night is
+    	   dropped. The first public outing, and from then on a task for both (set) */
     	id: "landlord_walk",
     	next: "landlord_sale",
     	title: "The Walk",
@@ -2619,6 +2632,11 @@
         returnPassage: "Landlord Apartment",
         requirements: [ "setup.questDone('main_crack')" ],
         requirementsText: [ "Wait for $landlord.callName to ask" ],
+        set: [
+            "setup.unlockTask('task_mom_landlord_walk', true)",
+            "setup.unlockTask('task_sister_landlord_walk', true)",
+        ],
+        notify: [ "New task for $mom.callName and $sister.callName: A Walk with $landlord.callName" ],
     },
     {
     	/* 7.1, 6: he is thinking about selling the building. The new owner would not honor any deal. Long, quiet

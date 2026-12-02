@@ -1,0 +1,91 @@
+:: Mom Status Call [micro_event event nobr] {"position":"1425,3400","size":"100,100"}
+/* Inline micro event in the living room or the kitchen (micro event 56, Define Events): an evening at home, once she
+   does his on-site support (task_mom_onsite_support), and $boss.callName calls her for a "status update" on his unit.
+   She stands up before she answers, though he can't see her. Not the desk call (Mom Desk Boss Call): I don't take
+   the phone here, I only watch, and afterwards I can ask her about it or let it go. Three random versions:
+     0  the readings of the day, from memory, at nine at night
+     1  the light is "too blue", and he wants her there at seven tomorrow
+     2  what she is wearing tomorrow, because she is "client-facing"
+   Tiny effects only (a little Relation when I ask). */
+<<MicroContext $mom>>
+<<silent>>
+<<set _scRnd to random(0, 2)>>
+<<set _scKitchen to (passage() == "Kitchen")>>
+<</silent>>
+<<if _scKitchen>>
+	<p>$mom.callName is at the kitchen table with a cup of tea and the crossword, the one she does in pen because she says pencil is for people who expect to be wrong. Her phone is face up next to the cup. When it lights up she looks at it, and then she stands, all the way up, and pushes her chair in before she answers.</p>
+<<else>>
+	<p>$mom.callName is curled up at her end of the couch with her feet under her and some cooking show on with the sound down low. Her phone buzzes on the armrest. She looks at the screen, and her feet come out from under her, and she's standing in the middle of the rug, smoothing her blouse with her free hand, before she says hello.</p>
+<</if>>
+<<silently>>
+<<if _scRnd === 0>>
+<<set _msgs to [
+	{ who: $mom, text: "Good evening, $boss.callName. No, no, it's not late at all." },
+	{ text: "It's ten past nine. She turns half away from me, toward the window, as if that makes the call more private." },
+	{ who: $mom, text: "The readings? Today's? Well, the floor averaged... I think it was a seventy-two on the calm scale this morning, and it went down to the sixties after lunch, which it always does after lunch, that's quite normal, people get sleepy..." },
+	{ text: "She has the numbers in her head. Of course she does. She recites the whole day to him from memory, hour by hour, with her eyes closed." },
+	{ who: $mom, text: "Yes. I'll email it to you as well. Tonight, yes. Good night, $boss.callName." },
+]>>
+<<elseif _scRnd === 1>>
+<<set _msgs to [
+	{ who: $mom, text: "$boss.callName, hello. Is everything all right with the unit?" },
+	{ text: "Whatever he says takes a while. She listens with her head bent and her hand flat on her chest, over the top button." },
+	{ who: $mom, text: "Too blue. The light is too... I see. Well, it's always been that color, it's the... no. No, of course, I understand, it's your office." },
+	{ who: $mom, text: "Seven? Tomorrow at seven. Yes, I can be there at seven, that's no trouble at all." },
+	{ text: "She hangs up and stands there with the phone against her collarbone for a moment, the way you'd hold something that's still warm." },
+]>>
+<<else>>
+<<set _msgs to [
+	{ who: $mom, text: "Hello, $boss.callName. Yes, I've got the agenda for tomorrow right here." },
+	{ text: "She doesn't. Her eyes go around the room as if it might be lying somewhere." },
+	{ who: $mom, text: "What I'm... for the meeting? Well, I hadn't really... the navy, I suppose, the one with the..." },
+	{ text: "She stops. Whatever he says makes her close her eyes." },
+	{ who: $mom, text: "The gray one. Yes. No, you're right, of course, it's client-facing. Good night." },
+]>>
+<</if>>
+<</silently>>
+<<Chat _msgs>>
+<br>
+<div id="mom-status-call-choice" class="choices">
+	<div>
+		<<link "Ask her what he wanted">>
+			<<replace "#mom-status-call-choice">>
+				<<silently>>
+				<<if _scRnd === 0>>
+				<<set _msgs to [
+					{ who: $player, text: "He calls you at nine at night for numbers he can read on his own tablet?" },
+					{ who: $mom, text: "He likes to hear them, honey. He always did. He says a screen can't tell him what a number means." },
+					{ who: $player, text: "Can you?" },
+					{ who: $mom, text: "Apparently I can, at ten past nine, with my shoes off. Don't worry about it, sweetie, it's part of the job. It's part of the support." },
+				]>>
+				<<elseif _scRnd === 1>>
+				<<set _msgs to [
+					{ who: $player, text: "Too blue?" },
+					{ who: $mom, text: "Too blue. He wants me to look into it first thing. Before his first meeting, so it's sorted before anybody sees it." },
+					{ who: $player, text: "It's a light. It's the only color it comes in." },
+					{ who: $mom, text: "I know that, honey, and you know that, and I'm going to drive over there at a quarter to seven and look at it very seriously for ten minutes, and then he'll feel better. That's all it ever is with him." },
+				]>>
+				<<else>>
+				<<set _msgs to [
+					{ who: $player, text: "He picks your clothes now?" },
+					{ who: $mom, text: "He doesn't pick them, he just... has opinions. He's a client, sweetheart, and the gray one is perfectly professional, it's not as if he asked for anything strange." },
+					{ text: "She's already on her way to the door, and I know where she's going, because the ironing board lives in the hall closet." },
+					{ who: $mom, text: "I'll just give it a quick press. It'll take five minutes." },
+				]>>
+				<</if>>
+				<</silently>>
+				<<Chat _msgs>>
+				<<if _scRnd === 2>><p>She says it all brightly, the way she says everything about him, and takes the phone out into the hall with her, face down against her hip.</p><<else>><p>She says it all brightly, the way she says everything about him, and before she sits back down she puts the phone face down on the <<if _scKitchen>>counter by the sink, as far from her chair as the kitchen allows<<else>>bookshelf across the room, where she'd have to get up to reach it<</if>>.</p><</if>>
+				<<UpdateStat "+" "MomRelation" 1>>
+			<</replace>>
+		<</link>>
+	</div>
+	<div>
+		<<link "Let it go">>
+			<<replace "#mom-status-call-choice">>
+				<p>I don't say anything, and she doesn't either. After a while she sits back down where she was and picks up where she left off<<if _scKitchen>>, the pen hovering over the same empty squares of the crossword without writing anything in<<else>>, and turns the sound of the cooking show up two notches, then one more<</if>>.</p>
+				<<if _mc.tier >= 2>><p>When I get up to leave she catches my hand on the way past, just for a second, and squeezes it, and lets go before I can ask her what that was for.</p><</if>>
+			<</replace>>
+		<</link>>
+	</div>
+</div>

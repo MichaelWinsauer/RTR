@@ -1,0 +1,109 @@
+:: Task Mom Landlord 1 [scene pov] {"position":"3150,4300","size":"100,100"}
+/* POV passage, her side of the task Helping the landlord (task_mom_help_landlord), stage 1 (after The Helpers, her
+   corruption stage 1). The same help as before, but she has stopped minding him: she teases him back, does more than
+   she was asked, and his remarks bounce off her. He still only watches and talks.
+   Three versions (setup.povVariant, "Task variants" in Define Tasks), each the full story of the report line with the
+   same index:
+     0  his laundry, since she was there anyway
+     1  teaching him to cook: he burns the rice and blames the rice
+     2  he falls asleep in his chair with the TV on, and she stays until the show is over
+   Clips (images/characters/mom/tasks/, activity helping_landlord1): _0 folding on the couch, _1 the stove, _2 the armchair */
+<<silent>><<SetBackground $locations[19].img>><<set _v to setup.povVariant(3)>><</silent>>
+<<PovHeader $mom>>
+<<if _v === 0>>
+The laundry basket in his bedroom has stopped being a basket and become a hill, and I've been pretending not to see it for three visits now. Today I stop pretending. I carry the whole thing down to the machines in the basement while he complains from the armchair that I'm letting the heat out by leaving the door open, and I feed the machine every quarter in my purse.
+
+Gus rumbles at me from the corner of the basement. I tell him he's doing a good job. It feels silly, and it also feels like the right thing to do.
+
+<<Media "images/characters/mom/tasks/helping_landlord1_0.mp4" 600>>
+/* Mom on his couch with a basket of warm laundry, folding undershirts into neat squares, the TV on in the background */
+
+Back upstairs I fold it all on his couch while it's still warm. There are eleven undershirts, all the same and all a little yellow under the arms no matter what I do, a pile of socks that have lost their partners, and his shorts, the big plaid boxer kind, which a few weeks ago I would have picked up with two fingers and a face. Now I just fold them. They're laundry, and I've folded a lot of laundry in my life.
+
+<<silently>>
+<<set _msgs = [
+{ who: $landlord, text: "Never had a woman fold my shorts before. Dolores used to throw 'em at me." },
+{ who: $mom, text: "Well, Dolores had more patience than I do, from the look of this basket. When did you last wash anything, $landlord.callName? Be honest." },
+{ who: $landlord, text: "Define wash." },
+{ who: $mom, text: "Oh, you're terrible." },
+{ who: $landlord, text: "You like it. You're smiling." },
+]>>
+<</silently>>
+<<Chat _msgs>>
+
+I am smiling, which is the strange part. He keeps watching my hands while I fold, and my hands keep folding, and when he says something about how nice it must be to have hands like that on a man's underwear, I just hold up a pair and ask him whether he wants them in the top drawer or the second, because that's the only answer a comment like that deserves.
+
+There's one good shirt at the bottom, a white one with a collar, a little crushed. I find his iron in the hall closet behind a vacuum that doesn't have a bag and press it for him on a towel on the kitchen table.
+
+<<silently>>
+<<set _msgs = [
+{ who: $landlord, text: "What's that for?" },
+{ who: $mom, text: "For Sunday. Every man should have one good shirt ready for Sunday." },
+{ who: $landlord, text: "Got nowhere to go on Sunday, sweetheart." },
+{ who: $mom, text: "Then it'll be ready when you do." },
+]>>
+<</silently>>
+<<Chat _msgs>>
+
+I hang it on the back of his bedroom door on a real hanger, not a wire one, and he doesn't say anything else for a while. On the stairs I realize I didn't once notice the cologne today. I'm not sure what that says about me, and I've decided not to think about it until I'm home.
+<<elseif _v === 1>>
+I can't cook for him every day, and on the days I don't come down he eats crackers over the sink, he told me so himself, like it was a reasonable way to live. So today he's going to learn rice. Everybody can learn rice.
+
+<<silently>>
+<<set _msgs = [
+{ who: $mom, text: "One cup of rice, two cups of water, a little salt. That's all it is. You put the lid on and you leave it alone." },
+{ who: $landlord, text: "That's it? That's the whole trick?" },
+{ who: $mom, text: "That's the whole trick. The hard part is the leaving it alone." },
+{ who: $landlord, text: "I can leave things alone." },
+{ who: $mom, text: "You can't even leave the remote alone during the commercials." },
+]>>
+<</silently>>
+<<Chat _msgs>>
+
+<<Media "images/characters/mom/tasks/helping_landlord1_1.mp4" 600>>
+/* The old man at the stove holding a wooden spoon like a hammer, Mom beside him with her hand over his on the pot lid */
+
+He holds the spoon like he's about to nail something to the wall with it. I stand next to him and fix his grip, and he makes a whole production of how close I'm standing, how good I smell, how a man could get used to cooking lessons. I tell him he can get used to them when he can do rice. A month ago I would have taken a step back. Today I just take the spoon away from him before he stirs the lid off.
+
+Then the show comes on. I hear the theme music from the other room, and so does he, and he leans back to look through the doorway, and he keeps leaning, and I go to the bathroom for two minutes because I think it's safe.
+
+It isn't. I smell it from the hallway.
+
+<<silently>>
+<<set _msgs = [
+{ who: $mom, text: "$landlord.callName! The heat! I told you, low, low heat, you have to turn it down after it boils..." },
+{ who: $landlord, text: "I didn't touch it. The rice did that on its own." },
+{ who: $mom, text: "The rice did that on its own." },
+{ who: $landlord, text: "Store sells bad rice. Always has. I been telling 'em for years." },
+]>>
+<</silently>>
+<<Chat _msgs>>
+
+There's a black crust welded to the bottom of the pot and a layer of perfectly good rice on top of it, so we eat the top. He puts butter on his and so much salt I can hear it, and he tells me between bites that it's the best rice he's had in years, which says more about the last few years than about the rice.
+
+I leave him a note on the fridge with the recipe on it in big letters, and underneath it, LOW HEAT, underlined twice. He reads it while I'm putting my coat on and tells me I've got handwriting like a schoolteacher. He makes it sound like something dirty. I tell him to soak the pot overnight.
+<<else>>
+I finish the bathroom early, and he calls me into the living room before I can even ask what's next. His show is starting. He wants company for his show.
+
+<<silently>>
+<<set _msgs = [
+{ who: $landlord, text: "Sit. This one's good, there's a fella from Ohio been winning all week. Smug little bastard. I want to see him lose." },
+{ who: $mom, text: "Do you want a cup of tea while you watch?" },
+{ who: $landlord, text: "Want you to sit down, is what I want." },
+]>>
+<</silently>>
+<<Chat _msgs>>
+
+These days I sit in the middle of the couch and let the dip in the cushion do what it wants. I put my feet up on the footstool, because he does, and I've stopped caring what he can see of my legs from that chair, mostly because he can see a lot less than he thinks.
+
+<<Media "images/characters/mom/tasks/helping_landlord1_2.mp4" 600>>
+/* The old man asleep in his armchair with his mouth open, the TV light on his face, Mom on the couch with her feet up, watching the show */
+
+He talks through the whole first round, about the fella from Ohio, about the hostess and her teeth, which he's sure are fake, and her figure, which he's sure isn't, and how she'd have nothing on me, sweetheart, nothing at all. Then, in the middle of a sentence about the bonus round, his head tips back and he's gone. His mouth falls open and he snores so loud the man from Ohio has to compete with him.
+
+I could leave. I've done my hour, and the bathroom is clean, and nobody would know. But it feels rude to get up and walk out in the middle of the show, so I stay. I turn it down two notches, not off, because the silence would wake him, and I fold the blanket from the back of the couch over his knees. The man from Ohio loses on the very last question. I whisper the answer to the TV, and I'm right, and there's nobody to tell.
+
+When the credits roll I turn it down one more notch and let myself out. On the landing it occurs to me that I've just spent half an hour watching a man I used to avoid at the mailbox sleep. I wait for that to feel strange. It doesn't, really. It feels like I just did somebody a kindness and nobody saw, which is how most of my kindnesses go.
+<</if>>
+
+<<EndPov>>

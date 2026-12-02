@@ -18,8 +18,9 @@
 	<dt>Utilities</dt><dd>A flat bill every Monday morning, right now $<<= setup.utilitiesPerWeek()>> a week.</dd>
 	<dt>Budget</dt><dd>Office supplies, staff perks and marketing are weekly spending you choose yourself (below). They are charged on Monday morning too.</dd>
 	<dt>Tax</dt><dd>On Monday morning, too: <<= Math.round(setup.financeTuning.taxRate * 100)>>% of the profit of the week that just ended. Only income from tasks and projects counts, and everything you spend on the company is deducted first, including the budget and equipment. A week with a loss pays nothing.</dd>
+	<<if setup.dinerDealActive()>><dt>Fines</dt><dd>$manager.callName wants $sister.callName for at least <<= setup.dinerTuning.minShifts>> shifts a week at $diner.name. A week with fewer costs a fine of $<<= setup.dinerTuning.fine>>, charged with the Monday bills.</dd><</if>>
 	<<if $company.debts.length>><dt>Debts</dt><dd>Money you borrowed is paid back in weekly installments, every Monday morning together with the wages: $<<= setup.debtsPerWeek()>> a week right now.</dd><</if>>
-	<<if setup.rentAutomatic()>><dt>Rent</dt><dd>Paid out of the account every Monday morning with the other bills, right now $<<= $rent>> a week.</dd><<else>><dt>Rent</dt><dd>Taken when the landlord visits (below).</dd><</if>>
+	<<if setup.rentAutomatic()>><dt>Rent</dt><dd>Paid out of the account every Monday morning with the other bills, right now $<<= $rent>> a week.<<if setup.landlordDealActive()>> The deal with $landlord.callName changes it every week: each visit from $mom.callName or $sister.callName takes $<<= setup.landlordTuning.perVisit>> off, and a week without any visit costs $<<= setup.landlordTuning.missedWeek.toLocaleString("en-US")>> extra. The forecast shows where this week stands.<</if>></dd><<else>><dt>Rent</dt><dd>Taken when the landlord visits (below).</dd><</if>>
 </dl>
 <p>Some deals cost money too, which leaves the account the moment you agree to them. The account can go below zero, and a warning shows up at the top of the dashboard, but a deal you can't afford stays locked.</p>
 

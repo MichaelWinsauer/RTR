@@ -169,7 +169,7 @@
        Expenses share five colors in groups: rent, wages, running costs, tax and debts, purchases. */
     const TONES = ["#C48E33", "#4F8FE0", "#E0607E", "#9887ef", "#1FA88C"];
     const INCOME_TONES = { tasks: 0, projects: 1, revenue: 2, other: 3 };
-    const EXPENSE_TONES = { rent: 0, wages: 1, contractors: 1, utilities: 2, supplies: 2, perks: 2, marketing: 2, debts: 3, tax: 3, equipment: 4, deals: 4 };
+    const EXPENSE_TONES = { rent: 0, wages: 1, contractors: 1, utilities: 2, supplies: 2, perks: 2, marketing: 2, debts: 3, tax: 3, fines: 3, equipment: 4, deals: 4 };
 
     /* this week and last week as two bars split by category; the bigger week fills the track, the other is to scale */
     function splitBars(categories, tones, week, last) {

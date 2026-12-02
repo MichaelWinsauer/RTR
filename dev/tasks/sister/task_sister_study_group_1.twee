@@ -1,0 +1,93 @@
+:: Task Sister Study Group 1 [scene pov] {"position":"2400,5150","size":"100,100"}
+/* POV passage, her side of the task Study Group (task_sister_tutoring_college), stage 1: after The List (prof_theList)
+   she gets the students $prof.callName calls troublesome, one group per session, in the seminar room he booked for her.
+   Opened with the CCTV arrow while the task runs, or from her end-of-day report. No effects here (task data).
+   Three versions, one per report line of stage 1 (setup.povVariant, "Task variants" in Define Tasks):
+     0  the athletes: their coach sent them, they sit in the back with their feet on the chairs and call her "teach"
+     1  the STEM club: they correct her notation three times and apologize every time
+     2  the ones nobody notices: the commuters, the last row, the quiet one who asks if he can come again
+   They are the student groups of the later stages (LATER_STAGES_VISION.md 5.3). The prof looks, nothing more. */
+<<silent>><<SetBackground $locations[11].img>><</silent>>
+<<set _v to setup.povVariant(3)>>
+<<PovHeader $sister>>
+<<if _v === 0>>
+The list $prof.callName gave me has three groups on it, sorted by what he thinks is wrong with them. The athletes are at the top, under the heading "eligibility", which he underlined twice in case I missed how much he resents having to care.
+
+There are seven of them, and they arrive together, the way they apparently do everything, and fill the back row of the seminar room as if somebody assigned them seats by weight. Three of them put their feet up on the chairs in front of them. One has a protein shake the size of a fire extinguisher.
+
+<<silently>>
+<<set _msgs = [
+{ who: "Number 52", text: "Morning, teach." },
+{ who: $sister, text: "It's two in the afternoon." },
+{ who: "Number 52", text: "Afternoon, teach." },
+{ text: "He says 'teach' the way you'd say it about someone in a movie you shouldn't be watching. The others grin. I've been called worse by people I liked more, so I let it go." },
+]>>
+<</silently>>
+<<Chat _msgs>>
+
+I wore the tights, the thick black ones, and the plaid skirt that stops at the knee, and I can feel exactly where their eyes go every time I turn to write on the board. So I stop turning. I write sideways, like a crab, with my shoulder to the wall, and I make them come up front to do the problems instead.
+
+That changes the room. It's easy to grin from the back row, and a lot harder to grin with a marker in your hand and the rest of your team waiting for you to find the derivative of a sine. The first one up gets it wrong. The second one, the big one with the shake, gets it wrong more slowly. The third one, a quiet linebacker who hasn't said a word, gets it right, and looks at the board as if it betrayed him.
+
+<<silently>>
+<<set _msgs = [
+{ who: $sister, text: "See, now you have to come back on Thursday, because you're the only one who knows how to do it." },
+{ who: "Linebacker", text: "That's not fair." },
+{ who: $sister, text: "It's calculus, it was never going to be fair." },
+]>>
+<</silently>>
+<<Chat _msgs>>
+
+On the way out, Number 52 holds the door for me with a little bow and a look that goes all the way down to my shoes and takes its time coming back up. I thank him the way I'd thank a waiter. Behind me, through the glass of the door to the hallway, $prof.callName is standing with his clipboard, and I'm not sure which of us he was watching.
+<<elseif _v === 1>>
+The STEM club arrives eleven minutes early and brings its own whiteboard markers. They are in a ziplock bag, sorted by color, and they belong to a guy named Owen, who hands me the black one first, as if it's an honor.
+
+There are five of them. They're on $prof.callName's list under "attendance", because they've stopped coming to his lectures, and after ten minutes with them I understand why: they're all two chapters ahead and bored out of their minds.
+
+<<silently>>
+<<set _msgs = [
+{ who: "Owen", text: "Sorry. Sorry, it's just, you wrote dx over dt there, and I think you meant dy over dt? Because of the... sorry." },
+{ who: $sister, text: "No, you're right, good catch." },
+{ text: "Twenty minutes later, a girl with a cardigan corrects a subscript, and apologizes twice. Ten minutes after that, Owen again, a limit I wrote going the wrong way, and he apologizes so hard he turns red to the ears." },
+{ who: $sister, text: "You know you're allowed to just tell me I'm wrong, right? I won't fail you. I can't fail you. I don't even have a grade book." },
+{ who: "Cardigan", text: "That feels rude, though." },
+]>>
+<</silently>>
+<<Chat _msgs>>
+
+So I give up on teaching them anything and let them teach each other, and I stand at the board writing down what they tell me to. It's the best session I've ever run. They argue about the elegant way to solve a problem versus the fast way for twenty minutes, and by the end they've forgotten I'm the one holding the marker.
+
+Almost. Every time I turn around, every one of them suddenly finds the board extremely interesting. Owen can talk to me about the second derivative of anything, but he can't look at me while he does it. He looks at a point about a foot to the left of my head, the whole time, and when I hand him back his black marker at the end, his fingers don't touch mine.
+
+They thank me, one at a time, at the door. Cardigan says it was really efficient. From her I think that's the highest praise there is.
+<<else>>
+The third group on the list doesn't have a heading. It's just names, eleven of them, at the bottom of the page, under a little dash $prof.callName drew like he couldn't think what to call them. When I looked them up, they had nothing in common except that every one of them is failing quietly.
+
+Four of them come. They're commuters, mostly, with backpacks too heavy for one day and the look of people who've driven forty minutes to get here. They sit spread out across the room, one per row, like they each want to be close to the door.
+
+I do it differently with them. I don't stand at the board. I pull a chair into the middle of the room and go from one of them to the next, and with each of them I start at the very beginning, wherever their beginning happens to be.
+
+<<silently>>
+<<set _msgs = [
+{ who: "Commuter", text: "I didn't think anybody actually came to these. I thought it was one of those things they put on posters." },
+{ who: $sister, text: "It is one of those things they put on posters. My face is on the posters, actually, so I have to show up." },
+{ text: "She laughs, short and surprised, and after that she asks two questions, which I suspect is more than she's asked in the whole semester." },
+]>>
+<</silently>>
+<<Chat _msgs>>
+
+At the end, three of them are gone the second the clock hits four. The fourth, a guy from the last row with a gray jacket and a voice so quiet I've been leaning in all afternoon, packs his bag very slowly. He's waiting for the others to leave. When they have, he stops at my chair.
+
+<<silently>>
+<<set _msgs = [
+{ who: "Gray jacket", text: "Can I... is it okay if I come again? On Thursday?" },
+{ who: $sister, text: "Of course you can. That's what it's for." },
+{ who: "Gray jacket", text: "Okay. Okay, thanks." },
+]>>
+<</silently>>
+<<Chat _msgs>>
+
+He nods three times and leaves. It was so quiet that I almost missed it, the asking. I sit there for a minute in the empty room and think about all the people in my classes I've never once looked at, because I was always busy being looked at.
+<</if>>
+
+<<EndPov>>

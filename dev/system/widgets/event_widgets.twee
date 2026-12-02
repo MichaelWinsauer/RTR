@@ -185,7 +185,7 @@
 	<<set _epText to (_args[0] !== undefined ? _args[0] : "Back")>>
 	<div class="navigation-link"><<link _epText>>
 		<<set _epGo to ($povReturn || $cctv.returnPassage || $locations[$player.location.id].passage)>>
-		<<set $povReturn to null>>
+		<<set $povReturn to null>><<set $povVariant to null>>
 		<<goto _epGo>>
 	<</link>></div>
 <</widget>>

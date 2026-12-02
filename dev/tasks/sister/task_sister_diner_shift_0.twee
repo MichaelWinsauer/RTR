@@ -1,0 +1,89 @@
+:: Task Sister Diner Shift 0 [scene pov] {"position":"2900,4900","size":"100,100"}
+/* POV passage, her side of the task Diner Shift (task_sister_diner_shift), stage 0: behind the counter at $diner.name,
+   coffee and the register, before the regulars are hers (The Regulars). Opened with the CCTV arrow (once she has hidden
+   a camera there) or from her end-of-day report. No effects here.
+   Two versions, the same order as the report lines of the stage (setup.povVariant, "Task variants" in Define Tasks):
+     0  a dead afternoon, the man with the six refills and the quarter she is going to frame
+     1  the grilled cheese that came back for being "too cheesy"
+   She still wears the old uniform here: black jeans, the $diner.name polo, the apron.
+   Clips (images/characters/sister/tasks/, activity working_diner): working_diner0_0 (version 0), working_diner0_1 (version 1) */
+<<silent>>
+	<<SetBackground setup.getLocationBySysName("diner").img>>
+	<<set _v to setup.povVariant(2)>>
+<</silent>>
+<<PovHeader $sister>>
+<<if _v === 0>>
+By two in the afternoon $diner.name is so empty you can hear the pie case hum. The lunch people are gone, the dinner people are still at work, and the only customer is a man at the far end of the counter in a windbreaker, doing a word search in the free paper with a pen he brought from home.
+
+He's been here since noon. He ordered one coffee and the coffee is still technically the same coffee, in the sense that it's the same mug. I've refilled it five times. Every time I come by with the pot he puts his hand flat over the top, thinks about it, and then takes the hand away, like he's doing me a favor.
+
+<<Media "images/characters/sister/tasks/working_diner0_0.mp4" 600>>
+/* Behind the counter of the empty diner in the afternoon light, she leans on her elbows with the coffee pot beside her, the man in the windbreaker small at the far end */
+
+I wipe the counter. I wipe it again. I refill the ketchup bottles, which involves pouring ketchup from one bottle into another bottle, and I'm fairly sure it's the most pointless thing I've done since the group project in my first semester where three of us wrote the same paragraph.
+
+<<silently>>
+<<set _msgs = [
+{ who: $sister, text: "Top you off?" },
+{ who: "Word search man", text: "Is it fresh?" },
+{ who: $sister, text: "It's as fresh as it was an hour ago. It's the same pot. Nobody else has been in." },
+{ text: "He considers this very seriously, the way a person considers a mortgage." },
+{ who: "Word search man", text: "Go on, then." },
+]>>
+<</silently>>
+<<Chat _msgs>>
+
+That's six. At ten to three he folds the paper with the word search half done, which bothers me more than it should, gets his coat on, and walks out. I go to clear his spot and under the saucer, placed dead center like he measured it, there's a quarter. One quarter, heads up.
+
+I stand there and look at it for a while. Six refills, three hours, one quarter. That's about eight cents an hour if you're generous, and I'm not feeling generous.
+
+$manager.name comes out of the office for more sugar packets and sees me holding it.
+
+<<silently>>
+<<set _msgs = [
+{ who: $manager, text: "He leaves one every time. He's been coming here since before the jukebox broke." },
+{ who: $sister, text: "And you never said anything to him?" },
+{ who: $manager, text: "About what? He pays. That's more than half the people in here." },
+]>>
+<</silently>>
+<<Chat _msgs>>
+
+I put the quarter in my back pocket instead of the jar. I'm going to frame it and hang it over my desk, so that the next time somebody at the office complains about their workload I can just point at it.
+<<else>>
+The lunch rush at $diner.name isn't really a rush, it's more like a slow leak. People drift in, people drift out, and somewhere in the middle of it a woman at table six in a fleece vest orders the grilled cheese on sourdough with extra cheese, which I write down exactly like that, because that is what she said.
+
+<<Media "images/characters/sister/tasks/working_diner0_1.mp4" 600>>
+/* She sets a plate with a grilled cheese sandwich down in front of a woman in a fleece vest at a window table, still smiling */
+
+Eight minutes later she flags me down with the face of someone who has been personally wronged. She's pulled the two halves of the sandwich apart, and there's a long string of cheese still connecting them, sagging in the middle like a hammock.
+
+<<silently>>
+<<set _msgs = [
+{ who: "Fleece vest", text: "I'm sorry, I can't eat this. It's too cheesy." },
+{ who: $sister, text: "Too cheesy." },
+{ who: "Fleece vest", text: "It's just a lot of cheese. You can see it. It's overwhelming." },
+{ who: $sister, text: "You did order extra cheese. I wrote it down, I can show you the ticket if you want." },
+{ who: "Fleece vest", text: "Extra, yes. Not this." },
+]>>
+<</silently>>
+<<Chat _msgs>>
+
+I'd love to know where the line is. I'd genuinely love a diagram. But I've worked here long enough to know you don't win this one, so I take the plate back to the kitchen and tell the cook she wants it again with regular extra cheese, not cheesy extra cheese, and he looks at me for a long moment over the grill.
+
+<<silently>>
+<<set _msgs = [
+{ who: "The cook", text: "Regular extra." },
+{ who: $sister, text: "I'm only the messenger." },
+{ who: "The cook", text: "Tell her I'm going to make it exactly the same and she's going to love it." },
+]>>
+<</silently>>
+<<Chat _msgs>>
+
+He makes it exactly the same. I can see him do it, same bread, same two slices, same handful from the bag. I bring it back out, she takes one bite, closes her eyes and tells me that's so much better, thank you, sweetie, I hope I wasn't difficult.
+
+I tell her of course not. Then I go and stand behind the coffee machine for a minute, where nobody can see my face, and eat the first sandwich, which is honestly the best grilled cheese I've had in my life and not too anything.
+
+$manager.name catches me with my mouth full and doesn't even ask. He just takes it off my paycheck in his head. I can see him do the math.
+<</if>>
+
+<<EndPov>>

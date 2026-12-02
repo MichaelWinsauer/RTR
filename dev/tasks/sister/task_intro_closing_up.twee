@@ -1,0 +1,70 @@
+:: Task Intro Closing Up [event] {"position":"2275,5150","size":"100,100"}
+/* Task introduction of "Closing Up" (task_sister_diner_cleaning). An evening at home, at least a day after the Sales
+   Report (manager_salesReport), once her evenings are open (What Are We). She finds me in the living room or the kitchen:
+   $manager.callName asked her to stay and close up some evenings, the floor, the kitchen, the bathrooms, while he does the
+   register. She doesn't love it, and she half hopes I'll say no, because the evenings are when she stays late at the
+   office with me. I say yes. The diner wants her more than he did a month ago, and a manager who needs her is a manager
+   who owes me. The seed of The Closing Keys. EndTaskIntro unlocks the task. */
+<<silent>><<SetBackground $locations[$player.location.id].img>><</silent>>
+<<if $player.location.id === 3>>
+I'm standing at the open fridge, deciding between leftover lasagna and the leftover lasagna's leftover salad, when $sister.callName comes in still wearing her $diner.name apron. She takes the lasagna out of my hands, puts it in the microwave, and sets it to two minutes without asking whether I wanted it warm.
+<<else>>
+I'm on the couch with my laptop when $sister.callName comes in still wearing her $diner.name apron. She drops onto the other end, puts her feet up on the coffee table next to my mug, and looks at the ceiling for a while instead of at her phone, which is how I know she wants to talk about something.
+<</if>>
+
+<<silently>>
+<<set _msgs = [
+{ who: $sister, text: "So $manager.name asked me something today, and I told him I had to check with you first, which made him laugh at me, so now you're obligated to back me up whatever you say." },
+{ who: $player, text: "That depends on what he asked." },
+{ who: $sister, text: "He wants me to close some nights. After the last table's gone. Mop the floor, wipe down the kitchen, do the bathrooms, while he sits at the register and counts the money. He said Marisol does it slowly and the night guy does it badly." },
+{ who: $player, text: "And you do everything fast and well." },
+{ who: $sister, text: "Obviously. That's not the point." },
+]>>
+<</silently>>
+<<Chat _msgs>>
+
+<<linkreplace "Ask what the point is">>
+<<silently>>
+<<set _msgs = [
+{ who: $sister, text: "The point is the bathrooms. Have you seen the men's room at $diner.name? You worked there for a year, you must have." },
+{ who: $player, text: "I've seen it. I've also tried very hard to forget it." },
+{ who: $sister, text: "And the other point is it's evenings. I'd be there till nine some nights instead of..." },
+{ text: "She doesn't finish it. She doesn't have to. The evenings are when she stays late at my office with her shoes off, and both of us know it, and neither of us is going to say it in a house where $mom.callName could come down the stairs at any second." },
+{ who: $sister, text: "Instead of having a life. That's all I'm saying." },
+]>>
+<</silently>>
+<<Chat _msgs>>
+
+She's waiting for me to tell her no. I can see it in how she's sitting. She wants me to say forget it, he can find somebody else, so she can go back tomorrow and tell $manager.name that her $sister.playerRelation wouldn't let her, and keep her evenings, and it won't have been her decision.
+
+But a month ago $manager.name would have handed that mop to whoever was standing closest to it. He didn't. He came to me with a printout and eighteen percent, and now he wants her there after closing too, because he doesn't trust anybody else in his own diner to do it right. That man spent a year telling me I'd never run anything. Now he can't run his own restaurant without my family in it.
+
+<<linkreplace "Tell her yes">>
+<<silently>>
+<<set _msgs = [
+{ who: $player, text: "Do it. A few nights a week, not every night. I'll tell him which ones." },
+{ who: $sister, text: "Seriously? I gave you a perfect opening there." },
+{ who: $player, text: "I noticed. It was a good one." },
+{ who: $player, text: "He's started to need you. That's worth more to us than a few evenings. And the nights you're not there, you know where to find me." },
+{ who: $sister, text: "At your desk. Doing invoices. Very romantic." },
+{ who: $player, text: "I'll save the boring ones for when you're there to watch." },
+]>>
+<</silently>>
+<<Chat _msgs>>
+
+<<if $player.location.id === 3>>The microwave beeps. She takes the lasagna out, peels the plastic off with two fingers, and eats the first bite herself, standing up, before she hands me the plate with the fork already in it.<<else>>She picks my mug up off the coffee table, finds it's empty, and puts it back down with a sigh, as if that settles something.<</if>>
+
+<<silently>>
+<<set _msgs = [
+{ who: $sister, text: "Fine. But if I find something living in that men's room, I'm bringing it home and it's sleeping in your bed." },
+{ who: $player, text: "Deal." },
+{ who: $sister, text: "And you have to tell $manager.name yourself, because I'm not giving him the satisfaction of saying 'I told you so' about you." },
+]>>
+<</silently>>
+<<Chat _msgs>>
+
+She goes upstairs with her apron over her shoulder. I text $manager.name two evenings and a time, and the answer comes back in under a minute, one word long, no punctuation, which from him is practically a thank-you card.
+
+<<EndTaskIntro "task_sister_diner_cleaning" "Finish the evening">>
+<</linkreplace>>
+<</linkreplace>>

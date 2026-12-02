@@ -836,7 +836,8 @@
 
    <<LogDay $sister "diner_incident" ["deal"]>>   an entry for an event or a deal (Profile Widgets)
    setup.logDay(who, kind, id [, extra])          the same from code; extra is merged into the entry
-   setup.logTaskReport(sysName, task)             completeTaskEntry: the entry for a finished task with a report
+   setup.logTaskReport(sysName, task [, variant]) completeTaskEntry: the entry for a finished task with a report (variant:
+                                                  the version the run played, kept as its line, "Task variants" in Define Tasks)
    setup.dayReportSource(who, entry)              { line, ask, passage } of an entry, or null
    setup.dayReportWorkStart(who)                  the row her workday starts at today, or null (weekend: no work)
    setup.dayReportCurrent(who, entry)             the entry can still be asked about right now
@@ -895,11 +896,11 @@
     const entry = Object.assign({ kind: kind, id: id, day: State.variables.date.dayCount }, extra || {});
     /* a list of lines: pick one now, so the summary says the same thing all evening */
     const source = setup.dayReportSource(npc, entry);
-    if (source && Array.isArray(source.lines)) { entry.line = random(0, source.lines.length - 1); }
+    if (source && Array.isArray(source.lines) && typeof entry.line !== "number") { entry.line = random(0, source.lines.length - 1); }
     npc.dayLog.push(entry);
 }>>
 
-<<set setup.logTaskReport = (sysName, task) => {
+<<set setup.logTaskReport = (sysName, task, variant) => {
     const live = setup.getLiveTask(task);
     if (!live) { return; }
     const stage = setup.getTaskStage(live);
@@ -909,7 +910,10 @@
         try { if (!Scripting.evalTwineScript(report.requires)) { return; } }
         catch (e) { console.error("setup.logTaskReport: requires of " + live.id + " failed: " + e.message); return; }
     }
-    setup.logDay(sysName, "task", live.id, { stage: Number(live.stage) || 0 });
+    const extra = { stage: Number(live.stage) || 0 };
+    /* the version this run played ("Task variants", Define Tasks) is the line she tells */
+    if (typeof variant === "number") { extra.line = variant; }
+    setup.logDay(sysName, "task", live.id, extra);
 }>>
 
 <<set setup.dayReportSource = (who, entry) => {

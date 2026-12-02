@@ -115,7 +115,7 @@ Done 2026-11-15, except Party Animal (see below). Every touched passage was rend
 - [ ] "Accept Default & Skip Intro" shows in Character Configuration even with `$debug` off.
 
 **Systems with no content yet**
-- [ ] The weekly 3-shift diner rule with fines. `visitedLandlordThisWeek` is never read or reset.
+- [x] The weekly 3-shift diner rule with fines, and the weekly landlord rule (each visit lowers the rent, a week without one costs extra). *Built 2026-12-02: "The diner deal" (Define Tasks), "The landlord deal" (Define Misc).*
 - [ ] Weekend task cells.
 - [ ] The `exhibition` stat: only displayed, with no statDefs keys.
 - [ ] Flirt and client-entertainment tasks.

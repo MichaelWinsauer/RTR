@@ -21,6 +21,10 @@
    duration         days until it is due, counted from the start
    task             id of the task that belongs to it (Define Tasks), shown in the project window.
                     onStart activates it
+   taskRuns         optional: the project only counts as finished once that task has also run this often since
+                    the project started (the progress meetings of the prototype of $boss.callName), on top of the
+                    requirements. setup.projectTaskRuns(p) counts them, the project window shows them
+   taskRunsLabel    what those runs are called there ("Meetings")
    revenue          paid every night while it is active
    reward           paid once on completion (shrinks when late, see "Project logic" below). 0 for an in-house
                     project nobody pays for
@@ -46,11 +50,15 @@
         duration: 21,
         active: false,
         task: "task_mom_client_consultant",
+        /* her progress meetings with him (task_mom_client_consultant): the unit is only handed over after three */
+        taskRuns: 3,
+        taskRunsLabel: "Meetings",
         onStart: [],
         revenue: 250,
         reward: 25000,
-        /* the support project is unlocked by the handover (quest mom_briefing), not by finishing this */
-        onComplete: [],
+        /* the support project is unlocked by the handover (quest mom_briefing), not by finishing this. The meetings
+           end with the project: after the handover she does his on-site support (task_mom_onsite_support) */
+        onComplete: [ () => setup.lockTask("task_mom_client_consultant") ],
         completed: false,
         timesCompleted: 0,
         assigned: [],
@@ -97,7 +105,7 @@
         cooldown: 0,
         duration: 7,
         active: false,
-        task: "task_mom_client_consultant",
+        task: "task_mom_onsite_support",
         onStart: [],
         revenue: 40,
         reward: 5000,
@@ -432,6 +440,9 @@
     project.startedAtDay = v.date.dayCount;
     /* due is a dayCount, compare it with setup.getProjectDaysLeft, never with $date.today (the weekday) */
     project.due = v.date.dayCount + project.duration;
+    /* where the count of its task stands now: taskRuns counts the runs from here (setup.projectTaskRuns) */
+    const startTask = project.task ? setup.getTaskById(project.task) : null;
+    project.taskStartCount = startTask ? (Number(startTask.count) || 0) : 0;
 
     if (project.task) {
         const task = setup.getTaskById(project.task);
@@ -489,9 +500,19 @@
     return Math.round((Number(project.reward) || 0) * setup.getProjectRewardFactor(project));
 }>>
 
+/* setup.projectTaskRuns(p)   how often its task ran since it started ({ done, need }), need 0 without taskRuns */
+<<set setup.projectTaskRuns = (project) => {
+    const need = Number(project.taskRuns) || 0;
+    const task = project.task ? setup.getTaskById(project.task) : null;
+    const done = task ? Math.max(0, (Number(task.count) || 0) - (Number(project.taskStartCount) || 0)) : 0;
+    return { done: Math.min(done, need), need: need };
+}>>
+
 <<set setup.isProjectDone = (project) => {
     const requirements = project.requirements || {};
     const progress = project.progress || {};
+    const runs = setup.projectTaskRuns(project);
+    if (runs.done < runs.need) { return false; }
     return Object.keys(requirements)
         .filter((cat) => Number(requirements[cat]) > 0)
         .every((cat) => (Number(progress[cat]) || 0) >= Number(requirements[cat]));

@@ -1,0 +1,69 @@
+:: Task Sister Diner Shift 3 [scene pov] {"position":"3275,4900","size":"100,100"}
+/* POV passage, her side of the task Diner Shift (task_sister_diner_shift), stage 3: after The Uniform (manager_uniform).
+   The new uniform for "the brand": a short dress with buttons down the front, the logo over the chest, a little apron
+   and a name tag (check against the clips). She works every weekday now. The exhibition is the uniform itself: the room
+   looks, a trucker's hand on her hip is as far as it goes. Opened with the CCTV arrow or from her end-of-day report.
+   No effects here.
+   Two versions, the same order as the report lines of the stage (setup.povVariant, "Task variants" in Define Tasks):
+     0  she has stopped bending down for anything below the counter, the forks stay on the floor
+     1  the old regular in booth four does not look at her anymore, only at his eggs
+   Clips (images/characters/sister/tasks/, activity working_diner3): working_diner3_0, working_diner3_1 */
+<<silent>>
+	<<SetBackground setup.getLocationBySysName("diner").img>>
+	<<set _v to setup.povVariant(2)>>
+<</silent>>
+<<PovHeader $sister>>
+<<if _v === 0>>
+The new uniform is a dress, technically, in the sense that it's one piece of fabric and you wear it. It's the pale blue from the logo, with white buttons down the front that $manager.name insists are "retro" and a skirt that stops at a place on my thigh where no skirt in a restaurant should ever stop. The catalog photo had the girl standing perfectly still with her hands folded. I understand why now. The catalog girl never had to reach for anything.
+
+<<Media "images/characters/sister/tasks/working_diner3_0.mp4" 600>>
+/* She walks down the aisle between the booths in the short pale blue uniform dress, a tray on one hand, heads turning at the tables she passes */
+
+In the first week I learned the rules the hard way. You don't reach for the top shelf of the pie case, you get the step stool. You don't lean across a booth to grab the far plate, you walk around. And you never, ever bend over, not for a dropped napkin, not for a dropped straw, not for anything at all that lands below counter height.
+
+Today a man at table two knocks his fork off the edge of the table with his elbow. It clatters right by my foot. The whole table goes quiet and watches it, and then watches me, and I can feel all three of them waiting.
+
+<<silently>>
+<<set _msgs = [
+{ who: "Table two", text: "Oops." },
+{ who: $sister, text: "No problem at all. I'll bring you a fresh one." },
+{ who: "Table two", text: "That one's right there, though." },
+{ who: $sister, text: "It's on the floor, hon. Health code. Clean fork in thirty seconds." },
+]>>
+<</silently>>
+<<Chat _msgs>>
+
+I walk away. Behind me I hear one of them laugh, and somebody say "worth a try" not quite quietly enough. When I come back with the clean fork, the dirty one is still on the floor by my shoe, and it's going to stay there until closing. There are four of them under different tables right now. I've started thinking of them as a little colony.
+
+Later, a trucker at the counter pays his check, and when I come around the end of the counter to take his plate he puts his hand on my hip, just resting there, warm through the thin fabric, and says thank you, darling, like the hand is part of the thank you. I let it stay until I've picked up the plate. Then I step out of it and smile and wish him a safe drive, and he tips twelve dollars on a seven-dollar check.
+
+The new uniform has a little pocket on the apron for tips. It fills up faster than the old one did.
+<<else>>
+Booth four still gets two eggs over medium, rye toast with no butter and a decaf he lets go cold. I still bring it to him before he has to ask, the way I have since my first week. That part hasn't changed.
+
+What has changed is that he used to look up when I set the plate down. He used to fold his hands and ask about my exams, or tell me about the weather in the town he grew up in, where apparently it was always either flooding or on fire.
+
+<<Media "images/characters/sister/tasks/working_diner3_1.mp4" 600>>
+/* The old man in the brown cardigan alone in booth four with his eyes fixed on his plate, her standing at the edge of the booth in the short uniform, holding the coffee pot */
+
+Since the uniform, he looks at his eggs. He looked at them on Monday when I said good morning and he looked at them on Wednesday when I asked if he wanted more decaf. Today I stand at the end of his booth with the pot for a while, waiting for him to look up, and he very carefully cuts a piece of toast into four smaller pieces of toast.
+
+<<silently>>
+<<set _msgs = [
+{ who: $sister, text: "More decaf?" },
+{ who: "The man in booth four", text: "No, thank you, dear. I'm fine." },
+{ who: $sister, text: "How's your knee doing? You said it was acting up last week." },
+{ who: "The man in booth four", text: "Better. It's better." },
+{ text: "He says it to the eggs. He's being polite to me, I realize, in the only way he can think of, which is by not looking." },
+]>>
+<</silently>>
+<<Chat _msgs>>
+
+Everybody else in here looks. The construction crew looks, the truckers look, the tire shop guys look so hard they forget to finish their sentences. I've gotten used to that faster than I thought I would, and some days I even sort of like it.
+
+But I would honestly rather have every one of them stare than have this one man not. He's the only person in the room who knew me before the dress, and he's decided the kindest thing he can do is pretend he doesn't see it.
+
+When he leaves, his little tower of coins is the exact same height as always. I don't know why I was expecting it to change.
+<</if>>
+
+<<EndPov>>

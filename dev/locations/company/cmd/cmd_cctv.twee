@@ -30,12 +30,14 @@
     An activity clip (cctvPassage) costs no time.*/
   <<if _cctvTarget and _cctvTarget.passage>>
     <<set _cctvPassage to _cctvTarget.passage>>
+    <<set _cctvVariant to _cctvTarget.variant>>
     <<set _cctvLeft to (_cctvTarget.taskEnd !== undefined ? Math.max(0, _cctvTarget.taskEnd - $time.current.actionSlot) : 0)>>
     <<set _cctvTip to (_cctvLeft > 0 ? "Watch it from her side, until she is done (" + _cctvLeft + (_cctvLeft === 1 ? " action)" : " actions)") : "Watch it from her side")>>
-    <<capture _cctvPassage, _cctvLeft>>
+    <<capture _cctvPassage, _cctvLeft, _cctvVariant>>
       <span class="cctv-arrow-enabled" @title="_cctvTip"><<link "->">>
         <<set $cctv.returnPassage to passage()>>
         <<set $povReturn to passage()>>
+        <<set $povVariant to _cctvVariant>>
         <<if _cctvLeft > 0>>
           <<set $playerWorking to false>>
           <<UseAction _cctvLeft>>

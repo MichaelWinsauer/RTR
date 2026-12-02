@@ -89,7 +89,7 @@ The formats from the proposal carry over: POV swaps behind the CCTV arrow, the e
 ### 1.7 What Stage 1 already sets up
 
 The side lines in Stage 1 ([STAGE1_PROPOSAL.md](STAGE1_PROPOSAL.md), section 7) open every venue of sections 2 to 5 and climb to level 2, so the later stages start at level 3 or 4. They also introduce each venue's people once:
-- **Landlord:** the three card buddies (Card Night), his footage (What He Saw), the park (The Walk).
+- **Landlord:** the three friends on the bench (The Walk; Card Night is dropped from Stage 1 for now), his footage (What He Saw), the park, the shop.
 - **Manager:** the construction crew, the trucker and the old regular (The Regulars), and Mom's one shift (Cover Shift).
 - **Boss:** her old colleagues on floor 6 and the woman at her old desk (Floor Six), and the player's file on him (The Support Review).
 - **Prof:** the athletes, the STEM club and the outsider (The List), Mom in front of a class (The Guest Lecture), and the dean as the obstacle (The Dean's Visit).
@@ -131,7 +131,7 @@ Three is enough. Each one gives the card nights a different flavor without new v
 ### Key beats (suggestions)
 1. **The Offer** (Stage 2 opener): the player's answer to The Sale. He doesn't buy the building with money.
 2. **The Deed**: the building is signed over, piece by piece, one milestone per floor.
-3. **The Stakes**: Card Night again (Stage 1 introduced it at level 1 to 2, she only served). This time she's what they play for. He invites the player too. The player declines and watches the CCTV instead.
+3. **The Stakes**: the first card night (Stage 1 only introduced his three friends, on the bench in the park). This time she's what they play for. He invites the player too. The player declines and watches the CCTV instead.
 4. **The Bench**: the walk through the park from Stage 1, with a stop on the bench where his friends sit. A public-risk scene.
 5. **The Footage**: his own recordings of the helpers (What He Saw, Stage 1) are an archive by now. Whoever has the building has the archive. A currency of its own.
 6. **The landlord's last day**: once the building is the player's, what happens to the old man? He stays as a tenant who now pays in a different way, or he's simply gone.

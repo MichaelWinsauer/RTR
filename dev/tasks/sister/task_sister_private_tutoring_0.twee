@@ -1,0 +1,93 @@
+:: Task Sister Private Tutoring 0 [scene pov] {"position":"2650,5150","size":"100,100"}
+/* POV passage, her side of the task Private Tutoring (task_sister_private_tutoring), stage 0: one student from the list
+   of $prof.callName, one-on-one, for an hour in our living room. Opened with the CCTV arrow while the task runs (if the
+   living room has a camera), or from her end-of-day report. No effects here (task data).
+   Three versions, one per report line (setup.povVariant, "Task variants" in Define Tasks):
+     0  one of the athletes: he looks at the house, then at her, and they get through two problems
+     1  the STEM guy with labeled pencils, who asks to see the workshop I "must have"
+     2  the quiet one from the last row: every problem right, tea he holds and never drinks, he does not want to leave
+   Later stages can bring their own scenes with the students. */
+<<silent>><<SetBackground $locations[2].img>><</silent>>
+<<set _v to setup.povVariant(3)>>
+<<PovHeader $sister>>
+<<if _v === 0>>
+Tyler from the back row of the athletes rings the doorbell eight minutes late, which for him is basically early. He's in a team hoodie with the sleeves pushed up, and the first thing he does when I open the door is lean back and look up at the house, the whole front of it, all the way to the roof.
+
+<<silently>>
+<<set _msgs = [
+{ who: "Tyler", text: "You live here? Like, this is your house?" },
+{ who: $sister, text: "It's my $mom.relation's house. I just get to complain about the stairs." },
+{ who: "Tyler", text: "Damn, teach. I figured you lived in the dorms like a normal person." },
+]>>
+<</silently>>
+<<Chat _msgs>>
+
+He gives himself the tour on the way to the living room without being asked: the framed photos in the hallway, the good lamp, the bookshelf, which he looks at the way you'd look at a museum display for a country you've never heard of. Then he sits down on the couch, spreads both arms along the back of it, and looks at me.
+
+He's not subtle about it. He looks at my legs while I set out the worksheets, and at my chest when I lean over to point at the first problem, and when I look up, he doesn't even bother to look away, he just smiles, like we're both in on something.
+
+<<silently>>
+<<set _msgs = [
+{ who: $sister, text: "The problem is down here, Tyler." },
+{ who: "Tyler", text: "I know where the problem is." },
+{ who: $sister, text: "Great, then you can solve it. Out loud, so I can hear where you go wrong." },
+]>>
+<</silently>>
+<<Chat _msgs>>
+
+He goes wrong at the second line, every time, in exactly the same place, and I make him go back to the start four times until he stops going wrong there. It takes fifty minutes and two problems. When the second one comes out right, he punches the air, actually punches it, and almost knocks over the lamp.
+
+At the door he says I should come to a game sometime. I tell him I'll think about it. I don't, much, but I do notice on my way back to the couch that I'm not annoyed, and I'm not completely sure why not.
+<<elseif _v === 1>>
+Owen brings his own pencils. They're in a flat tin, six of them, sharpened to the same length, and every one has a tiny label on it in a label-maker font: 2H, HB, B, and three more I don't know the meaning of. He lays the tin on the coffee table and then lines it up with the edge of the table.
+
+He's not on the list because he's failing. He's on it because he stopped going to the lectures, and after twenty minutes it's obvious he could teach the course. What he actually wants from me, I figure out by the second problem, is somebody to explain it back to, so he can hear that he's right.
+
+So I let him. I nod and say "wait, why" in the right places, and he lights up every time and explains it again, faster.
+
+<<silently>>
+<<set _msgs = [
+{ who: "Owen", text: "Can I ask something? Not about calculus." },
+{ who: $sister, text: "You've earned one. Go ahead." },
+{ who: "Owen", text: "Your $sister.playerRelation's company. The one building the focus equipment for the study. Is the workshop here? In the house? I'd really like to see a prototype board, I wouldn't touch anything." },
+{ who: $sister, text: "He doesn't have a workshop, he has an office downtown. Here he has a desk and a lot of cables." },
+{ who: "Owen", text: "Huh. Most hardware people have a workshop." },
+]>>
+<</silently>>
+<<Chat _msgs>>
+
+He says it without any suspicion at all, as a fact about the world, and goes back to his pencils. I sit there with the worksheet on my knee and think about the door to $player.name's room, and how I don't actually know what's in the boxes under his bed, and how I've never once asked.
+
+Owen packs his tin at exactly the hour, thanks me formally, and asks if Thursday works. It does. I'm going to ask $player.name tonight whether he has a workshop. I'm almost sure he'll laugh.
+<<else>>
+The quiet one from the last row is called Nate. I only know that because I asked him twice, the second time leaning in, and he said it to his shoes.
+
+He's early, and he sits at the very end of the couch with his backpack on his knees until I tell him he can put it down. Then he does every problem I give him, right, quickly, without looking up. I keep waiting for the part where he gets stuck, and it doesn't come. He isn't failing because he can't do it. He's failing because he never turns anything in.
+
+<<silently>>
+<<set _msgs = [
+{ who: $sister, text: "Nate, these are all right. All of them. Why did you get a twelve on the last quiz?" },
+{ who: "Nate", text: "I didn't hand it in." },
+{ who: $sister, text: "Why not?" },
+{ text: "He shrugs. It's the kind of shrug that has a whole year in it, and I decide I'm not going to dig it out of him on our first afternoon." },
+]>>
+<</silently>>
+<<Chat _msgs>>
+
+I make tea instead, because it's what $mom.callName does when somebody in this house doesn't want to talk, and it mostly works. I put a cup in front of him. He wraps both hands around it right away and holds it there, the whole rest of the hour, while I give him the next sheet and he does that one too. He never drinks any of it. He just holds it, like it's keeping him warm in a room that isn't cold.
+
+When the hour is up, he doesn't move. He looks at the clock and then at the worksheet and asks if there's another one. There isn't. I make him one up on the spot, three problems, and he does them slowly, more slowly than anything else he's done all afternoon.
+
+<<silently>>
+<<set _msgs = [
+{ who: $sister, text: "You can come back on Thursday, you know. You don't have to finish the whole course today." },
+{ who: "Nate", text: "Okay." },
+{ text: "He puts the cup down very carefully, still full and cold by now, and goes." },
+]>>
+<</silently>>
+<<Chat _msgs>>
+
+I pour the tea out in the kitchen and stand there for a second with the empty cup. I don't think anybody has made that guy tea in a long time.
+<</if>>
+
+<<EndPov>>

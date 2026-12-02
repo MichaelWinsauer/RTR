@@ -1,0 +1,97 @@
+:: Task Sister Closing Up 0 [scene pov] {"position":"3400,4900","size":"100,100"}
+/* POV passage, her side of the task Closing Up (task_sister_diner_cleaning): after the last table she cleans $diner.name,
+   the floor, the kitchen and the bathrooms, while $manager.callName does the register. Nothing happens. The seed for The
+   Closing Keys and for what "closing" means in Stage 2: the empty diner at night, the blinds down, him staying. Opened with
+   the CCTV arrow or from her end-of-day report. No effects here.
+   Three versions, the same order as the report lines of the stage (setup.povVariant, "Task variants" in Define Tasks):
+     0  she mops the whole floor twice, because he walks through it with his shoes on, almost surely on purpose
+     1  the men's room, and what somebody wrote about her on the stall door
+     2  he sits at the counter with the register tape the whole time and watches her do the booths, and counts nothing
+   Clips (images/characters/sister/tasks/, activity cleaning_diner0): cleaning_diner0_0, _1, _2 (one per version) */
+<<silent>>
+	<<SetBackground setup.getLocationBySysName("diner").img>>
+	<<set _v to setup.povVariant(3)>>
+<</silent>>
+<<PovHeader $sister>>
+At nine the last table leaves, two nurses splitting a slice of cherry pie, and $manager.name walks to the door behind them and turns the sign and pulls the blinds down one after another, all the way along the front windows. With the blinds down $diner.name looks smaller, like a room in somebody's house. The neon in the window keeps buzzing to the parking lot, but in here it's just the fluorescent tubes and the hum of the pie case and the two of us.
+
+<<if _v === 0>>
+I do the floor first, because the floor is the worst and I like getting the worst thing over with. Hot water, the yellow bucket with the squeaky wheel, the gray mop that is older than me and smells like it. I start at the back by the restrooms and work toward the door in long stripes, the way the night guy showed me on my first week, so you never have to walk over anything wet.
+
+<<Media "images/characters/sister/tasks/cleaning_diner0_0.mp4" 600>>
+/* The empty diner at night with the blinds down, she mops the checkered floor in long strokes, her apron off, the bucket beside her */
+
+It takes twenty minutes. The floor shines. I'm leaning on the mop, admiring it a little, honestly, when $manager.name comes out of the kitchen with a box of napkins and walks straight across the whole thing to the counter. Then back to the kitchen for the second box. Then out again.
+
+<<silently>>
+<<set _msgs = [
+{ who: $sister, text: "It's wet." },
+{ who: $manager, text: "I can see that it's wet." },
+{ who: $sister, text: "You walked through it three times." },
+{ who: $manager, text: "Four. You missed one. Floor's not done till it's dry, kid, that's how the night guy does it, and the night guy's been doing it since you were in diapers." },
+]>>
+<</silently>>
+<<Chat _msgs>>
+
+There are perfect footprints all the way from the kitchen to the counter, two sets going each way, like a dance diagram. I look at them, and then I look at him. He's putting napkins in the dispensers one by one with his back to me, and I'd swear he's smiling.
+
+So I do it again. The whole thing, back to front, long stripes. This time he stays behind the counter until I've finished the last strip by the door, and then he walks out across it to get his jacket from the hook, slowly, because he has to.
+
+I'm almost sure it was on purpose. I'm also almost sure he wanted to see if I'd do it twice without complaining, and I did, and I don't know yet whether I passed something or failed it.
+<<elseif _v === 1>>
+I leave the men's room for last, because I'm not an idiot. I put on two pairs of gloves, the yellow ones over the blue ones, and I prop the door open with the bucket so I don't have to breathe in there more than I absolutely need to.
+
+<<Media "images/characters/sister/tasks/cleaning_diner0_1.mp4" 600>>
+/* The narrow men's room of the diner, one stall, a cracked mirror, she stands in the doorway in double gloves holding a spray bottle like a weapon */
+
+I'm not going to describe the floor. I'm not going to describe the sink, or what I found behind the sink, which I think used to be a sandwich. I spray everything that holds still and some things that don't, and I scrub until my arms hurt, and I hum the whole time so I don't have to hear any of it.
+
+Then I get to the stall door.
+
+People write on stall doors. I know that. There's a phone number from what has to be the nineties, and a drawing of a fish that someone has worked on very hard, and an argument about a football team going back years. But in the middle, in fresh black marker, there's something new. It's about the new waitress. It says what somebody would like the new waitress to do in here, in detail, and somebody else has drawn an arrow to it and written underneath, AGREED.
+
+I'm the new waitress. There isn't another one.
+
+I stand there with the spray bottle for a long time. Then I spray it and scrub it, and it doesn't come off, because it's the good kind of marker, so I scrub harder until the paint underneath starts coming up with it, and now there's a pale scraped patch in the middle of the door, which is almost worse. Everybody who sits in there is going to wonder what used to be written on it.
+
+<<silently>>
+<<set _msgs = [
+{ who: $manager, text: "Everything all right in there? You've been in there twenty minutes." },
+{ who: $sister, text: "Somebody wrote something on the stall." },
+{ who: $manager, text: "People write things. I paint it over once a year." },
+{ who: $sister, text: "It was about me." },
+{ text: "There's a pause from the other side of the door. Not a long one." },
+{ who: $manager, text: "Huh. Well. Means they're thinking about the place." },
+]>>
+<</silently>>
+<<Chat _msgs>>
+
+I don't tell $player.name what it said. I tell him never to ask me about the men's room, and he laughs, and that's the end of it. But for the rest of the week, every time one of the regulars comes out of there and goes back to his table, I wonder whether he's the one who wrote it, or the one who agreed.
+<<else>>
+I do the booths in order, one through eight. Wipe the tables, wipe the seats, check the cracks for french fries and quarters and, once, a set of dentures that nobody has ever come back for and that $manager.name keeps in a sandwich bag in the office like a trophy. Refill the salt, refill the pepper, square the napkin holder against the wall.
+
+<<Media "images/characters/sister/tasks/cleaning_diner0_2.mp4" 600>>
+/* She kneels on the bench of a red vinyl booth to wipe the far end of the table, the manager in the background at the counter with a long curl of register tape in his hands, watching */
+
+$manager.name sits at the counter with the register drawer open and the day's tape pulled out in a long white curl over his hands. That's what he said he'd be doing, counting the register. Except that every time I look over, he's looking at me, and the tape hasn't moved. I can see the end of it, and it's the same end it was ten minutes ago.
+
+I know how the guys at the counter look at me, I get that ten times a shift, and he doesn't look at me like that. He looks at me the way he watches the grill when the new cook is on, not unfriendly, just very, very interested in whether it comes out right.
+
+<<silently>>
+<<set _msgs = [
+{ who: $sister, text: "You're not counting." },
+{ who: $manager, text: "I'm counting." },
+{ who: $sister, text: "You've been holding the same piece of tape since booth three." },
+{ who: $manager, text: "Booth three took you four minutes. Booth five took you three. Marisol takes nine, and she misses the salt." },
+{ who: $sister, text: "So you're counting me." },
+{ who: $manager, text: "I'm counting what I pay for. Do six, kid, it's late." },
+]>>
+<</silently>>
+<<Chat _msgs>>
+
+I do six. I kneel up on the bench to reach the far end of the table, the way you have to, and I don't look at the counter while I do it, and I can feel exactly where he's sitting anyway.
+
+When I'm done with eight, he finally closes the register drawer, without counting a single bill, writes a number on the bag that I'm pretty sure he made up, and says good night, see you Thursday. He doesn't ask if Thursday is all right. He's already decided it is.
+<</if>>
+
+<<EndPov>>

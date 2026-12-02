@@ -199,14 +199,16 @@
         if (!setup.startProject(id)) { project.active = true; }
         setup.completeProject(project);
     })>>
-    <<run setup.getTaskById("task_mom_client_consultant").active = true>>
+    /* the meetings of the prototype (Client Consultant) ended with it; her On-site Support opens with the support
+       project, which the set of The Briefing unlocks */
     <<run setup.getTaskById("task_sister_diner_shift").active = true>>
 
     /* the quest lines: every skipped quest's set runs (staff hired, tasks unlocked, the noon routine, the college tutoring) */
     <<SkipToQuest $player "main_veil" "false">>
     <<SkipToQuest $mom "mom_boozeNight" "false">>
     <<SkipToQuest $sister "sister_theAsk" "false">>
-    <<SkipToQuest $prof "prof_end" "false">>
+    /* past The Proposition: The Face of the Project (the talk with her that unlocks her study group) comes next */
+    <<SkipToQuest $prof "prof_faceOfProject" "false">>
     <<run State.variables.company.mails[3].read = true>>
     <<run State.variables.company.mails[3].answered = true>>
     <<run State.variables.company.mails[3].answerOptions = []>>

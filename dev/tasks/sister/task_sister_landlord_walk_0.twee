@@ -1,0 +1,52 @@
+:: Task Sister Landlord Walk 0 [scene pov] {"position":"3750,4900","size":"100,100"}
+/* POV passage, her side of the task A Walk with the landlord (task_sister_landlord_walk), after The Walk. Off-site (the
+   park): there is no camera, so this only opens from her end-of-day report. Effects are in the task data.
+   The pharmacy across the park, his knee, her arm. He stops at the bench by the pond and introduces her to his three
+   friends as "the girl who helps"; the ex-military one salutes her. Nothing happens beyond her arm.
+   Clips (images/characters/sister/tasks/, activity walking_landlord0): _0 the path, arm in arm; _1 the salute */
+<<silent>><<SetBackground $locations[24].img>><</silent>>
+<<PovHeader $sister>>
+He's in the lobby when I come down, wearing a tweed cap and a jacket that has spent the last decade in a closet with a bag of mothballs. He has a cane. He holds it the way some people hold an umbrella they don't expect to need.
+
+<<silently>>
+<<set _msgs = [
+{ who: $landlord, text: "Knee's acting up. You'll have to give me your arm, sweetheart." },
+{ who: $sister, text: "You came down a whole flight of stairs to meet me. I heard you. You took them two at a time." },
+{ who: $landlord, text: "And now it's acting up. That's how knees work. You'll find out." },
+]>>
+<</silently>>
+<<Chat _msgs>>
+
+So I give him my arm. He hooks his hand through it and pulls himself in tight against my side, and we set off across the street at the speed of a funeral procession.
+
+<<Media "images/characters/sister/tasks/walking_landlord0_0.mp4" 600>>
+/* Her walking along a park path, the old man in a tweed cap hanging on her arm, both of them squinting into the sun */
+
+The pharmacy is straight across the park. We don't go straight across the park. We go around the pond, the long way, because the grass is apparently bad for his knee, and I'm pretty sure I know why before we even see the bench. He's walking like a man on a red carpet.
+
+There are three old men on the bench by the pond, the way there are pigeons on a statue, and when he sees them he slows down so much that we basically stop in front of them.
+
+<<silently>>
+<<set _msgs = [
+{ who: $landlord, text: "Gentlemen. This is the girl who helps." },
+{ text: "He says it like he's introducing a sports car. He pats my hand on his arm." },
+{ who: "The loud one", text: "Helps with what, $landlord.name? You don't do anything!" },
+{ who: $landlord, text: "That's what she helps with." },
+{ who: $sister, text: "Hi. Nice to meet you all. I'm mostly here to make sure he gets his pills." },
+{ text: "The one in the middle, with a bag of bread for the ducks, looks at me for a long moment and doesn't say anything at all. Then the one on the end, who sits like his back is made of a broomstick, stands up, clicks his heels together and gives me a proper salute." },
+{ who: "The ex-military one", text: "Miss." },
+]>>
+<</silently>>
+<<Chat _msgs>>
+
+<<Media "images/characters/sister/tasks/walking_landlord0_1.mp4" 600>>
+/* An old man in a windbreaker standing at attention by a park bench, saluting; she gives a small, surprised wave back */
+
+I don't know what you do when a seventy-something man salutes you in a park. I wave, which is wrong, and then I sort of salute back, which is worse, and the loud one laughs so hard he starts coughing.
+
+The quiet one is the one I keep thinking about on the way to the pharmacy. He didn't laugh. He just watched, with that bread bag in his lap, the way you'd watch the weather coming in.
+
+The pharmacist calls him a stubborn old goat and gives him three paper bags. He makes me carry all of them, and on the way back he takes the long way again, and stops at the bench again, and tells them I'm "still here", like that's news. By the time we get to his door, his knee is completely fine. He takes the stairs without the cane and tells me to come back Thursday.
+
+I tell him I'll check my calendar. He tells me I don't have a calendar, I have him. I hate that I laughed.
+<<EndPov>>

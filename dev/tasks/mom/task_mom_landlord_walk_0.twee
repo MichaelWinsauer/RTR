@@ -1,0 +1,50 @@
+:: Task Mom Landlord Walk 0 [scene pov] {"position":"3275,4300","size":"100,100"}
+/* POV passage, her side of the task A Walk with the landlord (task_mom_landlord_walk), after The Walk. Off-site (the
+   park): there is no camera, so this only opens from her end-of-day report. Effects are in the task data.
+   His knee, the pharmacy across the park, her arm. His three friends on the bench by the pond (the loudmouth, the quiet
+   widower, the ex-military one) all stand up when they pass, and she is fairly sure it is for her. He has never been
+   prouder of anything. Nothing happens beyond her arm.
+   Clips (images/characters/mom/tasks/, activity walking_landlord0): _0 the path, arm in arm; _1 the bench by the pond */
+<<silent>><<SetBackground $locations[24].img>><</silent>>
+<<PovHeader $mom>>
+He's waiting at the front door of the building when I come down, in a tweed cap and a jacket that smells of mothballs, with a cane he keeps forgetting to use. He says his knee is bad today. His knee is bad every time it's my turn, and it's never quite as bad by the time we reach the corner, but I don't say anything, because it doesn't cost me a thing to give a man my arm.
+
+<<Media "images/characters/mom/tasks/walking_landlord0_0.mp4" 600>>
+/* Mom walking slowly along a park path in autumn, the old man in a tweed cap holding her arm with both hands */
+
+He doesn't hold it so much as hang on it. Both hands around my forearm, his shoulder against mine, and he steers me the long way round, past the playground and the duck pond, even though the pharmacy is straight across the grass. I asked him about that the first time. He said the grass is bad for his knee. The grass is perfectly flat.
+
+<<silently>>
+<<set _msgs = [
+{ who: $landlord, text: "Slow down, sweetheart. What's the hurry? It's a nice day, people are out." },
+{ who: $mom, text: "I'm hardly moving, $landlord.callName, a snail just passed us. But all right, slower, we'll go as slow as you like." },
+{ who: $landlord, text: "Good. Let 'em have a look." },
+]>>
+<</silently>>
+<<Chat _msgs>>
+
+That's the whole point of the long way round, of course. I worked that out the first time too. It's the bench by the pond.
+
+There are always three of them on it, in the same order, like birds on a wire. The loud one sits on the left, and he has told me the story about the parking ticket and the judge's niece twice already and laughs every time before he gets to the end. The widower sits in the middle with a bag of bread for the ducks that he never seems to open. On the right is the one who was in the army, who still sits as if somebody might come by and inspect him, with his hands flat on his knees.
+
+<<Media "images/characters/mom/tasks/walking_landlord0_1.mp4" 600>>
+/* Three old men standing up from a park bench by a pond as the couple passes, Mom smiling and giving a small wave */
+
+When they see us coming, they stand up. All three of them, one after the other, the loud one with a groan, the widower with his bread bag, the soldier in one sharp movement like his joints never got the memo about being old.
+
+<<silently>>
+<<set _msgs = [
+{ who: "The loud one", text: "Well, look who's out walking the queen of England! Afternoon, ma'am!" },
+{ who: $mom, text: "Good afternoon! You're all looking very handsome today, did somebody get a haircut?" },
+{ who: "The ex-military one", text: "Ma'am." },
+{ who: $landlord, text: "Sit down, you vultures, she's not here for you." },
+]>>
+<</silently>>
+<<Chat _msgs>>
+
+He says it like he's annoyed, and his chest is out so far it's practically walking ahead of us. He slows us down even more as we pass, almost to a stop, and he pats my hand on his arm, twice, so they can all see it.
+
+They didn't stand up for him. I'm fairly sure about that. In all the walks we've done, they've never once stood up when he went by on his own, he told me so himself, complaining. They stand up for a woman on his arm, and he walks the long way round the pond so that they have to.
+
+The pharmacist knows him by name and calls him a stubborn old goat, with real affection, and asks me whether I'm family. He answers before I can, and says no, I'm the help, and winks at her like it's a dirty joke, and I let it go. On the way back he leans a little less. I think his knee feels better. I think it always does on the way back, after the bench.
+<<EndPov>>

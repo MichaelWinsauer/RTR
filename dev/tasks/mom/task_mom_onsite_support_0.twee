@@ -1,0 +1,91 @@
+:: Task Mom Onsite Support 0 [scene pov] {"position":"3275,4050","size":"100,100"}
+/* POV passage, her side of the task On-site Support (task_mom_onsite_support), stage 0: after The Handover she looks
+   after his unit on floor 6 and shows him how to use it. Mostly showing and talking, his attention on her, her fear
+   under the professional surface. His unit is a sold one: a white box with one blue light on the credenza under his
+   window, and the tablet that runs it. Effects are in the task data.
+   Two versions (setup.povVariant), the same order as the report lines of the stage:
+     0  the room overview again and again, and what perfume she wears
+     1  his coffee, black, two sugars, the way she made it for nine years
+   Clips (images/characters/mom/tasks/, activity onsite_support0): her beside him with the tablet, the blue light */
+<<silent>>
+	<<SetBackground $locations[12].img>>
+	<<set _v to setup.povVariant(2)>>
+<</silent>>
+<<PovHeader $mom>>
+<<if _v === 0>>
+The unit sits on the credenza under his window where $brian.name put it, with its one blue light on, and every morning I come in, I check that nobody has put a coffee cup on top of it. Somebody always has. This morning it was a cup with lipstick on the rim, which I decided was none of my business, and I wiped the ring off the lid with a tissue and threw the tissue away and didn't think about it again for at least a minute.
+
+<<Media "images/characters/mom/tasks/onsite_support0_0.mp4" 600>>
+/* Mom in a chair pulled up beside his, the tablet between them, her pointing at the screen */
+
+I've learned to sit beside him and never across. $player.name told me that before the handover and he was right, it's easier when he has to look at the screen instead of at me. It's not much easier, but I'll take a little.
+
+<<silently>>
+<<set _msgs = [
+{ who: $mom, text: "So this is the room overview again. Each of these little dots is somebody on the floor, and the color is how settled they are. You see how most of them are green this morning? That's the unit doing its job." },
+{ who: $boss, text: "What's the red one?" },
+{ who: $mom, text: "That's... well, I think that's you, actually." },
+{ who: $boss, text: "Huh. Show me again." },
+]>>
+<</silently>>
+<<Chat _msgs>>
+
+So I show him again. I go through the dots and the colors and the little graph at the bottom that goes up when the room gets loud, and I explain the calming setting and the focus setting and why we don't recommend leaving it on focus all afternoon, and he says "show me again", and I do. I have shown him the room overview four times this week. He doesn't forget it, either, I'd know if he forgot it, he asks the same questions in the same order like he's reading them off a card.
+
+It's not the tablet he wants to see. I know that. I've known it since the first morning, and I still pick up the tablet every time he asks, because the tablet is something to hold.
+
+<<silently>>
+<<set _msgs = [
+{ who: $boss, text: "What's that you're wearing?" },
+{ who: $mom, text: "The navy one? It's just a work dress, I've had it for..." },
+{ who: $boss, text: "Not the dress. The smell." },
+{ text: "He leans over to say it, close to my ear, as if it's a secret between us." },
+{ who: $mom, text: "Oh. It's new. I don't actually remember what it's called. Now, if you want to switch it to the focus setting yourself, you just tap here, where it says profiles..." },
+]>>
+<</silently>>
+<<Chat _msgs>>
+
+I do remember what it's called. I bought it the week after we moved into the new office, because I wanted something that wasn't from before, and I'm not giving him the name of it. That's mine, as small as it is.
+
+He taps where I showed him and the dots on the screen go a little bluer. He looks pleased with himself, like he's done something clever, and I tell him he's done it exactly right, because he has, and because it costs me nothing to say so.
+
+My hands don't shake until I'm back in the car, and then only for a minute.
+<<else>>
+He holds his mug out to me before I've even put my bag down. He doesn't look up from his monitor when he does it. He doesn't say anything either. He doesn't have to, because I know what's in that mug and how he likes it, and he knows that I know.
+
+<<Media "images/characters/mom/tasks/onsite_support0_1.mp4" 600>>
+/* Mom in the little kitchen on floor 6 at the coffee machine, his mug in her hand, a colleague behind her */
+
+Black, two sugars, stirred, not too full because he likes to walk around with it. Nine years. My hands do it all by themselves while my head is still thinking about the firmware update I'm supposed to run this morning.
+
+The little kitchen on six hasn't changed. Somebody finally fixed the drawer that sticks, but the sign about cleaning out the fridge on Fridays is the same one I printed, with the same smiley face I drew in the corner, gone yellow under the tape.
+
+<<silently>>
+<<set _msgs = [
+{ text: "One of the girls from accounting comes in for her tea and stops in the door when she sees me." },
+{ who: "Woman from accounting", text: "$mom.name? I heard you were back, but I thought... are you making his coffee?" },
+{ who: $mom, text: "Oh, I'm just here for the unit, sweetie, the box in his office. I'm with the company that built it. The coffee's just because I was walking past anyway." },
+{ who: "Woman from accounting", text: "Right. Of course." },
+]>>
+<</silently>>
+<<Chat _msgs>>
+
+She smiles at me the way people smile at you at a funeral, and takes her tea, and goes.
+
+I carry the mug back down the hall past my old desk without looking at it. He takes it, sips, and makes a face like it isn't quite right, though I know it's exactly right.
+
+<<silently>>
+<<set _msgs = [
+{ who: $boss, text: "You used to bring it before I asked." },
+{ who: $mom, text: "I used to work here, $boss.callName." },
+{ who: $boss, text: "Sure. And now you're support. So support me." },
+]>>
+<</silently>>
+<<Chat _msgs>>
+
+He means it as a joke, I think. He laughs at it, anyway. I run the firmware update while he drinks his coffee and reads his mail, and I show him the new menu it put in, and he doesn't watch, and three hours later he holds the empty mug out to me again, in exactly the same way, without looking up.
+
+I fill it. Of course I fill it. If I didn't, he'd call $player.name about it, and he'd find a way to make it about the unit, and the unit is our client, and our client is how my $mom.playerRelation pays everybody on Friday. So it's a cup of coffee. I've made worse things for worse reasons, and I don't think I've ever made one that tasted so much like the inside of this building.
+<</if>>
+
+<<EndPov>>

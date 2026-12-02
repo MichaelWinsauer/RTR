@@ -541,25 +541,22 @@ Each line ends on its **Stage 2 doorway**, in the order from section 9: Boss (up
 ### 7.1 Landlord (`landlord_`)
 **Character:** greasy, gruff, 76. Lonely and petty, and he'd rather watch than ask. His weakness is vanity: he wants his friends to *see* what he has. He also owns the building, which turns out to matter.
 
-**Venue:** his apartment, his card nights, outings on his arm. Old men and degradation.
+**Venue:** his apartment and outings on his arm (card nights later). Old men and degradation.
 **Currency:** property. In Stage 2 or 3, the player gets the building.
 
-1. **The Helpers.** The placeholder CCTV clips become real, in three tiers inside the task (Stage 0: carrying boxes; Stage 1: the high shelves, stool and hem; later: "sit with me while the show's on"). The tiers split by person, the way the vision does:
-   - **Mom** drifts into keeping house for him: she makes his tea, folds his laundry "since I'm here anyway", tells him off about the state of his fridge. She means it kindly. He enjoys being fussed over far too much.
-   - **Sister** is the one he shows off. When someone drops by, she's introduced as "my helper" and asked to fetch something from a high shelf.
-   This is the old deal, so his asks are allowed here. Each tier gets a POV passage behind the CCTV arrow.
+1. **The Helpers.** *(Revised 2026-12-02, built, see [STAGE1_TASKS.md](STAGE1_TASKS.md) 4b.)* Mom and Sister are treated alike here: both go over to "help", which in Stage 1 means cleaning, cooking or keeping him company, nothing crazy. Two stages with three versions each, a POV per version. Each visit lowers the rent by $250, a week without one costs $1,250 extra, only one of them at a time.
 2. **What He Saw.** He has his own cameras in the building. He doesn't hint, he *shows*: a clip of the helpers on his old laptop, played for the player like a home video he's proud of. He isn't blackmailing. He's sharing. The player realizes the footage exists, and that it's worth something. (In Stage 2 it's a currency of its own.)
-3. **Card Night.** His three buddies come over on Thursday, and he asks for one of the helpers to serve drinks and sandwiches. The men talk about her as if she weren't in the room: who she looks like, what they'd have done at her age. A pat, nothing more. Level 1 to 2. It introduces the cast:
+3. **Card Night.** *(Dropped for now, 2026-12-02. It may come back later; his three friends are introduced on The Walk instead.)* His three buddies come over on Thursday, and he asks for one of the helpers to serve drinks and sandwiches. The men talk about her as if she weren't in the room: who she looks like, what they'd have done at her age. A pat, nothing more. Level 1 to 2. It introduces the cast:
    - **The loudmouth**: the same three stories, bets big, laughs first.
    - **The quiet widower**: says nothing, watches everything. On the way out he tells the player, very quietly, that "Norm changes the terms when he gets bored." (This replaces the Rival Tenant's warning.)
    - **The ex-military one**: barks orders at whoever serves, and tips like it's a salute.
-4. **The Review.** The company has grown, and the discount was for a broom-closet company. He raises the rent. The player can pay, or *suggest* the visits go up instead. He also sees the Veil and asks for one for his lobby ("my tenants never complain"). He's the first non-client to own one, and he has no idea what it does.
-5. **The Walk.** His knee is bad and the pharmacy is across the park. He asks for "an arm to lean on". Mom or Sister walks him there and back, slowly, past the benches where his friends sit. Nothing happens. It's the first public outing, and he's never been prouder.
+4. **The Review.** *(Revised 2026-12-02.)* The company has grown, and he counts the desks. The weekly rule is already the deal, so there is no rent raise: he wants more of their time, and they start taking him grocery shopping (a task for both; the player can run into them at the shop). He also sees the Veil and asks for one for his lobby ("my tenants never complain"). He's the first non-client to own one, and he has no idea what it does.
+5. **The Walk.** His knee is bad and the pharmacy is across the park. He asks for "an arm to lean on". Mom or Sister walks him there and back, slowly, past the bench by the pond where his three friends sit (the loudmouth, the quiet widower with his warning, the ex-military one, introduced here now). Nothing happens. It's the first public outing, and he's never been prouder. From then on the walk is a task for both (off-site).
 6. **The Sale.** Near the end of Stage 1 he mentions he's thinking about selling the building. The new owner won't honor any deal. The player asks what would change his mind. The landlord grumbles about long, quiet Saturdays, and doesn't say more. The player understands.
 - **Stage 2 doorway:** Saturdays. Stage 2 opens with the player's offer for the building.
-- **Cut:** the Rival Tenant. She didn't serve a venue for Mom or Sister. Her warning moved to the widower (quest 3).
+- **Cut:** the Rival Tenant. She didn't serve a venue for Mom or Sister. Her warning moved to the widower (The Walk, quest 5).
 - **Optional red herring:** when the authorities call, the player briefly suspects the landlord (he has cameras, after all).
-- **Code note:** `visitedLandlordThisWeek` is set and never read. Use it for the weekly rule (fine or discount reversal) in quest 4.
+- **Code note:** the weekly rule is built as the landlord deal (`$landlordWeek`, Define Misc); `visitedLandlordThisWeek` is gone.
 
 ### 7.2 Boss (`boss_`)
 **Character:** arrogant, bullying, 57. The surprise: he's the first person the device doesn't work on, so everything he does, he does on his own. That makes him the cruelest villain in the game, and the only one the player can't steer. He's also holding the player's own leverage.
@@ -567,11 +564,13 @@ Each line ends on its **Stage 2 doorway**, in the order from section 9: Boss (up
 **Venue:** his office tower: floor 6, where Mom used to work and her old colleagues still sit, and "upstairs", his executive floor. Humiliation in an office setting.
 **Currency:** connections, and the supplier. In the later stages: his company.
 
+*(Revised 2026-12-02, built, see [STAGE1_TASKS.md](STAGE1_TASKS.md) 4b: Client Consultant becomes the progress meetings before the handover (the prototype needs 3), then On-site Support with the stages Floor Six and the test, and his evening status calls.)*
+
 1. **Floor Six.** The support project puts Mom back on her old floor as the "on-site consultant". He introduces her to the room as "my former assistant", and has her bring the coffee to a meeting she used to run. It introduces:
    - **Her old colleagues**: the ones who knew her as a competent manager, and now don't know where to look.
    - **The woman who has her old desk**: polite, nervous, and the only one who says hello. A witness, nothing more in Stage 1.
    It's humiliation without sex, level 1. The player hears it in her end-of-day report (3.5), or sees it as a POV passage. Her feelings toward the Boss (3.6) start here.
-2. **The Support Review.** The Boss shows the unit to his staff as his "secret weapon". The data shows he's the only person who doesn't respond to it. Mom notices a pill organizer on his desk and a drink in the afternoons. The player opens a file on him: the pills, the drink, the device that doesn't take. (It feeds the chemistry idea in 4.7, and it's the first piece of the reversal: in the later stages the player takes over his company.)
+2. **The Support Review.** The Boss shows the unit to his staff as his "secret weapon". The data shows he's the only person who doesn't respond to it (the real reason, unseen for now: he has corrupted himself so far there is nothing left to push). Then he tests it on Mom, and her readings go far above what his weak unit can do: her fear of him and the test sessions do it. The first hint that her chemistry matters more than the dial. Mom notices a pill organizer on his desk and a drink in the afternoons. The player opens a file on him: the pills, the drink, the device that doesn't take. (It feeds the chemistry idea in 4.7, and it's the first piece of the reversal: in the later stages the player takes over his company.)
 3. **The Clip.** The Boss sends the player a still of the clip from Business Relations: "Thought you'd like to know it's safe with me. For now." The player realizes he sold Mom's clip for $5,000 and the Boss never deleted it. Now it's a leash on the player.
 4. **The Arrangement.** The Boss wants more support hours, on site, at a rate that hurts, and he knows about the clip. He doesn't mention Mom. He doesn't have to.
    - **The player's options:**
@@ -589,14 +588,14 @@ Each line ends on its **Stage 2 doorway**, in the order from section 9: Boss (up
 **Venue:** the diner. Serving and exhibition: lewder uniforms, and later serving the customers as part of the job.
 **Currency:** a cut of the diner, and a field lab (the first public place where the Veil works on strangers).
 
-1. **Three Shifts.** The weekly rule from your notes, with the fine. The count shows in the quest's requirement text (`{{...}}` counter), no CMD panel.
+1. **Three Shifts.** The weekly rule from your notes, with the fine. *(Built: the count and the fine show in the finance forecast, the fine comes with the Monday bills.)*
 2. **The Debrief.** After the analysis project, a meeting at the office. He's read the whole report and argued with every point. The player pitches the Veil for the diner. He says yes grudgingly. First client with a Veil in the field. **Has to come before the Diner Incident (4.7)**, which needs the Veil in the diner.
 3. **The Regulars.** A shift told through her report, or a short POV passage. It introduces the people the diner will be about:
    - **The construction crew**: breakfast, loud, in a group, the same table every day.
    - **The trucker**: passing through, never the same one twice, always the biggest tip.
    - **The old regular**: the same booth for twenty years, tips in coins, has known Sister since her first shift. The one she'll later be unable to look at.
 4. **Sales Report.** After the Diner Incident (main line, 4.7), the Manager comes to the office with the numbers. "Sales go up eighteen percent on her days." He starts to see her as the draw, and he's already wondering what makes the difference. (This replaces the old quest 3: the incident itself is in the main line now.)
-5. **The Uniform.** He proposes a new uniform for "the brand". This is one of the asks that may come from the other side: it's her job, and it isn't demanding. The player negotiates: seven shifts a week, plus a cut. The Manager grumbles but agrees. Level 1.
+5. **The Uniform.** He proposes a new uniform for "the brand". This is one of the asks that may come from the other side: it's her job, and it isn't demanding. The player negotiates: every weekday, plus a cut. *(It's a quest that moves her Diner Shift to its uniform stage, not a task. A Closing Up task in the evenings comes after the Sales Report, the seed for quest 7.)* The Manager grumbles but agrees. Level 1.
 6. **Cover Shift.** Sister is sick, and the Manager needs someone *today*. Mom covers, in the new uniform, and is mortified for exactly ten minutes before the crew starts tipping. The Manager doesn't stop talking about the numbers for a week. Nothing comes of it in Stage 1. (The seed for "Mom joins later".)
 7. **The Closing Keys.** End of Stage 1: he asks for Sister on closing shifts on weekends, and offers the player a share of those nights. A teaser for Stage 2, and the fair warning of what "closing" will mean.
 - **Stage 2 doorway:** closing.
@@ -610,7 +609,7 @@ Each line ends on its **Stage 2 doorway**, in the order from section 9: Boss (up
 **Currency:** legitimacy. His pilot study is the legal shield when the investigation arrives.
 
 1. **The Proposition** (done). The Veil in a lecture hall, as a "research project". This is also what starts the Veil in the main line (4.2).
-2. **The Face of the Project.** Sister is told. The player preps her. She asks if the Prof "looks". "A little." She tugs her hem. "Fine, but tights." A short, funny scene that makes the player's Stage 0 promise real. Her college tutoring task finally gets its scenes.
+2. **The Face of the Project.** Sister is told. The player preps her. She asks if the Prof "looks". "A little." She tugs her hem. "Fine, but tights." A short, funny scene that makes the player's Stage 0 promise real. Her college tutoring task finally gets its scenes. *(Revised 2026-12-02: the same evening as The Proposition. Her tasks of this line: the Study Group, Private Tutoring and the Results with him, see [STAGE1_TASKS.md](STAGE1_TASKS.md) 4b.)*
 3. **The List.** On campus, with the students he picked. The study group takes off: "Calculus with Sophie" hits 60 people. Its first members come from the groups the later stages are about, one line each:
    - **The athletes**: their coach sent them, they sit in the back and call her "teach".
    - **The STEM club**: they bring their own whiteboard markers and correct each other.
@@ -649,7 +648,7 @@ Each row is a phase. The order is the point: the main line never moves twice in 
 | 5 | 4.5a Gym meeting (comedy) | 5.6 The Crawl | 6.4 Send me something | Landlord: What He Saw |
 | 6 | 4.5b Gym dinner (first family option) | 5.7 Gym dinner (if sent) | 6.5 What are we | Prof: The List; Manager: The Regulars |
 | 7 | 4.6 Morale (Darius), 4.7 The Diner Incident | | 6.5b Be nice to Brian | Manager: Sales Report (after 4.7) |
-| 8 | 4.8 Anchor | (breather) | (breather, rounds) | Boss: Support Review, The Clip; Landlord: Card Night |
+| 8 | 4.8 Anchor | (breather) | (breather, rounds) | Boss: Support Review, The Clip |
 | 9 | 4.9 Profit party (in the black; Catalyst project starts and finishes) | | | Manager: The Uniform; Landlord: The Review |
 | 10 | 4.10 The Crack | 5.8 Catalyst night, Ethan asks Mom if she's okay | 6.6 Catalyst, first night | Prof: The Pilot; Manager: Cover Shift |
 | 11 | | 5.9 The Calendar | 6.6b Two Towns Over | Boss: The Arrangement; Landlord: The Walk |

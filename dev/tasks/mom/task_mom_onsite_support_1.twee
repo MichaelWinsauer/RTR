@@ -1,0 +1,79 @@
+:: Task Mom Onsite Support 1 [scene pov] {"position":"3400,4050","size":"100,100"}
+/* POV passage, her side of the task On-site Support (task_mom_onsite_support), stage 1, after Floor Six: she trains the
+   young woman who has her old desk on his unit, in front of her old colleagues on floor 6. Humiliation without sex.
+   The woman stays nameless here on purpose (mom lost the name the moment she heard it, in her own chair), so Floor Six
+   or a later scene can give her a story variable. Effects are in the task data.
+   Two versions (setup.povVariant), the same order as the report lines of the stage:
+     0  training her at the old desk: the chair, where things are, the plant
+     1  he has the woman sit in on mom's session and take notes on her, "so she can do it when you're gone"
+   Clips (images/characters/mom/tasks/, activity onsite_support1): mom standing behind the woman at the old desk */
+<<silent>>
+	<<SetBackground $locations[12].img>>
+	<<set _v to setup.povVariant(2)>>
+<</silent>>
+<<PovHeader $mom>>
+<<if _v === 0>>
+She told me her name on the first day, and I'm ashamed to say it went straight out of my head, because she was sitting in my chair when she said it. It's a good chair. I fought accounting for that chair for most of a year.
+
+<<Media "images/characters/mom/tasks/onsite_support1_0.mp4" 600>>
+/* Mom bent over the shoulder of a young woman at a desk, pointing at a tablet, the floor busy around them */
+
+She's sweet. She really is, and that's the hardest part, because I came in this morning ready to not like her very much, and she'd already put a coffee on the corner of the desk for me with a little sticky note on the lid that says <i>thank you!!</i> with two exclamation marks. Nobody on this floor ever used two exclamation marks for me.
+
+$boss.callName wants her able to run the unit on her own, so I'm teaching her the tablet, the profiles, how to read the dots. She's quick. She writes everything down in a notebook with a cat on the cover and asks good questions, and in between the good questions she asks me where things are.
+
+<<silently>>
+<<set _msgs = [
+{ text: "She stops in the middle of the calibration screen and lowers her voice." },
+{ who: "The woman at the old desk", text: "Can I ask you something that isn't about the box? Where do they keep the key for the supply cabinet? Nobody will tell me, and I've been buying my own pens." },
+{ who: $mom, text: "Oh, sweetie. It's taped under the second drawer, on the left, way at the back. It always has been. I taped it there myself because people kept walking off with it." },
+{ who: "The woman at the old desk", text: "Under my... under the drawer? It's been there the whole time?" },
+{ who: $mom, text: "The whole time. Don't tell anybody where you found it, or you'll never see it again." },
+]>>
+<</silently>>
+<<Chat _msgs>>
+
+She laughs, and the man at the next desk, who brought me flowers when I had my gallbladder out, keeps his eyes on his screen and types very loudly. Nobody here quite knows where to look when I'm around. They nod at me in the hallway. Somebody left a donut on a napkin by the printer with my name on it in marker, and didn't stay to see me find it.
+
+The plant is still on the desk. It was mine. I left it when I cleared out, because I couldn't carry it and the box at the same time without crying in the elevator, and she's kept it alive. She's even repotted it.
+
+When his door opens at the end of the hall, she sits up straighter, and so do I, standing behind her chair with my hand on the back of it, and for a second the two of us look exactly the same. He doesn't come over. He just watches us for a while from his door, and then he goes back in.
+
+I show her the focus setting after that. My voice comes out perfectly normal, which surprises me a little.
+<<else>>
+I'm halfway through the weekly recalibration when he calls her in. She knocks, even though his door is open, and stands just inside with her cat notebook against her chest, the way I used to stand there with mine.
+
+<<silently>>
+<<set _msgs = [
+{ who: $boss, text: "Sit. Watch her. Write down everything she does." },
+{ who: "The woman at the old desk", text: "Everything? Like... the steps?" },
+{ who: $boss, text: "Everything. So you can do it when she's gone." },
+]>>
+<</silently>>
+<<Chat _msgs>>
+
+<<Media "images/characters/mom/tasks/onsite_support1_1.mp4" 600>>
+/* Mom at the credenza with the tablet, the young woman in a chair writing, the boss behind his desk watching both */
+
+Gone where, I'd like to know, and I don't ask, because I already know how he'd answer and I don't want her to hear it.
+
+So I do the recalibration with a girl writing me down. She's very conscientious about it. She writes down when I open the menu and when I type the room size and when I check the sensor on the windowsill, and the whole time he narrates over her shoulder, as if I'm a cooking show he's seen before and he's telling her which parts are good.
+
+<<silently>>
+<<set _msgs = [
+{ who: $boss, text: "See how she leans over the credenza there? Write that down. Clients like that part." },
+{ who: "The woman at the old desk", text: "I... okay. Leans over." },
+{ who: $mom, text: "That's really just because the outlet is low, sweetie. You can do it standing up straight, it works exactly the same." },
+{ who: $boss, text: "Write down that she said that, too. She always had an answer for everything." },
+]>>
+<</silently>>
+<<Chat _msgs>>
+
+He gets up when I'm entering the numbers, and comes over, and puts his hand on the small of my back to look at the screen past me. I keep typing. I make one mistake, one wrong digit in the ceiling height, and I fix it before she can write it down, and I hope she didn't see.
+
+She doesn't look at me after that. She looks at her notebook. When it's done, he sends her out first, and she goes back to my desk and sits in my chair and puts her face very close to the screen.
+
+On my way to the elevator I stop and tell her she can call me if the tablet gives her any trouble, any time, and I write my number in her cat notebook myself, under the line where she'd written <i>leans over</i> and then crossed it out.
+<</if>>
+
+<<EndPov>>

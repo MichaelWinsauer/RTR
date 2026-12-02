@@ -85,7 +85,7 @@
 				<span class="dr-body">
 					<<link `_drText(_dr.ask)`>>
 						<<set State.variables[_npc.sysName].dayLog[_dr.index].heard to true>>
-						<<set $povReturn to "Day Report">>
+						<<set $povReturn to "Day Report">><<set $povVariant to _dr.entry.line>>
 						<<goto _dr.passage>>
 					<</link>>
 					<span class="dr-line"><<= _dr.line>></span>

@@ -260,6 +260,72 @@
 
             ],
         },
+        /* task "Helping the landlord", stage 1: the same help, easier between them (after The Helpers) */
+        helping_landlord1: {
+            id: "helping_landlord1",
+            base: "helping_landlord",
+            text: "helping $landlord.callName",
+            locations: [
+                setup.getLocationBySysName("landlordapartment"),
+            ],
+            media: [],
+            cctv: [],
+        },
+        /* task Groceries with the landlord (task_mom_landlord_shopping), after The Review */
+        shopping_landlord0: {
+            id: "shopping_landlord0",
+            base: "shopping_landlord",
+            text: "shopping with $landlord.callName",
+            locations: [
+                setup.getLocationBySysName("shop"),
+            ],
+            media: [],
+            cctv: [],
+        },
+        /* task A Walk with the landlord (task_mom_landlord_walk), after The Walk. Off-site, the park */
+        walking_landlord0: {
+            id: "walking_landlord0",
+            base: "walking_landlord",
+            text: "out for a walk with $landlord.callName",
+            locations: [
+                setup.getLocationBySysName("park"),
+            ],
+            media: [],
+            cctv: [],
+        },
+        /* task On-site Support (task_mom_onsite_support), stage 0: she shows him how to use his unit */
+        onsite_support0: {
+            id: "onsite_support0",
+            base: "onsite_support",
+            text: "looking after the unit of $boss.callName",
+            locations: [
+                setup.getLocationBySysName("momswork"),
+            ],
+            media: [],
+            cctv: [],
+        },
+        /* task On-site Support, stage 1: she trains the woman who has her old desk (after Floor Six) */
+        onsite_support1: {
+            id: "onsite_support1",
+            base: "onsite_support",
+            text: "training the woman at her old desk",
+            locations: [
+                setup.getLocationBySysName("momswork"),
+            ],
+            media: [],
+            cctv: [],
+        },
+        /* task On-site Support, stage 2: he tests the unit on her (after The Support Review) */
+        onsite_support2: {
+            id: "onsite_support2",
+            base: "onsite_support",
+            text: "testing the unit for $boss.callName",
+            locations: [
+                setup.getLocationBySysName("momswork"),
+            ],
+            media: [],
+            cctv: [],
+        },
         /* task "Private Attention" (unlocked by CEO Struggles), stage 0 */
         giving_massage0: {
             id: "giving_massage0",
@@ -843,6 +909,116 @@
                 "landlord_talk_1.mp4",
                 "landlord_talk_2.mp4",
             ],
+            cctv: [],
+        },
+        /* task "Helping the landlord", stage 1: the same help, easier between them (after The Helpers) */
+        helping_landlord1: {
+            id: "helping_landlord1",
+            base: "helping_landlord",
+            text: "helping $landlord.callName",
+            locations: [
+                setup.getLocationBySysName("landlordapartment"),
+            ],
+            media: [],
+            cctv: [],
+        },
+        /* task Groceries with the landlord (task_sister_landlord_shopping), after The Review */
+        shopping_landlord0: {
+            id: "shopping_landlord0",
+            base: "shopping_landlord",
+            text: "shopping with $landlord.callName",
+            locations: [
+                setup.getLocationBySysName("shop"),
+            ],
+            media: [],
+            cctv: [],
+        },
+        /* task A Walk with the landlord (task_sister_landlord_walk), after The Walk. Off-site, the park */
+        walking_landlord0: {
+            id: "walking_landlord0",
+            base: "walking_landlord",
+            text: "out for a walk with $landlord.callName",
+            locations: [
+                setup.getLocationBySysName("park"),
+            ],
+            media: [],
+            cctv: [],
+        },
+        /* task Diner Shift, stage 1: out on the floor with her regulars (after The Regulars) */
+        working_diner1: {
+            id: "working_diner1",
+            base: "working_diner",
+            text: "waiting tables",
+            locations: [
+                setup.getLocationBySysName("diner"),
+            ],
+            media: [],
+            cctv: [],
+        },
+        /* task Diner Shift, stage 2: she knows the numbers go up on her days (after the Sales Report) */
+        working_diner2: {
+            id: "working_diner2",
+            base: "working_diner",
+            text: "working the lunch rush",
+            locations: [
+                setup.getLocationBySysName("diner"),
+            ],
+            media: [],
+            cctv: [],
+        },
+        /* task Diner Shift, stage 3: the new uniform (after The Uniform) */
+        working_diner3: {
+            id: "working_diner3",
+            base: "working_diner",
+            text: "waiting tables in the new uniform",
+            locations: [
+                setup.getLocationBySysName("diner"),
+            ],
+            media: [],
+            cctv: [],
+        },
+        /* task Closing Up (task_sister_diner_cleaning): the floor, the kitchen, the bathrooms */
+        cleaning_diner0: {
+            id: "cleaning_diner0",
+            base: "cleaning_diner",
+            text: "closing up the diner",
+            locations: [
+                setup.getLocationBySysName("diner"),
+            ],
+            media: [],
+            cctv: [],
+        },
+        /* task Study Group, stage 1: the students the prof picked (after The List) */
+        tutor_college1: {
+            id: "tutor_college1",
+            base: "tutor_college",
+            text: "tutoring the students on the list of $prof.callName",
+            locations: [
+                setup.getLocationBySysName("college"),
+            ],
+            media: [],
+            cctv: [],
+        },
+        /* task Private Tutoring (task_sister_private_tutoring): a student from the list, in our living room */
+        private_tutoring0: {
+            id: "private_tutoring0",
+            base: "private_tutoring",
+            text: "tutoring a student one-on-one",
+            locations: [
+                setup.getLocationBySysName("livingroom"),
+            ],
+            media: [],
+            cctv: [],
+        },
+        /* task Results with the prof (task_sister_prof_review), after The Pilot */
+        prof_review0: {
+            id: "prof_review0",
+            base: "prof_review",
+            text: "going over her numbers with $prof.callName",
+            locations: [
+                setup.getLocationBySysName("college"),
+            ],
+            media: [],
             cctv: [],
         },
         /* task Socials (task_sister_socials), the meeting room as her studio. Stage 0: product shots, only her hands */

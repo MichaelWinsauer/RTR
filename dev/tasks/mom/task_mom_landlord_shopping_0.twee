@@ -1,0 +1,44 @@
+:: Task Mom Landlord Shopping 0 [scene pov] {"position":"3400,4300","size":"100,100"}
+/* POV passage, her side of the task Groceries with the landlord (task_mom_landlord_shopping), after The Review. At the
+   Shop: there is no camera there, so this opens from her end-of-day report (and I may walk in on them, micro event 54).
+   Effects are in the task data.
+   His weekly groceries, him on her arm and the cart in front, and he reads every price out loud as if each one were a
+   personal insult. Nothing happens beyond the arm and the remarks.
+   Clips (images/characters/mom/tasks/, activity shopping_landlord0): _0 the narrow aisle, him holding up a can */
+<<silent>><<SetBackground $locations[9].img>><</silent>>
+<<PovHeader $mom>>
+The shop is so narrow that the cart only fits down the aisles if nobody else is in them, and he steers it like a battering ram anyway, with one hand on the handle and the other hooked through my elbow. I've got his list in my pocket. It says milk, bread, coffee, the cheap kind, and then, in different ink, as if he thought of it later, something nice.
+
+<<Media "images/characters/mom/tasks/shopping_landlord0_0.mp4" 600>>
+/* Mom in a narrow, overstocked shop aisle with a shopping cart, the old man holding up a can of coffee and glaring at the price tag */
+
+We get as far as the coffee before he starts.
+
+<<silently>>
+<<set _msgs = [
+{ who: $landlord, text: "Eleven ninety-nine. Eleven ninety-nine! For coffee. You know what this cost in seventy-nine? Two bucks. Two bucks and they threw in a mug." },
+{ who: $mom, text: "Everything's gone up, $landlord.callName, it's terrible, I know, I say the same thing at the register every week. Should I get the smaller one?" },
+{ who: $landlord, text: "Smaller one's nine fifty. That's worse. That's robbery with a smaller gun." },
+]>>
+<</silently>>
+<<Chat _msgs>>
+
+It goes on like that down the whole aisle. He picks things up just to read the price to me, slowly, the way you'd read out the name of somebody who wronged you. Three forty-nine for bread that's mostly air. Four dollars for eggs, and he has to put the carton down and walk a little circle about the eggs. The poor guy restocking the soup cans keeps his head down and edges away from us one can at a time.
+
+I don't mind it, honestly. I do the same thing in my head every week, I just don't do it out loud in front of the staff. And he isn't really angry, I don't think. He's having the time of his life. Every time he finds a new price to be outraged about he squeezes my arm and pulls me in to look, so I can be outraged with him.
+
+<<silently>>
+<<set _msgs = [
+{ who: $landlord, text: "And what's this one doing in the cart?" },
+{ who: $mom, text: "That's your something nice. It's a lemon cake, it was on special. You wrote something nice on the list, so I thought..." },
+{ who: $landlord, text: "Six dollars for a cake I didn't ask for." },
+{ who: $mom, text: "You did ask for it. It's on the list, in your own handwriting." },
+{ who: $landlord, text: "I meant you, sweetheart. You're the something nice. Cake can stay, though." },
+]>>
+<</silently>>
+<<Chat _msgs>>
+
+I put the cake back in the cart and say that's very sweet of him, and I let it be sweet, because it's easier than the other way of hearing it.
+
+At the register he counts out every dollar from a little leather purse and makes the man at the counter count it again, out loud. Then he tells him that his prices are a disgrace, and that he'll be back next week, and the man nods without looking up, which I suspect is what he's been doing for the last twenty years. I carry both bags. He carries the cake.
+<<EndPov>>

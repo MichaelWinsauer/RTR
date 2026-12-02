@@ -136,25 +136,25 @@ Revised against [LATER_STAGES_VISION.md](LATER_STAGES_VISION.md), see proposal s
 - [ ] The Introduction: names the supplier. **Add it to the requirements of `main_supplier`.**
 
 **Manager** (7.3, venue: the diner)
-- [ ] Three Shifts: the weekly rule with the fine, a `{{...}}` counter in the requirement text.
+- [ ] Three Shifts: the scene. *(The weekly rule with the fine is built: "The diner deal" in Define Tasks.)*
 - [ ] The Debrief: the Veil goes into the diner. **Add it to the requirements of `main_dinerIncident`.**
 - [ ] The Regulars: the construction crew, the trucker, the old regular.
 - [ ] Sales Report: "eighteen percent on her days". Waits for `main_dinerIncident`.
-- [ ] The Uniform: seven shifts a week and a cut. The new uniform needs its own media for the diner shift activity.
+- [ ] The Uniform: every weekday and a cut. *(It moves her Diner Shift to stage 3, `working_diner3`: that activity needs the uniform media.)*
 - [ ] Cover Shift: Mom takes a shift in the new uniform. Needs a one-off way to put her at the diner (an event, or a one-off task).
 - [ ] The Closing Keys
 
-**Landlord** (7.1, venue: his apartment, card nights, outings)
-- [ ] The Helpers: the CCTV tiers split by person (Mom keeps house, Sister is shown off), a POV passage per tier. Replaces the one-line CCTV clips (TODO.md P4).
+**Landlord** (7.1, venue: his apartment and outings; the tasks are built, STAGE1_TASKS.md 4b)
+- [x] The Helpers: no scene of its own. *Built: the two stages of the help task, the same for both, three versions each with a POV (the one-line CCTV clips are gone).*
 - [ ] What He Saw: his footage, shown like a home video.
-- [ ] Card Night: serving his three buddies. Introduces the loudmouth, the widower (with the warning about Norm) and the ex-military one.
-- [ ] The Review: the rent goes up, or the visits do. Uses `visitedLandlordThisWeek` for the weekly rule.
-- [ ] The Walk: to the pharmacy across the park, on his arm.
+- [x] ~~Card Night~~: dropped for now (2026-12-02). His three friends are introduced on The Walk.
+- [ ] The Review: he counts the desks and wants them to take him shopping (its set unlocks the shopping task). The weekly rule is the landlord deal (Define Misc), no rent raise here.
+- [ ] The Walk: to the pharmacy across the park, on his arm, past his three friends on the bench. Its set unlocks the walk task.
 - [ ] The Sale: long, quiet Saturdays. Ends together with the main line.
 - The Rival Tenant is cut.
 
 **Prof** (7.4, venue: the college; the line exists up to The Proposition)
-- [ ] The Face of the Project: also gives her college tutoring task its scenes.
+- [x] The Face of the Project: the evening after The Proposition. Unlocks her Study Group.
 - [ ] The List: the study group, with the athletes, the STEM club and the outsider.
 - [ ] The Pilot: the Veil in the lecture hall, the second emitter on him.
 - [ ] The Guest Lecture: Mom teaches one seminar, and the students respect her.

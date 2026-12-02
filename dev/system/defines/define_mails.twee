@@ -6,7 +6,7 @@
         who: $landlord,
         mailAddress: $landlord.mailAddress,
         body: [
-         {who: $landlord, text: "Hey $player.name,\n\nJust confirming everything is official now that the ten thousand cleared and you have the keys to the third floor unit. Nice big space for your little company, right?\n\nAs we agreed, I'm lowering your weekly rent to $3750 starting next week. That's a solid discount, kid, but it only stays that low as long as your $mom.name and $sister.name keep coming by to \"help\" around the building like you promised.\n\nI expect at least one of them here next week, dressed nice, smiling, and ready to do whatever I need. Cleaning, errands, whatever comes up. You know exactly what I mean. Don't make me regret giving you this deal.\n\n$landlord.callName"}
+         {who: $landlord, text: "Hey $player.name,\n\nJust confirming everything is official now that the ten thousand cleared and you have the keys to the third floor unit. Nice big space for your little company, right?\n\nAs we agreed, I'm lowering your weekly rent to $3750 starting next week. That's a solid discount, kid, and it gets better. Every time $mom.name or $sister.name comes by to \"help\" around the building, I knock another $250 off that week. One at a time, mind you. I'm old, not greedy.\n\nBut if I go a whole week without seeing either of them, that week costs you $1250 extra. That's not a threat, kid, that's the deal. It's the whole reason you've got that office.\n\nDressed nice, smiling, and ready to do whatever I need. Cleaning, cooking, a little company. You know exactly what I mean. Don't make me regret giving you this deal.\n\n$landlord.callName"}
         ],
         answerOptions: [
             {
@@ -15,6 +15,8 @@
                 text: "$landlord.callName,\n\nThank you for confirming the new rent and the third floor office.\n\nI will make sure $mom.name and $sister.name start coming by next week to help out around the building exactly as we agreed.\n\nWe appreciate the arrangement.\n\nBest regards,\n$player.name $player.surname",
                 eval: [
                 	() => State.variables.rent = 3750,
+                	/* the visits count from today on: a week without one costs extra ("The landlord deal", Define Misc) */
+                	() => setup.startLandlordDeal(),
                 	() => setup.getTaskById("task_mom_help_landlord").active = true,
                     () => setup.getTaskById("task_sister_help_landlord").active = true,
                 ],

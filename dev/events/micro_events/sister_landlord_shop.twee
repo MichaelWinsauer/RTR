@@ -1,0 +1,54 @@
+:: Sister Landlord Shop [micro_event event nobr] {"position":"2050,3400","size":"100,100"}
+/* Inline micro event at the Shop (micro event 55, Define Events): I walk in while $sister.callName does the groceries of
+   $landlord.callName with him (task Groceries with the landlord, after The Review). She is losing an argument about
+   spinach, and she mouths "help me" at me over his head. A small choice: rescue her, leave her to it, or join his side.
+   Clip: images/characters/sister/events/landlord shop/aisle.jpg, her by the cereal shelf with the cart, him beside her */
+<<Image "images/characters/sister/events/landlord shop/aisle.jpg" "" "" 500>>
+<p>$sister.callName is standing in front of the cereal shelf with a bag of spinach in one hand, and $landlord.callName is standing so close beside her that the cart has nowhere to go. He's explaining something to her with his finger in the air. She sees me over his shoulder, and without changing her face at all she mouths two words at me: <i>help me</i>.</p>
+<<silently>>
+<<set _msgs to [
+	{ who: $landlord, text: "...and that's why a man my age doesn't need vegetables. It's all been decided already. Kid! Look at this. You see what she's trying to feed me?" },
+	{ who: $sister, text: "It's spinach. I'm trying to keep him alive. You'd think he'd be grateful." },
+	{ who: $landlord, text: "I'd be grateful for a lot of things, sweetheart. Spinach ain't on the list." },
+]>>
+<</silently>>
+<<Chat _msgs>>
+<br>
+<div id="sls-choice" class="choices">
+	<div><<link "Rescue her">><<replace "#sls-choice">>
+		<<silently>>
+		<<set _msgs to [
+			{ who: $player, text: "$landlord.callName, I actually wanted to ask you about the heating in the office. The third floor's freezing in the mornings." },
+			{ who: $landlord, text: "Freezing? Gus has never let anybody freeze. You must be standing wrong." },
+			{ text: "He turns all the way around to argue with me about the boiler, which gives her the cart. By the time he's done defending Gus's honor, the spinach is in it, under the bread, where he won't see it until he's home." },
+			{ who: $sister, text: "Thank you. You're my favorite. Don't tell anyone." },
+		]>>
+		<</silently>>
+		<<Chat _msgs>>
+		<p>She bumps my shoulder with hers on the way past. He takes her arm again at the end of the aisle, and she lets him, and I hear him start up about the price of coffee before the bell over the door has stopped ringing behind me.</p>
+		<<UpdateStat "+" "SisterRelation" 1>>
+	<</replace>><</link>></div>
+	<div><<link "Leave her to it">><<replace "#sls-choice">>
+		<<silently>>
+		<<set _msgs to [
+			{ who: $player, text: "I'd love to stay, but I've only got a minute. You two have fun." },
+			{ who: $sister, text: "Wow. Okay. I'll remember this." },
+			{ who: $landlord, text: "We'll have plenty of fun, kid. Go on. She's in good hands." },
+		]>>
+		<</silently>>
+		<<Chat _msgs>>
+		<p>I buy a bottle of water and leave. My phone buzzes before I'm across the street. It's one word from her, all in capitals, and then a second message that is just a picture of a bag of spinach, in the cart, where she won after all.</p>
+	<</replace>><</link>></div>
+	<div><<link "Take his side">><<replace "#sls-choice">>
+		<<silently>>
+		<<set _msgs to [
+			{ who: $player, text: "He's got a point, you know. If he's made it this far on crackers, the spinach might be what kills him." },
+			{ who: $landlord, text: "Ha! See? The kid's got sense. Smartest thing he's ever said to me." },
+			{ who: $sister, text: "You're both going to die of scurvy and I'm going to be at both funerals, wearing something fabulous, not crying." },
+			{ text: "She puts the spinach back on the shelf with a look at me that I'm going to hear about later. He's delighted. He tells her she's cute when she sulks, and that she should sulk more, and she says she'll sulk at me instead." },
+		]>>
+		<</silently>>
+		<<Chat _msgs>>
+		<p>On my way out I see her slip the spinach back into the cart while he's busy shouting at the price of a jar of pickles. She catches me watching and puts a finger to her lips. I keep her secret. It seems like the least I owe her.</p>
+	<</replace>><</link>></div>
+</div>

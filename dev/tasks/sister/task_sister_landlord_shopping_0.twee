@@ -1,0 +1,63 @@
+:: Task Sister Landlord Shopping 0 [scene pov] {"position":"3875,4900","size":"100,100"}
+/* POV passage, her side of the task Groceries with the landlord (task_sister_landlord_shopping), after The Review. At the
+   Shop: there is no camera there, so this opens from her end-of-day report (and I may walk in on them, micro event 55).
+   Effects are in the task data.
+   His groceries on her arm, and at the register he pays with a coupon from two thousand and nine. The man behind the
+   counter, who never looks up at anybody, looks up, and takes it. Nothing happens beyond the arm and the remarks.
+   Clips (images/characters/sister/tasks/, activity shopping_landlord0): _0 the register, the coupon on the counter */
+<<silent>><<SetBackground $locations[9].img>><</silent>>
+<<PovHeader $sister>>
+Shopping with him is a contact sport. The aisles in this place are about as wide as a person, and he insists on walking next to me, on my arm, with the cart in front, so every time somebody comes the other way one of us has to turn sideways and he makes sure it's me, slowly, with as much brushing past as an old man can manage.
+
+He also has opinions about everything I put in the cart.
+
+<<silently>>
+<<set _msgs = [
+{ who: $landlord, text: "What's that?" },
+{ who: $sister, text: "Spinach. It's a vegetable. You've probably heard of it." },
+{ who: $landlord, text: "Rabbit food. Put it back." },
+{ who: $sister, text: "It's staying. You're seventy-six, you live on crackers and beer, and I'm not carrying you up the stairs when your heart gives out." },
+{ who: $landlord, text: "You'd carry me? Now that I'd like to see." },
+]>>
+<</silently>>
+<<Chat _msgs>>
+
+The spinach stays. So does a box of cereal he refers to as "the cardboard one" and a six-pack of a beer I've never heard of, which he picks for the can.
+
+Then we get to the register, and he reaches into his jacket and pulls out a wallet that's held together with a rubber band, and from the wallet, very carefully, like it's a family heirloom, he pulls a coupon.
+
+<<Media "images/characters/sister/tasks/shopping_landlord0_0.mp4" 600>>
+/* A shop counter with a yellowed paper coupon flattened on it, the old man's finger pressing it down, her hand over her mouth behind him */
+
+It's for a dollar off a can of coffee. It's yellow and soft as cloth from being folded, and in the corner, in tiny letters, it says it expired in two thousand and nine. I was a child in two thousand and nine. This coupon has been in that wallet for most of my life.
+
+He lays it on the counter and smooths it flat with one finger.
+
+<<silently>>
+<<set _msgs = [
+{ who: $landlord, text: "Coupon." },
+{ text: "The man behind the counter is the one who never looks up. Everybody knows that about him. I've been coming in here for years and I couldn't tell you what color his eyes are. He looks up." },
+{ who: "The man at the register", text: "Sir, this is from... this expired a long time ago." },
+{ who: $landlord, text: "Coupon's a coupon, pal. I've been a customer here since you were in diapers. Your old man would've taken it." },
+{ text: "There's a pause. The man looks at the coupon, and at him, and for some reason at me, like I might help, and I give him nothing, because honestly I want to see how this ends." },
+{ who: "The man at the register", text: "...Sure. Okay. A dollar off." },
+]>>
+<</silently>>
+<<Chat _msgs>>
+
+He takes it. He actually takes the coupon. He even puts it in his register drawer, under the tray, as if it's money, and then he goes back to not looking up, a little faster than usual.
+
+Outside, I lose it. I have to lean on the cart. He just stands there, very pleased with himself, while I laugh into the bag of spinach.
+
+<<silently>>
+<<set _msgs = [
+{ who: $sister, text: "You terrified that man. He's going to have nightmares about you." },
+{ who: $landlord, text: "Respect, sweetheart. That's respect. You'll learn." },
+{ who: $sister, text: "Do you have more of those?" },
+{ who: $landlord, text: "Got a whole drawer. Next week, you wear something tighter, and I'll bring the one for paper towels." },
+]>>
+<</silently>>
+<<Chat _msgs>>
+
+I tell him he's not getting anything tighter out of me for a dollar off paper towels. He tells me everything has a price. That one stays in my head all the way to his front door, which annoys me more than the coupon did, so I make him carry the beer himself.
+<<EndPov>>

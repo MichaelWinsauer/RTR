@@ -1,0 +1,117 @@
+:: Task Sister Landlord 0 [scene pov] {"position":"3500,4900","size":"100,100"}
+/* POV passage, her side of the task Helping the landlord (task_sister_help_landlord), stage 0. Opened with the CCTV arrow
+   while the visit runs (once a camera hangs at his place) or from her end-of-day report. Effects are in the task data.
+   The same help as mom gives him, in her voice: she thinks he's a creep and handles him from a safe, dry distance.
+   Three versions (setup.povVariant, "Task variants" in Define Tasks), each the full story of the report line with the
+   same index:
+     0  his bathroom: she has seen things, she wants hazard pay and a hug
+     1  scrambled eggs, and his lecture on how she made them wrong
+     2  a game show, him yelling the answers at the TV, half of them right
+   Clips (images/characters/sister/tasks/, activity helping_landlord0): _0 the bathroom, _1 the stove, _2 the couch */
+<<silent>><<SetBackground $locations[19].img>><<set _v to setup.povVariant(3)>><</silent>>
+<<PovHeader $sister>>
+<<if _v === 0>>
+I came prepared. Yellow rubber gloves up to the elbow, a bottle of bleach, a scrub brush, a face mask I bought for a costume party and never wore, and a hair tie, because I've met him, and I've seen the couch, and I had a feeling about the bathroom before he even said the word.
+
+<<silently>>
+<<set _msgs = [
+{ who: $landlord, text: "Bathroom today, sweetheart. Little stuffy in there. Window's painted shut." },
+{ who: $sister, text: "Of course it is. Is there anything I should know before I go in? Any tenants living in the tub?" },
+{ who: $landlord, text: "Just me in that tub. You want to see how it fits, you let me know." },
+{ who: $sister, text: "I'll take your word for it." },
+]>>
+<</silently>>
+<<Chat _msgs>>
+
+<<Media "images/characters/sister/tasks/helping_landlord0_0.mp4" 600>>
+/* Her in yellow rubber gloves and a ponytail, kneeling at an old bathtub with a scrub brush, a face mask pulled down under her chin */
+
+I'm not going to describe the toilet, because I'm a nice person, and because I've decided to pretend for the rest of my life that it never happened. I'll say that the bathtub had a ring in three distinct colors, like the layers in a cliff you'd study in geology, and that I found a bar of soap behind the sink that had grown into the tile. On the back of the door there's a calendar from twenty eleven with a different woman in a bikini washing a car for every month. He's left it on August. August has a fire truck.
+
+He stands in the doorway the whole time with a coffee mug, and every few minutes he points at something.
+
+<<silently>>
+<<set _msgs = [
+{ who: $landlord, text: "Missed a spot. Lower. No, lower. Right there." },
+{ who: $sister, text: "That's the floor, $landlord.callName. I'm literally on the floor. There is no lower." },
+{ who: $landlord, text: "Then bend a little more, it's good for you. Young girl like you." },
+{ who: $sister, text: "If you want to supervise, there's a second brush." },
+{ text: "He laughs like that's the funniest thing he's heard all week and doesn't pick up the brush." },
+]>>
+<</silently>>
+<<Chat _msgs>>
+
+It takes an hour and ten minutes and most of the bleach, and at the end of it the tub is white, the tile is white, and I can feel my sinuses still trying to process the experience. He walks in, looks around, sniffs, and says it smells like a hospital. I tell him that's the smell of a bathroom that won't give him a disease. He says Dolores used to keep it this nice, and then he looks at me for long enough that I'm very aware I'm still on my knees, so I get up.
+
+I peel the gloves off on the stairs and drop them in the trash can by the mailboxes, both of them, with a little ceremony. I'm going to ask $player.name for hazard pay. Then I'm going to ask for a hug. I'll probably settle for the hug.
+<<elseif _v === 1>>
+He wants eggs. That's the entire job description today: he's hungry, and he wants eggs, and apparently he's decided that a twenty-year-old college student is the best kitchen appliance in the building.
+
+<<silently>>
+<<set _msgs = [
+{ who: $landlord, text: "Scrambled. Three eggs. You can do scrambled?" },
+{ who: $sister, text: "I've been doing scrambled since I could reach the stove. I think I'll manage." },
+{ who: $landlord, text: "Everybody says that. Then they do 'em wrong." },
+]>>
+<</silently>>
+<<Chat _msgs>>
+
+<<Media "images/characters/sister/tasks/helping_landlord0_1.mp4" 600>>
+/* Her at his old stove with a frying pan and a spatula, rolling her eyes, the old man sitting at the little kitchen table behind her */
+
+The pan has a layer of old grease on it that I'm choosing to call seasoning. I crack the eggs, whisk them with a fork, a little milk, a little salt, butter in the pan, and I push them around until they're soft and just set, the way I make them for myself on Sunday mornings when nobody's watching. He watches. He sits at the little kitchen table behind me with his elbows on it, and when I have to bend down to find the plates in the bottom cupboard he makes a noise I'm going to be hearing in my sleep.
+
+I put the plate in front of him. He eats one bite, and then he starts.
+
+<<silently>>
+<<set _msgs = [
+{ who: $landlord, text: "See, this is what I'm saying. You did 'em wrong." },
+{ who: $sister, text: "They're scrambled. They're perfect, actually." },
+{ who: $landlord, text: "Too wet. You gotta cook 'em till they give up. Dolores, she'd leave 'em on the heat till they were dry as a newspaper. That's eggs." },
+{ who: $sister, text: "That's not eggs, that's a punishment. You can't make scrambled eggs wrong. They're the one thing on earth you literally can't get wrong." },
+{ who: $landlord, text: "And yet." },
+{ text: "He eats every bite while he explains this to me, and then he wipes the plate with a slice of bread and pushes it back across the table." },
+{ who: $landlord, text: "Again. Drier." },
+]>>
+<</silently>>
+<<Chat _msgs>>
+
+I make them again. I leave them on the heat until they're sad and rubbery and I want to apologize to the chicken. He eats those too and says they're better, and I honestly can't tell whether he means it or whether he just likes watching me stand at his stove.
+
+Probably both. On my way out he tells me to wear the shorts again next time, the short ones, because "they bring out the cook in you." I tell him I'll bring my own pan.
+<<else>>
+He doesn't want anything cleaned today. He's in the armchair with the remote in his fist like a weapon, and the second I come in he points it at the couch.
+
+<<silently>>
+<<set _msgs = [
+{ who: $landlord, text: "Sit down. Quiz show. You go to college, you'll be good at this." },
+{ who: $sister, text: "I go to college for business. I'm not sure that makes me good at anything you can win on TV." },
+{ who: $landlord, text: "We'll find out. Sit." },
+]>>
+<</silently>>
+<<Chat _msgs>>
+
+<<Media "images/characters/sister/tasks/helping_landlord0_2.mp4" 600>>
+/* Her on a worn couch with her legs tucked under her, laughing, the old man in his armchair leaning toward the TV and shouting */
+
+So I sit on the couch, at the far end, with a cushion on my lap, which I've learned is a good thing to have between me and his line of sight. And then it turns out he's not watching me. Not much, anyway. He's watching the show like it owes him money.
+
+He yells the answers at the TV. All of them, before the contestants can get there, as loud as he can, as if they might hear him through the screen and change their minds.
+
+<<silently>>
+<<set _msgs = [
+{ who: $landlord, text: "Sacramento! SACRAMENTO! Oh, come on, lady, it's the capital, they teach that to babies." },
+{ who: $sister, text: "She said Sacramento." },
+{ who: $landlord, text: "She said it slow. I said it first. That counts." },
+{ text: "Next question. Something about the year a war ended. He's off by a decade and it doesn't slow him down at all." },
+{ who: $landlord, text: "See, that one's a trick. That's a trick question. They got college boys writing these now, that's the problem." },
+]>>
+<</silently>>
+<<Chat _msgs>>
+
+The thing is, he gets about half of them, which is not nothing. He knows every river, every president, every old movie, every song from before nineteen eighty. He has no idea what anything that happened in my lifetime is called, and he's furious about it. Every time the hostess bends over to pick up a card he says something about her that I'm not going to repeat, and then he looks over at me to see if I'm jealous, and I make a face, and he cackles.
+
+By the end I'm yelling answers too. I get about a third of them. He keeps score on the back of an envelope and beats me by four points and is so smug about it that I almost forgive him for the hostess comments. Almost. He tells me to come back for the Thursday one, it's harder, and I find myself already trying to remember all fifty state capitals in the stairwell, which is a sentence I never expected to say about an afternoon at his place.
+<</if>>
+
+<<EndPov>>

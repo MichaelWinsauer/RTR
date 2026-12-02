@@ -1,0 +1,59 @@
+:: Task Intro Private Tutoring [event] {"position":"2525,5150","size":"100,100"}
+/* Task introduction of "Private Tutoring" (task_sister_private_tutoring). A few sessions after The List (prof_theList),
+   at home or at the office, wherever she finds me. She has tutored privately at home since Stage 0 (her paying students,
+   the girl in the yellow sweater); that student passed and doesn't need her anymore. The groups from the list of
+   $prof.callName are too loud for the ones who need it most, so she wants them one at a time, in our living room, for an
+   hour. She asks, I decide, I say yes. The onUnlock retires her old home tutoring (task_sister_tutoring_home).
+   Ends with EndTaskIntro. */
+<<silent>><<SetBackground $player.location.img>><</silent>>
+<<if $player.location.id <= 6>>
+$sister.callName comes in with her bag still on her shoulder and her shoes still on, which means she's been rehearsing something on the bus. She sits down right next to me without taking the bag off and pulls a folded sheet of paper out of her jacket.
+<<else>>
+$sister.callName crosses the office with a folded sheet of paper in her hand and the walk she uses on the way to a meeting she intends to win. She doesn't sit down. She stands at my elbow until I look up, which takes me about four seconds, because she has also started tapping the paper against my shoulder.
+<</if>>
+
+<<silently>>
+<<set _msgs = [
+{ who: $sister, text: "I need five minutes and a yes. You can have the five minutes back later." },
+{ who: $player, text: "That depends a lot on what the yes is for." },
+{ who: $sister, text: "Megan passed. You remember Megan, yellow sweater, problem six? She got an A-minus on her final and sent me a picture of it with about forty exclamation points, and she doesn't need me anymore." },
+{ who: $player, text: "That's great, congratulations." },
+{ who: $sister, text: "It is great. It also means I have two free afternoons a week and the living room to myself, and I know exactly what I want to do with them." },
+]>>
+<</silently>>
+<<Chat _msgs>>
+
+She unfolds the paper. It's $prof.callName's list, the one with the three groups on it, only now half the names have little notes next to them in her handwriting, in three different colors of ink.
+
+<<linkreplace "Hear her out">>
+<<silently>>
+<<set _msgs = [
+{ who: $sister, text: "The group sessions work for most of them. The athletes need an audience or they don't try, and the STEM club basically runs itself. But some of the others just disappear in a room that size, and they're the ones who need it most." },
+{ who: $sister, text: "There's this guy from the last row who's been to every session and never asked a single question. Last week he waited until everybody was gone to ask if he could come back. In a room with twenty people he'll never say anything, and with one person, I think he might actually learn the thing." },
+{ who: $player, text: "So you want to tutor them one at a time." },
+{ who: $sister, text: "At home, in the living room, an hour each, the way I did it with Megan. The college pays for it out of the project budget, I already asked $prof.callName's department secretary, and she said it's 'technically a form of outreach', which I think means yes." },
+{ text: "She folds the list in half again and holds it against her chest, like a pitch she has already won in her head, and waits." },
+]>>
+<</silently>>
+<<Chat _msgs>>
+
+It's a good plan. It's better than good: she's already done all the work, and all she needs from me is the nod. Students from $prof.callName's list in our living room, one at a time, on a couch I walk past ten times a day. His project gets its numbers, she gets her afternoons, and I get to meet every one of them on my way to the kitchen.
+
+<<linkreplace "Say yes">>
+<<silently>>
+<<set _msgs = [
+{ who: $player, text: "Yes. Do it. Just keep the athletes off $mom.callName's good sofa cushions." },
+{ who: $sister, text: "Only the ones who need it, and that includes a couple of the athletes, actually. Without their team watching, some of them turn almost human." },
+{ who: $player, text: "Almost human on the good cushions." },
+{ who: $sister, text: "You've never once sat on those cushions properly in your life, so I don't think you get a vote." },
+{ text: "She's already turning away, unfolding the list again, counting names on her fingers. Halfway there she stops and comes back." },
+{ who: $sister, text: "Thank you. Really. I wasn't sure you'd want strangers in the house all the time." },
+]>>
+<</silently>>
+<<Chat _msgs>>
+
+I tell her I don't mind, and she's gone before I can change my mind, already typing a message to the guy from the last row.
+
+<<EndTaskIntro "task_sister_private_tutoring">>
+<</linkreplace>>
+<</linkreplace>>

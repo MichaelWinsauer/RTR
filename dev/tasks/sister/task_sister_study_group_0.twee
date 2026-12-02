@@ -1,0 +1,62 @@
+:: Task Sister Study Group 0 [scene pov] {"position":"2275,5150","size":"100,100"}
+/* POV passage, her side of the task Study Group (task_sister_tutoring_college), stage 0: the first weeks of the study
+   group of $prof.callName's research project, in a glass study room of the library. Nothing much happens yet. Opened
+   with the CCTV arrow while the task runs, or from her end-of-day report. No effects here (task data).
+   Two versions, one per report line of stage 0 (setup.povVariant, "Task variants" in Define Tasks):
+     0  four people came, two stayed awake, one learned something ("seventy-five percent if you squint")
+     1  the business major who asks if calculus is "still a thing", and gets extra homework */
+<<silent>><<SetBackground $locations[11].img>><</silent>>
+<<set _v to setup.povVariant(2)>>
+<<PovHeader $sister>>
+<<if _v === 0>>
+I booked study room 3B for two hours because it has the good whiteboard, the one where the red marker actually works, and because it's made of glass on three sides, so anyone walking past the library stacks can see that the study group exists. That was the plan, anyway. $prof.callName approved the flyer after two rounds of corrections, one of which was a comma, and I hung forty of them across campus with tape from the company supply closet.
+
+Four people come.
+
+The first is a guy in a hoodie who sits down, says "Hey," puts the hood up and is asleep before I've uncapped the marker. Then a couple who arrive together and sit as far apart as the table allows, which tells me more about their week than I wanted to know. The fourth is a girl named Priya with a calculator older than both of us, who sits right in front of me with her pen already moving.
+
+<<silently>>
+<<set _msgs = [
+{ who: $sister, text: "So I thought we'd start with the chain rule, since that's where everybody falls off the bus in the first place." },
+{ who: "Priya", text: "Is it the bus where you multiply by the inside thing? Because I never know when to stop multiplying." },
+{ who: $sister, text: "That's exactly the bus. And you stop when there's nothing left inside, like peeling an onion, except at the end you get a number instead of crying." },
+{ text: "The couple doesn't laugh. Priya writes 'onion' in her notes and underlines it." },
+]>>
+<</silently>>
+<<Chat _msgs>>
+
+By the end of the second hour the hoodie guy is still asleep, and one half of the couple has left to take a call that, judging by the look of the other half, is going to cost him. Priya does the last problem on the sheet on her own, gets it right, and looks so surprised that I want to hug her.
+
+At two minutes past four, $prof.callName walks past the glass. He doesn't come in. He stops, counts heads with one finger the way you'd count change, nods once at the number as if it personally disappointed him, and keeps walking.
+
+Four people, two awake, one who actually learned something. I'm going to tell $player.name it's a seventy-five percent success rate and dare him to do the math.
+<<else>>
+The study group is six people today, which is a record, and five of them are here because of a quiz on Friday. The sixth is a business major in a quarter-zip sweater who sits with his laptop open to something that is very clearly not calculus.
+
+I'm halfway through limits when he puts his hand up, which no one has done in this room so far, so I let him go ahead.
+
+<<silently>>
+<<set _msgs = [
+{ who: "Quarter-zip", text: "Real question, no offense. Is calculus still a thing? Like, I'm in finance. If I need a derivative, I'll ask the computer, it does them in a second." },
+{ who: $sister, text: "Sure, and when the computer gives you a wrong one, how do you know it's wrong?" },
+{ who: "Quarter-zip", text: "Why would it give me a wrong one?" },
+{ who: $sister, text: "Same reason you would, it misread the question. The difference is that the computer doesn't sit in my study group, so I can't help it. I can help you." },
+{ text: "Two of the Friday-quiz people laugh. He takes it well, he laughs too and holds up his hands, and I like him a little better for it." },
+]>>
+<</silently>>
+<<Chat _msgs>>
+
+He still doesn't close the laptop. So at the end, when I hand out the practice sheets, he gets two, and the second one is all word problems about compound interest, because I'm a nice person and I want him to feel at home.
+
+<<silently>>
+<<set _msgs = [
+{ who: "Quarter-zip", text: "This is extra homework." },
+{ who: $sister, text: "It's extra relevance. You're in finance." },
+]>>
+<</silently>>
+<<Chat _msgs>>
+
+He folds both sheets into his laptop like a man who intends to lose them. Then on his way out he stops at the door and asks, a little too casually, whether the group is on Thursday too. It is. I tell him to bring the sheet.
+<</if>>
+
+<<EndPov>>

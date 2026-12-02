@@ -53,7 +53,9 @@
    extra_friendly are tasks (her coffee round at the office, the overview meeting with me, her rounds with the
    staff, her time at the desk of the hardware guy), not moments for a chat */
    /* "bring_coffee", "internship_overview", "flirt_duty", "extra_friendly" */
-<<set _busy to ["sleeping", "showering", "peeing", ]>>
+/* shopping_landlord, private_tutoring and prof_review (Define Tasks) are tasks with someone else right beside her: the
+   landlord at the shop (the micro event there is the moment), a student in the living room, the professor in his office */
+<<set _busy to ["sleeping", "showering", "peeing", "shopping_landlord", "private_tutoring", "prof_review", ]>>
 <<set $interactions to {
 
 	/* An action stays hidden while she is still too far from its requirements: when the stat points she is

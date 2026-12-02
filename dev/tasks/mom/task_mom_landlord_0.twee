@@ -1,0 +1,145 @@
+:: Task Mom Landlord 0 [scene pov] {"position":"3025,4300","size":"100,100"}
+/* POV passage, her side of the task Helping the landlord (task_mom_help_landlord), stage 0. Opened with the CCTV arrow
+   while the visit runs (once a camera hangs at his place) or from her end-of-day report. Effects are in the task data.
+   Three versions, picked when the visit starts (setup.povVariant, "Task variants" in Define Tasks), each the full story of
+   the report line with the same index:
+     0  the kitchen floor: there was a floor under there, nobody had seen it since the eighties
+     1  the pot roast he eats standing at the stove: his wife used to make it drier
+     2  she just sits with him, two hours about the building, and the boiler has a name (Gus)
+   Stage 0: she still finds him hard to be around, and she is kind to him anyway. He watches, he talks, he never touches.
+   Clips (images/characters/mom/tasks/, activity helping_landlord0): one per version, _0 the floor, _1 the stove, _2 the couch */
+<<silent>><<SetBackground $locations[19].img>><<set _v to setup.povVariant(3)>><</silent>>
+<<PovHeader $mom>>
+<<if _v === 0>>
+It's only one flight of stairs down from the office, and I still stand on the landing for a moment before I knock, the way I used to stand outside the principal's door when one of the kids had done something. Then I tell myself I'm being silly, he's an old man who lives alone, and I knock twice, nice and bright.
+
+The TV is on behind the door. It's always on. He shouts that it's open, which it isn't, so I wait while he works his way out of the armchair, and it takes long enough that I start counting the flakes of gold paint left on the word "Manager".
+
+<<silently>>
+<<set _msgs = [
+{ who: $landlord, text: "There she is. Took your time, sweetheart." },
+{ who: $mom, text: "Good afternoon, $landlord.callName. I came straight down, I promise. What can I do for you today?" },
+{ who: $landlord, text: "Kitchen. It's been giving me looks. Mop's under the sink, if it hasn't moved out." },
+]>>
+<</silently>>
+<<Chat _msgs>>
+
+<<Media "images/characters/mom/tasks/helping_landlord0_0.mp4" 600>>
+/* Mom on her knees on an old linoleum kitchen floor with a scrub brush and a bucket, sleeves pushed up */
+
+The mop has not moved out, but it has given up. It's a gray clump on a stick, and it pushes the dirt around like it's rearranging furniture, so after five minutes I fill the bucket with hot water and dish soap and get down on my knees with the brush I found behind the trash can. I've cleaned worse. I raised two children through every stage of being sick on carpet, and I once cleaned a whole office fridge after a long weekend, so a kitchen floor isn't going to beat me.
+
+He doesn't help, of course. He drags one of the kitchen chairs into the doorway, turns it around and sits on it with his arms folded over the back, and he watches.
+
+<<silently>>
+<<set _msgs = [
+{ who: $landlord, text: "Don't mind me. I'm supervising." },
+{ who: $mom, text: "Supervising is a big job, I'm sure. You'll tell me if I miss anything?" },
+{ who: $landlord, text: "Oh, I'm not looking at the floor, sweetheart." },
+]>>
+<</silently>>
+<<Chat _msgs>>
+
+I laugh, because that's what you do, and I scrub a little faster and keep my back to the wall as much as a kitchen allows. My skirt was a mistake. I'll wear slacks on Thursday.
+
+Under the brown there's gray, and under the gray, after a lot of elbow grease and one broken fingernail, there are little yellow flowers. A whole pattern of them, square after square, like somebody's idea of a sunny kitchen a very long time ago.
+
+<<silently>>
+<<set _msgs = [
+{ who: $mom, text: "$landlord.callName, look at this. There's a floor under here, and it's pretty! It has flowers on it." },
+{ text: "He leans over the back of the chair and squints at it for a while." },
+{ who: $landlord, text: "Huh. Dolores picked that. Eighty-four, eighty-five. I told her it looked like a hospital." },
+{ who: $mom, text: "Well, I think it's lovely. She had good taste." },
+{ who: $landlord, text: "She married me, didn't she? So, no." },
+]>>
+<</silently>>
+<<Chat _msgs>>
+
+For a second he almost smiles at the flowers and not at me. Then he tells me I've got a nice way of bending over a bucket and that Dolores never did, and the second is gone, and I go back to scrubbing.
+
+When I stand up my knees are red and there's a wet ring on my skirt, and his kitchen floor is yellow and white for the first time since the eighties. That's two hundred and fifty dollars off the rent, I tell myself on the stairs, and an old man who'll walk on flowers tonight. Both of those are good things. I just want my own shower first.
+<<elseif _v === 1>>
+I stop at the store on the way down, because I looked in his fridge last time and I'm not going to cook out of that fridge. A chuck roast, carrots, onions, a bag of potatoes and a little bottle of red wine for the pot, and I pay for it out of my own purse before I can talk myself out of it. $player.name would tell me to put it on the company. $player.name doesn't have to watch a man eat soup from a can with the label still on.
+
+<<silently>>
+<<set _msgs = [
+{ who: $landlord, text: "What's all that?" },
+{ who: $mom, text: "Dinner. Yours. I thought I'd make you a pot roast, if you have a pot." },
+{ who: $landlord, text: "I got a pot. Somewhere. You're cooking for me now? The deal's getting better every week." },
+]>>
+<</silently>>
+<<Chat _msgs>>
+
+He has a pot. It's under a stack of phone books, and it has never been washed properly in its life, so the first half hour is the pot and the second half hour is the meat. I brown it in batches the way I was taught when I was twelve and standing on a stool, and the apartment slowly stops smelling of cologne and old newspaper and starts smelling like a Sunday.
+
+<<Media "images/characters/mom/tasks/helping_landlord0_1.mp4" 600>>
+/* Mom at an old gas stove in his small kitchen, stirring a big pot, steam, the TV light flickering in the doorway behind her */
+
+The smell gets him out of the armchair. He shuffles in and stands right behind me to look into the pot, so close that I can feel him breathing on the back of my neck, and I tell him very nicely that he'll get it in two hours and not a minute sooner.
+
+<<silently>>
+<<set _msgs = [
+{ who: $landlord, text: "Smells good." },
+{ text: "He doesn't step back. He takes another long breath, and it's not the pot he's smelling." },
+{ who: $landlord, text: "Real good." },
+{ who: $mom, text: "Out of my kitchen, please. Go and watch your show, I'll call you when it's ready." },
+{ who: $landlord, text: "It's my kitchen." },
+{ who: $mom, text: "Not for the next two hours, it isn't." },
+]>>
+<</silently>>
+<<Chat _msgs>>
+
+He goes. I'm a little proud of that.
+
+When it's done I set the little table for one, with a fork and a knife and a paper towel folded into a triangle, and I'm planning to leave half of it in the fridge for the rest of his week. He doesn't sit at the table. He stands at the stove with the fork and eats out of the pot, the meat and the carrots and the potatoes, all of it, one bite after another, without saying a word, until he's scraping the bottom.
+
+<<silently>>
+<<set _msgs = [
+{ who: $landlord, text: "My wife used to make it drier." },
+{ who: $mom, text: "Oh. Well, I'm sorry, I can..." },
+{ who: $landlord, text: "Didn't say I minded." },
+{ text: "He puts the pot in the sink, full of water, which is the first thing I've seen him wash, and wipes his mouth with the back of his hand." },
+{ who: $landlord, text: "Thursday. Come hungry, sweetheart. Or come in that skirt again, I'm not picky." },
+]>>
+<</silently>>
+<<Chat _msgs>>
+
+I'm still deciding on the stairs whether that was a compliment. I think it was. I think the part about the roast was, at least, and I'm going to choose to only remember that part.
+<<else>>
+There's nothing to do today, he says. He says it from the armchair, without looking away from the game show, and points the remote at the couch.
+
+<<silently>>
+<<set _msgs = [
+{ who: $landlord, text: "Sit. You make me nervous standing there like you're waiting for a bus." },
+{ who: $mom, text: "Are you sure? I could at least do the dishes, it wouldn't take me..." },
+{ who: $landlord, text: "Dishes'll keep. Sit down, sweetheart. I'm paying for company, so give me some company." },
+]>>
+<</silently>>
+<<Chat _msgs>>
+
+So I sit. The couch has a dip in the middle that wants to pull me toward his chair, and I perch on the edge of the cushion with my knees together and my purse on my lap, like I'm at the doctor's.
+
+<<Media "images/characters/mom/tasks/helping_landlord0_2.mp4" 600>>
+/* Mom sitting on the edge of a worn couch with her purse on her knees, smiling politely, the old man in the armchair talking with his hands */
+
+And he talks. I didn't know he could talk like this, in whole stories with a beginning and an end. He bought the building in seventy-nine from a man who drank, and the man's wife cried at the signing, and he gave her a hundred dollars out of his own pocket because he felt bad, and he's never told anyone that, so I shouldn't either. He tells me which apartment flooded in ninety-two and which tenant kept a goat on the roof for a whole summer before anyone noticed.
+
+<<silently>>
+<<set _msgs = [
+{ who: $landlord, text: "And the boiler. You know what we call the boiler?" },
+{ who: $mom, text: "I didn't know you called it anything." },
+{ who: $landlord, text: "Gus. Guy who put it in was called Gus, and he said if I ever kicked it, it'd quit on me out of spite, same as him. Forty years. Every winter I go down there and tell it it's doing a good job." },
+{ who: $mom, text: "You talk to the boiler?" },
+{ who: $landlord, text: "Somebody's gotta. Nobody talks to me." },
+]>>
+<</silently>>
+<<Chat _msgs>>
+
+He says that last part to the TV. I don't think it was meant for me.
+
+Not all of the stories are about the boiler. There's one about a lady on the fourth floor who was always a little short on the rent and always found a way to make it up to him, if I catch his drift, and he watches my face while he tells it to see if I do. I catch it. I look at my hands. He laughs, pleased with himself, and his eyes go down my legs and back up again the way they've been doing all afternoon, and I tug my skirt over my knees for what must be the twentieth time.
+
+Two hours. I look at my watch on the stairs and I can't believe it's been two hours, and I can't believe how much I now know about a boiler named Gus. I keep thinking about him down there in the cellar every winter, telling it it's doing a good job, because nobody else in that building is going to say it to either of them.
+<</if>>
+
+<<EndPov>>

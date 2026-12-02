@@ -1,0 +1,92 @@
+:: Task Sister Diner Shift 1 [scene pov] {"position":"3025,4900","size":"100,100"}
+/* POV passage, her side of the task Diner Shift (task_sister_diner_shift), stage 1: after The Regulars (manager_regulars)
+   she works the floor, and the regulars are hers. Opened with the CCTV arrow or from her end-of-day report. No effects.
+   Three versions, the same order as the report lines of the stage (setup.povVariant, "Task variants" in Define Tasks):
+     0  the construction crew in the corner booth orders for her, and they are right
+     1  a trucker leaves a twenty on a nine-dollar check, "buy yourself something pretty", and she buys gas
+     2  the old regular in booth four, twenty years in the same seat, remembers which exams she had
+   Stage 1 limits: they look, they flirt a little, nobody touches her. Still the old uniform (jeans, polo, apron).
+   Clips (images/characters/sister/tasks/, activity working_diner1): working_diner1_0, _1, _2 (one per version) */
+<<silent>>
+	<<SetBackground setup.getLocationBySysName("diner").img>>
+	<<set _v to setup.povVariant(3)>>
+<</silent>>
+<<PovHeader $sister>>
+<<if _v === 0>>
+The construction crew comes in at six forty every morning, five of them in orange vests and boots that leave little crescents of dried mud all the way from the door to the corner booth. Nobody else sits in the corner booth before eight. I don't think there's a rule about it. I think everyone in town just knows.
+
+I come over with the pot and five mugs hooked on my fingers, and before I can even get the order pad out of my apron the big one with the gray beard holds up a hand.
+
+<<silently>>
+<<set _msgs = [
+{ who: "Gray beard", text: "Don't. Let us do it. Two Lumberjacks, eggs over, one Western omelet no peppers, a short stack for the baby, and Tony wants oatmeal because his wife is watching his cholesterol from space." },
+{ who: "The one called Tony", text: "She checks the receipts." },
+{ who: "Gray beard", text: "And for you, sweetheart, you're getting the rye toast with the strawberry jam you think nobody sees you eat at nine thirty." },
+{ who: $sister, text: "I'm sorry, are you ordering for me now?" },
+{ who: "Gray beard", text: "We've watched you eat it every morning for two weeks. We're adding it to our check. Don't argue with us, we're union." },
+]>>
+<</silently>>
+<<Chat _msgs>>
+
+<<Media "images/characters/sister/tasks/working_diner1_0.mp4" 600>>
+/* The corner booth full of men in orange safety vests, all of them grinning up at her while she stands there with five mugs and the coffee pot */
+
+The baby, it turns out, is a nineteen-year-old apprentice with forearms like hams who goes bright red when they call him that. He orders nothing himself. He never has to.
+
+What gets me is that they're right. Every single thing, down to the no peppers. I've been writing their order down for two weeks like an idiot, and they've been memorizing mine. When I bring the plates they all clap, slowly, the way you clap for a waiter who drops a tray, and then gray beard slides the rye toast across the table to my side like he's paying off a bet.
+
+I eat it standing up at the end of their booth while they argue about a concrete pour. Nobody's ever ordered for me before. Guys on dates have tried, and I always hated it, but this is different. This feels like being on the team.
+<<elseif _v === 1>>
+Truckers sit at the counter. They never take a booth, not even when the place is empty, as if a booth is something you have to earn by staying in town. This one is maybe fifty, with a sunburned left arm and a white right one from years of driving with the window down, and he eats a patty melt in about four minutes without saying one word to anybody.
+
+<<Media "images/characters/sister/tasks/working_diner1_1.mp4" 600>>
+/* A trucker at the counter in a faded cap, a twenty-dollar bill folded under his empty plate, her reaching for the check */
+
+I refill his coffee twice. The second time he looks up from the plate long enough to read my name tag, nods at it like he's agreeing with something, and goes back to his food.
+
+The check is nine dollars and change. When I pick up his plate there's a twenty folded under it, and he's already standing, pulling his cap on.
+
+<<silently>>
+<<set _msgs = [
+{ who: $sister, text: "Sir, wait, you're getting change back. That's way too much." },
+{ who: "The trucker", text: "Keep it. Buy yourself something pretty." },
+{ who: $sister, text: "That's very sweet, but..." },
+{ who: "The trucker", text: "You were nice to me and I've been in that cab since Tulsa. Something pretty. Promise." },
+]>>
+<</silently>>
+<<Chat _msgs>>
+
+He taps the counter twice with his knuckles and he's gone. Through the window I watch his rig pull out of the lot, which takes about three minutes because those things turn like cruise ships.
+
+Something pretty. I stand there with the twenty and think about it, honestly think about it, the earrings I've been looking at for a month, the good mascara. Then at the end of my shift I look at the gas light in my car, which has been on since Monday, and I drive to the station on the corner and put the whole twenty in the tank.
+
+I did promise him, though. So when the pump clicks off I tell the car that it looks very pretty, and I mean it.
+<<else>>
+Booth four belongs to a man in a brown cardigan who has been eating at $diner.name every weekday for twenty years. $manager.name told me that on my first shift, the way you'd tell someone where the fire extinguisher is. He gets two eggs over medium, rye toast, no butter, and a decaf that he lets go cold before he drinks it. He tips in coins, always exact, always the same amount, stacked in a little tower by the napkin holder.
+
+<<Media "images/characters/sister/tasks/working_diner1_2.mp4" 600>>
+/* An old man in a brown cardigan alone in a booth with his eggs, looking up at her with a kind face while she refills his water */
+
+He was here on my very first shift, when I didn't know where the clean mugs went and spilled a whole tray of ice water. He was the one who said "that's all right, dear, the floor was thirsty", which is still the nicest thing a stranger has ever said to me.
+
+Today I set his eggs down and he doesn't start eating. He folds his hands on the table instead.
+
+<<silently>>
+<<set _msgs = [
+{ who: "The man in booth four", text: "So. How did the statistics go? You said Thursday." },
+{ who: $sister, text: "I... yeah. I said Thursday. That was three weeks ago." },
+{ who: "The man in booth four", text: "And the one with the professor who reads off his own slides. That was the Monday after. Business something." },
+{ who: $sister, text: "Business communication. You remember that?" },
+{ who: "The man in booth four", text: "You were very upset about the slides. I've had a professor like that. He's dead now, but I still don't forgive him." },
+]>>
+<</silently>>
+<<Chat _msgs>>
+
+I tell him. A minus in statistics, and a B plus in the slides one, which I'm still a little bitter about. He nods along to both like they're news he's been waiting for, and when I'm done he says good, very good, and finally picks up his fork.
+
+Nobody remembers which exams. My friends remember that I had exams, sort of, in the way you remember the weather. $mom.callName remembers that I was stressed. This man who eats rye toast without butter has had my schedule in his head for three weeks.
+
+His tower of coins today is one quarter taller than usual. I count it twice to make sure.
+<</if>>
+
+<<EndPov>>

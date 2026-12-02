@@ -24,9 +24,9 @@ The task list for the rest of Stage 1, agreed with the author on 2026-11-24 afte
 | Task | Unlocks | Where | What it does | Stages | Leads to |
 |---|---|---|---|---|---|
 | **Secretary Work** *(exists)* | start | office | Project progress, Efficiency. No report entry | Outfit only: the clip changes with her corruption stage (blouse → the dress code → the silk he picked) | His own office (vision 6.2) |
-| **Helping the landlord** *(exists)* | Stage 0 | the landlord's apartment. With the landlord | Keeps the rent deal | Taken over by the Landlord line (The Helpers tiers) | The landlord's Saturdays |
+| **Helping the landlord** *(exists)* | Stage 0 | the landlord's apartment. With the landlord | The rent deal: each visit lowers the rent | Rebuilt with the Landlord line, see 4b | The landlord's Saturdays |
 | **Flirt Duty** *(exists)* | Flirt Duty | office. With Ethan, Brian, Darius | Staff Morale | New stage, **st2 · 8×**: she sits on the edge of their desks, and the staff start "needing help" on purpose | Staff "employee benefit" (vision 6.2) |
-| **Client Consultant** *(exists)* | The Handover | the boss's tower, floor 6. With the boss, her old colleagues | Money, the support project | The Boss line adds stages: coffee for the whole floor → the dress code he sets → his hands in the meetings, in front of her old colleagues | The boss's Thursdays |
+| **Client Consultant** *(exists)* | the boss order | the boss's tower. With the boss | Progress meetings while his prototype is built | Rebuilt with the Boss line, see 4b: the meetings, then On-site Support | The boss's Thursdays |
 | **Client Lunch** *(new)* | The First Real Sale (phase 4), so **before** the Gym Dinner | off-site (steakhouse.jpg), report and POV only. With a client (a one-off extra per stage) | Reputation, a bonus on the next client project's reward, **Exhibition**, "clients" standing | 0 a proper lunch, she's good at it · 1 **st1 · 3×** a hand on her knee she doesn't move · 2 **st1 · 6×** the dress he picks, and she lets the client pick the wine and the topic · 3 **st2 · 4×** dessert in the client's car | Gets her ready for the Gym Dinner offer. Later the boss's network and the clients' "Kept" level |
 | **Product Demos** *(new)* | **The Catalyst Night** (she's stage 2: "it doesn't matter if it's the box or me") | meeting room. With clients | Big sales progress on client projects, Reputation, Exhibition | 0 she wears the official unit and the clients watch it calm her · 1 **st2 · 3×** a client gets the dial · 2 **st3 · 3×** "a live demonstration": the meeting room table | Client entertainment in his own office (vision 6.2), the boss's Review |
 | **Massage** *(exists, now 2 AP)* | CEO struggles | meeting room. With the player | Morale | Stages go on with her corruption stage, up to the version from The Crawl | |
@@ -39,8 +39,8 @@ The task list for the rest of Stage 1, agreed with the author on 2026-11-24 afte
 | Task | Unlocks | Where | What it does | Stages | Leads to |
 |---|---|---|---|---|---|
 | **Office Work, Coffee Break** *(exist)* | start | office | as now | Outfit only, by corruption stage | |
-| **Diner Shift** *(exists)* | Stage 0 | diner. With the manager, the regulars | Money | Taken over by the Manager line: the uniform stages | The diner's ladder |
-| **Tutoring** *(exists)* | Stage 0 | home / college. With the prof, students | Money | Taken over by the Prof line (The Face of the Project) | The Mentorship program |
+| **Diner Shift** *(exists)* | Stage 0 | diner. With the manager, the regulars | Money | Rebuilt with the Manager line, see 4b | The diner's ladder |
+| **Tutoring** *(exists)* | Stage 0 | home / college. With the prof, students | Money | Rebuilt with the Prof line, see 4b | The Mentorship program |
 | **Socials** *(new)* | The First Real Sale: the marketing firm owner tells him "you need a face" | office, and the meeting room as a photo studio. Alone, later a photographer | Marketing progress, Reputation, **Exhibition** | 0 product shots, only her hands · 1 **st1 · 3×** her face becomes the brand, and the comments start · 2 **st2 · 4×** the gym-wear shoot for the gym chain · 3 **st3 · 3×** the outtakes she sends him first | Her losing her status in public (vision 1.5), the college's reputation |
 | **Field Test** *(new)* | The Gym Meeting (phase 5) | **the gym (new location)**. With a trainer (a new regular) | Gym project progress (testing), Exhibition, gym standing. High energy cost | 0 a normal workout with a sensor on her wrist · 1 **st1 · 3×** the outfit he picked · 2 **st2 · 4×** the trainer "corrects her form" · 3 **st3 · 4×** a private session after closing (watched and handled, no sex) | The gym as a venue (vision 6.3), the trainer as its first regular |
 | **Extra Friendly → Team Spirit** *(exists)* | Be Nice to Brian, then The Anchor | office. With Brian, later the employee the player picks | Staff Morale. Team Spirit: the player picks which employee she cheers up, each with his own lines | 0 lunch with them · 1 **st2 · 3×** she sits on their desk · 2 **st3 · 3×** "employee of the week": a private show in the meeting room | Staff "employee benefit" (vision 6.2) |
@@ -54,6 +54,50 @@ The task list for the rest of Stage 1, agreed with the author on 2026-11-24 afte
 | Task | Unlocks | Where | What it does | Stages | Leads to |
 |---|---|---|---|---|---|
 | **Client Evening** *(new)* | The Calendar + Everything (both at stage 3), after The Supplier, and after Rehearsal if he offered them. The Night Shift then waits for three Client Evenings, and the Night Shift ends the task (`setup.lockTask`): after the back seat its POVs would no longer be true | off-site, the bar, then the club. Mom and Sister together, with clients | A lot of money and Reputation. Report and POV only | 0 drinks with a client, the two of them pretending not to notice what the other one does · 1 **2×** the club's private room. This is the setup mom was missing before the Night Shift | "Mother and daughter on the same shift" beats at every venue |
+
+---
+
+## 4b. The side lines (agreed with the author on 2026-12-02, built)
+
+Replaces the side-line rows above. What changed against [STAGE1_PROPOSAL.md](STAGE1_PROPOSAL.md) section 7: Card Night is dropped for now (the three friends are introduced on the walk), the uniform is a quest that moves the diner shift on (not a task), the prof line gets three tasks for the sister, and the boss line gets the meetings, the support and the test. Every task below has a POV passage per stage, and where a stage has several report lines, each line is a version of its POV ("Task variants" in `define_tasks.twee`).
+
+### Mom
+
+| Line | Task | Stage | Opens with | What happens |
+|---|---|---|---|---|
+| Landlord | **Helping the landlord** | 0 | the rent deal mail | Cleaning, cooking or keeping him company (three versions). |
+| | | 1 | The Helpers (4 visits) + her corruption stage 1 + 3 runs | The same help, easier between them: his laundry, teaching him to cook, staying until his show ends. |
+| | **Groceries with the landlord** | 0 | The Review | The shop, him on her arm. The player can run into them there (micro event 54). |
+| | **A Walk with the landlord** | 0 | The Walk | Off-site, the park and the pharmacy; his three friends on the bench by the pond. |
+| Boss | **Client Consultant** | 0 | the boss order (project start) | Progress meetings at his office. The prototype project only finishes after 3 of them (`taskRuns`). Ends with the project. Below the handover: his comments, at most a hand on her shoulder. |
+| | **On-site Support** | 0 | the support project (after The Handover) | She shows him how to use the unit, and talks. |
+| | | 1 | Floor Six + 2 runs | She trains the woman who has her old desk. |
+| | | 2 | The Support Review + her corruption stage 1 + 3 runs | He tests the unit on her. Her heavy breathing and red face are all that happens: her fear of him and the test sessions with the player do it, not his weak unit. The first hint that her chemistry matters more than the dial (why drugs matter later). On him the device does nothing visible: he has corrupted himself so far there is nothing left to push. |
+| | *Status calls* (micro event 56) | | after her first support run | He calls her at home in the evening for a "status update". |
+| Manager | none | | | Cover Shift stays a one-off (quest). |
+| Prof | none | | | The Guest Lecture stays a one-off (quest). |
+
+### Sister
+
+| Line | Task | Stage | Opens with | What happens |
+|---|---|---|---|---|
+| Landlord | the same three tasks as mom | | | Same stages and gates, her voice. |
+| Manager | **Diner Shift** | 0 | Stage 0 | The counter. |
+| | | 1 | The Regulars + 3 runs | Her tables: the crew, the trucker, the old regular (three versions). |
+| | | 2 | Sales Report + her corruption stage 1 + 3 runs | She knows she is the draw. The shifts pay more (quest set). |
+| | | 3 | The Uniform (a quest, not a task) + 3 runs | The new uniform. The shifts pay more again. |
+| | **Closing Up** | 0 | a day after the Sales Report, evenings open (its own intro) | Cleaning the diner and its bathrooms after closing, the manager watching. The seed for The Closing Keys. |
+| | *Three Shifts* | | the quest | At least 3 shifts a week, or a fine with the Monday bills. |
+| Prof | **Study Group** | 0 | The Face of the Project (the evening after The Proposition) | Not much happens. |
+| | | 1 | The List | One group of his troublesome students per session: the athletes, the STEM club, the outsiders (three versions). |
+| | **Private Tutoring** | 0 | 3 runs on stage 1 (its own intro: she asks, he says yes) | One student from the list at home, one-on-one (three versions). Retires her old home tutoring. |
+| | **Results with the prof** | 0 | The Pilot | Noon to afternoon, his office, the door open. He watches. The Fridays alone stay the Stage 2 doorway (The Dean's Visit). |
+
+### The rules behind it
+
+- **The landlord deal**: every visit (any of the three tasks) takes $250 off the next Monday rent; a week without any visit from either of them adds $1,250 to that week, once. No cap for now (task slots are the limit). Only one of them can be with him at a time (`exclusive: "landlord"`). The finance forecast shows the week as it stands.
+- **The diner deal**: from Three Shifts on, fewer than 3 diner shifts in a week cost a $400 fine (category "Fines").
+- **Weekdays only** in Stage 1: the landlord's Saturdays and the manager's weekend closing are Stage 2 doorways, and the weekend schedule comes with Stage 2.
 
 ---
 
@@ -99,4 +143,4 @@ Story order, starting with what fixes the playtest problems:
 6. **Product Demos** (after the Catalyst Night), **Client Evening**.
 7. New stages on the existing tasks (Flirt Duty, Massage, Test Session, Extra Friendly → Team Spirit, outfit-only stages).
 
-The Landlord, Manager, Boss and Prof stages of the existing tasks come with their side lines (STAGE1_TODO.md, section 5).
+The Landlord, Manager, Boss and Prof stages of the existing tasks are built (section 4b). Their quest scenes are still stubs (STAGE1_TODO.md, section 5).

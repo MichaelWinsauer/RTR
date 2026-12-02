@@ -73,7 +73,8 @@
    setup.settleRent()    the rent of this week is dealt with (paid or deferred): the next one is due a week later.
                          Paying itself is the <<PayRent>> widget (Widgets)
    setup.rentBill(day)   Stage 1 on: what the settlement on that dayCount (default: the next Monday) charges, every
-                         week that is open by then plus $player.debt. 0 in Stage 0
+                         week that is open by then plus $player.debt, with the visits of the landlord deal (below)
+                         taken off or the fine for a week without one added. 0 in Stage 0
    setup.closeRentWeek(day)  the settlement on that dayCount paid it: debt cleared, the next rent is a week later */
 <<set $rentDueDay to 7>>
 
@@ -108,7 +109,8 @@
     if (!setup.rentAutomatic()) { return 0; }
     const settleDay = (day !== undefined) ? Number(day) : v.date.dayCount + 7 - v.date.today.value;
     const weeks = settleDay >= v.rentDueDay ? Math.floor((settleDay - v.rentDueDay) / 7) + 1 : 0;
-    return weeks * (Number(v.rent) || 0) + (Number(v.player.debt) || 0);
+    const rent = weeks * (Number(v.rent) || 0) + (weeks > 0 ? setup.landlordRentChange() : 0);
+    return Math.max(0, rent) + (Number(v.player.debt) || 0);
 }>>
 
 <<set setup.closeRentWeek = (day) => {
@@ -116,6 +118,75 @@
     v.player.debt = 0;
     v.debtMissed = false;
     v.rentDueDay = Number(day) + 7;
+}>>
+
+/* The landlord deal ============================================================
+   Stage 1: the $3750 rent of the third-floor office was bought with a promise, mom and the sister come over to "help"
+   him (the rent deal mail, Define Mails). Every finished visit (the tasks with $landlord: helping at his place, the
+   walk, the shopping, Define Tasks) takes setup.landlordTuning.perVisit off the next Monday rent. A week without any
+   visit from either of them costs setup.landlordTuning.missedWeek on top of it, once, for that week. Only one of them
+   can be with him at a time (exclusive: "landlord" on those tasks, "Private tasks" in Define Tasks).
+   The count runs from Monday to Sunday and is settled with the rent (setup.rentBill, setup.settleWeek in Define
+   Company), so the finance forecast shows it while the week is still running. The week the deal starts in is not
+   fined: it only counts for weeks that began after the deal.
+
+   $landlordWeek = { visits, monday, since }
+     visits   finished visits since monday
+     monday   the dayCount of the Monday the count started
+     since    the dayCount the deal started (null before the rent deal mail is answered)
+
+   setup.startLandlordDeal()     the rent deal mail: the deal runs from today on
+   setup.landlordDealActive()    the deal runs and the rent is paid by the settlement (Stage 1 on)
+   setup.landlordVisit()         onComplete of every landlord task: one more visit this week
+   setup.landlordRentChange()    what this week does to the rent: minus the visits, the fine for none, or 0
+   setup.landlordWeekText()      the same in words, for the bill label ("2 visits", "no visit yet") or ""
+   setup.closeLandlordWeek(day)  the settlement on that dayCount: a new week starts, with a notification */
+<<set setup.landlordTuning to { perVisit: 250, missedWeek: 1250 }>>
+
+<<set $landlordWeek to { visits: 0, monday: 0, since: null }>>
+
+<<set setup.startLandlordDeal = () => {
+    const v = State.variables;
+    if (v.landlordWeek.since !== null) { return; }
+    v.landlordWeek.since = v.date.dayCount;
+    v.landlordWeek.monday = v.date.dayCount - v.date.today.value;
+    v.landlordWeek.visits = 0;
+}>>
+
+<<set setup.landlordDealActive = () => State.variables.landlordWeek.since !== null && setup.rentAutomatic()>>
+
+<<set setup.landlordVisit = () => {
+    State.variables.landlordWeek.visits = (Number(State.variables.landlordWeek.visits) || 0) + 1;
+}>>
+
+<<set setup.landlordRentChange = () => {
+    const w = State.variables.landlordWeek;
+    if (!setup.landlordDealActive()) { return 0; }
+    if (w.visits > 0) { return -setup.landlordTuning.perVisit * w.visits; }
+    return w.since <= w.monday ? setup.landlordTuning.missedWeek : 0;
+}>>
+
+<<set setup.landlordWeekText = () => {
+    const w = State.variables.landlordWeek;
+    if (!setup.landlordDealActive()) { return ""; }
+    if (w.visits > 0) { return w.visits + (w.visits === 1 ? " visit" : " visits") + " to " + State.variables.landlord.callName; }
+    return w.since <= w.monday ? "nobody visited " + State.variables.landlord.callName + " yet" : "";
+}>>
+
+<<set setup.closeLandlordWeek = (day) => {
+    const v = State.variables;
+    const w = v.landlordWeek;
+    if (setup.landlordDealActive()) {
+        const change = setup.landlordRentChange();
+        const name = v.landlord.callName;
+        if (change > 0) {
+            Notification.show("Nobody went over to " + name + " last week. The rent went up by $" + change.toLocaleString("en-US") + ".", { type: Notification.NEGATIVE });
+        } else if (change < 0) {
+            Notification.show(w.visits + (w.visits === 1 ? " visit" : " visits") + " to " + name + " last week: $" + (-change).toLocaleString("en-US") + " off the rent.", { type: Notification.POSITIVE });
+        }
+    }
+    w.visits = 0;
+    w.monday = Number(day);
 }>>
 
 <<set $statInfluence = {

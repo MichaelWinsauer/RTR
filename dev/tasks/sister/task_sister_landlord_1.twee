@@ -1,0 +1,110 @@
+:: Task Sister Landlord 1 [scene pov] {"position":"3625,4900","size":"100,100"}
+/* POV passage, her side of the task Helping the landlord (task_sister_help_landlord), stage 1 (after The Helpers, her
+   corruption stage 1). The same help, but she has stopped minding him: she bosses him around a little, laughs with him,
+   and lets his remarks slide off. He still only watches and talks.
+   Three versions (setup.povVariant, "Task variants" in Define Tasks), each the full story of the report line with the
+   same index:
+     0  his fridge, and the funeral he holds for a jar older than she is
+     1  pancakes: one on the ceiling, and he laughs so hard he has to sit down
+     2  a crossword: every river in Europe, nothing after nineteen ninety
+   Clips (images/characters/sister/tasks/, activity helping_landlord1): _0 the fridge, _1 the ceiling, _2 the newspaper */
+<<silent>><<SetBackground $locations[19].img>><<set _v to setup.povVariant(3)>><</silent>>
+<<PovHeader $sister>>
+<<if _v === 0>>
+I've been afraid of his fridge since my first visit, and today I decide that fear is beneath me. I put on music on my phone, pull everything out onto the kitchen table and start sorting it into three piles: food, former food, and evidence.
+
+He sits at the end of the table and comments on every single item like a man watching his house get repossessed.
+
+<<silently>>
+<<set _msgs = [
+{ who: $landlord, text: "That mustard's fine." },
+{ who: $sister, text: "This mustard has a skin on it." },
+{ who: $landlord, text: "Mustard's supposed to have a skin. Keeps the flavor in." },
+{ who: $sister, text: "It's in the evidence pile, $landlord.callName. The evidence pile has spoken." },
+]>>
+<</silently>>
+<<Chat _msgs>>
+
+<<Media "images/characters/sister/tasks/helping_landlord1_0.mp4" 600>>
+/* Her at his open fridge, holding up an ancient glass jar at arm's length between two fingers, pulling a face */
+
+At the very back, behind a carton of baking soda that has been absorbing smells since before I was born, there's a jar. It's glass, with a metal lid gone orange with rust, and it contains something that used to be pickled. The label is handwritten, with a date in faded blue ink from before I was born. I'm twenty. This jar is older than me, and it has had a much quieter life.
+
+<<silently>>
+<<set _msgs = [
+{ who: $sister, text: "This jar is older than I am. I'm throwing it out. I'm sorry, I know it's been a big part of your life." },
+{ who: $landlord, text: "Hold on. Hold on, now." },
+{ text: "He gets up, takes it out of my hand, holds it up to the light, and then puts his other hand flat on his chest." },
+{ who: $landlord, text: "Dolores put these up. Last batch she ever did. Beets. Nobody liked 'em, not even her." },
+{ who: $sister, text: "Oh. I didn't know. We don't have to..." },
+{ who: $landlord, text: "All those years in the dark. Served with honor. Never once got eaten. Rest easy, pal." },
+]>>
+<</silently>>
+<<Chat _msgs>>
+
+And then he drops it in the trash can with a big hollow clunk, and hums a few bars of something that might be taps, badly, and I can't help it, I start laughing, and he points at me and says that's no way to behave at a funeral, which only makes it worse.
+
+The fridge ends up half empty and very clean. I write him a shopping list on the back of an envelope and stick it to the door with the one magnet he owns, which is shaped like a bowling pin. He tells me I've got a nice way of bending into a fridge. I tell him to buy milk. A few weeks ago that line would have made my skin crawl, and today it's just a thing he says, like the weather.
+<<elseif _v === 1>>
+Pancakes were my idea. He told me last time that he hasn't had pancakes since the nineties, which is a crime, and I happen to make really good pancakes, so I brought flour and eggs and a bottle of real maple syrup that cost more than I'd like to admit.
+
+<<silently>>
+<<set _msgs = [
+{ who: $sister, text: "You're making them, by the way. I'm only supervising. You said you wanted to learn how to feed yourself." },
+{ who: $landlord, text: "I said I wanted you to feed me. That's different." },
+{ who: $sister, text: "Spatula. Hand. Now." },
+]>>
+<</silently>>
+<<Chat _msgs>>
+
+He's surprisingly careful with the batter, I'll give him that. He pours a circle that's almost round and watches it like it's a game show, waiting for the bubbles, and he only looks down the front of my shirt twice while we wait, which for him is basically a monk's discipline.
+
+<<Media "images/characters/sister/tasks/helping_landlord1_1.mp4" 600>>
+/* The old man at the stove, mid-flip, with the pan raised high, her next to him with both hands over her mouth */
+
+Then he decides to flip it like a chef. I see it in his eyes half a second before he does it, and I say no, and he does it anyway, a big wrist flick straight up, and the pancake goes up and doesn't come down.
+
+We both look up. It's stuck to the ceiling, right over the stove, golden brown and perfect, the best pancake he's made all day.
+
+<<silently>>
+<<set _msgs = [
+{ who: $sister, text: "Oh no." },
+{ text: "He starts laughing. It starts as a wheeze and turns into a real laugh, a big helpless one, and he has to grab the back of a chair and then sit on it, and then he can't stop, and tears are running into the wrinkles at the corners of his eyes." },
+{ who: $landlord, text: "Look at it. Look at it up there, the sneaky little devil." },
+{ who: $sister, text: "It's never coming down. You're going to live with that pancake now. It's your pancake." },
+{ who: $landlord, text: "Leave it. Leave it. I'll tell people it's art." },
+]>>
+<</silently>>
+<<Chat _msgs>>
+
+I make the rest myself, and he eats six of them, sitting right under the ceiling pancake like he's keeping an eye on it. I didn't know he could laugh like that. Without the leering, just laughing, with syrup on his chin, he's kind of okay. I'm not saying that out loud to anyone, though, and especially not to him, because he'd make it weird within four seconds.
+
+On my way out the pancake is still up there. He waves at it.
+<<else>>
+He does the crossword in the paper every day, he tells me, in pen, because pencil is for cowards, and he's been stuck on this one since breakfast. So today the job is to sit next to him on the couch with the newspaper and be useful.
+
+<<Media "images/characters/sister/tasks/helping_landlord1_2.mp4" 600>>
+/* The two of them on the couch with a folded newspaper between them, her pointing at a clue, the old man holding a pen */
+
+He holds the paper. I hold the pen, after a short argument about whose handwriting is worse. He leans in close to read the clues, closer than he needs to, and I let him, because at this point it's either that or read them to him, and I'm not reading him clues for an hour.
+
+<<silently>>
+<<set _msgs = [
+{ who: $sister, text: "Seven down. River through Vienna, six letters." },
+{ who: $landlord, text: "Danube." },
+{ who: $sister, text: "That's five." },
+{ who: $landlord, text: "D-A-N-U-B-E. That's six. They teach you counting at that college?" },
+{ who: $sister, text: "Fine. Fair. Twelve across. Band that sang 'Hey Ya', seven letters." },
+{ who: $landlord, text: "Never heard of it. Made-up word. Skip it." },
+]>>
+<</silently>>
+<<Chat _msgs>>
+
+It goes like that the whole hour. He knows every river in Europe, and I mean every river, the Rhine and the Elbe and three in Poland I couldn't find on a map with a gun to my head. He knows old actors and old ballplayers and which president had a dog named what. And anything that happened after about nineteen ninety simply does not exist for him. Phones, bands, the internet, all of it, he waves away like a fly.
+
+So we split it. He does the old half and I do the new half, and between us the whole grid fills up, which feels better than it has any right to. He tells me we make a good team. Then he tells me I've got a smart mouth on me, and what else that smart mouth is good for, and I fill in the last word without looking up and tell him it's good for crosswords. He laughs.
+
+He tears out the finished puzzle and gives it to me to keep. I'm not sure why I put it in my bag instead of the trash.
+<</if>>
+
+<<EndPov>>

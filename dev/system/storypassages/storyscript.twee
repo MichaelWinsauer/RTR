@@ -1167,9 +1167,12 @@ window.completeTaskEntry = function (sysName, taskEntry) {
     const task = taskEntry.task;
     const npc = State.variables[sysName];
 
-    setup.bookIncome("tasks", task.revenue || 0);
+    /* the pay of the real task: the story may change it after this copy was put on the schedule (the diner pays
+       more after the Sales Report) */
+    const liveForPay = setup.getTaskById(task.id) || task;
+    setup.bookIncome("tasks", liveForPay.revenue || 0);
     /* for the weekly meeting ("Managing the staff", Define Company); a break is no work done */
-    if (!(Number(task.rest) > 0)) setup.noteTaskDone(sysName, task.revenue || 0);
+    if (!(Number(task.rest) > 0)) setup.noteTaskDone(sysName, liveForPay.revenue || 0);
 
     /* base cost plus the surcharge for missing morale (setup.taskEnergyCost, Define Tasks); a break is negative, so
        it gives energy back */
@@ -1202,7 +1205,7 @@ window.completeTaskEntry = function (sysName, taskEntry) {
 
     /* her end-of-day report: an entry for the stage that was just played, if the task has a report
        ("End-of-day report" in Define NPCs). Before checkTaskStage, which may move the task on */
-    setup.logTaskReport(sysName, task);
+    setup.logTaskReport(sysName, task, taskEntry.variant);
 
     /* a new stage changes the activity: setup.npcAt reads it from the task, nothing to copy */
     setup.checkTaskStage(task.id);
@@ -1266,6 +1269,8 @@ window.checkTaskProgression = function () {
                 taskEntry.inProgress = true;
                 /* the day it ran: its rows are her task time, not project time (setup.busyWithTask, Define Tasks) */
                 taskEntry.ranDay = State.variables.date.dayCount;
+                /* which version of the stage this run is, when it has several ("Task variants", Define Tasks) */
+                taskEntry.variant = setup.pickTaskVariant(task);
                 refreshScheduler = true;
             }
         }
@@ -1307,10 +1312,10 @@ arrow leads to:
 
     stage: 0,
     stages: [
-        { activity: "helping_landlord0", passage: "CCTV Mom Landlord 0" },
+        { activity: "helping_landlord0", passage: "Task Mom Landlord 0" },
         {
             activity: "helping_landlord1",
-            passage: "CCTV Mom Landlord 1",
+            passage: "Task Mom Landlord 1",
             requirements: [ () => setup.corruptionTotal("mom") >= 30 ],
             requirementsText: [ "$mom.callName needs 30 corruption" ],
             minCount: 3,          // times the task has to be finished on the previous stage
@@ -1423,6 +1428,8 @@ setup.getCCTVSubject = function () {
         activityId: activityId,
         task: entry ? setup.getLiveTask(entry.task) : undefined,
         taskEnd: taskEnd,
+        /* the version of the running task ("Task variants", Define Tasks), for its POV passage */
+        variant: entry ? entry.variant : undefined,
         passage: (passage && Story.has(passage)) ? passage : undefined,
         media: setup.activityMedia(sysName, activityId, "cctv"),
     };
