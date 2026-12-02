@@ -25,12 +25,13 @@
 </ul>
 
 <h3>The project window</h3>
-<p>Click a card to open it:</p>
+<p>Click a card to open it. A project in an employee file opens it too.</p>
 <dl class="help-stats">
-	<dt>Info</dt><dd>Days left, the client, the <b>daily revenue</b>, the completion reward, the special task and the place of the project.</dd>
-	<dt>Progress</dt><dd>One bar for each skill the project needs (any of the nine <a href="#" data-help="Help Company Skills">skills</a>). Skills it doesn't need aren't shown.</dd>
-	<dt>Assigned</dt><dd>Everyone working on it, each with an <b>x</b> to take them off. <b>Unassign all</b> removes everybody.</dd>
-	<dt>Assign</dt><dd>Everyone who is not on it yet, each with an <b>Assign</b> button. <b>Assign all</b> adds everybody.</dd>
+	<dt>Header</dt><dd>The title, the client and the place, then the overall progress, what the completion reward would pay right now, the <b>daily revenue</b> and the deadline.</dd>
+	<dt>Work</dt><dd>One bar for each skill the project needs (any of the nine <a href="#" data-help="Help Company Skills">skills</a>), with the team's combined skill in it and about how many days it still takes. Skills it doesn't need aren't shown. Above the bars an <b>estimate</b>: on track, running late, or stuck because nobody on the team has a skill it needs. It plays the team forward at today's pace (their morale, Efficiency, the work hours, weekends, contracts running out), and leaves out what can't be known yet: the morale they lose on the way, your own work, the tasks of $mom.callName and $sister.callName, and anyone staying late.</dd>
+	<dt>Terms</dt><dd>The listed reward, what Reputation, the marketing budget and lateness do to it, the revenue, when it started, and the special task that belongs to it.</dd>
+	<dt>Team</dt><dd>Everyone working on it, with the skills of theirs it uses and the work they put in per workday. <b>Remove</b> takes one off, <b>Remove all</b> everybody.</dd>
+	<dt>Available</dt><dd>Everyone who could join, with what they would add per workday. <b>Add</b> puts one on it, <b>Add all</b> everybody.</dd>
 </dl>
 <p>Assigning is free and there is no limit. One person can be on several projects, but her work is then split between them (see <a href="#" data-help="Help Company Skills">Skills and morale</a>).</p>
 

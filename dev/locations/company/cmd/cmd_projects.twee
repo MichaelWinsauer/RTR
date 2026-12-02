@@ -147,18 +147,26 @@
 <</script>>
 
 <<script>>
-/* Project dialog: opened by clicking a project in the list above.
-   Assigning / unassigning re-renders the dialog in place and refreshes the project list behind it. */
+/* The project file: the dialog behind a project in the list above (window.openProjectDialog), also opened from the
+   project overview and the employee file. Built in JS like the other desk dialogs, in the look of the employee file.
+   Header: what it is and for whom, then the numbers (progress, payout now, revenue per night, deadline). Left: the
+   work per skill category with a forecast, the terms and the special task. Right: the team and who else could join,
+   each with what they add per workday. Assigning or removing someone redraws the file in place and the project list
+   behind it.
+   The forecast plays the coming days forward at today's pace: every assigned person's work per action as
+   ProgressProjects computes it (skill / 10, split over their projects, scaled by their morale, company Efficiency
+   and a rally from the weekly meeting this week), times the work actions of each workday. It leaves out what can
+   not be known now (morale drain, my own work, her tasks, staying late), so it is a guide, not a promise. */
 (function() {
-  const COLOR = { fg: '#EBDDC5', track: '#EBDDC51f' };
-  let chart = null;
 
-  const cap   = (s) => s.charAt(0).toUpperCase() + s.slice(1);
-  const money = (n) => '$' + Number(n || 0).toLocaleString('en-US');
+  const esc = (text) => String(text == null ? '' : text).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/"/g, '&quot;');
+  const money = (n) => (n < 0 ? '-$' : '$') + Math.abs(Math.round(Number(n) || 0)).toLocaleString('en-US');
+  const skillName = (key) => key === 'hr' ? 'HR' : window.capitalize(key);
   const pctOf = (v, max) => max > 0 ? Math.round(Math.min(Math.max(v / max, 0), 1) * 100) : 0;
-  const level = (p) => p >= 66 ? 'ok' : (p >= 34 ? 'mid' : 'low');
-  /* a contractor has no portrait file, only his initials (setup.portraitHtml, Define Company) */
-  const portrait = (sysName) => setup.isContractor(sysName) ? setup.portraitHtml(sysName) : `<<Media "images/characters/portraits/${sysName}.jpg" "" "" "false">>`;
+  const round1 = (n) => Math.round((Number(n) || 0) * 10) / 10;
+  const plural = (n, word) => n + ' ' + word + (n === 1 ? '' : 's');
+  const isFamily = (sysName) => sysName === 'mom' || sysName === 'sister';
+  const FORECAST_DAYS = 120;
 
   const getProject = (id) => State.variables.company.projects.find(p => p.id === id);
   /* the employee entries in projects/company are copies, skills and stats are read from the live NPC
@@ -178,6 +186,71 @@
         const team = project.assigned.reduce((sum, emp) => sum + (Number((live(emp).skills || {})[cat]) || 0), 0);
         return { cat, need, done, team, pct: pctOf(done, need) };
       });
+  }
+
+  /* ——— the pace ——— */
+  /* what one person puts into one category of this project per work action (ProgressProjects).
+     extraProject: 1 for someone who is not on it yet, so his time would be split one more way */
+  function perAction(project, sysName, cat, extraProject) {
+    const npc = setup.person(sysName);
+    if (!npc || !setup.projectAllows(project, sysName)) return 0;
+    const skill = Number((npc.skills || {})[cat]) || 0;
+    if (skill <= 0) return 0;
+    const stats = npc.stats || {};
+    if (stats.max && stats.morale <= 0) return 0;
+    const floor = setup.companyStatTuning.workAtNoMorale;
+    const morale = stats.max && stats.max.morale ? floor + (1 - floor) * stats.morale / stats.max.morale : 1;
+    const split = Math.max(1, (Number(npc.assignedProjectCount) || 0) + (extraProject || 0));
+    return skill / 10 / split * morale * setup.efficiencyFactor();
+  }
+
+  const workActionsPerDay = () => State.variables.company.workHours.filter(Boolean).length;
+
+  /* what one person adds per full workday to the categories that are still open */
+  function perDay(project, sysName, extraProject) {
+    const actions = workActionsPerDay();
+    return categories(project)
+      .filter(c => c.done < c.need)
+      .reduce((sum, c) => sum + perAction(project, sysName, c.cat, extraProject) * actions, 0);
+  }
+
+  /* plays the days forward: { cats: { <cat>: finishDay|null }, finish: dayCount|null, blocked: [cat] } */
+  function forecast(project) {
+    const v = State.variables;
+    const today = v.date.dayCount;
+    const weekEnd = setup.weekKey() + 7;
+    const rally = setup.meetingRally(project);
+    const rowsToday = setup.staffRowsLeft().left;
+    const full = workActionsPerDay();
+    const members = project.assigned.map(e => e.sysName);
+    const result = { cats: {}, finish: null, blocked: [] };
+    const open = categories(project).filter(c => c.done < c.need);
+    open.forEach(c => {
+      const rates = members.map(s => ({ s, rate: perAction(project, s, c.cat, 0) })).filter(r => r.rate > 0);
+      if (!rates.length) { result.cats[c.cat] = null; result.blocked.push(c.cat); return; }
+      let left = c.need - c.done;
+      let finish = null;
+      for (let d = 0; d <= FORECAST_DAYS && finish === null; d++) {
+        const day = today + d;
+        if (setup.weekdayOf(day) >= 5) continue;
+        rates.forEach(r => {
+          let actions = d === 0 ? rowsToday : full;
+          const rec = v.company.mgmt && v.company.mgmt.staff ? v.company.mgmt.staff[r.s] : null;
+          if (d === 0 && rec && rec.homeDay === today) actions = 0;
+          if (setup.isContractor(r.s)) {
+            const c2 = setup.person(r.s);
+            if (!c2 || day < c2.startDay || day > c2.until) actions = 0;
+          }
+          left -= r.rate * actions * (rally && day < weekEnd ? rally.factor : 1);
+        });
+        if (left <= 0.001) finish = day;
+      }
+      result.cats[c.cat] = finish;
+    });
+    if (open.length && !result.blocked.length && open.every(c => result.cats[c.cat] !== null)) {
+      result.finish = Math.max(...open.map(c => result.cats[c.cat]));
+    }
+    return result;
   }
 
   /* ——— assignment ——— */
@@ -216,230 +289,252 @@
   /* ——— markup ——— */
   function personRow(project, emp, assigned) {
     const npc = live(emp);
-    const skills = Object.keys(project.requirements)
+    const sysName = emp.sysName;
+    const fits = Object.keys(project.requirements)
       .filter(cat => project.requirements[cat] > 0 && (Number((npc.skills || {})[cat]) || 0) > 0)
       .sort((a, b) => npc.skills[b] - npc.skills[a]);
-    const chips = skills.length
-      ? skills.map(cat => `<span class="prj-chip">${cap(cat)} <b>${npc.skills[cat]}</b></span>`).join('')
-      : `<span class="prj-chip off">No useful skills</span>`;
+    const chips = fits.length
+      ? fits.map(cat => `<span class="pj-chip">${skillName(cat)} <b>${npc.skills[cat]}</b></span>`).join('')
+      : `<span class="pj-chip off">No skill this project needs</span>`;
 
     const notes = [];
     const stats = npc.stats || {};
     if (stats.max && stats.max.morale) {
       const morale = pctOf(stats.morale, stats.max.morale);
-      if (stats.morale <= 0) notes.push(`<span class="prj-note low">Too exhausted to work</span>`);
-      else if (level(morale) !== 'ok') notes.push(`<span class="prj-note ${level(morale)}">Morale ${morale}%</span>`);
+      if (stats.morale <= 0) notes.push(`<span class="pj-note low">Too exhausted to work</span>`);
+      else if (morale < 34) notes.push(`<span class="pj-note low">Morale ${morale}</span>`);
+      else if (morale < 66) notes.push(`<span class="pj-note mid">Morale ${morale}</span>`);
     }
     const shared = (npc.assignedProjectCount || 0) - (assigned ? 1 : 0);
-    if (shared > 0) notes.push(`<span class="prj-note">Also on ${shared} other project${shared > 1 ? 's' : ''}</span>`);
+    if (shared > 0) notes.push(`<span class="pj-note">Also on ${plural(shared, 'other project')}</span>`);
     /* mom and sister only work on projects between their tasks (setup.busyWithTask, Define Tasks) */
-    if (emp.sysName === 'mom' || emp.sysName === 'sister') notes.push(`<span class="prj-note">Only between her tasks</span>`);
+    if (isFamily(sysName)) notes.push(`<span class="pj-note">Only between her tasks</span>`);
     /* contractors: how long the contract still runs (Contractors, Define Company) */
-    if (setup.isContractor(emp.sysName)) {
-      const left = setup.contractorWorkdaysLeft(emp.sysName);
-      notes.push(`<span class="prj-note ${left <= 1 ? 'mid' : ''}">Contractor, ${left} workday${left === 1 ? '' : 's'} left</span>`);
+    if (setup.isContractor(sysName)) {
+      const left = setup.contractorWorkdaysLeft(sysName);
+      notes.push(`<span class="pj-note ${left <= 1 ? 'mid' : ''}">Contractor, ${plural(left, 'workday')} left</span>`);
     }
 
+    const rate = round1(perDay(project, sysName, assigned ? 0 : 1));
+    const rateHtml = fits.length
+      ? `<div class="pj-rate" title="${assigned ? 'Work points per full workday at today\'s pace' : 'What joining would add per full workday'}"><b>${assigned ? '' : '+'}${rate}</b><small>a day</small></div>`
+      : '';
+
     return `
-      <div class="prj-person">
-        <div class="prj-avatar sm">${portrait(emp.sysName)}</div>
-        <div class="prj-person-main">
-          <div class="prj-person-name">${npc.name || emp.sysName} <small>${npc.surname || ''}</small></div>
-          <div class="prj-chips">${chips}</div>
-          ${notes.length ? `<div class="prj-notes">${notes.join('')}</div>` : ''}
+      <div class="pj-person${assigned ? '' : ' is-free'}">
+        <div class="pj-avatar">${setup.portraitHtml(sysName)}</div>
+        <div class="pj-person-main">
+          <div class="pj-person-name">${esc(npc.name || sysName)} <small>${esc(npc.surname || '')}</small></div>
+          <div class="pj-chips">${chips}</div>
+          ${notes.length ? `<div class="pj-notes">${notes.join('')}</div>` : ''}
         </div>
-        <button class="prj-btn ${assigned ? 'remove' : 'add'}" data-prj-act="${assigned ? 'unassign' : 'assign'}" data-sys="${emp.sysName}" title="${assigned ? 'Remove from' : 'Assign to'} this project">${assigned ? '&minus;' : '+'}</button>
+        ${rateHtml}
+        <button type="button" class="pj-btn ${assigned ? 'remove' : 'add'}" data-prj-act="${assigned ? 'unassign' : 'assign'}" data-sys="${sysName}">${assigned ? 'Remove' : 'Add'}</button>
       </div>`;
   }
 
   function build(project) {
     const v = State.variables;
+    const today = v.date.dayCount;
     const cats = categories(project);
+    const need = cats.reduce((s, c) => s + c.need, 0);
+    const done = cats.reduce((s, c) => s + c.done, 0);
+    const pct = pctOf(done, need);
     const finished = cats.filter(c => c.done >= c.need).length;
+    const fc = forecast(project);
 
     const daysLeft = setup.getProjectDaysLeft(project);
-    const deadline = daysLeft < 3 ? 'low' : (daysLeft < 7 ? 'mid' : 'ok');
-    const deadlineText = setup.getProjectDeadlineText(project);
+    const deadlineTone = daysLeft < 0 ? 'low' : (daysLeft <= 2 ? 'mid' : '');
 
-    /* late projects pay less, show the shrunken reward next to the full one */
+    /* the payout now: the listed reward, times Reputation (repeatable client work) and the marketing budget,
+       then cut for every overdue day (setup.getProjectRewardFactor, Define Projects) */
     const reward = setup.getProjectReward(project);
-    const rewardText = reward < project.reward
-      ? `<span class="prj-reward-late">${money(project.reward)}</span> ${money(reward)}`
-      : money(reward);
+    const base = setup.getProjectBaseReward(project);
+    const overdue = setup.getProjectDaysOverdue(project);
+    const repFactor = setup.reputationRewardFactor(project);
+    const mktFactor = setup.marketingRewardFactor();
+    const pctChange = (f) => (f >= 1 ? '+' : '&minus;') + Math.round(Math.abs(f - 1) * 100) + '%';
     const penalty = Math.round(setup.getProjectSetting(project, 'latePenalty') * 100);
     const floor = Math.round(setup.getProjectSetting(project, 'minRewardFactor') * 100);
+    const adjusted = [Math.abs(repFactor - 1) > 0.005 ? 'Reputation' : '', Math.abs(mktFactor - 1) > 0.005 ? 'marketing' : ''].filter(Boolean);
+    const payoutNote = !project.reward ? 'in-house'
+      : (overdue > 0 && reward < base ? 'cut for being late'
+      : (adjusted.length ? 'with ' + adjusted.join(' and ') : 'full reward'));
 
     const client = project.client ? live(project.client) : null;
-    const location = project.location ? v.locations[project.location.id].name : '—';
+    const location = project.location && v.locations[project.location.id] ? window.wikifyMaybe(v.locations[project.location.id].name) : '';
 
     const employees = roster();
     const assigned  = project.assigned.map(e => employees.find(x => x.sysName === e.sysName) || e);
     /* a project with a staff list (Define Projects) only offers those people */
     const available = employees.filter(e => !isAssigned(project, e.sysName) && setup.projectAllows(project, e.sysName));
     const staffOnly = Array.isArray(project.staff) && project.staff.length
-      ? project.staff.map(k => (State.variables[k] && (State.variables[k].callName || State.variables[k].name)) || k).join(', ')
+      ? project.staff.map(k => (v[k] && (v[k].callName || v[k].name)) || k).join(', ')
       : '';
 
-    const facts = [
-      ['Client', client ? `<span class="prj-client"><span class="prj-avatar xs">${portrait(client.sysName)}</span>${client.name} ${client.surname || ''}</span>` : 'In-house'],
-      ['Location', location],
-      ['Daily revenue', money(project.revenue)],
-      /* an in-house project (reward 0) shows its outcome instead, and lateness costs nothing */
-      ['On completion', project.reward ? rewardText : (project.outcome || '—')],
-      project.reward ? ['If late', `&minus;${penalty}% per day <small class="prj-fact-sub">(min. ${floor}%)</small>`] : null,
-      ['Team', assigned.length ? `${assigned.length} ${assigned.length === 1 ? 'person' : 'people'}` : 'Nobody yet'],
-      staffOnly ? ['Who can work on it', `Only ${staffOnly}`] : null,
+    /* ——— forecast line ——— */
+    let fcTone, fcTitle, fcText;
+    if (!project.assigned.length) {
+      fcTone = 'low'; fcTitle = 'Nobody on it'; fcText = 'Nothing moves until someone is assigned.';
+    } else if (fc.blocked.length) {
+      fcTone = 'low'; fcTitle = 'Stuck';
+      fcText = 'Nobody on the team can do ' + fc.blocked.map(skillName).join(' or ') + '.';
+    } else if (fc.finish === null) {
+      fcTone = 'low'; fcTitle = 'Too slow';
+      fcText = 'More than ' + FORECAST_DAYS + ' days at this pace.';
+    } else {
+      const inDays = fc.finish - today;
+      const when = inDays === 0 ? 'today' : (inDays === 1 ? 'tomorrow' : 'in about ' + inDays + ' days');
+      if (fc.finish <= project.due) {
+        const spare = project.due - fc.finish;
+        fcTone = 'ok'; fcTitle = 'On track';
+        fcText = 'Done ' + when + (spare > 0 ? ', ' + plural(spare, 'day') + ' before the deadline.' : ', right on the deadline.');
+      } else {
+        const late = fc.finish - project.due;
+        fcTone = 'low'; fcTitle = 'Running late';
+        fcText = 'Done ' + when + ', ' + plural(late, 'day') + ' after the deadline.';
+      }
+    }
+
+    /* ——— the work per category ——— */
+    const rows = cats.map(c => {
+      let hint, tone = '';
+      if (c.done >= c.need) { hint = 'Complete'; tone = 'ok'; }
+      else if (!project.assigned.length) { hint = 'Nobody assigned'; }
+      else if (fc.cats[c.cat] === null || fc.cats[c.cat] === undefined) {
+        if (c.team === 0) { hint = 'Nobody on the team has this skill'; tone = 'low'; }
+        else { hint = 'Team skill ' + c.team + ' · nobody can work on it right now'; tone = 'low'; }
+      } else {
+        const inDays = fc.cats[c.cat] - today;
+        const late = fc.cats[c.cat] > project.due;
+        hint = 'Team skill ' + c.team + ' · ' + (inDays <= 0 ? 'done today' : 'about ' + plural(inDays, 'day'));
+        if (late) tone = 'mid';
+      }
+      return `<div class="pj-work${c.done >= c.need ? ' is-done' : ''}">
+        <div class="pj-work-top"><span>${skillName(c.cat)}</span><b>${Math.floor(c.done)}<small>/${c.need}</small></b></div>
+        <div class="pj-track"><div class="pj-fill" style="width:${c.pct}%"></div></div>
+        <div class="pj-work-hint ${tone}">${hint}</div>
+      </div>`;
+    }).join('');
+
+    /* ——— terms ——— */
+    const terms = [
+      project.reward && reward !== project.reward ? ['Listed reward', money(project.reward)] : null,
+      project.reward && Math.abs(repFactor - 1) > 0.005 ? ['Reputation', pctChange(repFactor)] : null,
+      project.reward && Math.abs(mktFactor - 1) > 0.005 ? ['Marketing budget', pctChange(mktFactor)] : null,
+      project.reward && overdue > 0 && reward < base ? ['Late cut', `&minus;${Math.round((1 - reward / base) * 100)}% (${plural(overdue, 'day')} overdue)`] : null,
+      project.reward
+        ? ['On completion', money(reward)]
+        : ['On completion', project.outcome ? window.wikifyMaybe(project.outcome) : 'Nothing paid, it is in-house'],
+      project.reward ? ['If late', `&minus;${penalty}% a day, down to ${floor}%`] : null,
+      ['Revenue', project.revenue ? money(project.revenue) + ' every night while it runs' : 'None'],
+      project.startedAtDay != null ? ['Started', today - project.startedAtDay === 0 ? 'Today' : plural(today - project.startedAtDay, 'day') + ' ago'] : null,
+      project.type === 'repeatable' ? ['Repeatable', (Number(project.timesCompleted) || 0) ? 'Done ' + plural(Number(project.timesCompleted), 'time') + ' before' : 'Can be taken on again'] : null,
+      staffOnly ? ['Who can work on it', 'Only ' + esc(staffOnly)] : null,
       project.secret && setup.contractorsUnlocked() ? ['Contractors', 'Not on this one'] : null,
-    ].filter(Boolean).map(([k, val]) => `<div class="prj-fact"><span>${k}</span><b>${val}</b></div>`).join('');
+    ].filter(Boolean).map(([k, val]) => `<div class="pj-term"><span>${k}</span><b>${val}</b></div>`).join('');
 
     /* project.task is the id of the task the project unlocks (Define Tasks) */
     const pTask = project.task ? setup.getTaskById(project.task) : null;
-    const pTaskWho = pTask && pTask.who ? State.variables[pTask.who.sysName] : null;
+    const pTaskWho = pTask && pTask.who ? v[pTask.who.sysName] : null;
     /* runs of the task the project waits for on top of its requirements (taskRuns, Define Projects) */
     const taskRuns = setup.projectTaskRuns(project);
-    const task = pTask ? `
-      <div class="prj-task">
-        <div class="prj-label">Special task</div>
-        <div class="prj-task-title">${wikifyText(pTask.title)}</div>
-        ${pTaskWho ? `<div class="prj-task-who">${pTaskWho.callName || pTaskWho.name}</div>` : ''}
-        ${pTask.description ? `<div class="prj-task-desc">${wikifyHTML(pTask.description)}</div>` : ''}
+    const taskHtml = pTask ? `
+      <div class="pj-task">
+        <div class="pj-task-top"><span class="pj-sublabel">Special task</span>${pTaskWho ? `<span class="pj-task-who"><span class="pj-avatar xs">${setup.portraitHtml(pTaskWho.sysName)}</span>${esc(pTaskWho.callName || pTaskWho.name)}</span>` : ''}</div>
+        <div class="pj-task-title">${window.wikifyMaybe(pTask.title)}</div>
+        ${pTask.description ? `<div class="pj-task-desc">${window.wikifyHTML(pTask.description)}</div>` : ''}
         ${taskRuns.need ? `<div class="prj-task-runs ${taskRuns.done >= taskRuns.need ? 'ok' : ''}">${project.taskRunsLabel || 'Runs'} <b>${taskRuns.done}</b>/${taskRuns.need}${taskRuns.done < taskRuns.need ? ' <small>needed before it counts as finished</small>' : ''}</div>` : ''}
       </div>` : '';
 
-    const bars = cats.map(c => {
-      let hint;
-      if (c.done >= c.need)                 hint = `<span class="prj-hint ok">Complete</span>`;
-      else if (project.assigned.length === 0) hint = `<span class="prj-hint">Nobody assigned</span>`;
-      else if (c.team === 0)                hint = `<span class="prj-hint low">Nobody on the team has this skill</span>`;
-      else                   hint = `<span class="prj-hint">Team skill <b>${c.team}</b></span>`;
-      return `
-        <div class="prj-bar ${c.done >= c.need ? 'is-done' : ''}">
-          <div class="prj-bar-head"><span>${cap(c.cat)}</span><span class="prj-bar-val">${Math.floor(c.done)}<small>/${c.need}</small></span></div>
-          <div class="prj-bar-track"><div class="prj-bar-fill" style="width:${c.pct}%"></div></div>
-          ${hint}
-        </div>`;
-    }).join('');
-
-    const assignedHtml = assigned.length
+    const teamHtml = assigned.length
       ? assigned.map(e => personRow(project, e, true)).join('')
-      : `<div class="prj-empty">Nobody is working on this project.</div>`;
-    const availableHtml = available.length
+      : `<div class="pj-empty">Nobody is working on this project.</div>`;
+    const freeHtml = available.length
       ? available.map(e => personRow(project, e, false)).join('')
-      : `<div class="prj-empty">${employees.length ? 'Everyone is on this project.' : 'No employees yet.'}</div>`;
+      : `<div class="pj-empty">${employees.length ? 'Everyone who can is already on it.' : 'No employees yet.'}</div>`;
 
-    return `
-      <div class="prj-wrap">
-        <div class="prj-head">Project file</div>
-        <div class="prj-dlg">
+    const kind = client ? 'Client project' : 'In-house';
 
-          <aside class="prj-card prj-profile">
-            <div class="prj-gauge"><canvas id="prjOverall"></canvas></div>
-            <div class="prj-title">${project.title}</div>
-            <div class="prj-badge ${deadline}">${deadlineText}</div>
-            <div class="prj-facts">${facts}</div>
-            ${task}
-          </aside>
-
-          <section class="prj-main">
-            <div class="prj-card prj-span2">
-              <div class="prj-card-head">
-                <span class="prj-label">Progress</span>
-                <span class="prj-chip">${finished} of ${cats.length} complete</span>
-              </div>
-              <div class="prj-bars">${bars}</div>
-            </div>
-
-            <div class="prj-card">
-              <div class="prj-card-head">
-                <span class="prj-label">Assigned <span class="prj-count">${assigned.length}</span></span>
-                <button class="prj-pill-btn" data-prj-act="unassign-all" ${assigned.length ? '' : 'disabled'}>Unassign all</button>
-              </div>
-              <div class="prj-people">${assignedHtml}</div>
-            </div>
-
-            <div class="prj-card">
-              <div class="prj-card-head">
-                <span class="prj-label">Available <span class="prj-count">${available.length}</span></span>
-                <button class="prj-pill-btn" data-prj-act="assign-all" ${available.length ? '' : 'disabled'}>Assign all</button>
-              </div>
-              <div class="prj-people">${availableHtml}</div>
-            </div>
-          </section>
-
+    return `<div class="pj">
+      <header class="pj-head">
+        <div class="pj-id">
+          <div class="pj-kicker">Project file <span>${kind}${project.type === 'repeatable' ? ' · repeatable' : ''}</span></div>
+          <div class="pj-title">${window.wikifyMaybe(project.title)}</div>
+          <div class="pj-sub">
+            ${client ? `<span class="pj-client"><span class="pj-avatar xs">${setup.portraitHtml(client.sysName)}</span>${esc(client.name)} ${esc(client.surname || '')}</span>` : ''}
+            ${location ? `<span class="pj-muted">${location}</span>` : ''}
+          </div>
+          ${project.description ? `<p class="pj-desc">${window.wikifyMaybe(project.description)}</p>` : ''}
         </div>
-      </div>`.replace(/\n\s*/g, '');
-  }
+        <div class="pj-kpis">
+          <div class="pj-kpi"><small>Progress</small><b>${pct}%</b><i>${finished} of ${cats.length} done</i></div>
+          <div class="pj-kpi"><small>${project.reward ? 'Payout now' : 'Payout'}</small><b>${project.reward ? money(reward) : '—'}</b><i>${payoutNote}</i></div>
+          <div class="pj-kpi"><small>Per night</small><b>${money(project.revenue)}</b><i>revenue</i></div>
+          <div class="pj-kpi"><small>Deadline</small><b class="${deadlineTone}">${esc(setup.getProjectDeadlineText(project))}</b><i>day ${esc(project.due)}</i></div>
+        </div>
+      </header>
 
-  function gauge(canvasId, pct) {
-    return new Chart(document.getElementById(canvasId), {
-      type: 'doughnut',
-      data: { datasets: [{
-        data: [pct, 100 - pct],
-        backgroundColor: [COLOR.fg, COLOR.track],
-        borderWidth: 0,
-        borderRadius: 999,
-        cutout: '82%'
-      }] },
-      options: {
-        responsive: true,
-        maintainAspectRatio: false,
-        rotation: -135,
-        circumference: 270,
-        animation: { duration: 700 },
-        plugins: { legend: { display: false }, tooltip: { enabled: false } }
-      },
-      plugins: [{
-        id: 'centerText',
-        afterDraw(c) {
-          const a = c.chartArea;
-          const cx = (a.left + a.right) / 2, cy = (a.top + a.bottom) / 2;
-          const size = Math.min(a.right - a.left, a.bottom - a.top);
-          const ctx = c.ctx;
-          ctx.save();
-          ctx.textAlign = 'center';
-          ctx.textBaseline = 'middle';
-          ctx.fillStyle = '#FFFFFF';
-          ctx.font = `800 ${Math.round(size * 0.26)}px Manrope, sans-serif`;
-          ctx.fillText(pct + '%', cx, cy - size * 0.03);
-          ctx.fillStyle = '#EBDDC599';
-          ctx.font = `600 ${Math.round(size * 0.09)}px Manrope, sans-serif`;
-          ctx.fillText('DONE', cx, cy + size * 0.2);
-          ctx.restore();
-        }
-      }]
-    });
+      <div class="pj-overall">
+        <div class="pj-track lg"><div class="pj-fill" style="width:${pct}%"></div></div>
+      </div>
+
+      <div class="pj-body">
+        <div class="pj-col">
+          <section class="pj-panel">
+            <div class="pj-panel-head"><span>Work</span><span>${Math.floor(done)} of ${need} points</span></div>
+            <div class="pj-forecast ${fcTone}">
+              <i></i>
+              <div><b>${fcTitle}</b><span>${fcText}</span></div>
+            </div>
+            <div class="pj-works">${rows}</div>
+            <div class="pj-footnote">The estimate runs the team at today's pace. Morale they lose on the way, her tasks and my own work are not in it.</div>
+          </section>
+          <section class="pj-panel">
+            <div class="pj-panel-head"><span>Terms</span><span></span></div>
+            <div class="pj-terms">${terms}</div>
+            ${taskHtml}
+          </section>
+        </div>
+        <div class="pj-col">
+          <section class="pj-panel">
+            <div class="pj-panel-head"><span>Team <em class="pj-count">${assigned.length}</em></span>
+              <button type="button" class="pj-btn ghost" data-prj-act="unassign-all"${assigned.length ? '' : ' disabled'}>Remove all</button></div>
+            <div class="pj-people">${teamHtml}</div>
+          </section>
+          <section class="pj-panel">
+            <div class="pj-panel-head"><span>Available <em class="pj-count">${available.length}</em></span>
+              <button type="button" class="pj-btn ghost" data-prj-act="assign-all"${available.length ? '' : ' disabled'}>Add all</button></div>
+            <div class="pj-people">${freeHtml}</div>
+          </section>
+        </div>
+      </div>
+    </div>`;
   }
 
   function render(projectId) {
     const project = getProject(projectId);
     if (!project) return;
-
-    const body = $(Dialog.body());
-    const scroll = body.scrollTop();
-    body.empty();
-    Dialog.wiki(build(project));
-    body.scrollTop(scroll);
-
-    /* every click on a button in the dialog goes through here (namespaced so re-renders don't stack handlers) */
-    body.off('click.prj').on('click.prj', '[data-prj-act]', function() {
-      if (this.disabled) return;
-      onAction(projectId, this.getAttribute('data-prj-act'), this.getAttribute('data-sys'));
-    });
-
-    const cats = categories(project);
-    const need = cats.reduce((s, c) => s + c.need, 0);
-    const done = cats.reduce((s, c) => s + c.done, 0);
-    if (chart) chart.destroy();
-    setTimeout(() => {
-      if (document.getElementById('prjOverall')) chart = gauge('prjOverall', pctOf(done, need));
-    }, 50);
+    const $body = $('#ui-dialog-body');
+    const top = $body.scrollTop();
+    const $pj = $body.find('.pj');
+    if ($pj.length) { $pj.replaceWith(build(project)); }
+    else { $body.empty().append(build(project)); }
+    $body.scrollTop(top);
   }
 
   window.openProjectDialog = function(projectId) {
     if (!getProject(projectId)) return;
-    Dialog.create("", "glass-project-dialog");
+    Dialog.create('', 'project-file-dialog');
     render(projectId);
     Dialog.open();
+
+    /* every button in the dialog goes through here (namespaced, so opening it again does not stack handlers) */
+    $('#ui-dialog-body').off('click.prj').on('click.prj', '[data-prj-act]', function() {
+      if (this.disabled) return;
+      onAction(projectId, this.getAttribute('data-prj-act'), this.getAttribute('data-sys'));
+    });
+    $(document).one(':dialogclosed', () => { $('#ui-dialog-body').off('click.prj'); });
   };
 })();
 <</script>>
@@ -682,522 +777,171 @@
 
 
 /* ==========================================================================
-   Project dialog (same look as the employee dialog in "CMD Management")
+   Project file (window.openProjectDialog), in the look of the employee file (CMD Management)
    ========================================================================== */
-#ui-dialog:has(#ui-dialog-body.glass-project-dialog) {
-  width: min(1100px, 94vw);
-  max-width: none;
+#ui-dialog:has(#ui-dialog-body.project-file-dialog) { width: min(72rem, 94vw); max-width: none; max-height: none; top: 4vh; }
+#ui-dialog:has(#ui-dialog-body.project-file-dialog) #ui-dialog-titlebar { position: absolute; top: 1rem; right: 1rem; z-index: 3; width: 1.9rem; height: 1.9rem; min-height: 0; padding: 0; background: transparent; }
+#ui-dialog:has(#ui-dialog-body.project-file-dialog) #ui-dialog-title { display: none; }
+#ui-dialog:has(#ui-dialog-body.project-file-dialog) #ui-dialog-close { inset: 0; width: 100%; height: 100%; font-size: .75rem; color: #EBDDC5; border: 1px solid #EBDDC535; border-radius: 50%; background-color: #EBDDC510; transition: background-color .15s ease, border-color .15s ease; }
+#ui-dialog:has(#ui-dialog-body.project-file-dialog) #ui-dialog-close:hover { background-color: #EBDDC530; border-color: #EBDDC5; }
+#ui-dialog-body.project-file-dialog {
+  box-sizing: border-box; width: auto; height: auto !important; max-height: 92vh; overflow-y: auto;
+  padding: 1.3rem 1.4rem 1.4rem; font-family: "Manrope", sans-serif; color: #EBDDC5;
+  background-color: rgba(34, 34, 46, .82); box-shadow: 0 24px 60px rgba(0, 0, 0, .45);
+  scrollbar-width: thin; scrollbar-color: rgba(235, 221, 197, .3) transparent;
 }
 
-/* title bar only carries the close button, floating in the top right corner */
-#ui-dialog:has(#ui-dialog-body.glass-project-dialog) #ui-dialog-titlebar {
-  position: absolute;
-  top: .8rem;
-  right: 1.1rem;
-  z-index: 3;
-  width: 2rem;
-  height: 2rem;
-  min-height: 0;
-  padding: 0;
-  background: transparent;
-}
+.pj { --cream: #EBDDC5; --muted: rgba(235, 221, 197, .6); --faint: rgba(235, 221, 197, .42); --line: #EBDDC51a; --ok: #1cd88d; --mid: #DBAF35; --warn: #ff6479;
+  display: flex; flex-direction: column; gap: .9rem; text-align: left; }
+.pj *, .pj *::before, .pj *::after { box-sizing: border-box; }
+.pj-muted { font-size: .78rem; color: var(--muted); }
 
-#ui-dialog:has(#ui-dialog-body.glass-project-dialog) #ui-dialog-title {
-  display: none;
-}
+/* ——— header ——— */
+.pj-head { display: flex; justify-content: space-between; align-items: flex-end; gap: 2rem; padding-right: 2.6rem; }
+.pj-id { min-width: 0; display: flex; flex-direction: column; gap: .2rem; }
+.pj-kicker { font-size: .66rem; font-weight: 800; letter-spacing: .22em; text-transform: uppercase; color: var(--accent); }
+.pj-kicker span { margin-left: .6rem; letter-spacing: .14em; color: var(--faint); }
+.pj-title { font-size: 1.75rem; font-weight: 300; line-height: 1.15; color: #fff; }
+.pj-sub { display: flex; flex-wrap: wrap; align-items: center; gap: .35rem .9rem; margin-top: .15rem; }
+.pj-sub:empty { display: none; }
+.pj-client { display: inline-flex; align-items: center; gap: .45rem; font-size: .85rem; font-weight: 600; }
+.pj .pj-desc { max-width: 40rem; margin: .35rem 0 0; font-size: .82rem; line-height: 1.5; color: #EBDDC5bb; }
 
-#ui-dialog:has(#ui-dialog-body.glass-project-dialog) #ui-dialog-close {
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  font-size: .8rem;
-  color: #EBDDC5;
-  border: 1px solid #EBDDC535;
-  border-radius: 50%;
-  background-color: #EBDDC510;
-}
+.pj-kpis { flex: none; display: flex; gap: 1.8rem; }
+.pj-kpi { display: flex; flex-direction: column; align-items: flex-end; line-height: 1.2; }
+.pj-kpi small { font-size: .62rem; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: var(--faint); }
+.pj-kpi b { margin-top: .15rem; font-size: 1.35rem; font-weight: 700; color: #fff; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.pj-kpi b.mid { color: var(--mid); }
+.pj-kpi b.low { color: var(--warn); }
+.pj-kpi i { font-style: normal; font-size: .72rem; color: var(--muted); }
 
-#ui-dialog:has(#ui-dialog-body.glass-project-dialog) #ui-dialog-close:hover {
-  background-color: #EBDDC530;
-  border-color: #EBDDC5;
-}
+.pj-overall { padding-bottom: 1rem; border-bottom: 1px solid var(--line); }
 
-#ui-dialog-body.glass-project-dialog {
-  width: auto;
-  height: auto !important;
-  max-height: 88vh;
-  padding: 1.1rem 1.4rem 1.4rem;
-  overflow: auto;
-  font-family: "Manrope", sans-serif;
-  color: #EBDDC5;
-  background-color: rgba(34, 34, 46, .6);
-  scrollbar-width: thin;
-}
+/* ——— layout ——— */
+.pj-body { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: .9rem; align-items: start; }
+.pj-col { display: flex; flex-direction: column; gap: .9rem; min-width: 0; }
+.pj-panel { padding: .75rem .95rem .9rem; background: #EBDDC506; border: 1px solid var(--line); border-radius: .9rem; }
+.pj-panel-head { display: flex; justify-content: space-between; align-items: center; gap: 1rem; min-height: 1.9rem; margin-bottom: .6rem; padding-bottom: .45rem; border-bottom: 1px solid var(--line); }
+.pj-panel-head > span:first-child { display: flex; align-items: center; gap: .45rem; font-size: 1rem; font-weight: 500; color: var(--cream); }
+.pj-panel-head > span + span { font-size: .72rem; color: var(--faint); }
+.pj-count { padding: 0 .45rem; font-size: .7rem; font-style: normal; font-weight: 700; color: #fff; background: #EBDDC526; border-radius: 999px; }
+.pj-sublabel { font-size: .62rem; font-weight: 700; letter-spacing: .16em; text-transform: uppercase; color: var(--faint); }
 
-.prj-wrap {
-  display: flex;
-  flex-direction: column;
-  gap: .9rem;
-}
+/* ——— bars ——— */
+.pj-track { height: .4rem; border-radius: 999px; background: #EBDDC51c; overflow: hidden; }
+.pj-track.lg { height: .5rem; }
+.pj-fill { height: 100%; border-radius: inherit; background: var(--cream); transition: width .4s ease; }
 
-.prj-head {
-  display: flex;
-  align-items: center;
-  gap: .9rem;
-  padding-right: 3rem;
-  font-size: .78rem;
-  font-weight: 800;
-  letter-spacing: .2em;
-  text-transform: uppercase;
-  color: var(--accent);
-}
+/* ——— work ——— */
+.pj-forecast { display: flex; align-items: flex-start; gap: .6rem; margin-bottom: .9rem; padding: .55rem .75rem; border: 1px solid #EBDDC524; border-radius: .65rem; background: #EBDDC508; }
+.pj-forecast > i { flex: none; width: .55rem; height: .55rem; margin-top: .35rem; border-radius: 50%; background: var(--faint); }
+.pj-forecast.ok > i { background: var(--ok); box-shadow: 0 0 0 3px #1cd88d26; }
+.pj-forecast.low > i { background: var(--warn); box-shadow: 0 0 0 3px #DB354C26; }
+.pj-forecast.low { border-color: #DB354C50; }
+.pj-forecast div { display: flex; flex-direction: column; gap: .1rem; }
+.pj-forecast b { font-size: .9rem; font-weight: 700; color: #fff; }
+.pj-forecast span { font-size: .78rem; color: var(--muted); }
+.pj-works { display: grid; grid-template-columns: repeat(auto-fill, minmax(13rem, 1fr)); gap: .9rem 1.3rem; }
+.pj-work-top { display: flex; justify-content: space-between; align-items: baseline; gap: .8rem; margin-bottom: .3rem; font-size: .84rem; }
+.pj-work-top b { font-weight: 700; color: #fff; font-variant-numeric: tabular-nums; }
+.pj-work-top b small { margin-left: .1rem; font-weight: 500; color: var(--faint); }
+.pj-work.is-done .pj-fill { background: var(--ok); }
+.pj-work-hint { margin-top: .3rem; font-size: .7rem; color: var(--muted); }
+.pj-work-hint.ok { color: var(--ok); }
+.pj-work-hint.mid { color: var(--mid); }
+.pj-work-hint.low { color: var(--warn); }
+.pj-footnote { margin-top: .9rem; font-size: .68rem; line-height: 1.4; color: var(--faint); }
 
-.prj-head::after {
-  content: "";
-  flex: 1;
-  height: 1px;
-  background: linear-gradient(90deg, #EBDDC540, transparent);
-}
-
-.prj-dlg {
-  display: grid;
-  grid-template-columns: 290px 1fr;
-  gap: .9rem;
-}
-
-.prj-main {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: .9rem;
-  align-content: start;
-  min-width: 0;
-}
-
-.prj-span2 {
-  grid-column: 1 / -1;
-}
-
-.prj-card {
-  min-width: 0;
-  padding: 1rem 1.1rem;
-  background-color: #EBDDC50d;
-  border: 1px solid #EBDDC51f;
-  border-radius: 1rem;
-}
-
-.prj-label {
-  display: flex;
-  align-items: center;
-  gap: .45rem;
-  font-size: .68rem;
-  font-weight: 700;
-  letter-spacing: .16em;
-  text-transform: uppercase;
-  color: #EBDDC5;
-  opacity: .6;
-}
-
-.prj-count {
-  padding: 0 .45rem;
-  font-size: .68rem;
-  letter-spacing: 0;
-  color: #fff;
-  background: #EBDDC526;
-  border-radius: 999px;
-}
-
-.prj-card-head {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: .6rem;
-  min-height: 1.6rem;
-}
-
-/* ——— profile ——— */
-.prj-profile {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  text-align: center;
-}
-
-.prj-gauge {
-  position: relative;
-  width: 100%;
-  height: 150px;
-  margin-top: .2rem;
-}
-
-.prj-title {
-  margin-top: .4rem;
-  font-size: 1.35rem;
-  font-weight: 800;
-  line-height: 1.2;
-  color: #EBDDC5;
-}
-
-.prj-badge {
-  margin-top: .6rem;
-  padding: .2rem .8rem;
-  font-size: .68rem;
-  font-weight: 700;
-  letter-spacing: .14em;
-  text-transform: uppercase;
-  border-radius: 999px;
-  border: 1px solid transparent;
-}
-
-.prj-badge.ok  { color: #EBDDC5; background: #EBDDC51a; border-color: #EBDDC540; }
-.prj-badge.mid { color: #DBAF35; background: #DBAF3518; border-color: #DBAF3550; }
-.prj-badge.low { color: #ff6479; background: #DB354C18; border-color: #DB354C60; }
-
-.prj-facts {
-  width: 100%;
-  margin: 1.1rem 0 0;
-  padding-top: .5rem;
-  border-top: 1px solid #EBDDC51f;
-}
-
-.prj-fact {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 1rem;
-  padding: .5rem 0;
-  font-size: .85rem;
-  border-bottom: 1px solid #EBDDC512;
-}
-
-.prj-fact:last-child {
-  border-bottom: none;
-}
-
-.prj-fact > span {
-  color: #EBDDC5;
-  opacity: .6;
-}
-
-.prj-fact > b {
-  font-weight: 700;
-  text-align: right;
-  color: #fff;
-}
-
-.prj-reward-late {
-  margin-right: .3rem;
-  font-weight: 500;
-  text-decoration: line-through;
-  opacity: .45;
-}
-
-.prj-fact-sub {
-  font-weight: 500;
-  opacity: .5;
-}
-
-.prj-client {
-  display: inline-flex;
-  align-items: center;
-  gap: .45rem;
-}
-
-.prj-task {
-  width: 100%;
-  box-sizing: border-box;
-  margin-top: 1rem;
-  padding: .8rem .9rem;
-  text-align: left;
-  border: 1px solid #EBDDC540;
-  border-radius: .75rem;
-  background: #EBDDC50d;
-}
-
-.prj-task .prj-label {
-  color: var(--accent);
-  opacity: .9;
-}
-
-.prj-task-title {
-  margin-top: .3rem;
-  font-size: .95rem;
-  font-weight: 700;
-  color: #fff;
-}
-
-.prj-task-who {
-  font-size: .75rem;
-  opacity: .6;
-}
-
-.prj-task-desc {
-  margin-top: .4rem;
-  font-size: .78rem;
-  line-height: 1.4;
-  opacity: .85;
-}
-
-/* runs of the task the project waits for (taskRuns): amber until enough, then green */
-.prj-task-runs {
-  margin-top: .5rem;
-  font-size: .78rem;
-  color: var(--accent);
-}
-
-.prj-task-runs.ok {
-  color: #1cd88d;
-}
-
-.prj-task-runs small {
-  opacity: .7;
-}
-
-/* ——— avatars ——— */
-.prj-avatar {
-  flex: 0 0 auto;
-  overflow: hidden;
-  border-radius: 50%;
-  border: 2px solid #EBDDC5;
-  background-color: #EBDDC51a;
-}
-
-.prj-avatar.sm { width: 2.6rem; height: 2.6rem; }
-.prj-avatar.xs { width: 1.5rem; height: 1.5rem; border-width: 1px; }
-
-.prj-avatar > *,
-.prj-avatar .media,
-.prj-avatar .media-wrapper,
-.prj-avatar img,
-.prj-avatar video {
-  display: block;
-  width: 100%;
-  height: 100%;
-  max-width: none;
-  max-height: none;
-  object-fit: cover;
-  border: none;
-  padding: 0;
-}
-
-/* ——— progress bars ——— */
-.prj-bars {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(14rem, 1fr));
-  gap: 1rem 1.4rem;
-  margin-top: .9rem;
-}
-
-.prj-bar-head {
-  display: flex;
-  align-items: baseline;
-  justify-content: space-between;
-  gap: .8rem;
-  margin-bottom: .35rem;
-  font-size: .85rem;
-  color: #f0e9dc;
-}
-
-.prj-bar-val {
-  font-size: .8rem;
-  font-weight: 700;
-  font-variant-numeric: tabular-nums;
-  color: #fff;
-}
-
-.prj-bar-val small {
-  margin-left: .1rem;
-  font-weight: 500;
-  opacity: .5;
-}
-
-.prj-bar-track {
-  height: 6px;
-  overflow: hidden;
-  background-color: #EBDDC51f;
-  border-radius: 999px;
-}
-
-.prj-bar-fill {
-  height: 100%;
-  background-color: #EBDDC5;
-  border-radius: 999px;
-  box-shadow: 0 0 .6em #EBDDC570;
-  transition: width .5s ease;
-}
-
-.prj-bar.is-done .prj-bar-fill {
-  background-color: #1cd88d;
-  box-shadow: 0 0 .6em #1cd88d70;
-}
-
-.prj-hint {
-  display: block;
-  margin-top: .35rem;
-  font-size: .72rem;
-  color: #EBDDC5;
-  opacity: .55;
-}
-
-.prj-hint b { color: #fff; }
-.prj-hint.ok  { color: #1cd88d; opacity: .9; }
-.prj-hint.low { color: #ff6479; opacity: .9; }
+/* ——— terms and task ——— */
+.pj-terms { display: flex; flex-direction: column; }
+.pj-term { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; padding: .42rem 0; font-size: .82rem; border-bottom: 1px solid #EBDDC512; }
+.pj-term:last-child { border-bottom: 0; }
+.pj-term > span { color: var(--muted); }
+.pj-term > b { font-weight: 600; text-align: right; color: #fff; }
+.pj-term s { margin-right: .3rem; font-weight: 500; color: var(--faint); }
+.pj-task { margin-top: .8rem; padding: .65rem .8rem; border: 1px solid #EBDDC530; border-radius: .65rem; background: #EBDDC508; }
+.pj-task-top { display: flex; justify-content: space-between; align-items: center; gap: .8rem; }
+.pj-task-who { display: inline-flex; align-items: center; gap: .4rem; font-size: .75rem; color: var(--muted); }
+.pj-task-title { margin-top: .3rem; font-size: .92rem; font-weight: 700; color: #fff; }
+.pj-task-desc { margin-top: .3rem; font-size: .78rem; line-height: 1.45; color: #EBDDC5bb; }
 
 /* ——— people ——— */
-.prj-people {
-  display: flex;
-  flex-direction: column;
-  margin-top: .6rem;
-}
+.pj-people { display: flex; flex-direction: column; }
+.pj-person { display: flex; align-items: center; gap: .75rem; padding: .55rem 0; border-bottom: 1px solid #EBDDC512; }
+.pj-person:last-child { border-bottom: 0; }
+.pj-person-main { flex: 1; min-width: 0; }
+.pj-person-name { font-size: .9rem; font-weight: 700; color: #fff; }
+.pj-person-name small { font-weight: 500; color: var(--faint); }
+.pj-chips { display: flex; flex-wrap: wrap; gap: .3rem; margin-top: .25rem; }
+.pj-chip { padding: .05rem .5rem; font-size: .68rem; font-weight: 600; white-space: nowrap; color: #EBDDC5cc; border: 1px solid #EBDDC52a; border-radius: 999px; }
+.pj-chip b { margin-left: .15rem; color: #fff; }
+.pj-chip.off { color: var(--faint); border-style: dashed; }
+.pj-notes { display: flex; flex-wrap: wrap; gap: .15rem .7rem; margin-top: .25rem; }
+.pj-note { font-size: .7rem; color: var(--faint); }
+.pj-note.mid { color: var(--mid); }
+.pj-note.low { color: var(--warn); }
+.pj-rate { flex: none; display: flex; flex-direction: column; align-items: flex-end; line-height: 1.15; }
+.pj-rate b { font-size: .95rem; font-weight: 700; color: #fff; font-variant-numeric: tabular-nums; }
+.pj-person.is-free .pj-rate b { color: var(--ok); }
+.pj-rate small { font-size: .64rem; color: var(--faint); }
+.pj-empty { padding: .9rem 0 .4rem; font-size: .84rem; font-style: italic; text-align: center; color: var(--faint); }
 
-.prj-person {
-  display: flex;
-  align-items: center;
-  gap: .75rem;
-  padding: .6rem 0;
-  border-bottom: 1px solid #EBDDC512;
-}
-
-.prj-person:last-child {
-  border-bottom: none;
-}
-
-.prj-person-main {
-  flex: 1;
-  min-width: 0;
-}
-
-.prj-person-name {
-  font-size: .92rem;
-  font-weight: 700;
-  color: #fff;
-}
-
-.prj-person-name small {
-  font-weight: 500;
-  opacity: .5;
-}
-
-.prj-chips {
-  display: flex;
-  flex-wrap: wrap;
-  gap: .3rem;
-  margin-top: .3rem;
-}
-
-.prj-chip {
-  padding: .1rem .55rem;
-  font-size: .68rem;
-  font-weight: 600;
-  color: #EBDDC5;
-  background: #EBDDC51a;
-  border-radius: 999px;
-  white-space: nowrap;
-}
-
-.prj-chip b {
-  margin-left: .15rem;
-  color: #fff;
-}
-
-.prj-chip.off {
-  opacity: .5;
-}
-
-.prj-notes {
-  display: flex;
-  flex-wrap: wrap;
-  gap: .2rem .7rem;
-  margin-top: .3rem;
-}
-
-.prj-note {
-  font-size: .7rem;
-  color: #EBDDC5;
-  opacity: .55;
-}
-
-.prj-note.mid { color: #DBAF35; opacity: 1; }
-.prj-note.low { color: #ff6479; opacity: 1; }
-
-.prj-empty {
-  padding: 1.2rem 0 .6rem;
-  font-size: .85rem;
-  text-align: center;
-  color: #EBDDC5;
-  opacity: .5;
-}
+.pj-avatar { flex: none; width: 2.6rem; height: 2.6rem; border-radius: 50%; overflow: hidden; border: 1.5px solid #EBDDC5aa; background: #EBDDC51a; }
+.pj-avatar.xs { width: 1.4rem; height: 1.4rem; border-width: 1px; }
+.pj-avatar > *, .pj-avatar .media, .pj-avatar .media-wrapper, .pj-avatar img, .pj-avatar video {
+  display: block; width: 100%; height: 100%; max-width: none; max-height: none; object-fit: cover; border: 0; padding: 0; margin: 0; }
 
 /* ——— buttons ——— */
-.prj-btn {
-  flex: 0 0 auto;
-  width: 2rem;
-  height: 2rem;
-  padding: 0;
-  font-family: inherit;
-  font-size: 1.1rem;
-  font-weight: 700;
-  line-height: 1;
-  border-radius: 50%;
-  cursor: pointer;
-  transition: background-color .15s ease, color .15s ease, border-color .15s ease;
+.pj .pj-btn {
+  flex: none; margin: 0; padding: .3rem .75rem; font-family: inherit; font-size: .74rem; font-weight: 700; cursor: pointer;
+  border-radius: .55rem; transition: background-color .15s ease, color .15s ease, border-color .15s ease;
 }
-
-.prj-btn.add {
-  color: #EBDDC5;
-  background-color: #EBDDC514;
-  border: 1px solid #EBDDC560;
-}
-
-.prj-btn.add:hover {
-  color: #1a1408;
-  background-color: #EBDDC5;
-  border-color: #EBDDC5;
-}
-
-.prj-btn.remove {
-  color: #ff6479;
-  background-color: transparent;
-  border: 1px solid #DB354C60;
-}
-
-.prj-btn.remove:hover {
-  color: #fff;
-  background-color: #DB354C;
-  border-color: #DB354C;
-}
-
-.prj-pill-btn {
-  padding: .3rem .8rem;
-  font-family: inherit;
-  font-size: .66rem;
-  font-weight: 800;
-  letter-spacing: .12em;
-  text-transform: uppercase;
-  color: #EBDDC5;
-  background-color: #EBDDC510;
-  border: 1px solid #EBDDC540;
-  border-radius: 999px;
-  cursor: pointer;
-  transition: background-color .15s ease, color .15s ease;
-}
-
-.prj-pill-btn:hover:not([disabled]) {
-  color: #1a1408;
-  background-color: #EBDDC5;
-}
-
-.prj-pill-btn[disabled] {
-  opacity: .35;
-  cursor: default;
-}
+.pj .pj-btn.add { color: #fff; background: #EBDDC514; border: 1px solid #EBDDC580; }
+.pj .pj-btn.add:hover { color: #1a1408; background: var(--cream); border-color: var(--cream); }
+.pj .pj-btn.remove { color: #EBDDC5aa; background: transparent; border: 1px solid #EBDDC530; }
+.pj .pj-btn.remove:hover { color: var(--warn); border-color: #DB354C90; background: #DB354C14; }
+.pj .pj-btn.ghost { color: #EBDDC5cc; background: transparent; border: 1px solid #EBDDC535; }
+.pj .pj-btn.ghost:hover:not([disabled]) { color: var(--cream); background: #EBDDC512; border-color: #EBDDC570; }
+.pj .pj-btn[disabled] { opacity: .35; cursor: default; }
 
 /* ——— narrow screens ——— */
-@media (max-width: 860px) {
-  .prj-dlg,
-  .prj-main {
-    grid-template-columns: 1fr;
-  }
+@media (max-width: 960px) {
+  .pj-head { flex-direction: column; align-items: flex-start; gap: 1rem; }
+  .pj-kpis { flex-wrap: wrap; gap: 1.2rem; }
+  .pj-kpi { align-items: flex-start; }
+  .pj-body { grid-template-columns: 1fr; }
 }
+
+/* ==========================================================================
+   Shared with the project overview (CMD Project Overview): its dialog frame and the prj-* pieces it uses
+   ========================================================================== */
+#ui-dialog:has(#ui-dialog-body.glass-project-dialog) { width: min(1100px, 94vw); max-width: none; }
+#ui-dialog:has(#ui-dialog-body.glass-project-dialog) #ui-dialog-titlebar { position: absolute; top: .8rem; right: 1.1rem; z-index: 3; width: 2rem; height: 2rem; min-height: 0; padding: 0; background: transparent; }
+#ui-dialog:has(#ui-dialog-body.glass-project-dialog) #ui-dialog-title { display: none; }
+#ui-dialog:has(#ui-dialog-body.glass-project-dialog) #ui-dialog-close { inset: 0; width: 100%; height: 100%; font-size: .8rem; color: #EBDDC5; border: 1px solid #EBDDC535; border-radius: 50%; background-color: #EBDDC510; }
+#ui-dialog:has(#ui-dialog-body.glass-project-dialog) #ui-dialog-close:hover { background-color: #EBDDC530; border-color: #EBDDC5; }
+#ui-dialog-body.glass-project-dialog {
+  width: auto; height: auto !important; max-height: 88vh; padding: 1.1rem 1.4rem 1.4rem; overflow: auto;
+  font-family: "Manrope", sans-serif; color: #EBDDC5; background-color: rgba(34, 34, 46, .6); scrollbar-width: thin;
+}
+.prj-wrap { display: flex; flex-direction: column; gap: .9rem; }
+.prj-head { display: flex; align-items: center; gap: .9rem; padding-right: 3rem; font-size: .78rem; font-weight: 800; letter-spacing: .2em; text-transform: uppercase; color: var(--accent); }
+.prj-head::after { content: ""; flex: 1; height: 1px; background: linear-gradient(90deg, #EBDDC540, transparent); }
+.prj-label { display: flex; align-items: center; gap: .45rem; font-size: .68rem; font-weight: 700; letter-spacing: .16em; text-transform: uppercase; color: #EBDDC5; opacity: .6; }
+.prj-count { padding: 0 .45rem; font-size: .68rem; letter-spacing: 0; color: #fff; background: #EBDDC526; border-radius: 999px; }
+.prj-empty { padding: 1.2rem 0 .6rem; font-size: .85rem; text-align: center; color: #EBDDC5; opacity: .5; }
+.prj-avatar { flex: 0 0 auto; overflow: hidden; border-radius: 50%; border: 2px solid #EBDDC5; background-color: #EBDDC51a; }
+.prj-avatar.sm { width: 2.6rem; height: 2.6rem; }
+.prj-avatar.xs { width: 1.5rem; height: 1.5rem; border-width: 1px; }
+.prj-avatar > *, .prj-avatar .media, .prj-avatar .media-wrapper, .prj-avatar img, .prj-avatar video {
+  display: block; width: 100%; height: 100%; max-width: none; max-height: none; object-fit: cover; border: none; padding: 0; }
+.prj-bar-track { height: 6px; overflow: hidden; background-color: #EBDDC51f; border-radius: 999px; }
+.prj-bar-fill { height: 100%; background-color: #EBDDC5; border-radius: 999px; box-shadow: 0 0 .6em #EBDDC570; transition: width .5s ease; }
+.prj-pill-btn {
+  padding: .3rem .8rem; font-family: inherit; font-size: .66rem; font-weight: 800; letter-spacing: .12em; text-transform: uppercase;
+  color: #EBDDC5; background-color: #EBDDC510; border: 1px solid #EBDDC540; border-radius: 999px; cursor: pointer;
+  transition: background-color .15s ease, color .15s ease;
+}
+.prj-pill-btn:hover:not([disabled]) { color: #1a1408; background-color: #EBDDC5; }
+.prj-pill-btn[disabled] { opacity: .35; cursor: default; }
 </style>
-
-
