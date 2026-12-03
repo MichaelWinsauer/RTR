@@ -14,8 +14,10 @@
     /* The Morning After, the end of Stage 1. For Stage 2 to read */
     brianSpare: false,              /* the hardware engineer kept a spare of the unit he built for the boss, the schematics and the jig */
     underInvestigation: false,      /* the anonymous tip and the call from the state office (Suspicion itself starts with Stage 2) */
-    /* STAGE1-STUB: the decisions of the side lines (STAGE1_PROPOSAL.md section 7) */
-    bossArrangement: null,          /* The Arrangement (boss_arrangement): "pay", "mom" (also sets $mom.flags.offeredToBoss) or "anchor" */
+    /* the decisions of the side lines (STAGE1_PROPOSAL.md section 7) */
+    bossArrangement: null,          /* The Arrangement (boss_arrangement): "pay" (the support pays half) or "mom" (her Thursdays, also sets $mom.flags.offeredToBoss) */
+    bossAnchorTried: false,         /* The Arrangement: I tried the Anchor on him and it did nothing (a spike in its log all the same) */
+    landlordVeil: false,            /* The Review (landlord_review): I gave him a Veil for his lobby, the one both of them cross every week (Stage 2) */
 }>>
 
 

@@ -1,8 +1,131 @@
 :: Sales Report [event manager_quest] {"position":"3650,1750","size":"100,100"}
-/* STAGE1-STUB: empty scene. Quest "Sales Report" (manager_salesReport), STAGE1_PROPOSAL.md 7.3.
-   After The Diner Incident he comes in with the numbers: "Sales go up eighteen percent on her days." He starts to see her as the draw, and wonders what makes the difference. Her shifts pay more (quest set), her Diner Shift reaches stage 2, and he wants someone he trusts to close up some evenings: a day later she tells me (Task Intro Closing Up). */
+/* Quest "Sales Report" (manager_salesReport), STAGE1_PROPOSAL.md 7.3, 4. The meeting room, a few days after The Diner
+   Incident. He has gone through his register tapes himself with a highlighter: eighteen percent more on her days. Same
+   box in the ceiling, same pie, same cook, Marisol on the other days. He starts to see her as the draw, and he wants to
+   know what makes the difference, and I don't help him. The man at the counter comes up once: he didn't come out of his
+   office for it, and I let him hear that I know. The quest set raises her pay per shift (task revenue); her Diner Shift
+   reaches stage 2 (she works the room on purpose, Task Sister Diner Shift 2: I tell her the number that night).
+   He grumbles about who closes up for him: a day later he asks her (Task Intro Closing Up, she checks with me first).
+   Media: images/characters/manager/events/sales_report/ */
 <<silent>><<SetBackground setup.getLocationBySysName("companystage1meeting").img>><</silent>>
-''STAGE1-STUB:'' this scene isn't written yet (Sales Report, STAGE1_PROPOSAL.md 7.3).
+$manager.callName doesn't sit down this time. He stands at the end of the meeting room table and unrolls a register tape across it, the long curly paper kind, and it keeps going. It's three weeks of his diner, taped together end to end, and when it finally stops it hangs off the far edge of the table and touches the carpet.
 
+Some of the days are highlighted in yellow. I don't have to ask which ones.
+
+<<Media "images/characters/manager/events/sales_report/tape.jpg" 600>>
+/* A long curling register tape stretched across the meeting room table, some sections marked with a yellow highlighter, the manager leaning over it with both hands on the table */
+
+<<silently>>
+<<set _msgs = [
+{ who: $manager, text: "You know what I did on Sunday? I sat at my kitchen table and went through every one of these with a highlighter, and my wife asked me if I was having some kind of episode." },
+{ who: $player, text: "Were you?" },
+{ who: $manager, text: "Probably. Look at this. Yellow days are her days. White days are Marisol and the night guy and whoever I could get. Total on the yellow days, total on the white days, divided by the days." },
+{ text: "He taps a number at the end of the tape, written in pen in his tiny, angry handwriting and circled twice." },
+{ who: $manager, text: "Eighteen percent. On her days, the place does eighteen percent more. Same pie. Same cook. Same box of yours in the ceiling, it's up there every day, I checked." },
+]>>
+<</silently>>
+<<Chat _msgs>>
+
+I already knew. $darius.name sent me the same thing on Thursday, broken down by hour and by booth, with a chart, in a much nicer font. But it's something else to watch $manager.callName stand in my meeting room with a highlighter cap still in his shirt pocket and tell me what my own data says, as if he discovered it.
+
+<<linkreplace "Let him keep going">>
+<<silently>>
+<<set _msgs = [
+{ who: $player, text: "That's a good number. You should be happy." },
+{ who: $manager, text: "I'm happy. I'm thrilled. What I am, more than happy, is confused. I've had good waitresses. Marisol's a good waitress, she's been with me eleven years, she knows every regular by their kid's name. She doesn't do eighteen percent." },
+{ who: $player, text: "So what's the difference?" },
+{ who: $manager, text: "That's what I'm asking you, kid. You're the consultant. You tell me what it is." },
+]>>
+<</silently>>
+<<Chat _msgs>>
+
+He wants it to be something he can buy. A trick with the specials, a better station, a word she uses at the table. I can see him hoping for one, because a trick is something he could teach to Marisol.
+
+<<silently>>
+<<set _msgs = [
+{ who: $player, text: "Honestly? People like her. They come in on her days, they stay a bit longer, they order the pie because she's the one asking. There's no trick to it. She's just good at it." },
+{ who: $manager, text: "People like lots of people. I liked you, some days, and you never sold one extra slice of pie in your life." },
+{ who: $player, text: "You liked me? You told me I was the worst hire you ever made, about twice a week." },
+{ who: $manager, text: "Some days, I said. The other days I told you that." },
+]>>
+<</silently>>
+<<Chat _msgs>>
+
+He looks back down at the tape. He's quiet for a second, which for him is almost a speech, and the thing I see go across his face isn't greed exactly. It's the face of a man who's run the same diner for twenty years and just found out that the most valuable thing in it walked in a few months ago with no experience and used to steal his fries.
+
+<<linkreplace "Bring up the man at the counter">>
+I could let it go. I don't want to.
+
+<<silently>>
+<<set _msgs = [
+{ who: $player, text: "One of those yellow days was the night with the guy at the counter." },
+{ who: $manager, text: "Yeah. She handled that." },
+{ who: $player, text: "She did. You were in your office." },
+{ who: $manager, text: "I came out." },
+{ who: $player, text: "After." },
+]>>
+<</silently>>
+<<Chat _msgs>>
+
+That's all I say about it. He doesn't answer. He rolls the end of the register tape around two of his fingers, and back off again, and around again.
+
+<<silently>>
+<<set _msgs = [
+{ who: $manager, text: "It was a busy night." },
+{ who: $player, text: "It really wasn't. I've seen the tape." },
+]>>
+<</silently>>
+<<Chat _msgs>>
+
+<<linkreplace "Talk money">>
+He clears his throat and gets to the part he actually came for, and I can tell he rehearsed it in the car, because he starts in the middle.
+
+<<silently>>
+<<set _msgs = [
+{ who: $manager, text: "So I'm thinking, on her days, I pay the company a little more per shift. Call it ninety." },
+{ who: $player, text: "Eighteen percent more on her days, and you want to pay me twelve percent more for her." },
+{ who: $manager, text: "I want to make a profit on her, is what I want. That's what the word business means." },
+{ who: $player, text: "Ninety-five, and she gets booths every day she's in, not the counter." },
+{ who: $manager, text: "Ninety-five, and I put her wherever the money is. Some days that's the counter." },
+]>>
+<</silently>>
+<<Chat _msgs>>
+
+I let him have that. He'll find out soon enough where the money is, and he'll put her there whether I've agreed to it or not.
+
+We shake on ninety-five. His hand is dry and warm and it has a highlighter smudge on the side of it. While he's rolling the register tape back up, slowly, so it doesn't crease, he starts complaining, mostly to himself, the way he used to complain at the sink about the delivery guy.
+
+<<silently>>
+<<set _msgs = [
+{ who: $manager, text: "And now the night guy's quitting. Gave me two weeks. You know he left the fryer on twice last month? Twice. Thing could've burned the place down with the pie case in it." },
+{ who: $player, text: "So hire somebody to close." },
+{ who: $manager, text: "With what, kid, I'm paying the company ninety-five for my waitress. I need somebody I trust with the keys and the register who doesn't need a babysitter. You know how many people like that I've got?" },
+{ text: "He holds the rolled-up tape up between us, like a very small baton." },
+{ who: $manager, text: "Does she ever stay late? At your place. Does she stay late." },
+{ who: $player, text: "Ask her." },
+{ who: $manager, text: "I'm asking you." },
+{ who: $player, text: "And I'm telling you to ask her." },
+]>>
+<</silently>>
+<<Chat _msgs>>
+
+He grunts. He doesn't like it, but he heard it. On his way out he stops in the door of the meeting room and looks back at the coffee machine in the main room, where $ethan.name has the whole thing taken apart on a towel again, and shakes his head at something, and goes.
+
+<<linkreplace "Sit with the number">>
+I stay in the meeting room after he's gone. I pull up $darius.name's chart on my laptop next to the photo I took of the end of the register tape, his circled eighteen.
+
+Eighteen percent on the days she works. I know some of it is the box in the ceiling. It takes the edge off the room, and that helps the whole room, including the days she isn't there. But the box is there on Marisol's days too, and on Marisol's days the room is just calm. On her days it does something more than calm. They stay. They order dessert. Five men in orange vests leave forty dollars in a hard hat, and an old man counts his coins twice.
+
+He asked what makes the difference, and I told him the truth, that it's her. I just didn't tell him that I want to know exactly how much of the difference she is, and what it'd take to make it bigger.
+
+When I get home that night I knock on her door, because I have a number for her, and she looks up from her laptop and asks if it's a good number or a bad one before I've even sat down.
+
+<<UpdateStat "+" "Reputation" 1>>
+<<UpdateStat "+" "Corruption" 2>>
+<<ProfileLog $sister "Eighteen percent" "$manager.callName went through three weeks of his register tapes with a highlighter. On the days she works, $diner.name makes eighteen percent more. He pays the company more for her shifts now, and he puts her wherever the money is.">>
 <<NextQuest $manager>>
 <<ReturnFromEvent>>
+<</linkreplace>>
+<</linkreplace>>
+<</linkreplace>>
+<</linkreplace>>

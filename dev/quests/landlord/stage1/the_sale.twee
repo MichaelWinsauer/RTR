@@ -1,8 +1,102 @@
 :: The Sale [event landlord_quest] {"position":"3775,1900","size":"100,100"}
-/* STAGE1-STUB: empty scene. Quest "The Sale" (landlord_sale), STAGE1_PROPOSAL.md 7.1.
-   He is thinking about selling the building, and the new owner would not honor any deal. I ask what would change his mind. He grumbles about long, quiet Saturdays. The Stage 2 doorway: Saturdays, and my offer for the building. */
-<<silent>><<SetBackground setup.getLocationBySysName("landlordapartment").img>><</silent>>
-''STAGE1-STUB:'' this scene isn't written yet (The Sale, STAGE1_PROPOSAL.md 7.1).
+/* Quest "The Sale" (landlord_sale), STAGE1_PROPOSAL.md 7.1, 6. Near the end of Stage 1, after The Retail Pitch. A real
+   estate brochure on his coffee table, put where I'd see it. A developer wants the building for lofts. A new owner would
+   honor no deal: not the rent, not the visits. I ask what would change his mind, and he grumbles about Saturdays, long
+   and quiet, the bench empty, him and Gus. He doesn't say more and doesn't ask for anything, and I understand anyway.
+   The Stage 2 doorway of this line: Saturdays, and my offer for the building (the brochure comes back in The Morning
+   After, if this has played). I can't afford a building, and he knows it, which is part of the fun for him.
+   Media (images/characters/landlord/events/the_sale/):
+     brochure.jpg  a glossy real estate brochure on a cluttered coffee table, a photo of this building on the cover,
+                   a business card clipped to it, a coffee ring next to it
+     window.jpg    the old man at his window in the afternoon light, looking down at the street, his back to the room */
+<<silent>><<SetBackground $locations[19].img>><</silent>>
+He's watching a show about people buying houses on an island, and he doesn't turn it down when he lets me in. He doesn't sit down either. He goes and stands by the window with his hands in his pockets, and leaves me to find the coffee table on my own.
 
+It isn't hard. The coffee table has been the same for months: the remote, two pill bottles, a saucer he uses as an ashtray although he quit, a stack of game show magazines. Today, on top of the magazines, squared up with the corner of the table like it was set with a ruler, there's a brochure. Glossy, heavy paper, the expensive kind. On the cover is a photo of this building, taken on a sunny day from across the street so it looks about twice as nice as it is.
+
+<<Media "images/characters/landlord/events/the_sale/brochure.jpg" 600>>
+/* a glossy real estate brochure on a cluttered coffee table, a photo of an old brick building on the cover, a business card clipped to the corner, a coffee ring beside it */
+
+There's a business card clipped to the corner. Somebody's name, a title with the word "acquisitions" in it, and a phone number written on the back in ballpoint with a smiley face next to it.
+
+<<linkreplace "Pick it up">>
+<<silently>>
+<<set _msgs = [
+{ who: $player, text: "Are you moving to an island?" },
+{ who: $landlord, text: "Ha. Funny. Read it." },
+{ who: $player, text: "Exceptional mixed-use opportunity. Character building with strong bones. Who wrote this? The stairs have character, I'll give them that." },
+{ who: $landlord, text: "Developer. Young guy, big teeth, drives one of those cars that don't make any noise. He wants the whole building. Says he'll gut it and make lofts. You know what a loft is?" },
+{ who: $player, text: "An apartment with no walls." },
+{ who: $landlord, text: "An apartment with no walls and a bike hanging on 'em. That's what he said. Young people with bikes. He showed me pictures." },
+]>>
+<</silently>>
+<<Chat _msgs>>
+
+I turn the pages. Somebody has made a rendering of the third floor, our floor, as one long white room with a kitchen island and a plant in a basket and a woman doing yoga in front of the window where my desk is. It's actually nice. I hate how nice it is.
+
+<<linkreplace "Ask what it means for the office">>
+<<silently>>
+<<set _msgs = [
+{ who: $player, text: "And the tenants? The ones who are already here?" },
+{ who: $landlord, text: "He'd honor the leases. Said so. Real polite about it." },
+{ text: "He turns around from the window and looks at me for the first time since I came in." },
+{ who: $landlord, text: "The leases, kid. What's on paper. Your rent's on paper as three thousand seven fifty, and that's what a guy with big teeth would see. He'd see a nice discount on a good floor that some old fool gave away. He wouldn't see what I get for it." },
+{ who: $player, text: "So the visits would be over." },
+{ who: $landlord, text: "Visits. Groceries, walks, pot roast. You think a guy who wants a bike on the wall wants your $mom.relation doing his kitchen floor?" },
+{ text: "He laughs, and then he thinks about it, and he stops laughing." },
+{ who: $landlord, text: "Well, maybe he does. But he wouldn't pay for it the way I do. He'd put your rent up to market the first day the old lease runs out, and you know what market is for that floor? You don't wanna know." },
+]>>
+<</silently>>
+<<Chat _msgs>>
+
+I do the number in my head anyway. He's right, I don't want to know. The company is doing well, better than it has any right to, but a number like that, every Monday, on top of everything else, turns the account from black to red the way it used to be when the account was just mine.
+
+He goes back to the window.
+
+<<Media "images/characters/landlord/events/the_sale/window.jpg" 600>>
+/* the old man standing at his window in the afternoon light, hands in his pockets, looking down at the street, his back to the room and the TV */
+
+<<linkreplace "Ask what would change his mind">>
+I could argue. I could tell him how much the company brings into his building, the electricians and the deliveries and the fact that the third floor doesn't stand empty, and he'd listen and say "uh huh" and look at the street. But nobody squares a brochure up with the corner of the table for a developer's sake, and we both know who it was lying there for.
+
+<<silently>>
+<<set _msgs = [
+{ who: $player, text: "So what would make you not sell?" },
+{ who: $landlord, text: "Who says I'm selling? I'm thinking. A man my age is allowed to think." },
+{ who: $player, text: "Then what are you thinking about?" },
+{ text: "For a long time he doesn't say anything. On the TV a couple is choosing between a house with a pool and a house closer to the beach, and the wife is crying about it." },
+{ who: $landlord, text: "Saturdays." },
+{ who: $player, text: "Saturdays?" },
+{ who: $landlord, text: "Weekdays are good now. I got the floor, I got the pot roast, I got somebody to walk me round the pond. Thursday the young one makes fun of my crossword. It's good." },
+{ who: $landlord, text: "Saturdays, nobody comes. Walt goes to his daughter's. Sal's wife drags him to the mall. The Colonel does whatever the Colonel does, I never asked. And I sit here with Gus, and Gus don't talk back." },
+{ who: $landlord, text: "They're long, kid. Saturdays are real long when you're my age." },
+]>>
+<</silently>>
+<<Chat _msgs>>
+
+That's all he says. He doesn't ask for anything. He doesn't say "if somebody were to come by", or "the girls", or any of the things he usually says with the quotation marks you can hear. He just stands at the window and lets it sit there between us, and he waits to see if I'm as smart as he's decided I am.
+
+<<linkreplace "Tell him you'll think about it">>
+<<silently>>
+<<set _msgs = [
+{ who: $player, text: "Saturdays. I'll think about it." },
+{ who: $landlord, text: "Think about what? I didn't ask you for nothing, kid. I'm just an old man talking about the weather." },
+{ who: $player, text: "Sure. Me too." },
+{ who: $landlord, text: "Good. Take the brochure, I got three. And close the door, you're letting the heat out." },
+]>>
+<</silently>>
+<<Chat _msgs>>
+
+I take the brochure. On the stairs I stop on the landing under the little black camera, the one I nodded to like an idiot once, and open it again to the page with the white loft and the woman doing yoga where my desk is.
+
+I can't buy a building. I can barely buy the next round of parts without checking the balance twice. But I stand there anyway and look at the photo on the cover, the brick and the fire escape and the sign over the door, and the thought arrives all on its own, the way the good ones do, and doesn't leave: a building is just a bigger deal with a longer lease, and the man who owns this one is lonely on Saturdays, and he keeps everything that happens in it on a drive under his chair.
+
+I fold the brochure in half and put it in my jacket.
+
+<<UpdateStat "+" "Corruption" 2>>
 <<NextQuest $landlord>>
 <<ReturnFromEvent>>
+<</linkreplace>>
+<</linkreplace>>
+<</linkreplace>>
+<</linkreplace>>

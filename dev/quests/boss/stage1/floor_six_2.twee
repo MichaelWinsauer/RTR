@@ -1,0 +1,74 @@
+:: Floor Six 2 [event boss_quest] {"position":"3275,1850","size":"100,100"}
+/* Quest "Floor Six" (boss_floorSix), part 2 of 2, reached from her POV passage (Floor Six POV) through $povReturn. Every
+   effect of the quest is here. A small choice of how I answer her: hold her, or tell her she did the right thing (and
+   that the account pays everybody). Either way her feelings toward him get worse for good, and the entry goes into her
+   day log as already told, so the POV can be heard again from her end-of-day report. */
+<<silent>>
+	<<set _fsKitchen to ($player.location.id == 3)>>
+	<<if _fsKitchen>><<SetBackground $locations[3].img>><<else>><<SetBackground $locations[2].img>><</if>>
+<</silent>>
+She stops there, with "really, I have" still hanging in the air<<if _fsKitchen>>, and picks the spoon back up, and gives the sauce one more stir it doesn't need<<else>>, and picks up the next blouse off the pile, and doesn't iron it, she just holds it<</if>>.
+
+I'm thinking about a parking garage. Years ago, a man in a good suit asked me if I was selling lemonade, and she laughed, and in the car home she told me you have to pick your battles. Today he made her stand at the back of her own meeting with a tray. I wait for that to feel the way I always thought it would. It does, a little. Mostly it doesn't, because she's standing three feet away from me trying very hard to look like a woman who's thinking about dinner.
+
+<<silently>>
+<<set _msgs = [
+{ who: $mom, text: "I'm being silly, aren't I? It was coffee. People bring each other coffee every day of the week and nobody writes a story about it." },
+{ who: $player, text: "He called you his assistant in front of the people you used to manage." },
+{ who: $mom, text: "Well. I did make his coffee, for a lot of years. So I suppose he wasn't completely wrong, if you look at it a certain way." },
+{ text: "She hears herself say it and looks a little surprised, as if somebody else did." },
+]>>
+<</silently>>
+<<Chat _msgs>>
+
+<div id="floorsix-choice" class="choices">
+<<link "Hold her">><<replace "#floorsix-choice">>
+I take <<if _fsKitchen>>the spoon out of her hand and put it on the saucer<<else>>the blouse out of her hands and put it back on the pile<</if>>, and I put my arms around her. She stays stiff for a second, the way she does when she's decided not to cry, and then she gives up on that and leans in, all of her at once, with her forehead against my shoulder.
+
+<<silently>>
+<<set _msgs = [
+{ who: $mom, text: "I'm all right. I am. It's just been a long day, that's all, and I stood up for most of it." },
+{ who: $player, text: "I know. You don't have to be all right in here." },
+{ who: $mom, text: "Oh, honey. When did you start saying things like that?" },
+{ text: "She pulls back and wipes under one eye with her knuckle, carefully, so the mascara doesn't go. Then she pats my chest twice, the way she used to when she sent me off to school." },
+{ who: $mom, text: "Dinner's in forty minutes. Go and tell your $sister.relation, she won't hear me if I shout." },
+]>>
+<</silently>>
+<<Chat _msgs>>
+
+She's humming again before I'm out of the room. It's the same three notes.
+
+<<UpdateStat "+" "MomRelation" 2>>
+<<Feel $mom "player" 1>>
+<<Feel $mom "boss" -2 "lasting">>  /* the meeting she used to run, the tray, the cream: that stays (Feelings, Define NPCs) */
+<<run setup.logDay("mom", "event", "floor_six", { told: true, heard: true })>>
+<<ProfileLog $mom "Floor Six" "Back on her old floor as $boss.callName's on-site consultant. He introduced her to the meeting she used to run as his former assistant and sent her for coffee for the whole table. The only one who said hello was the young woman who has her old desk now. She came home and said it went fine four times, and then she let me hold her.">>
+<<ProfileMemory $mom "Cream's on the left" "Nobody at that table takes cream. She brought the jug anyway, and stood at the back with the tray until the meeting was over.">>
+<<NextQuest $boss>>
+<<ReturnFromEvent>>
+<</replace>><</link>>
+<<link "Tell her she handled it right">><<replace "#floorsix-choice">>
+<<silently>>
+<<set _msgs = [
+{ who: $player, text: "You did the right thing. You smiled, you brought the cream, and he signed your hours at the end of the day, right?" },
+{ who: $mom, text: "He did. He always signs them." },
+{ who: $player, text: "Then that's the job. He can call you whatever he wants as long as he keeps signing. That account pays for $brian.name's soldering iron and $ethan.name's lunches and about half the rent." },
+{ text: "She nods along while I say it, slowly at first and then faster, like somebody being given directions to a place she already knows the way to." },
+{ who: $mom, text: "No, you're right. You're right, of course, and I know all that. It's a client. It's a good client, even, he pays on time, which is more than I can say for some of them." },
+{ who: $mom, text: "I'll take a cardigan next time. That room's always freezing, I don't know why I forgot." },
+]>>
+<</silently>>
+<<Chat _msgs>>
+
+<<if _fsKitchen>>She turns back to the stove and the sauce, and gets the lasagna sheets out of the cupboard, and starts layering. By the second layer she's humming again.<<else>>She picks the iron back up. She does the blouse on top of the pile, the one she's already done three times, and this time she seems happy with it.<</if>> I go upstairs feeling like I've just closed a deal, and I can't decide if that's the good kind of feeling.
+
+<<UpdateStat "+" "MomCorruption" 2>>
+<<UpdateStat "+" "Corruption" 1>>
+<<Feel $mom "boss" -2 "lasting">>  /* the meeting she used to run, the tray, the cream: that stays (Feelings, Define NPCs) */
+<<run setup.logDay("mom", "event", "floor_six", { told: true, heard: true })>>
+<<ProfileLog $mom "Floor Six" "Back on her old floor as $boss.callName's on-site consultant. He introduced her to the meeting she used to run as his former assistant and sent her for coffee for the whole table. The only one who said hello was the young woman who has her old desk now. I told her she handled it right, because the account pays half the rent, and she agreed with me before I'd finished.">>
+<<ProfileMemory $mom "Cream's on the left" "Nobody at that table takes cream. She brought the jug anyway, and stood at the back with the tray until the meeting was over.">>
+<<NextQuest $boss>>
+<<ReturnFromEvent>>
+<</replace>><</link>>
+</div>

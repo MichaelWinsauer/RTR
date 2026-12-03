@@ -1,8 +1,116 @@
 :: Boss Introduction [event boss_quest] {"position":"3775,1600","size":"100,100"}
-/* STAGE1-STUB: empty scene. Quest "A Man He Knows" (boss_introduction), STAGE1_PROPOSAL.md 7.2.
-   He names the supplier: for free if I offered mom, for a fee on the pay branch ($flags.bossArrangement). The Supplier (main_supplier) waits for this. */
-<<silent>><<SetBackground setup.getLocationBySysName("companystage1desk").img>><</silent>>
-''STAGE1-STUB:'' this scene isn't written yet (A Man He Knows, STAGE1_PROPOSAL.md 7.2).
+/* Quest "A Man He Knows" (boss_introduction), STAGE1_PROPOSAL.md 7.2, 6. After The Retail Pitch. My reading since The
+   Diner Incident and The Support Review says the fix is in compounds you can't buy in a pharmacy, and the one man I know
+   with a pill organizer like an apartment building is him. He gives me the name over a whiskey he doesn't offer me
+   (The Supplier calls back to this): $supplier.callName, who sells to people who don't ask questions and owns $club.name,
+   and he'll call ahead ("$boss.callName said you'd call").
+   $flags.bossArrangement: "mom" = the name is free, his price was paid in Thursdays (a line more if After Hours has
+   happened); "pay" = a finder's fee of $5,000, booked by the quest set. The Supplier (main_supplier) waits for this. */
+<<silent>>
+	<<SetBackground $locations[14].img>>
+	<<set _bimMom to ($flags.bossArrangement == "mom")>>
+	<<set _bimThursday to setup.questDone("mom_afterHours")>>
+<</silent>>
+The used textbook has three colors in it now, and the margins of the chapter on stress hormones are so full that I've started writing on sticky notes and putting them on the facing page. Since the diner, and since that afternoon on six, I keep ending up in the same place. The box can loosen the grip people keep on themselves, but what comes out depends on what they walked in carrying, and what people walk in carrying can be changed. A dial won't do it. A handful of compounds might, the kind you can't get from a pharmacy, from somebody who doesn't ask what they're for.
 
+I don't know anybody like that. I know exactly one man who has a pill organizer with more floors than our building, and a drink at three o'clock that he calls medicine, and who has never once in his life asked where something came from as long as it worked.
+
+I call his office. His assistant puts me through, and he picks up already talking to somebody else, and finishes that conversation first.
+
+<<silently>>
+<<set _msgs = [
+{ who: $boss, text: "Kid. Make it quick." },
+{ who: $player, text: "I need to ask you something. In person, if that's all right." },
+{ who: $boss, text: "In person. Look at you. Come up at three, I'll give you ten minutes." },
+]>>
+<</silently>>
+<<Chat _msgs>>
+
+<<linkreplace "Go up at three">>
+<<silent>><<SetBackground $locations[12].img>><</silent>>
+At three o'clock exactly his assistant shows me in. He's pouring as I come through the door, from a heavy bottle out of the bottom drawer of his credenza, right next to the blue light of the unit. One glass. He puts the bottle away again and sits down with it and doesn't ask if I want one, and I understand that not being asked is part of the meeting.
+
+<<Media "images/characters/boss/events/boss_introduction/whiskey.jpg" 600>>
+/* The boss behind his desk at three in the afternoon with a single tumbler of whiskey, the pill organizer by his keyboard, the blue light of the unit behind him */
+
+<<silently>>
+<<set _msgs = [
+{ who: $boss, text: "So. What does the kid need that he couldn't put in a mail?" },
+{ who: $player, text: "A supplier. For some research compounds. The kind you can't order from a catalog, and the kind where the person selling them doesn't want a lot of paperwork." },
+{ text: "He looks at me over the glass. Then he laughs, short and surprised, and puts the glass down." },
+{ who: $boss, text: "Research compounds. And you came to me." },
+{ who: $player, text: "You're the only person I know who might know somebody." },
+{ who: $boss, text: "What does a box company want with chemicals, kid?" },
+]>>
+<</silently>>
+<<Chat _msgs>>
+
+I should have an answer ready for that, and I don't, not a good one. I say something about calibration, about the sensors reading people better when their baseline is steadier. It sounds exactly like what it is, a thing I'm making up while I say it.
+
+<<silently>>
+<<set _msgs = [
+{ who: $boss, text: "Sure. Research. I do a little research myself, every afternoon around now." },
+{ text: "He lifts the glass an inch, toasting nobody, and drinks. Then he reaches over and turns the pill organizer around on the desk so the little doors face me, all fourteen of them, every one of them full." },
+{ who: $boss, text: "You think I get these at the drugstore? Half of these aren't even legal in this country yet. My doctor knows about a third of them, and he'd faint if he knew about the rest." },
+]>>
+<</silently>>
+<<Chat _msgs>>
+
+He pulls a business card out of a drawer, turns it over, and writes on the back with a fountain pen, taking his time with it, the way men like him sign things.
+
+<<if _bimMom>>
+<<silently>>
+<<set _msgs = [
+{ who: $boss, text: "$supplier.name $supplier.surname. Goes by $supplier.callName, and you'll call him that if you want him to pick up a second time. He sells to people who don't ask questions, and he doesn't ask any back. He's got a club downtown, $club.name. Very nice place. You won't be able to afford a drink there." },
+{ who: $player, text: "What do I owe you for it?" },
+{ who: $boss, text: "For this? Nothing, kid. We have an arrangement, you and me. Your consultant's Thursdays are covering a lot of things these days." },
+]>>
+<</silently>>
+<<Chat _msgs>>
+<<if _bimThursday>>He leans back. He looks at the empty chair on my side of the desk, the one I haven't been offered either, and smiles at it.
+
+<<silently>>
+<<set _msgs = [
+{ who: $boss, text: "She's a hard worker, your consultant. Always was. Stays until the job's done." },
+]>>
+<</silently>>
+<<Chat _msgs>>
+<</if>>
+<<else>>
+<<silently>>
+<<set _msgs = [
+{ who: $boss, text: "$supplier.name $supplier.surname. Goes by $supplier.callName, and you'll call him that if you want him to pick up a second time. He sells to people who don't ask questions, and he doesn't ask any back. He's got a club downtown, $club.name. Very nice place. You won't be able to afford a drink there." },
+{ text: "He holds the card up between two fingers, and when I reach for it, he doesn't let go." },
+{ who: $boss, text: "Finder's fee. Five thousand." },
+{ who: $player, text: "For a name." },
+{ who: $boss, text: "For my name, kid. He doesn't pick up for anybody he doesn't know, and he knows me. Five thousand. Seems to be our number, doesn't it?" },
+]>>
+<</silently>>
+<<Chat _msgs>>
+
+The last time I gave him five thousand dollars, it was in an envelope, and I put a video of my $mom.relation on top of it. I don't say that. He doesn't either. He just waits, with his hand out and the card in it, until I nod, and then he lets go.
+<</if>>
+
+<<silently>>
+<<set _msgs = [
+{ who: $boss, text: "I'll call him tonight and tell him you're coming. Tell him I sent you, and don't ask him anything you don't need the answer to. That's free advice." },
+{ who: $player, text: "Thanks." },
+{ who: $boss, text: "Don't thank me. I'm curious, that's all. I want to see what the kid does with a real toy." },
+]>>
+<</silently>>
+<<Chat _msgs>>
+
+<<linkreplace "Go back down">>
+<<silent>><<SetBackground "images/locations/elevator.jpg">><</silent>>
+The card is heavy, the good kind of card stock, with his name embossed on the front. On the back, in fountain pen, there's a name and a phone number and the name of a club, and under them, underlined twice, a single word: <i>Discreet.</i> I don't know if that's a description of the man or an instruction for me.
+
+<<Media "images/characters/boss/events/boss_introduction/card.jpg" 600>>
+/* A heavy business card in my hand in the elevator, turned over, a name and a phone number written in fountain pen on the back */
+
+I put it in my wallet, behind my driver's license, where I won't lose it and nobody will see it by accident.
+
+<<UpdateStat "+" "Corruption" 2>>
 <<NextQuest $boss>>
 <<ReturnFromEvent>>
+<</linkreplace>>
+<</linkreplace>>

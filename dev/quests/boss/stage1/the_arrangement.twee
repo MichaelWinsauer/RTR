@@ -1,12 +1,131 @@
 :: The Arrangement [event boss_quest] {"position":"3650,1600","size":"100,100"}
-/* STAGE1-STUB: empty scene. Quest "The Arrangement" (boss_arrangement), STAGE1_PROPOSAL.md 7.2.
-   He wants more support hours on site at a rate that hurts, and he knows about the clip. He does not mention mom. He does not have to. Pay (about $2,500 a week), offer her (Thursdays after hours: his contacts, "a man I know", maybe the clip deleted), or break him with the Anchor (a spike in the logs, he becomes my instrument). Should use the Offer macro (a plain card with money, her family card, the Anchor as a third card).
-   STAGE1-STUB: the stub links below only set the flags. The Anchor branch does not spend a use yet (setup.useDevice). */
-<<silent>><<SetBackground setup.getLocationBySysName("companystage1desk").img>><</silent>>
-''STAGE1-STUB:'' this scene isn't written yet (The Arrangement, STAGE1_PROPOSAL.md 7.2).
+/* Quest "The Arrangement" (boss_arrangement), STAGE1_PROPOSAL.md 7.2, part 1. After The Crack. He comes up to our office
+   for the first time, unannounced, and wants more support on site, Thursday evenings after six, at half the rate. He
+   mentions the mail with the clip, and never mentions her. He doesn't have to: the support is her.
+   Built with <<Offer>> (Family offers, Define Quests). Each answer goes to its own passage, which holds the flags and
+   every effect:
+     plain    the hours in the daytime at his rate (The Arrangement Pay): the support project pays half from now on (the
+              quest set reads $flags.bossArrangement), she stays in office hours, the clip stays where it is
+     family   level 2, her Thursdays after six, no charge (The Arrangement Mom): $mom.flags.offeredToBoss, After Hours
+     plain    the Anchor (locked with the reason while I don't own it, it's used this week or it isn't charged). It
+              fails on him: the whole charge, the nosebleed, a spike in its log ($ethan.name can find it), and he carries
+              on as if nothing happened. His immunity, still unexplained (the folder from The Support Review). Sets
+              $flags.bossAnchorTried, then the plain and the family card again
+   The sister stays out of this line in Stage 1. */
+<<silent>>
+	<<SetBackground $locations[13].img>>
+	<<set _arAnchor to $company.devices.valenxAnchor>>
+	<<set _arLock to (!_arAnchor.owned ? "I don't have it yet" : (setup.deviceUsesLeft(_arAnchor) <= 0 ? "I already used it this week" : (_arAnchor.charge < $company.impactCost[10] ? "It needs a full charge" : "")))>>
+<</silent>>
+Nobody called ahead. The elevator opens a little after two, and $boss.callName steps out of it into our office as if he's been here a hundred times, in a camel coat, with his car keys still in his hand.
 
-<div id="arrangement-choice" class="choices">
-<<link "Pay for the hours">><<set $flags.bossArrangement to "pay">><<set $mom.flags.offeredToBoss to false>><<replace "#arrangement-choice">><<NextQuest $boss>><<ReturnFromEvent>><</replace>><</link>>
-<<link `"Offer " + $mom.callName`>><<set $flags.bossArrangement to "mom">><<set $mom.flags.offeredToBoss to true>><<replace "#arrangement-choice">><<NextQuest $boss>><<ReturnFromEvent>><</replace>><</link>>
-<<if $company.devices.valenxAnchor.owned and setup.deviceUsesLeft($company.devices.valenxAnchor) > 0>><<link "Break him with the Anchor">><<set $flags.bossArrangement to "anchor">><<set $mom.flags.offeredToBoss to false>><<replace "#arrangement-choice">><<NextQuest $boss>><<ReturnFromEvent>><</replace>><</link>><</if>>
-</div>
+The office notices him in stages. $ethan.name looks up first and goes straight back to his screen, the way you'd look away from a dog you're not sure about. $brian.name doesn't look up at all. $darius.name stands, because $darius.name stands for everybody who comes through that door, and holds out his hand, and $boss.callName looks at the hand and then walks past it.
+
+$mom.callName is on the phone. When she sees him, she's on her feet before she's said goodbye to the person on the other end, and she keeps the receiver against her ear for a second after the line has gone dead, like she's forgotten it's there.
+
+<<Media "images/characters/boss/events/the_arrangement/office.jpg" 600>>
+/* The boss in a camel coat in the middle of our open-plan office, looking around; mom standing at her desk behind him with the phone still at her ear */
+
+<<silently>>
+<<set _msgs = [
+{ who: $boss, text: "$mom.name." },
+{ who: $mom, text: "$boss.callName! What a surprise. Can I get you anything? There's coffee, I just made a fresh..." },
+{ who: $boss, text: "I'm here for the kid." },
+]>>
+<</silently>>
+<<Chat _msgs>>
+
+He looks around the room once more, at the desks and the plants and the whiteboard where $ethan.name has drawn a very detailed cartoon of the coffee machine on fire, and nods, like a man pricing a used car.
+
+<<silently>>
+<<set _msgs = [
+{ who: $boss, text: "Nice. Small, but nice. Who's paying for all this, kid? Oh, right. I am." },
+]>>
+<</silently>>
+<<Chat _msgs>>
+
+<<linkreplace "Take him into the meeting room">>
+<<silent>><<SetBackground $locations[15].img>><</silent>>
+He takes the chair at the head of the table without being asked, so I take the one beside him, which puts the glass wall at my back and the whole office in his view. He keeps his coat on.
+
+<<silently>>
+<<set _msgs = [
+{ who: $boss, text: "I'll keep it short, I've got a lunch. The support's good. Better than I expected, frankly. My people like the box, the board likes my numbers. So I want more of it." },
+{ who: $player, text: "More hours? We can do that. I'd have to look at the schedule, but..." },
+{ who: $boss, text: "Evenings. On site. My floor is a zoo during the day, I can't think, there's always somebody in my door. After six it's quiet. Thursdays, after six. That's when I'd like my support." },
+{ text: "He says support the way other people say dessert." },
+{ who: $boss, text: "And I want it at a rate that reflects the relationship. Half. Call it the friends and family rate." },
+]>>
+<</silently>>
+<<Chat _msgs>>
+
+Half of five thousand a week is twenty-five hundred a week I don't get, every week, for as long as he feels like it. I start to say that. He takes his phone out of his coat and puts it face down on the table between us, and taps it twice with one finger.
+
+<<silently>>
+<<set _msgs = [
+{ who: $boss, text: "You got my mail the other day?" },
+{ who: $player, text: "I got it." },
+{ who: $boss, text: "Good. Mail gets lost sometimes. I'd hate for anything to get lost, kid. Or found." },
+]>>
+<</silently>>
+<<Chat _msgs>>
+
+That's all. He never says what was in the mail. In the whole conversation he doesn't say her name once, and he doesn't look through the glass at her desk, and he doesn't have to. The support has a name, and it's the only name on the contract. Thursdays after six, on a quiet floor, at half price, and the thing on his phone that keeps me from saying no.
+
+Out in the office, $mom.callName has sat back down. She's typing something. From here I can see her stop typing, and start again, and stop.
+
+<<if _arLock === "">>The Anchor is in the inside pocket of my jacket. It always is now. I can feel the corner of it against my ribs when I lean forward.<</if>>
+
+<<Offer>>
+<<plain "Give him the hours, not the evenings" "the support pays half from now on">><<goto "The Arrangement Pay">>
+<<family $mom 2 "Give him his Thursdays" "after six, no charge, and the rate stays where it is">><<goto "The Arrangement Mom">>
+<<plain "Try the Anchor on him" "its use for this week, and the whole charge" 0 _arLock>>
+<<silently>>
+<<set _msgs = [
+{ who: $player, text: "Sorry, the sun's right in my eyes on this side." },
+{ text: "There isn't much sun. I get up and lower the blinds on the glass wall anyway, all of them, until the office is just a line of light along the bottom. He watches me do it with mild interest, the way you'd watch a waiter refold a napkin." },
+]>>
+<</silently>>
+<<Chat _msgs>>
+
+<<run setup.useDeviceOnce("valenxAnchor", "boss", 10, "boss_arrangement")>>
+<<set $flags.bossAnchorTried to true>>
+<<DevicePulse 10 "anchor">>
+
+When I sit down again, I have it in my hand under the edge of the table, pointed at him. I've had a sentence ready since he said the word half. I press the button and say it slowly, so every word goes in.
+
+<<silently>>
+<<set _msgs = [
+{ who: $player, text: "You're happy with things exactly the way they are." },
+]>>
+<</silently>>
+<<Chat _msgs>>
+
+The coil whines in my palm, high and thin, and goes quiet. All of the charge is gone at once. I can feel the thing go cold.
+
+He blinks. A line of blood comes out of his left nostril, slow and dark, and runs down into his mustache. He doesn't seem surprised. He takes a handkerchief out of his breast pocket, an actual cloth one with his initials stitched in the corner, and dabs at his lip, and folds it so the red is inside, and puts it away again.
+
+<<Media "images/characters/boss/events/the_arrangement/handkerchief.jpg" 600>>
+/* The boss at the head of the meeting table, dabbing his upper lip with a folded handkerchief, unbothered, his phone face down in front of him */
+
+<<silently>>
+<<set _msgs = [
+{ who: $boss, text: "Damn heating in these old buildings. Dries you right out. Your landlord ought to look at that." },
+{ text: "He sniffs once and puts both hands flat on the table, and looks at me exactly the way he looked at me before." },
+{ who: $boss, text: "Where were we. Thursdays." },
+]>>
+<</silently>>
+<<Chat _msgs>>
+
+<<DevicePulse "off" "2s">>
+
+Nothing. On $mom.callName it took three seconds. Her eyes went wide and empty and something went in and stayed, and she threw her own printout in the recycling and hummed on her way out of the room. He just bled a little and went back to his sentence. Whatever the Anchor puts into people needs somewhere to go, and in him it didn't find anywhere. I think of the flat line across the top of his chart, and the pill organizer, and the little screen of the first prototype flashing red at me in his office, and I put one more thing in the folder with his name on it, in my head, under all the others.
+
+And somewhere at the back of the office, on a screen I can't see from here, the device log has just drawn one tall spike.
+
+<<Offer>>
+<<plain "Give him the hours, not the evenings" "the support pays half from now on">><<goto "The Arrangement Pay">>
+<<family $mom 2 "Give him his Thursdays" "after six, no charge, and the rate stays where it is">><<goto "The Arrangement Mom">>
+<</Offer>>
+<</Offer>>
+<</linkreplace>>

@@ -1,0 +1,93 @@
+:: Cover Shift POV [scene pov] {"position":"3900,2000","size":"100,100"}
+/* POV passage, her side of Cover Shift (manager_coverShift). Opened from Cover Shift 2 ($povReturn "Cover Shift 3"), and
+   again from her end-of-day report (setup.dayReports.mom.cover_shift, logged by Cover Shift 3 as told and heard).
+   Her first shift at $diner.name: mortified for exactly ten minutes by the clock over the pie case, then the construction
+   crew orders for her and starts tipping, and she stops pulling at the hem. Earl reads the name tag (it is $sister.callName's)
+   and is the one man in the room who looks at her face. The Veil in the ceiling (since The Debrief) is only "a nice
+   calm feel". No effects here (they are in Cover Shift 3).
+   Media (images/characters/mom/events/cover_shift/): pov_clock.jpg, pov_crew.jpg, pov_counter.jpg */
+<<silent>><<SetBackground setup.getLocationBySysName("diner").img>><</silent>>
+<<PovHeader $mom>>
+There's a clock over the pie case shaped like a coffee cup, with the hands coming out of the steam, and I know exactly what time it is when I walk out of the back with my order pad, because I've already looked at it four times while I was tying the apron. It's six fifty-eight. The crew comes at seven, $manager.callName said. I have two minutes to stop pulling at this hem, and I don't manage it.
+
+<<Media "images/characters/mom/events/cover_shift/pov_clock.jpg" 600>>
+/* Mom behind the diner counter in the tight pale blue uniform dress, order pad in hand, one hand tugging the hem down, glancing up at a coffee-cup shaped clock above a glass pie case */
+
+The thing nobody tells you about a dress like this is that every single thing you do in it is a decision. Do I reach for the top shelf for the big mugs, or do I get the stool. Do I bend down for the ketchup that rolled under the counter or do I just leave it there and let it live its life. At the windmill nobody ever looked at the waitress, I really believed that this morning, and I said it to $sister.callName with a straight face, and now the door opens with its little bell and five men in orange vests and work boots come in and every one of them looks.
+
+It's not a mean look. That's almost the worst part. It's a pleasantly surprised look, the look you'd give a dessert you didn't order.
+
+<<silently>>
+<<set _msgs = [
+{ who: "The one with the gray beard", text: "Well, hello. You're not our girl." },
+{ who: $mom, text: "No, I'm so sorry, she's sick, she's got a terrible cold, she sounds like a frog, so you've got me today, I'm afraid. I'll try not to mix up your orders too badly." },
+{ who: "The one called Tony", text: "You're her $sister.relation?" },
+{ who: $mom, text: "Oh, stop it. I'm her $mom.relation." },
+{ who: "The one called Tony", text: "No." },
+]>>
+<</silently>>
+<<Chat _msgs>>
+
+He says no like I've told him the earth is flat, and the others laugh, and I laugh too, mostly because I don't know what else to do with my face. I take their order with my pad held up a little higher than I need to, which I realize afterwards was so it would be between me and the table, as if a notepad was ever going to help.
+
+I'm mortified. I want that written down somewhere, so that if anybody asks later I can point at it. I'm mortified carrying the coffee, and I'm mortified carrying the eggs, two plates on one arm and one in my hand like I learned, and I'm mortified when the big one with the beard says thank you, sweetheart, and holds my eyes for a moment while he says it.
+
+Then I look at the clock, and it's eight minutes past seven, and something in me just gets tired of it.
+
+<<linkreplace "Keep going">>
+I don't know how else to say it. It's like holding your stomach in at a party. You can do it for a while, you think you can do it all evening, and then at some point you laugh at something and it all lets go, and nobody even notices, and you realize nobody would have noticed in the first place.
+
+The room helps, I think. It has such a nice calm feeling in there this morning, the radio low and the grill going and the sun coming in through the blinds in stripes. I'd forgotten diners felt like that. Or maybe they never did and this one is new.
+
+<<Media "images/characters/mom/events/cover_shift/pov_crew.jpg" 600>>
+/* Mom laughing at the corner booth with the construction crew in orange vests, coffee pot in hand, leaning in a little to hear one of them, no longer holding her hem */
+
+By the second pot of coffee the crew have decided I'm all right. They order for me the way they apparently do for her, they just tell me what they're having and they're always right, and when I bring Tony a short stack the beard tells me no, no, he's having oatmeal, his wife checks the receipts, and Tony looks at me like a man being led to the electric chair and says, maybe just one pancake, on the side, in a napkin. I put two in a napkin. I'm a $mom.relation, not a monster.
+
+<<silently>>
+<<set _msgs = [
+{ who: "The one with the gray beard", text: "You've done this before." },
+{ who: $mom, text: "One summer, a hundred years ago, at a pancake house with a windmill on the roof. I was very good at it. I could carry four plates." },
+{ who: "The one with the gray beard", text: "Show us." },
+{ who: $mom, text: "Absolutely not. Eat your eggs." },
+]>>
+<</silently>>
+<<Chat _msgs>>
+
+When they leave, there's thirty dollars under the sugar shaker on a forty-dollar check. I count it twice behind the counter, and when I look up $manager.callName is standing in the kitchen door with his arms folded, watching me count it, and he doesn't say a word. He just goes back to the grill. But I see him write something down on the order spike on his way.
+
+<<linkreplace "The bus tour">>
+The bus tour is forty-one retired people from somewhere with a lake, and they all want separate checks, and three of them are allergic to things that aren't on our menu, and one of them, a little woman in a pink windbreaker, takes my hand at the register and tells me I'm the spitting image of her granddaughter, who is a dental hygienist in Phoenix. I never stop moving for an hour and twenty minutes. I don't think about the hem once. I couldn't tell you where it is right now if you paid me, and I suppose, in a way, they did.
+
+At the counter there's a truck driver who's been nursing the same coffee through all of it, a big man with a cap from a feed company and very clean hands. When I fill him up for the fifth time he asks me where I've been all his life, and I tell him the windmill pancake house, mostly, and he laughs so hard he has to put the cup down.
+
+<<Media "images/characters/mom/events/cover_shift/pov_counter.jpg" 600>>
+/* Mom leaning on the counter refilling a trucker's mug, smiling at him, a feed-company cap on the man, the short dress pulled tight as she leans */
+
+He leaves a twenty folded up into a tiny square under his saucer, with a note on a napkin that says for the windmill girl. I put it in the apron and I don't know what to do with my face again, but it's a different not knowing than at seven o'clock.
+
+<<linkreplace "Booth four">>
+The last one I want to tell about is the old gentleman in booth four, the one who's been coming in since before $sister.callName was born, from the sound of it. He has two eggs and rye toast and a decaf he doesn't drink, and he doesn't look at the dress at all. He looks at the name tag. It's hers, of course, I've been wearing her spare all day, and I've answered to her name eleven times since seven.
+
+<<silently>>
+<<set _msgs = [
+{ who: "The man in booth four", text: "You're not $sister.name." },
+{ who: $mom, text: "No, I'm her $mom.relation. She's got a cold, poor thing, I'm just filling in." },
+{ who: "The man in booth four", text: "I thought so. You have the same way of putting the plate down. Very careful, so it doesn't make a noise. Will you tell her Earl hopes she feels better?" },
+{ who: $mom, text: "I'll tell her. She'll be so glad you asked." },
+]>>
+<</silently>>
+<<Chat _msgs>>
+
+He was the only person in the whole place today who looked me in the eye for the entire conversation. I didn't realize how much I'd stopped expecting it until he did.
+
+When he goes, he leaves his coins stacked on the table in a neat little tower, quarters at the bottom, then dimes, then nickels, and he taps it once with his finger and says those are for her. Not for me. For her. I carry that tower all the way home in my apron pocket without letting it fall over, which, with the way that pocket swings in this dress, is honestly the most impressive thing I did today.
+
+On the drive home I catch myself wondering what my $mom.playerRelation would have said if he'd come in for breakfast and seen me at the corner booth with my hip against the table, laughing at Tony. Whether he'd have liked it. It's a silly thing to wonder, at a red light, in a waitress dress, at my age.
+
+I keep wondering it anyway, all the way to the driveway.
+
+<<EndPov>>
+<</linkreplace>>
+<</linkreplace>>
+<</linkreplace>>

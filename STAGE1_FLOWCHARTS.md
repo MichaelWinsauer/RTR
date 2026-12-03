@@ -9,7 +9,7 @@ How Stage 1 actually runs in the game: one chart per line (main, Mom, Sister, th
 | Shape | Meaning |
 |---|---|
 | Rectangle | A quest scene that is written |
-| Rectangle, dashed orange | A quest that exists as structure only: its scene is a `STAGE1-STUB` |
+| Rectangle, dashed orange | A quest that exists as structure only: its scene is a `STAGE1-STUB` (none left in these charts since 2026-12-03) |
 | Diamond | A player choice in the scene (the flag it sets in brackets) |
 | Red diamond | A **family offer** (proposal 3.1): the plain price, or Mom or Sister instead. Locked until she is ready for the level |
 | Hexagon | A corruption stage milestone: her bar is full and the scene advances her stage |
@@ -247,7 +247,7 @@ Her other Stage 1 tasks come with their own intro scenes: Socials (after the Fir
 
 ## 7. Side lines
 
-Each chart is one line. The currency is what the player ends up holding, the venue is where Mom and Sister end up in the later stages ([LATER_STAGES_VISION.md](LATER_STAGES_VISION.md)). Every side line climbs to level 2 of the ladder in Stage 1 at most; nothing sexual happens with the four owners until the doorway at the end. Most of their quest scenes are still stubs; the tasks are built.
+Each chart is one line. The currency is what the player ends up holding, the venue is where Mom and Sister end up in the later stages ([LATER_STAGES_VISION.md](LATER_STAGES_VISION.md)). Every side line climbs to level 2 of the ladder in Stage 1 at most; nothing sexual happens with the four owners until the doorway at the end. Their quest scenes and tasks are written (2026-12-03).
 
 ### 7.1 Landlord (currency: the building, venue: his apartment and outings)
 
@@ -260,12 +260,12 @@ flowchart TD
   T1[["Task: Helping him, Mom and Sister<br/>cleaning, cooking, keeping him company"]]:::task
   L1["The Helpers<br/>no scene of its own"]
   T1b[["Helping, next stage: easier between them<br/>his laundry, cooking lessons, his show"]]:::task
-  L2["What He Saw<br/>his own footage, like a home video"]:::stub
-  L3["The Review<br/>he counts the desks, wants a Veil for his lobby"]:::stub
+  L2["What He Saw<br/>his own footage, like a home video"]
+  L3["The Review<br/>he counts the desks, wants a Veil for his lobby"]
   T2[["Task: Groceries with him, both<br/>at the Shop, I can run into them there"]]:::task
-  L4["The Walk<br/>the pharmacy across the park<br/>his three friends on the bench"]:::stub
+  L4["The Walk<br/>the pharmacy across the park<br/>his three friends on the bench"]
   T3[["Task: A Walk with him, both<br/>off-site, the park"]]:::task
-  L5["The Sale<br/>long, quiet Saturdays"]:::stub
+  L5["The Sale<br/>long, quiet Saturdays"]
   S2(["Stage 2: Saturdays<br/>the offer for the building"]):::done
 
   G1[/"Main: The Gym Meeting"/]:::gate
@@ -306,16 +306,16 @@ flowchart TD
   G0[/"Mom: The Briefing and The Handover<br/>the support project unlocked"/]:::gate
   T2[["Task: On-site Support<br/>she shows him the unit"]]:::task
   X0(["Micro event: his status calls<br/>at home in the evening"]):::done
-  B1["Floor Six<br/>my former assistant, the coffee<br/>her old colleagues, the woman at her old desk"]:::stub
+  B1["Floor Six<br/>my former assistant, the coffee<br/>her old colleagues, the woman at her old desk"]
   T2b[["On-site Support, next stage:<br/>she trains the woman at her old desk"]]:::task
-  B2["The Support Review<br/>his line stays flat, the pills, the drink, my file<br/>he wants to test it on one person"]:::stub
+  B2["The Support Review<br/>his line stays flat, the pills, the drink, my file<br/>he wants to test it on one person"]
   T2c[["On-site Support, next stage: his test subject<br/>heavy breathing, a red face<br/>her fear and the test sessions, not his box"]]:::task
   X1(["What is in her blood does more than the dial<br/>why substances matter later"]):::done
-  B3["The Clip<br/>safe with me, for now"]:::stub
-  B4["The Arrangement<br/>more support hours, the clip as leverage"]:::stub
-  D1{"Pay, offer Mom, or the Anchor<br/>(bossArrangement, offeredToBoss)"}:::offer
+  B3["The Clip<br/>safe with me, for now"]
+  B4["The Arrangement<br/>more support hours, the clip as leverage"]
+  D1{"Pay (his support at half price) or offer Mom<br/>the Anchor fails on him (bossArrangement, offeredToBoss)"}:::offer
   B5["After Hours, in Mom's line<br/>ends at his door: Next time, upstairs"]
-  B6["A Man He Knows<br/>he names the supplier"]:::stub
+  B6["A Man He Knows<br/>he names the supplier"]
   S2(["Main: The Supplier<br/>Stage 2: upstairs"]):::done
 
   G1[/"Main: The Diner Incident"/]:::gate
@@ -357,19 +357,19 @@ The device does nothing visible to him: he has corrupted himself so far there is
 flowchart TD
   S0(["The diner mail answered<br/>Sister's Diner Shift task"]):::done
   T1[["Task: Diner Shift<br/>behind the counter"]]:::task
-  M1["Three Shifts"]:::stub
+  M1["Three Shifts"]
   R(["The diner deal: 3 shifts a week<br/>or a 400 fine with the Monday bills"]):::done
-  M2["The Debrief<br/>the Veil goes into the diner"]:::stub
+  M2["The Debrief<br/>the Veil goes into the diner"]
   X1(["Gate for main: The Diner Incident"]):::done
-  M3["The Regulars<br/>the crew, the trucker, the old regular"]:::stub
+  M3["The Regulars<br/>the crew, the trucker, the old regular"]
   T1b[["Diner Shift, next stage: her tables"]]:::task
-  M4["Sales Report<br/>eighteen percent on her days"]:::stub
+  M4["Sales Report<br/>eighteen percent on her days"]
   T1c[["Diner Shift, next stage: her days<br/>her stage 1, the shifts pay 95"]]:::task
   T2[["Task: Closing Up, its own intro<br/>evenings, the floor, the bathrooms, him watching"]]:::task
-  M5["The Uniform<br/>every weekday and a cut"]:::stub
+  M5["The Uniform<br/>every weekday and a cut"]
   T1d[["Diner Shift, next stage: the new uniform<br/>the shifts pay 120"]]:::task
-  M6["Cover Shift<br/>Mom covers one day in the uniform"]:::stub
-  M7["The Closing Keys<br/>he wants her on weekend closing shifts"]:::stub
+  M6["Cover Shift<br/>Mom covers one day in the uniform"]
+  M7["The Closing Keys<br/>he wants her on weekend closing shifts"]
   S2(["Stage 2: closing"]):::done
 
   G1[/"Main: The First Real Sale<br/>analysis project done"/]:::gate
@@ -415,13 +415,13 @@ flowchart TD
   P0["The Proposition<br/>Thursday afternoon at the office"]
   P1["The Face of the Project<br/>the same evening: Fine, but tights"]
   T1[["Task: Study Group<br/>nothing much happens"]]:::task
-  P2["The List<br/>60 students, the dean notices"]:::stub
+  P2["The List<br/>60 students, the dean notices"]
   T1b[["Study Group, next stage: his troublesome students<br/>athletes, STEM club, outsiders, one group a session"]]:::task
   T2[["Task: Private Tutoring, its own intro<br/>she asks, I say yes; one student at home<br/>retires her old home tutoring"]]:::task
-  P3["The Pilot<br/>the Veil in the lecture hall, the second emitter on him"]:::stub
+  P3["The Pilot<br/>the Veil in the lecture hall, the second emitter on him"]
   T3[["Task: Results with him<br/>noon to afternoon, his office, the door open"]]:::task
-  P4["The Guest Lecture<br/>Mom teaches one seminar"]:::stub
-  P5["The Dean's Visit<br/>the co-signed report, the raw data<br/>Fridays, alone"]:::stub
+  P4["The Guest Lecture<br/>Mom teaches one seminar"]
+  P5["The Dean's Visit<br/>the co-signed report, the raw data<br/>Fridays, alone"]
   X1(["Gate for main: The Night Shift<br/>the report is the shield in The Letter"]):::done
   S2(["Stage 2: Fridays<br/>and the dean in the way"]):::done
 
@@ -640,37 +640,37 @@ flowchart TD
 
   subgraph LANDG["LANDLORD"]
     l1["The Helpers"]
-    l2["What He Saw"]:::stub
-    l3["The Review"]:::stub
-    l4["The Walk"]:::stub
-    l5["The Sale"]:::stub
+    l2["What He Saw"]
+    l3["The Review"]
+    l4["The Walk"]
+    l5["The Sale"]
   end
 
   subgraph BOSSG["BOSS"]
-    o1["Floor Six"]:::stub
-    o2["The Support Review"]:::stub
-    o3["The Clip"]:::stub
+    o1["Floor Six"]
+    o2["The Support Review"]
+    o3["The Clip"]
     o4{"The Arrangement"}:::offer
-    o6["A Man He Knows"]:::stub
+    o6["A Man He Knows"]
   end
 
   subgraph MANG["MANAGER"]
-    g1["Three Shifts"]:::stub
-    g2["The Debrief"]:::stub
-    g3["The Regulars"]:::stub
-    g4["Sales Report"]:::stub
-    g5["The Uniform"]:::stub
-    g6["Cover Shift"]:::stub
-    g7["The Closing Keys"]:::stub
+    g1["Three Shifts"]
+    g2["The Debrief"]
+    g3["The Regulars"]
+    g4["Sales Report"]
+    g5["The Uniform"]
+    g6["Cover Shift"]
+    g7["The Closing Keys"]
   end
 
   subgraph PROFG["PROF"]
     p0["The Proposition"]
     p1["The Face of the Project"]
-    p2["The List"]:::stub
-    p3["The Pilot"]:::stub
-    p4["The Guest Lecture"]:::stub
-    p5["The Dean's Visit"]:::stub
+    p2["The List"]
+    p3["The Pilot"]
+    p4["The Guest Lecture"]
+    p5["The Dean's Visit"]
   end
 
   S2(["END OF STAGE 1<br/>Stage 2: Boss upstairs, Landlord on Saturdays,<br/>Prof on Fridays, Manager at closing"]):::done

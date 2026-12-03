@@ -1,0 +1,92 @@
+:: The Regulars 2 [event manager_quest] {"position":"3650,1875","size":"100,100"}
+/* Quest "The Regulars" (manager_regulars), part 2 of 2, reached from her POV passage through $povReturn. Every effect of
+   the quest is here. She has told the whole shift; the lottery ticket is left, and she makes me scratch it with one of
+   Earl's quarters. It wins more than the hard hat did. Underneath: I have already seen her regulars, as lines in the
+   analysis data that settle the moment she walks over with the pot (the eighteen percent of the Sales Report).
+   The entry in her day log is marked as told and heard, like The Diner Incident, so it only brings the card back to
+   hear again when she has something else to tell (setup.dayReports.sister.regulars, Define NPCs). */
+<<silent>><<SetBackground setup.getLocationBySysName("kitchen").img>><</silent>>
+By the time she gets to Earl's coin purse she's doing the voices, and her Earl is a lot better than her foreman. When she gets to the part about the forks she stops and looks at me across the table and waits, with her chin on her hand, for me to say something.
+
+<<silently>>
+<<set _msgs = [
+{ who: $player, text: "That's slander. I was a perfectly fine dishwasher." },
+{ who: $sister, text: "He said there was egg on every fork for a year." },
+{ who: $player, text: "Some of the forks. The forks in that place are older than both of us, the egg is structural at this point." },
+{ who: $sister, text: "I'm telling him you said that. He's going to love it. He's going to bring it up every morning until one of us dies." },
+{ who: $player, text: "Tell him I said hello. He used to read the obituaries out loud to the cook." },
+{ who: $sister, text: "He still does. He says it's to make sure he isn't in them." },
+]>>
+<</silently>>
+<<Chat _msgs>>
+
+She has finished smoothing out the bills while she talked. Forty-three dollars from the hard hat, eleven dollars and sixty cents in Earl's tower, which she counts twice, and the lottery ticket, still sitting off by itself.
+
+<<linkreplace "Ask about the ticket">>
+<<silently>>
+<<set _msgs = [
+{ who: $player, text: "So are you going to scratch it or are you going to keep it in time-out forever?" },
+{ who: $sister, text: "You scratch it. If it's nothing, I want it to be your fault." },
+{ who: $player, text: "That's not how luck works." },
+{ who: $sister, text: "It's exactly how luck works. Here, use one of Earl's." },
+]>>
+<</silently>>
+<<Chat _msgs>>
+
+She takes a quarter off the top of the tower and hands it to me, and then she comes around the table and leans over my shoulder to watch, with one hand on the back of my chair. Her hair falls down over my arm. She smells like coffee and fryer oil and, under that, her shampoo, the one she's been using since high school.
+
+I scratch the first box. A cherry. Second box, a cherry.
+
+<<Media "images/characters/sister/events/the_regulars/ticket.jpg" 600>>
+/* Over his shoulder: his hand scratching a lottery ticket with a quarter on the kitchen table, her hand gripping the back of his chair, the coins and bills spread around */
+
+<<silently>>
+<<set _msgs = [
+{ who: $sister, text: "Oh my God. Don't. Don't do the third one, wait, I need a second." },
+{ who: $player, text: "It's a lottery ticket, it's not a pregnancy test." },
+{ who: $sister, text: "Do it slowly." },
+]>>
+<</silently>>
+<<Chat _msgs>>
+
+The third one's a cherry. The little box under it says fifty dollars.
+
+She screams. It's a real scream, short and high, and right behind my ear, and somewhere upstairs I hear $mom.callName's door open and her voice ask if everyone is all right, and $sister.callName yells up that she's fine, she won the lottery, which is technically true. Then she grabs the ticket out of my hand and kisses it.
+
+<<silently>>
+<<set _msgs = [
+{ who: $sister, text: "The guy with the dog. The guy with the dog is the best tip I got all day, and he's never coming back. Marisol is so right, it's depressing." },
+{ who: $player, text: "Biscuit's going to be very proud of him." },
+{ who: $sister, text: "I should have given him three patties." },
+]>>
+<</silently>>
+<<Chat _msgs>>
+
+<<linkreplace "Help her stack it up">>
+We put it all together into one pile, the hard-hat money and the coins and the ticket on top, and she looks at it for a while with her chin on her fist. She's tired. I can see it now that the story's over. There's a smear of ketchup along her jaw that she doesn't know about, and she keeps rolling her shoulders back like they hurt.
+
+<<silently>>
+<<set _msgs = [
+{ who: $sister, text: "They're nice, you know? The crew and Earl and everybody. I thought the booths would be awful, and it's just people who come back every day because they like it there." },
+{ who: $player, text: "They come back because you're there. Give it a week, they'll be asking where you are on your days off." },
+{ who: $sister, text: "Stop it. It's a diner. Nobody goes to a diner for the waitress." },
+]>>
+<</silently>>
+<<Chat _msgs>>
+
+She says it like she's sure, and she's wrong, and I know exactly how wrong.
+
+I've already met her regulars. I met them in the spreadsheet $darius.name made from the analysis data: five lines that come in together at six forty every weekday, loud and spiky, and go flat and easy a few minutes later. On the days she works the lines settle sooner. I'd assumed that was the coffee. Tonight I know it was the moment she walked over with the pot.
+
+I don't tell her that. I tell her she should put the fifty in the car, toward the brakes she's been ignoring, and she tells me to mind my own brakes, and she goes upstairs with her shoes in one hand and the ticket held in her teeth.
+
+<<run setup.logDay("sister", "event", "regulars", { told: true, heard: true })>>
+<<UpdateStat "+" "SisterRelation" 2>>
+<<Feel $sister "player" 1>>
+<<Feel $sister "manager" 1>>
+<<ProfileLog $sister "The regulars" "Marisol called in sick and $manager.callName gave her the booths at $diner.name for the first time: the construction crew in the corner booth, a trucker with a dog in his cab, and Earl in booth four, who still remembers the egg on the forks I washed.">>
+<<ProfileMemory $sister "Three cherries" "The trucker with the dog left her a lottery ticket instead of a tip. She made me scratch it with one of Earl's quarters, and it was worth more than the whole hard hat.">>
+<<NextQuest $manager>>
+<<ReturnFromEvent>>
+<</linkreplace>>
+<</linkreplace>>

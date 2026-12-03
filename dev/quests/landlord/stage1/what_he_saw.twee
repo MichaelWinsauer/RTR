@@ -1,8 +1,115 @@
 :: What He Saw [event landlord_quest] {"position":"3275,1900","size":"100,100"}
-/* STAGE1-STUB: empty scene. Quest "What He Saw" (landlord_whatHeSaw), STAGE1_PROPOSAL.md 7.1.
-   He has his own cameras in the building and shows me a clip of the helpers on his old laptop, like a home video he is proud of. Not blackmail: sharing. The footage exists, and it is worth something (a currency of its own in Stage 2). */
-<<silent>><<SetBackground setup.getLocationBySysName("landlordapartment").img>><</silent>>
-''STAGE1-STUB:'' this scene isn't written yet (What He Saw, STAGE1_PROPOSAL.md 7.1).
+/* Quest "What He Saw" (landlord_whatHeSaw), STAGE1_PROPOSAL.md 7.1, 2. A few weeks into the visits. He has his own
+   cameras in the building, and he shows me a clip of the helpers on his old laptop, like a home video he is proud of.
+   It isn't blackmail, he is sharing. He keeps everything, on a drive he calls the toaster, and nobody else has seen it.
+   I tell him they don't know about the cameras and keep it that way, and I walk out knowing the footage exists and
+   that it is worth something (a currency of its own in Stage 2). Nothing changes in the game: the scene only plants it.
+   Media (images/characters/landlord/events/what_he_saw/):
+     laptop.jpg          him in the armchair with an old, thick laptop on his knees, the screen light on his face
+     screen_kitchen.jpg  grainy high-angle camera footage, a woman on her knees on a flowered kitchen floor with a brush
+     screen_hallway.jpg  black-and-white stairwell footage, two women passing on the stairs, one going up, one going down */
+<<silent>><<SetBackground $locations[19].img>><</silent>>
+He catches me on the stairs, which he has never done before. He's standing in his doorway in an undershirt and slippers, holding the door open with his foot, and he waves me over with the whole arm, the way you'd wave a car into a parking space.
 
+<<silently>>
+<<set _msgs = [
+{ who: $landlord, text: "Kid. Kid! Get in here a minute. I got something you're gonna like." },
+{ who: $player, text: "If it's the boiler again, I already told you, I don't know anything about boilers." },
+{ who: $landlord, text: "Gus is fine. Gus is better than fine, your $mom.relation sweet-talked him. Get in here." },
+]>>
+<</silently>>
+<<Chat _msgs>>
+
+The TV is off. That's how I know it's something big. The armchair has a laptop on the armrest, an old gray thing about as thick as a family Bible, with a power cord wrapped in electrical tape in two places, and next to it on the floor a black box the size of a loaf of bread with a fan inside that sounds like it's trying to take off.
+
+<<linkreplace "Sit down">>
+There's nowhere to sit except the couch, so I sit on the couch. He lowers himself into the armchair one knee at a time, pulls the laptop onto his lap and starts poking at the touchpad with one finger, breathing through his mouth.
+
+<<Media "images/characters/landlord/events/what_he_saw/laptop.jpg" 600>>
+/* the landlord in his armchair with an old, thick laptop on his knees, the screen light on his face, reading glasses down his nose */
+
+<<silently>>
+<<set _msgs = [
+{ who: $landlord, text: "You know I got cameras in this building? Insurance made me put 'em in, after the thing with the goat. Hallway, stairs, the front door. And a couple of others." },
+{ who: $player, text: "A couple of others where?" },
+{ who: $landlord, text: "Here and there. It's my building, kid, I can put a camera in my own kitchen. Hold on, it's slow. Everything on this thing is slow. Dolores bought it the year before she died and I never figured out how to make it any faster." },
+]>>
+<</silently>>
+<<Chat _msgs>>
+
+A folder opens. Then another folder inside it, and another one inside that, and the last one is full of files with names he typed himself, in capital letters, with the date in front. I read a few over his shoulder while he hunts for the right one. THURSDAY KITCHEN. TUESDAY STAIRS GOOD. FRIDAY THE YOUNG ONE BATHROOM HA HA.
+
+He double-clicks one. Nothing happens for long enough that he slaps the side of the laptop, and then a media player opens, tiny, in the middle of the screen.
+
+<<linkreplace "Watch">>
+<<Media "images/characters/landlord/events/what_he_saw/screen_kitchen.jpg" 600>>
+/* grainy, high-angle camera footage from on top of a kitchen cabinet: a blonde woman on her knees on a kitchen floor with yellow flowers, scrubbing with a brush, a bucket beside her */
+
+It's his kitchen, from somewhere up high, the top of a cabinet maybe. The picture is grainy and a little too green, and there's a dead fly on the lens in the upper corner, but there's no mistaking her. $mom.callName is on her knees on the linoleum with her sleeves pushed up and a brush in her hand, scrubbing, and under the brush the floor is slowly turning yellow and white.
+
+There's no sound. He supplies it.
+
+<<silently>>
+<<set _msgs = [
+{ who: $landlord, text: "Look at her go. Look at that. Forty minutes she was down there, I timed it. I been in this building forty-five years and nobody ever got down on their knees for my kitchen floor." },
+{ who: $landlord, text: "Watch, watch, watch. Here. She's gonna blow her hair out of her face. There! See? She does that every time." },
+{ text: "He laughs, delighted, and rewinds it with the arrow key so he can watch her blow her hair out of her face again." },
+{ who: $player, text: "That's the floor with the flowers. She told us about that at dinner." },
+{ who: $landlord, text: "She did? What'd she say?" },
+{ who: $player, text: "That it was pretty, and that your wife had good taste." },
+{ text: "He goes quiet for a second at that, and then he scrubs the video forward to a part where she's bent all the way over the bucket and pauses it there." },
+{ who: $landlord, text: "Well. Dolores never looked like that doing it, I'll tell you that much." },
+]>>
+<</silently>>
+<<Chat _msgs>>
+
+He leaves it paused while he talks. I look at it the way I'd look at a photo somebody's showing me from their vacation, with interest and a polite smile, and underneath the smile I'm counting. The cabinet camera, the date in the file name, the folder for every day of the week.
+
+<<linkreplace "Let him show you more">>
+He doesn't need to be asked. He has a whole program planned.
+
+There's $sister.callName in his bathroom, in the yellow gloves and the party mask she told us about, holding something up out of his drain at arm's length with a face like she's been personally betrayed, and he laughs so hard watching it that he has to take his glasses off. There's the two of them in the stairwell on a Tuesday, one on her way up and one on her way down, stopping on the landing to talk for a minute.
+
+<<Media "images/characters/landlord/events/what_he_saw/screen_hallway.jpg" 600>>
+/* black-and-white stairwell footage from above: two women on a landing, one in a skirt on her way down, one in jeans on her way up, talking, one of them laughing */
+
+<<silently>>
+<<set _msgs = [
+{ who: $landlord, text: "This one I like. Nothing happens. They just stand there and talk. Your $sister.relation says something, I don't know what, and your $mom.relation slaps her on the arm. I must've watched it fifty times." },
+{ who: $player, text: "You've got a whole archive here." },
+{ who: $landlord, text: "I got everything. That box down there keeps all of it. My nephew set it up, said it holds ten years of the front door. I call it the toaster, 'cause it gets hot." },
+{ who: $player, text: "Has anybody else seen these?" },
+{ who: $landlord, text: "Who'm I gonna show? Gus?" },
+{ text: "He means it as a joke, but it comes out a little flat, and he pokes at the touchpad again to cover it." },
+{ who: $landlord, text: "You're the first. Figured you'd appreciate it, seeing as you brought 'em. It's like a home movie, kid. Like when people had kids and filmed 'em at the beach. Except better, 'cause nobody's crying." },
+]>>
+<</silently>>
+<<Chat _msgs>>
+
+I keep waiting for the catch, and it doesn't come. He's got hours of my $mom.relation and my $sister.relation on a drive by his feet, filmed in his kitchen and his bathroom without either of them knowing, and he hasn't asked me for a thing. He's proud of it, the way a man is proud of a fish he caught, and all he wanted was for somebody to see it.
+
+<<linkreplace "Ask the one thing that matters">>
+<<silently>>
+<<set _msgs = [
+{ who: $landlord, text: "They don't know, right? About the cameras." },
+{ who: $player, text: "No. And I don't think we need to tell them." },
+{ who: $landlord, text: "That's what I was thinking. They'd get all stiff. Right now they're natural, you know? That's the whole beauty of it." },
+{ who: $player, text: "Natural's good. Keep it that way." },
+{ who: $landlord, text: "See, this is why I like you better than the last guy in the closet. He called the city on me about the wiring." },
+]>>
+<</silently>>
+<<Chat _msgs>>
+
+He closes the laptop with both hands, carefully, like it's a cake. The fan in the toaster keeps going. I say something about having to get back upstairs, and he waves me off and reaches for the remote, and by the time I'm at the door the game show is back on and somebody on it has just won a car.
+
+On the stairs I stop on the landing, the one from the Tuesday video, and look up at the corner of the ceiling. There it is, a little black dome behind a cobweb, pointed right at me. I've walked past it a hundred times. I give it a small nod, which is stupid, and keep going.
+
+I'd always thought of him as the price of the office. Something we pay every week, in visits, so he keeps his end of the deal. I hadn't thought of him as somebody who keeps things. Ten years of the front door, he said, and two folders that are only going to get fuller. Somewhere in that toaster there's a version of all of this that nobody can argue with afterwards, and he'd hand it to me with a smile if I asked nicely, and he has absolutely no idea what it's worth.
+
+<<UpdateStat "+" "Corruption" 3>>
 <<NextQuest $landlord>>
 <<ReturnFromEvent>>
+<</linkreplace>>
+<</linkreplace>>
+<</linkreplace>>
+<</linkreplace>>

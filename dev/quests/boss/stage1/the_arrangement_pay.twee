@@ -1,0 +1,41 @@
+:: The Arrangement Pay [event boss_quest] {"position":"3650,1725","size":"100,100"}
+/* Quest "The Arrangement" (boss_arrangement), the plain answer, from the <<Offer>> in The Arrangement. He gets more
+   support hours in the daytime at the rate he named, and not her evenings. The quest set halves the reward of
+   project_boss_support ($flags.bossArrangement "pay"). The clip stays where it is, and he'll charge me for the name of
+   the supplier later (A Man He Knows). After Hours is skipped ($mom.flags.offeredToBoss false). */
+<<silent>>
+	<<SetBackground $locations[15].img>>
+	<<set $flags.bossArrangement to "pay">>
+	<<set $mom.flags.offeredToBoss to false>>
+<</silent>>
+<<silently>>
+<<set _msgs = [
+{ who: $player, text: "Evenings don't work. She's got a family, she's home by six, that was in the contract from day one. You can have more hours in the daytime, as many as you want." },
+{ who: $boss, text: "At half." },
+{ who: $player, text: "At half." },
+{ text: "He looks at me for a while. I think he's honestly surprised, and I think he's a little disappointed, the way you're disappointed when a dog you were teasing doesn't jump." },
+{ who: $boss, text: "Huh. All right, kid. Your money." },
+]>>
+<</silently>>
+<<Chat _msgs>>
+
+He picks his phone up off the table and puts it back in his coat, where it was all along, and stands up and buttons the coat over his stomach.
+
+<<silently>>
+<<set _msgs = [
+{ who: $boss, text: "Twenty-five hundred every week. That's going to add up. You'll feel it around month three, that's usually when people start feeling it." },
+{ who: $player, text: "I'll manage." },
+{ who: $boss, text: "Sure you will. And my mail's safe. Safe as houses." },
+]>>
+<</silently>>
+<<Chat _msgs>>
+
+On his way out he stops at $mom.callName's desk, and she stands up again, and he tells her he'll see her next week, and that she should wear something with a little color in it, she looks like she's going to a funeral. She thanks him for the advice. She sounds like she means it.
+
+Then the elevator closes on him, and the office breathes out. $ethan.name says something about the temperature in here dropping ten degrees whenever that guy walks in, and $brian.name laughs, and $darius.name doesn't. He's looking at me through the glass. He's the one who'll see the support line halve in the books on Monday, and he's polite enough not to ask yet.
+
+I go back to my desk and open the forecast and look at the new number for a long time. It's a lot of money. It's a lot of money to keep him away from her evenings, and I try to decide if that's what I did it for, or if I just didn't want him to have something of mine for free.
+
+<<UpdateStat "+" "Corruption" 1>>
+<<NextQuest $boss>>
+<<ReturnFromEvent>>

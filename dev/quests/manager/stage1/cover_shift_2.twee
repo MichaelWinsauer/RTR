@@ -1,0 +1,33 @@
+:: Cover Shift 2 [event manager_quest] {"position":"3900,1875","size":"100,100"}
+/* Quest "Cover Shift" (manager_coverShift), part 2 of 3. The evening: she comes home still in the uniform, with her apron
+   pocket full, and tells it. Her telling is the POV passage (Cover Shift POV), whose <<EndPov>> goes on to part 3
+   (Cover Shift 3) through $povReturn. No effects here. */
+<<silent>><<SetBackground setup.getLocationBySysName("livingroom").img>><</silent>>
+She doesn't come home after the breakfast rush. She doesn't come home after lunch either. Around two she texts me that the bus tour was "an experience" and that she's staying a bit longer because the afternoon girl has a dentist, and after that nothing, until her car pulls into the driveway at a quarter past six.
+
+She comes in still wearing it. She has her work clothes over her arm on the hanger, untouched, and her feet are bare, with her shoes hooked on two fingers, and the little apron is still tied on and sagging at the front with the weight of whatever's in the pocket.
+
+<<silently>>
+<<set _msgs = [
+{ who: $mom, text: "Is she asleep? Don't wake her. How is she, did she eat anything? I left soup in the blue container, the one with the lid that sticks." },
+{ who: $player, text: "She ate the soup. She's been asleep since four. How are you still alive?" },
+{ who: $mom, text: "Oh, honey, I don't know. I don't think I sat down once. I don't think I've had a glass of water since seven, I just kept meaning to." },
+]>>
+<</silently>>
+<<Chat _msgs>>
+
+She drops onto the couch next to me, which she never does, she always perches, and puts her feet up on the coffee table, which she has told everybody in this family not to do for twenty years. Then she unties the apron and turns the pocket out onto the table between her feet. It's a heap. Folded ones and fives, a ten, a twenty folded into a tiny square, and a stack of coins on top of all of it that somebody has clearly arranged, a little tower of quarters and nickels and dimes.
+
+<<silently>>
+<<set _msgs = [
+{ who: $player, text: "Did you rob the place?" },
+{ who: $mom, text: "That's all tips. I counted it in the car, twice, because I didn't believe it the first time. One hundred and twelve dollars and forty cents. Sweetie, I used to make thirty dollars on a Saturday at the windmill." },
+{ who: $player, text: "That was a while ago." },
+{ who: $mom, text: "Don't you dare do the math." },
+]>>
+<</silently>>
+<<Chat _msgs>>
+
+She's laughing. She has a smear of ketchup on her wrist and her hair is coming down out of its knot on one side, and she's laughing at the money like it's a joke someone told her. The dress has ridden up on the couch and she hasn't noticed, or she has and she isn't fixing it, which is new.
+
+<div class="navigation-link"><<link "Ask her how it went">><<set $povReturn to "Cover Shift 3">><<goto "Cover Shift POV">><</link>></div>

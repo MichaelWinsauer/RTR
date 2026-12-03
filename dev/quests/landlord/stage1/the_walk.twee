@@ -1,8 +1,60 @@
 :: The Walk [event landlord_quest] {"position":"3650,1900","size":"100,100"}
-/* STAGE1-STUB: empty scene. Quest "The Walk" (landlord_walk), STAGE1_PROPOSAL.md 7.1.
-   His knee, the pharmacy across the park, "an arm to lean on". One of them walks him there and back, past the bench by the pond where his three friends sit: the loudmouth, the quiet widower (on the way out he tells me that Norm changes the terms when he gets bored, with $landlord.name) and the ex-military one. Card Night is dropped for now, so this is where they are introduced. Nothing happens. The first public outing, and he has never been prouder. The quest set makes the walk a task for both of them (off-site, the park). */
-<<silent>><<SetBackground setup.getLocationBySysName("landlordapartment").img>><</silent>>
-''STAGE1-STUB:'' this scene isn't written yet (The Walk, STAGE1_PROPOSAL.md 7.1).
+/* Quest "The Walk" (landlord_walk), STAGE1_PROPOSAL.md 7.1, 5, part 1 of 2. His knee, the pharmacy across the park, "an
+   arm to lean on". I am at his door when he asks, and I pick who comes down to walk him: the choice is stored on the
+   quest (walker: "mom" or "sister") so part 2 can read it, and it only colors the text. Part 2 (The Walk 2) is the
+   walk itself, where his three friends are introduced, and holds the stat changes and the NextQuest. The quest set makes
+   the walk a task for both of them.
+   Media: images/characters/landlord/events/the_walk/door.jpg, the old man in his doorway in a tweed cap and an old
+   jacket, a cane hooked over his arm, holding up a pharmacy slip */
+<<silent>><<SetBackground $locations[19].img>><</silent>>
+His door is open before I've even knocked. He's standing in it in a tweed cap and a brown jacket that smells so strongly of mothballs I can taste it from the landing, with a wooden cane hooked over his forearm like an umbrella on a sunny day.
 
-<<NextQuest $landlord>>
-<<ReturnFromEvent>>
+<<Media "images/characters/landlord/events/the_walk/door.jpg" 600>>
+/* the landlord in his doorway in a tweed cap and an old brown jacket, a cane hooked over his arm, holding up a small paper slip */
+
+<<silently>>
+<<set _msgs = [
+{ who: $landlord, text: "Good. You. Saves me calling upstairs." },
+{ who: $player, text: "Morning to you too. Are you going somewhere? You look like you're about to go to a wedding in nineteen fifty." },
+{ who: $landlord, text: "Pharmacy. Doc changed my pills again, and the only place that's got 'em is the one on the other side of the park." },
+{ text: "He holds up the prescription slip between two fingers, as if I'd asked to see it." },
+{ who: $landlord, text: "Knee's no good today. I need an arm to lean on." },
+{ who: $player, text: "Sure. Give me a second to grab my jacket." },
+{ who: $landlord, text: "Yours? What am I gonna do with your arm, kid? Call one of the girls." },
+]>>
+<</silently>>
+<<Chat _msgs>>
+
+The knee doesn't seem that bad to me. He came down the hall to the door fast enough. But he says it like it's settled, and he's already looking past me down the hall, waiting to see who I'm going to call.
+
+I take out my phone.
+
+<div id="walk-choice" class="choices">
+<div><<link "Text $mom.callName">><<run setup.getQuestById("landlord_walk").walker = "mom">><<replace "#walk-choice">>
+<<silently>>
+<<set _msgs = [
+{ text: "I write that $landlord.callName needs someone to walk him to the pharmacy, and could she come down. The answer comes back before I've put the phone away." },
+{ who: $mom, text: "Of course, honey! Poor man, is it his knee again? Give me five minutes, I just have to finish this one email and find my other shoe." },
+]>>
+<</silently>>
+<<Chat _msgs>>
+
+It takes her eight minutes. She turns up in a cardigan and the low heels she wears for walking, her purse over her shoulder, already asking him how the knee is, and he lets her take his arm and leans on it so hard she has to plant her feet.
+
+[[Head out|The Walk 2]]
+<</replace>><</link>></div>
+<div><<link "Text $sister.callName">><<run setup.getQuestById("landlord_walk").walker = "sister">><<replace "#walk-choice">>
+<<silently>>
+<<set _msgs = [
+{ text: "I write that $landlord.callName needs someone to walk him to the pharmacy, and could she come down. The three dots come and go twice before anything arrives." },
+{ who: $sister, text: "Walk him. Like a dog?" },
+{ who: $sister, text: "Fine. Coming. If he tries to hold my hand I'm going to let go of him in traffic." },
+]>>
+<</silently>>
+<<Chat _msgs>>
+
+She turns up in jeans and sneakers with her sunglasses pushed up in her hair, looking at him, then at me, then at the cane, which he still isn't using. He holds his elbow out to her. She looks at it for a second and then hooks her arm through it with a little sigh, like someone getting into cold water.
+
+[[Head out|The Walk 2]]
+<</replace>><</link>></div>
+</div>

@@ -1,0 +1,93 @@
+:: The Arrangement Mom [event boss_quest] {"position":"3775,1725","size":"100,100"}
+/* Quest "The Arrangement" (boss_arrangement), the family answer (level 2), from the <<Offer>> in The Arrangement. Her
+   Thursdays after six, no charge, and his rate stays. He deletes the clip from his phone in front of me, and lets me
+   know that the cloud is another conversation. Then I tell her: Thursdays (After Hours calls back to this, "You did
+   tell me there'd be Thursdays"). Sets $flags.bossArrangement "mom" and $mom.flags.offeredToBoss true, so her line
+   plays After Hours (mom_afterHours) on the next Thursday after today. The name of the supplier comes free later
+   (A Man He Knows). */
+<<silent>>
+	<<SetBackground $locations[15].img>>
+	<<set $flags.bossArrangement to "mom">>
+	<<set $mom.flags.offeredToBoss to true>>
+<</silent>>
+I could argue about the rate. I could say evenings don't work, she's got a family, and pay for it every week until he gets bored. I think about the number, and about the phone lying face down between us, and about the fact that she'll stand up again when he walks past her desk on his way out, whatever I say in here.
+
+<<silently>>
+<<set _msgs = [
+{ who: $player, text: "My consultant can stay after hours on Thursdays. No charge for the evenings. The rate stays where it is." },
+]>>
+<</silently>>
+<<Chat _msgs>>
+
+He doesn't answer right away. He looks at me the way he looked at the office when he came in, adding it up, and then he smiles, slowly, all the way to his eyes, and it's the first time I've ever seen him do that.
+
+<<silently>>
+<<set _msgs = [
+{ who: $boss, text: "Well, look at that. There's a businessman in there after all." },
+{ who: $player, text: "So that's settled." },
+{ who: $boss, text: "That's settled. Here, I'll even throw in something for free, since we're friends now." },
+]>>
+<</silently>>
+<<Chat _msgs>>
+
+He turns his phone over and unlocks it and turns it toward me so I can see. He opens his photos, scrolls, taps, and there's the bedroom and the lamp, and her. He holds his thumb on it until the little menu comes up, and presses delete, and then goes into the deleted folder and deletes it there too, slowly, so I can watch every step.
+
+<<Media "images/characters/boss/events/the_arrangement/delete.jpg" 600>>
+/* The boss's phone held out across the meeting table, his thumb over a red Delete button, the screen turned toward me */
+
+<<silently>>
+<<set _msgs = [
+{ who: $boss, text: "There. Gone." },
+{ who: $player, text: "Thanks." },
+{ who: $boss, text: "Off the phone, anyway. The cloud's a whole other conversation, kid. We'll have that one some other Thursday." },
+]>>
+<</silently>>
+<<Chat _msgs>>
+
+He laughs, and stands up, and buttons his coat. On his way through the office he stops at $mom.callName's desk. She's already standing.
+
+<<silently>>
+<<set _msgs = [
+{ who: $boss, text: "$mom.name. The kid's going to talk to you about some extra hours. I'm looking forward to it." },
+{ who: $mom, text: "Oh! Well, that's... that's wonderful, $boss.callName, I'm always happy to..." },
+{ text: "But he's already walking to the elevator, and she ends the sentence to his back, and then stands there holding it." },
+]>>
+<</silently>>
+<<Chat _msgs>>
+
+<<linkreplace "Tell her">>
+<<silent>><<SetBackground $locations[13].img>><</silent>>
+I give it ten minutes. Then I go over and sit on the edge of her desk, which she has asked me not to do since the day we moved in, and she doesn't say anything about it this time.
+
+<<silently>>
+<<set _msgs = [
+{ who: $mom, text: "Extra hours, he said. Is that good, honey? It sounded good. He seemed very pleased." },
+{ who: $player, text: "He wants you on site on Thursdays. After six, when his floor's empty. Just you and the unit and him." },
+{ text: "Her hand stops on the mouse." },
+{ who: $mom, text: "After six." },
+{ who: $player, text: "It keeps the contract where it is. He wanted to cut it in half, and this way he doesn't." },
+{ who: $mom, text: "Oh. Well, then. Well, that's not so bad, really, is it, when you put it like that. I used to stay late on that floor all the time, years of it, I could probably still find my way around it in the dark. And it's support, it's only..." },
+{ text: "She stops, and starts again, more brightly." },
+{ who: $mom, text: "It's only a few hours. And it's one evening a week. I'll ask $sister.callName to put dinner in on Thursdays, she's perfectly capable, she just likes to pretend she isn't." },
+]>>
+<</silently>>
+<<Chat _msgs>>
+
+She smiles at me. She looks back at her screen and moves the mouse, and the screen wakes up, and she looks at whatever's on it without reading it.
+
+<<silently>>
+<<set _msgs = [
+{ who: $mom, text: "Thursdays. All right. Thank you for telling me, sweetie." },
+]>>
+<</silently>>
+<<Chat _msgs>>
+
+On my way back to my desk I see $ethan.name looking at her over the top of his monitor, and then at me, and then at his monitor again. He doesn't make a joke about it. That's rare enough that I notice.
+
+<<UpdateStat "+" "MomCorruption" 3>>
+<<UpdateStat "+" "Corruption" 3>>
+<<Feel $mom "boss" -1>>
+<<ProfileLog $mom "Thursdays" "$boss.callName came up to our office and wanted more support, Thursday evenings after six, at half the rate, with the clip on his phone face down between us. I gave him her Thursdays instead. He deleted the clip from his phone in front of me. I told her afterwards, and she found her own reasons why that's not so bad.">>
+<<NextQuest $boss>>
+<<ReturnFromEvent>>
+<</linkreplace>>

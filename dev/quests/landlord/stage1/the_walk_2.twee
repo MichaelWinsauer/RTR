@@ -1,0 +1,189 @@
+:: The Walk 2 [event landlord_quest] {"position":"3650,2025","size":"100,100"}
+/* Quest "The Walk" (landlord_walk), part 2 of 2. The walk itself, with whoever I picked in part 1 on his arm (the quest's
+   walker field, "mom" or "sister"). The long way round the pond, because the grass is bad for his knee. The bench by the
+   pond and his three friends, introduced here now that Card Night is dropped: Sal, the loudmouth with the same three
+   stories who laughs before the punchline; Walt, the quiet widower with a bag of bread for the ducks he never opens; and
+   the ex-military one they call the Colonel, who stands up like it's an inspection. They stand up for her, never for
+   him, and nobody looks at me. While the two of them are in the pharmacy, Walt tells me quietly that he changes the
+   terms when he gets bored. Nothing happens beyond her arm: the first public outing, and he has never been prouder.
+   Her task POVs of the walk (dev/tasks/<npc>/task_<npc>_landlord_walk_0.twee) are later walks, so they don't repeat the
+   introductions made here.
+   Media (images/characters/<mom|sister>/events/the_walk/):
+     path.jpg   her on a park path, the old man in the tweed cap hanging on her arm with both hands, me a step behind
+     bench.jpg  three old men standing up from a bench by a pond as she passes, her giving a small wave */
+<<silent>>
+	<<SetBackground $locations[24].img>>
+	<<set _wk to setup.getQuestById("landlord_walk").walker || "mom">>
+	<<set _w to (_wk === "sister" ? $sister : $mom)>>
+<</silent>>
+The pharmacy is straight across the park. You can see its green cross from the gate, maybe three hundred yards away over perfectly flat grass. We turn left at the gate and go the other way.
+
+<<silently>>
+<<set _msgs = [
+{ who: _w, text: "Isn't it that way?" },
+{ who: $landlord, text: "Grass is bad for my knee." },
+{ who: _w, text: "The grass. It's grass. It's the softest thing in this entire town." },
+{ who: $landlord, text: "Uneven. You'll understand when you're old. Path's better. Path goes round the pond." },
+]>>
+<</silently>>
+<<Chat _msgs>>
+
+So we take the path round the pond. He doesn't hold her arm so much as hang off it, both hands wrapped around her forearm and his shoulder pressed against hers, and he sets a pace that a tortoise would find relaxing. I walk a step behind them with my hands in my pockets. Nobody has asked me to come, and nobody has asked me to leave, so I'm just there, like a bodyguard nobody hired.
+
+<<Media `"images/characters/" + _wk + "/events/the_walk/path.jpg"` 600>>
+/* her on a park path in the sun, the old man in a tweed cap hanging on her arm with both hands, the young man a step behind them */
+
+<<if _wk === "mom">>
+$mom.callName chats the whole way. She asks about the new pills and what they're for, and whether he's been sleeping, and whether that doctor of his actually listens or just types, because hers just types. He grunts at most of it. She doesn't seem to need more than a grunt. Every so often she points something out to him, a dog in a sweater, a little boy feeding the ducks an entire sandwich, and he looks where she points without the slightest interest and then looks back at her.
+<<else>>
+$sister.callName doesn't chat. She walks with her chin up and her sunglasses down, and every time he slows down a little more she slows down with him and says nothing about it, which from her is a kind of patience I've never once been on the receiving end of. Once, when he stops dead to point his cane at a jogger and tell us the man's shorts are a disgrace, she bites her lip so hard to keep from laughing that she has to look at the pond.
+<</if>>
+
+<<linkreplace "Round the pond">>
+I see the bench before I understand it. It's on the far side of the pond, facing the water, and there are three old men on it, sitting in a row the way birds sit on a wire. He sees them at the same moment. His back straightens about an inch, and his hand pats hers on his arm, twice, and our pace drops from a tortoise to something you'd need a stopwatch to measure.
+
+The one on the left sees us first. He's big and red-faced, in a windbreaker with a car dealership's name on it, and he's halfway through a story, waving one hand. The one in the middle is thin and very neat, in a gray cardigan, with a paper bag of bread on his knees that's folded shut at the top. The one on the right sits as if somebody might come by and inspect him, back straight, both hands flat on his knees.
+
+<<Media `"images/characters/" + _wk + "/events/the_walk/bench.jpg"` 600>>
+/* three old men standing up from a bench by a pond, one big in a windbreaker, one thin in a cardigan, one very straight; she gives a small wave */
+
+They stand up. All three of them, one after the other: the big one with a groan and a hand on the backrest, the thin one carefully, holding his bread bag, and the straight one in a single movement, as if his joints never heard they were old.
+
+<<silently>>
+<<if _wk === "mom">>
+<<set _msgs = [
+{ who: $landlord, text: "Gentlemen." },
+{ who: "The big one", text: "Look at this. Look at this! $landlord.name, who did you pay?" },
+{ who: $landlord, text: "Nobody paid nobody. This is $mom.name. She's with me." },
+{ who: $mom, text: "Hello! It's so nice to meet you all. He talks about you all the time, you know." },
+{ text: "He has never once mentioned them to her. I know because I know everything she's told us about his apartment, down to the boiler, and there was no bench in any of it." },
+{ who: "The big one", text: "He talks about us? What's he say? Don't answer that. I'm Sal. That's Walt, and the one with the stick up his back is the Colonel." },
+{ who: "The Colonel", text: "Ma'am." },
+{ who: $mom, text: "Colonel! My goodness. Thank you for your service." },
+{ who: "The Colonel", text: "Ma'am." },
+]>>
+<<else>>
+<<set _msgs = [
+{ who: $landlord, text: "Gentlemen." },
+{ who: "The big one", text: "Whoa, whoa, whoa. $landlord.name. Blink twice if she's being held against her will." },
+{ who: $sister, text: "I'm here for the pills. He promised me there'd be pills." },
+{ text: "The big one laughs so hard he has to sit back down, and then remembers and stands up again." },
+{ who: "The big one", text: "Ha! She's funny. You're funny. I'm Sal. The skinny one is Walt, and that one is the Colonel, he was in Korea. Not the war, he's not that old, he was stationed there." },
+{ who: "The Colonel", text: "Miss." },
+{ who: $sister, text: "Hi. At ease, I guess?" },
+{ text: "The Colonel doesn't sit down. I'm not sure she said it right." },
+]>>
+<</if>>
+<</silently>>
+<<Chat _msgs>>
+
+Sal tells a story. I don't think anybody asked for one. It's about a parking ticket he got in nineteen seventy-something and the judge who turned out to be his cousin's niece, or his niece's cousin, and he starts laughing well before he gets to the end, so the ending gets lost somewhere in the laughing, and $landlord.callName says he's heard it a hundred times, and Sal says then he should've learned to laugh at it by now.
+
+For a long time nobody looks at me at all. I'm standing two steps behind her, close enough that I'm in every one of their eyelines, and their eyes go right past me to her, the way they'd go past a lamppost. When Sal finally does notice me, he points his chin at me and asks who the kid is.
+
+<<silently>>
+<<set _msgs = [
+{ who: $landlord, text: "Him? That's the tenant. Third floor." },
+{ who: "Sal", text: "The computer one?" },
+{ who: $landlord, text: "The computer one." },
+]>>
+<</silently>>
+<<Chat _msgs>>
+
+And that's it, that's all I get. Back to her. I know this exact spot, a step to the side and out of focus at the edge of somebody else's picture. I've been standing in it at every family photo since I was nine. It's strange to be back in it in a park, next to an old man with a cane, and to find that it doesn't bother me as much as it used to. From here you can see everybody's faces.
+
+$landlord.callName's face is something to see. His chest is out so far it's practically walking ahead of him, and he keeps a hand on hers on his arm the entire time, so they can all see where it is.
+
+<<linkreplace "Go on to the pharmacy">>
+The pharmacy is small and smells of cough drops, and there's a line. He takes _w.callName in with him, because he says he needs help with the forms, which I very much doubt, and I wait outside on the bench by the door, because the pharmacy is about the size of an elevator and I'd rather not be in a small room with that jacket.
+
+Somebody sits down at the other end of the bench. It's Walt, the thin one in the cardigan, with his bread bag. I didn't hear him come over. He doesn't say anything for a while, and neither do I. He looks at the pharmacy door, and I look at a pigeon that's very interested in his bread bag.
+
+<<silently>>
+<<set _msgs = [
+{ who: "Walt", text: "You're the one upstairs." },
+{ who: $player, text: "That's me." },
+{ who: "Walt", text: "He's happy." },
+{ text: "He says it like a weather report. Then he unfolds the top of his bread bag, looks inside it, and folds it shut again." },
+{ who: "Walt", text: "I've known $landlord.name thirty-one years. I haven't seen him like this since his wife was alive. Maybe not even then." },
+{ who: $player, text: "That sounds like a good thing." },
+{ who: "Walt", text: "It is, for now. When he gets bored, he changes the terms. He doesn't tell you first. You just find out one day that the deal you had is a different deal." },
+{ who: $player, text: "Did he do that to you?" },
+{ who: "Walt", text: "He did it to everybody." },
+]>>
+<</silently>>
+<<Chat _msgs>>
+
+He stands up, slowly, and walks back toward the pond without saying goodbye, and the pigeon follows him. I sit there and think about the deal I have, the one he wrote into a mail with "help" in quotation marks, and about how many ways an old man who's bored could decide to rewrite it, and about the toaster under his armchair with every one of those visits on it.
+
+<<linkreplace "Walk him home">>
+They come out with a paper bag each. He's making her carry both.
+
+On the way home he takes the long way again, and stops at the bench again, so he can tell them she's still here, as if they might have been worried. His knee seems a lot better. He uses the cane twice, both times to point at something, and on the last stretch he's practically leading her.
+
+<<if _wk === "mom">>
+<<silently>>
+<<set _msgs = [
+{ who: $mom, text: "You're walking much better already, $landlord.callName, see? A little fresh air, that's what you needed, I keep telling my $mom.playerRelation the same thing and he never listens to me either." },
+{ who: $landlord, text: "It's not the air, sweetheart." },
+{ text: "He pats her hand on his arm. She laughs, a little uncertainly, and pats his back." },
+]>>
+<</silently>>
+<<Chat _msgs>>
+<<else>>
+<<silently>>
+<<set _msgs = [
+{ who: $sister, text: "Your friends are nice. Sal's story doesn't have an ending, though, does it?" },
+{ who: $landlord, text: "It had an ending in seventy-eight. He's been losing it ever since." },
+{ who: $sister, text: "And the Colonel. Does he ever say anything else?" },
+{ who: $landlord, text: "Not to me, he don't. He said two words to you. That's a record." },
+]>>
+<</silently>>
+<<Chat _msgs>>
+<</if>>
+
+At his door he takes back his arm, and both paper bags, and stands there for a moment with the cane over his wrist and the bags against his chest, looking at her.
+
+<<silently>>
+<<set _msgs = [
+{ who: $landlord, text: "Did you see Sal's face? Did you see it? Forty years I had to look at pictures of his boat. Forty years!" },
+{ who: $landlord, text: "Same time next week, sweetheart. They'll be looking out for you now, so wear something nice." },
+]>>
+<</silently>>
+<<Chat _msgs>>
+
+He shuts the door. Through it I can hear him laughing to himself all the way down the hall to his armchair, and then the TV comes on.
+
+<<if _wk === "mom">>
+<<silently>>
+<<set _msgs = [
+{ who: $mom, text: "Well, I think that was sweet, actually. Did you see how he lit up when they all stood? I don't think anybody's made a fuss of him in a very long time, honey." },
+{ who: $player, text: "I think they stood up for you." },
+{ text: "She opens her mouth to say that's silly, and then she thinks about it, and doesn't say it. She tucks a strand of hair behind her ear and looks at the closed door instead." },
+]>>
+<</silently>>
+<<Chat _msgs>>
+<<Feel $mom "landlord" 1>>
+<<UpdateStat "+" "MomExhibition" 2>>
+<<UpdateStat "+" "MomCorruption" 1>>
+<<else>>
+<<silently>>
+<<set _msgs = [
+{ who: $sister, text: "So that was a parade. You get that, right? He walked me round that pond like a show dog." },
+{ who: $player, text: "You were very good at it. Best in show." },
+{ who: $sister, text: "Don't. I'm serious, I'm going to think about it all night now. Those three old men stood up for me." },
+{ text: "She says it like a complaint. She's also smiling a little, and she pushes her sunglasses back up into her hair so I can see that she knows she is." },
+]>>
+<</silently>>
+<<Chat _msgs>>
+<<Feel $sister "landlord" 1>>
+<<UpdateStat "+" "SisterExhibition" 2>>
+<<UpdateStat "+" "SisterCorruption" 1>>
+<</if>>
+
+<<UpdateStat "+" "Corruption" 1>>
+<<NextQuest $landlord>>
+<<ReturnFromEvent>>
+<</linkreplace>>
+<</linkreplace>>
+<</linkreplace>>

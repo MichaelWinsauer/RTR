@@ -1,8 +1,156 @@
 :: The Debrief [event manager_quest] {"position":"3400,1750","size":"100,100"}
-/* STAGE1-STUB: empty scene. Quest "The Debrief" (manager_debrief), STAGE1_PROPOSAL.md 7.3.
-   Meeting room. He has read the whole analysis and argued with every point. I pitch the Veil for the diner, and he says yes grudgingly. The first client with a Veil in the field. The Diner Incident (main_dinerIncident) waits for this. */
+/* Quest "The Debrief" (manager_debrief), STAGE1_PROPOSAL.md 7.3, 2. The meeting room. He has read the whole analysis
+   (project_diner_analysis) and argued with every point of it in the margins. $darius.name walks him through it for a
+   while and loses. Then I pitch him the Veil for the dining room, free, as a pilot: what I want out of it is the first
+   public room where it works on strangers, and the data. He says yes grudgingly, with conditions. Two nights later
+   $brian.name puts it up over the pie case, a white box in the ceiling (the housing The Diner Incident describes).
+   The Diner Incident (main_dinerIncident) waits for this quest. Small revenge: our office coffee is better than his.
+   Media: images/characters/manager/events/the_debrief/ */
 <<silent>><<SetBackground setup.getLocationBySysName("companystage1meeting").img>><</silent>>
-''STAGE1-STUB:'' this scene isn't written yet (The Debrief, STAGE1_PROPOSAL.md 7.3).
+$manager.callName has the report in a three-ring binder. We sent it to him as a PDF. He printed all forty-one pages at the copy shop, punched the holes himself and filled the margins with red pen, and he sets the binder down on the meeting room table the way you'd set down evidence.
 
+There are sticky notes coming out of the top of it in three colors. I don't think he has a system for the colors. I think he just ran out of yellow.
+
+<<Media "images/characters/manager/events/the_debrief/binder.jpg" 600>>
+/* A thick binder on the glass meeting room table, bristling with sticky notes, the diner manager's hand flat on top of it */
+
+$darius.name sits across from him with his laptop open and the posture of a man who has presented to the owners of a sports franchise and is about to find out that was the easy part.
+
+<<silently>>
+<<set _msgs = [
+{ who: $darius, text: "Thank you for coming in, Mr. $manager.surname. I thought it might be most useful to start with the summary and then take your questions in order." },
+{ who: $manager, text: "Start wherever you want, I've got questions about the summary." },
+{ who: $darius, text: "Of course. In brief: your afternoons between two and four run at roughly a fifth of capacity, the menu is long enough that it slows down ordering at the counter, and the pie case is in the one spot in the room where nobody waiting to pay can see it." },
+{ who: $manager, text: "The pie case is where it is because that's where the outlet is." },
+{ who: $darius, text: "We could run a new line. It's an afternoon's work for an electrician." },
+{ who: $manager, text: "You know what an electrician costs?" },
+{ who: $darius, text: "I do, actually, it's in the appendix. Page thirty-four." },
+{ who: $manager, text: "I saw page thirty-four. Your electrician lives in a fantasy world." },
+]>>
+<</silently>>
+<<Chat _msgs>>
+
+<<linkreplace "Let them go a few rounds">>
+They go through it page by page. I mostly drink my coffee and watch, because it's honestly better than anything on TV.
+
+$darius.name proposes cutting the menu from nine pages to four, and $manager.callName says people like choice. $darius.name points out that nobody has ordered the liver and onions in fourteen months, and that the liver is the most expensive thing in the walk-in to keep fresh. $manager.callName says his mother orders the liver. $darius.name, very politely, asks how often his mother comes in. There's a pause.
+
+<<silently>>
+<<set _msgs = [
+{ who: $manager, text: "She's eighty-one. She comes in when she comes in." },
+{ who: $darius, text: "Then perhaps the liver could become something you make for her personally, by appointment, rather than something the walk-in carries for the general public." },
+{ who: $manager, text: "Did you just tell me to make my mother an appointment?" },
+{ who: $darius, text: "I suppose I did. I'd like to withdraw it." },
+]>>
+<</silently>>
+<<Chat _msgs>>
+
+The coffee price goes the same way. Raise it forty cents, the report says, the regulars won't notice. They'll notice, $manager.callName says, and then they'll go to the gas station, where it's worse and costs a dollar more, out of spite, and he'll lose them for good because a man who's been driven out over forty cents can never come back with his dignity. $darius.name writes that down. I think he actually finds it interesting.
+
+Somewhere around page twenty $manager.callName takes a sip of his coffee and stops arguing in the middle of a sentence. He looks down at the mug. Then he takes another sip.
+
+<<silently>>
+<<set _msgs = [
+{ who: $manager, text: "Where do you get this?" },
+{ who: $player, text: "The coffee? Same supplier as you." },
+{ who: $manager, text: "That's not my coffee." },
+{ who: $player, text: "It is, though. $ethan.name cleans the machine every morning, that's the whole secret. I can have him write you up a procedure if you want. It'll be a one-pager." },
+]>>
+<</silently>>
+<<Chat _msgs>>
+
+He doesn't answer that. He just puts the mug down and pushes it a few inches away from himself, and for the rest of the meeting he doesn't touch it, though I see him look at it twice.
+
+<<linkreplace "Thank $darius.name and take over">>
+At page thirty-eight $darius.name has been told the analytics are "all very nice" four times, and he closes his laptop with the expression of a man composing an email to himself about this meeting for later. I thank him and he leaves us to it. On his way out he catches my eye and lifts his eyebrows about a millimeter, which from $darius.name is roughly the same as somebody else throwing a chair.
+
+$manager.callName flips back to the front of the binder.
+
+<<silently>>
+<<set _msgs = [
+{ who: $manager, text: "Your guy's smart. I'll give him that, he's very smart. But it's like getting directions from somebody who's only ever seen the town from a plane." },
+{ who: $player, text: "He's not wrong about the afternoons, though." },
+{ who: $manager, text: "No. He's not wrong about the afternoons." },
+{ who: $player, text: "And he's not wrong about the part you didn't argue with. Page nine." },
+]>>
+<</silently>>
+<<Chat _msgs>>
+
+Page nine is the only page in the binder without any red on it. It's the chart from the old prototype behind the menus: how the room feels, hour by hour, from the data it's been collecting since my test run. It's a calm line with two lumps in it. At lunch the room gets tense, people wait too long and talk too loud and leave before dessert. And on the mornings $sister.callName works, the line runs a little flatter all day.
+
+I didn't put the second part in the summary. He found it anyway.
+
+<<linkreplace "Pitch the Veil">>
+<<silently>>
+<<set _msgs = [
+{ who: $player, text: "The box behind your menus covers the register and maybe the first two stools. It's a prototype, it was built to prove a point, and it proved it. What I want to do now is put in a real one, for the whole dining room." },
+{ who: $manager, text: "A bigger gadget." },
+{ who: $player, text: "A room unit. We sell them now, a marketing firm downtown has one in their conference room. It goes in the ceiling, it looks like nothing, and it takes the edge off the whole room at once. Your lunch rush stops feeling like a lunch rush." },
+{ who: $manager, text: "And what's it cost me?" },
+{ who: $player, text: "Nothing. I'd put it in as a pilot. You get the unit, I get to see how it does in a room full of people who aren't paying attention to it." },
+]>>
+<</silently>>
+<<Chat _msgs>>
+
+He looks at me with real suspicion, the first honest expression he's had since he sat down.
+
+<<silently>>
+<<set _msgs = [
+{ who: $manager, text: "Nothing's free, kid. Twenty-six years in this business. When somebody gives you something for free, you go home and count your silverware." },
+{ who: $player, text: "It's not free for me. It's a few thousand dollars of hardware hanging in your ceiling. I want to know what it does with a hundred and fifty strangers a day, and I can't buy that anywhere else." },
+{ who: $manager, text: "So I'm a guinea pig." },
+{ who: $player, text: "Your customers are. You're the guy who gets a calmer lunch rush and a free box." },
+]>>
+<</silently>>
+<<Chat _msgs>>
+
+That's the honest version, or close enough to it. What I don't say is that the gym is a client and the marketing firm is a client, and clients know there's something in the ceiling. Nobody who walks into $diner.name has signed anything. It'll be the first room I have where the people in it are just people.
+
+<<linkreplace "Wait him out">>
+He drums his fingers on the binder. He looks at the mug of coffee he isn't drinking. I don't say anything else, because I know this man, I mopped his floors for a year, and the one thing he can't stand is a silence he has to fill himself.
+
+<<silently>>
+<<set _msgs = [
+{ who: $manager, text: "Fine. But it goes in at night, after close, I'm not having a guy on a ladder in the middle of my breakfast. And it can't look like a camera. People see a camera, they think about what they did, and then they don't order pie." },
+{ who: $player, text: "It'll look like a white box. Nobody will notice it." },
+{ who: $manager, text: "And the second one customer complains, it comes down." },
+{ who: $player, text: "Deal. Nobody's going to complain, though. That's kind of the point." },
+{ who: $manager, text: "Everybody complains. It's a diner." },
+]>>
+<</silently>>
+<<Chat _msgs>>
+
+He picks up the binder, tucks it under his arm, and at the door he stops and turns around and comes back, and drinks the rest of the coffee standing up, in one go, like a shot. Then he leaves without a word.
+
+<<linkreplace "Two nights later">>
+<<silent>><<SetBackground setup.getLocationBySysName("diner").img>><</silent>>
+At a quarter past ten $diner.name is dark except for the lights over the counter, and $brian.name is on a stepladder over the pie case with a screwdriver in his mouth.
+
+$manager.callName stays. He said he'd lock up behind us, but I think he wanted to watch, so he sits on a stool with his arms crossed and a slice of the apple in front of him that he doesn't eat, and every time $brian.name drills he winces like it's his own skull.
+
+<<Media "images/characters/manager/events/the_debrief/install.jpg" 600>>
+/* The closed diner at night, a heavy-set man on a stepladder fixing a small white box into the ceiling above the lit pie case, the manager watching from a stool with his arms crossed */
+
+<<silently>>
+<<set _msgs = [
+{ who: $manager, text: "That's it? That's the whole thing?" },
+{ who: $brian, text: "Um. Yeah. The, uh, the emitters are inside. You don't see them." },
+{ who: $manager, text: "It looks like the thing that tells you the bathroom's occupied." },
+{ who: $brian, text: "...Okay." },
+]>>
+<</silently>>
+<<Chat _msgs>>
+
+$brian.name comes down and folds up the ladder. I open the app on my phone and map the room, slowly, booth by booth, while $manager.callName watches me walk around his diner holding my phone up at the ceiling like I'm looking for a signal. When the map is done I set it low, and then I switch it on.
+
+<<DevicePulse 1 "veil">>Nothing happens, as far as anyone could tell. The pie case hums. The clock over the kitchen door says ten forty-one. $manager.callName uncrosses his arms after a minute, picks up his fork and eats the apple pie after all, the whole slice, and when he's done he sits there looking at the empty plate, like he's trying to remember when he decided to do that.
+
+<<UpdateStat "+" "Reputation" 2>>
+<<UpdateStat "+" "Corruption" 2>>
 <<NextQuest $manager>>
-<<ReturnFromEvent>>
+<<ReturnFromEvent "Back to work">>
+<</linkreplace>>
+<</linkreplace>>
+<</linkreplace>>
+<</linkreplace>>
+<</linkreplace>>

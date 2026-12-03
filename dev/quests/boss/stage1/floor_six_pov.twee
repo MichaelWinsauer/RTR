@@ -1,0 +1,80 @@
+:: Floor Six POV [scene pov] {"position":"3275,1725","size":"100,100"}
+/* POV passage, her side of Floor Six (boss_floorSix). Opened from the scene ($povReturn "Floor Six 2") and again from
+   her end-of-day report (setup.dayReports.mom.floor_six, Define NPCs). No effects here: they are in Floor Six 2.
+   The status meeting she used to run, "my former assistant", coffee for the whole table, the young man reading her
+   agenda template with her initials still in the footer, the cream, and the woman at her old desk, the only one who
+   says hello (nameless: mom loses the name at once, as Task Mom Onsite Support 1 says).
+   Pictures (images/characters/mom/events/floor_six/): the meeting room on 6, her with the tray of cups; her old desk */
+<<silent>><<SetBackground $locations[12].img>><</silent>>
+<<PovHeader $mom>>
+I'm early, because I'm always early on that floor, it's a habit my body hasn't heard about yet. I check the unit, and somebody has left a cup on top of it again, and I wipe the ring off with a tissue and I'm just putting my tablet away when $boss.callName comes out of his office and tells me to come along, he's got the status meeting at nine and he wants his people to see the box.
+
+So I follow him down the hall to the big meeting room, and I already know which chair is going to be empty, because it's always the one by the window that nobody wants, the one where the sun gets you in the eyes after ten. I know that room better than my own kitchen. I picked the blinds.
+
+<<Media "images/characters/mom/events/floor_six/meeting.jpg" 600>>
+/* The meeting room on the sixth floor, eight people around a long table, the boss at the head, mom standing just inside the door with her tablet against her chest */
+
+They're all there. The department leads, the ones I used to send the agenda to on Friday afternoons with a little note at the top if somebody had a birthday coming up. Half of them look up when we come in and then look down at their laptops very quickly, the way you'd look away from somebody crying on the bus.
+
+<<silently>>
+<<set _msgs = [
+{ who: $boss, text: "Everybody remembers $mom.name. My former assistant. She's back with the company that built our little blue box, so be nice to her." },
+{ text: "Somebody laughs, one short laugh, and then stops, because nobody else does." },
+{ who: $boss, text: "And since she's here anyway, sweetheart, coffee. Eight of us. You know how everybody takes it." },
+]>>
+<</silently>>
+<<Chat _msgs>>
+
+I was never his assistant. I was the one who ran that meeting, and the budget for that meeting, and I made his coffee too, I'm not going to pretend I didn't, I made it for years, but I made it in between running everything else, and there's a difference, there really is. I didn't say any of that, of course. I said, "Of course," and I put my tablet down on the side table, and I went.
+
+And the worst part, honey, the really silly part, is that I did know how everybody takes it. I stood in the little kitchen and I didn't have to ask a single person. Raymond still pretends the oat milk is a joke, and Denise does two sweeteners and then stirs it for so long you'd think she was trying to make butter, and the new head of logistics I'd never met, so I made his black, because men who've just been made head of something always drink it black for the first six months.
+
+<<silently>>
+<<set _msgs = [
+{ text: "I carry them in on the tray from the cupboard above the sink. The tray still has the scratch where somebody dropped a stapler on it at the Christmas party." },
+{ who: "Raymond", text: "Thanks, $mom.name. Really. Thank you." },
+{ text: "He says it to his cup, very quietly, and he doesn't look up once. Denise says nothing at all and reads something on her laptop with enormous concentration, and I know she's not reading, because her screen has gone dark." },
+]>>
+<</silently>>
+<<Chat _msgs>>
+
+There's a young man running the meeting now. He's nice. He's nervous, and he's using my agenda, the exact template, the three columns, green and yellow and red, and when he put it up on the screen I could see my initials at the bottom in the footer, in the little gray letters I put there years ago so people would know who to call if the formulas broke. Nobody's ever taken them out. I suppose nobody knows how.
+
+I stood at the back with the tray, because there wasn't a chair, the one by the window had his jacket on it.
+
+<<silently>>
+<<set _msgs = [
+{ who: "The young man running it", text: "So the Henderson deliverable is pushed to the twenty-first, which gives us..." },
+{ who: $mom, text: "The twenty-third. Sorry. It's the twenty-third, they moved it again last Thursday, it's in the thread." },
+{ text: "It came out before I could stop it. Everybody turns around. The young man goes red and checks his laptop and nods, and says thank you, very politely, and I want to sink right through the carpet." },
+{ who: $boss, text: "$mom.name." },
+{ text: "He doesn't turn his head. He just says my name, the way he always said it, like he's calling a dog in from the yard." },
+{ who: $boss, text: "Cream's on the left." },
+]>>
+<</silently>>
+<<Chat _msgs>>
+
+Nobody had asked for cream. Nobody at that table takes cream, I know that better than anybody, I just told you how they all take it. And I went and got the little jug and put it down next to his cup anyway, and I said, "There you go," in my nice voice, and the whole table looked at their own hands.
+
+That's the thing, honey. That's all it was. Five words. He didn't even raise his voice. My stomach did the thing it used to do on Sunday evenings when I still worked there, when I'd be loading the dishwasher and thinking about Monday, and I stood at the back with my tray and smiled through the whole rest of the meeting, and I have no idea what anybody said in it.
+
+<<silently>>
+<<set _msgs = [
+{ text: "Afterwards I walk back past my old desk on the way to his office, because there's no other way to his office. There's a young woman in my chair. She's on the phone, and she puts her hand over the receiver and half stands up, still holding it." },
+{ who: "The woman at the old desk", text: "Hi! Sorry. You're $mom.name, right? Everybody talks about you, I'm so glad to finally meet you. I'm..." },
+{ text: "She tells me her name. She's still sitting more than standing, and she's in my chair when she says it, and it goes straight out of my head as if somebody opened a window." },
+{ who: "The woman at the old desk", text: "I think I've got your plant. I hope that's okay. I've been watering it on Tuesdays and Fridays, somebody said that's what you did." },
+{ who: $mom, text: "It was Mondays and Thursdays, sweetie, but honestly, it looks very happy, so whatever you're doing, keep doing it." },
+]>>
+<</silently>>
+<<Chat _msgs>>
+
+<<Media "images/characters/mom/events/floor_six/old_desk.jpg" 600>>
+/* A young woman at a tidy desk with a potted plant, the phone against her shoulder, smiling up at mom, who stands beside it with her tablet */
+
+She was the only one who said hello, all day. The only one who came anywhere near me. And she's in my chair, and she'd been watering my plant on the wrong days, and she was kind about it, and I wanted to hug her and I also wanted to go sit in the car, and I didn't know which one I wanted more.
+
+I sat in the car afterwards, actually. In the garage on level two, the one that floods. I sat there for about twenty minutes with the engine off, and I told myself it's a client, and clients are allowed to be difficult, that's what the support is for, and nobody in that room really thinks I was ever his assistant, they were all there, they know who sent them the agenda. And you need that account, honey. Everybody's paycheck on Friday comes out of that account. So it's a cup of coffee, and it's a jug of cream, and I've carried a lot heavier things than a tray up and down that hallway.
+
+Then I fixed my face in the mirror and drove home, and I've been fine ever since, really, I have.
+<<EndPov "Back home">>

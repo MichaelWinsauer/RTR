@@ -125,40 +125,40 @@ In play order, phase by phase (proposal section 8). Each stub's comment says wha
 
 Revised against [LATER_STAGES_VISION.md](LATER_STAGES_VISION.md), see proposal section 7. Each line opens its venue for the later stages, introduces the people who'll be there, and climbs to level 2 of the ladder. Nothing sexual with these four until the doorway at the end of Stage 1.
 
-**Setup for each new line** *(done: all four lines exist as `STAGE1-STUB` structure, each starting with a hidden wait quest; the quests below have empty scene passages in `dev/quests/<key>/stage1/`. The gates to the main line and After Hours are in place, `offeredToBoss` starts at `null`, `$flags.bossArrangement` holds the choice. Boss 6 is titled "A Man He Knows" in the game, so it doesn't clash with the main line's The Introduction)* (Boss, Manager, Landlord; the Prof line exists): a `quests` array and a start quest in Define Quests, the key in `setup.questLines`, a `*_end` quest, a portrait at `images/characters/portraits/<key>.jpg`, optionally a ring color. The `quest: 0` fields left over in Define NPCs become the quest id.
+**Setup for each new line** *(done, and since 2026-12-03 every scene below is written; first: all four lines existed as `STAGE1-STUB` structure, each starting with a hidden wait quest; the quests below have empty scene passages in `dev/quests/<key>/stage1/`. The gates to the main line and After Hours are in place, `offeredToBoss` starts at `null`, `$flags.bossArrangement` holds the choice. Boss 6 is titled "A Man He Knows" in the game, so it doesn't clash with the main line's The Introduction)* (Boss, Manager, Landlord; the Prof line exists): a `quests` array and a start quest in Define Quests, the key in `setup.questLines`, a `*_end` quest, a portrait at `images/characters/portraits/<key>.jpg`, optionally a ring color. The `quest: 0` fields left over in Define NPCs become the quest id.
 
 **Boss** (7.2, venue: his office tower, floor 6 and upstairs)
-- [ ] Floor Six: Mom back on her old floor, "my former assistant", the coffee. Introduces her old colleagues and the woman at her old desk. Report or POV.
-- [ ] The Support Review: the device doesn't take on him, the pills, the drink. The player starts a file on him.
-- [ ] The Clip
-- [ ] The Arrangement: pay / offer Mom / break him with the Anchor. Sets `$mom.flags.offeredToBoss` (default `null` already). After Hours assumes he told her there would be "Thursdays" and that she gets a calendar invite for a "support review" on floor 6.
+- [x] Floor Six: Mom back on her old floor, "my former assistant", the coffee. Introduces her old colleagues and the woman at her old desk. Report or POV. *Written 2026-12-03.*
+- [x] The Support Review: the device doesn't take on him, the pills, the drink. The player starts a file on him. *Written 2026-12-03.*
+- [x] The Clip *Written 2026-12-03.*
+- [x] The Arrangement: pay / offer Mom / break him with the Anchor. Sets `$mom.flags.offeredToBoss` (default `null` already). After Hours assumes he told her there would be "Thursdays" and that she gets a calendar invite for a "support review" on floor 6. *Written 2026-12-03: pay = his support at half price, or offer Mom; the Anchor fails on him (`$flags.bossAnchorTried`), then the choice comes back.*
 - [x] After Hours: this is Mom's 5.10 (`mom_afterHours`), already in her line. *Written.*
-- [ ] The Introduction: names the supplier. **Add it to the requirements of `main_supplier`.**
+- [x] The Introduction: names the supplier. **Add it to the requirements of `main_supplier`.** *Written 2026-12-03 (A Man He Knows): free on the mom branch, a $5,000 fee on the pay branch.*
 
 **Manager** (7.3, venue: the diner)
-- [ ] Three Shifts: the scene. *(The weekly rule with the fine is built: "The diner deal" in Define Tasks.)*
-- [ ] The Debrief: the Veil goes into the diner. **Add it to the requirements of `main_dinerIncident`.**
-- [ ] The Regulars: the construction crew, the trucker, the old regular.
-- [ ] Sales Report: "eighteen percent on her days". Waits for `main_dinerIncident`.
-- [ ] The Uniform: every weekday and a cut. *(It moves her Diner Shift to stage 3, `working_diner3`: that activity needs the uniform media.)*
-- [ ] Cover Shift: Mom takes a shift in the new uniform. Needs a one-off way to put her at the diner (an event, or a one-off task).
-- [ ] The Closing Keys
+- [x] Three Shifts: the scene. *(The weekly rule with the fine is built: "The diner deal" in Define Tasks.)* *Written 2026-12-03.*
+- [x] The Debrief: the Veil goes into the diner. **Add it to the requirements of `main_dinerIncident`.** *Written 2026-12-03.*
+- [x] The Regulars: the construction crew, the trucker, the old regular. *Written 2026-12-03.*
+- [x] Sales Report: "eighteen percent on her days". Waits for `main_dinerIncident`. *Written 2026-12-03.*
+- [x] The Uniform: every weekday and a cut. *(It moves her Diner Shift to stage 3, `working_diner3`: that activity needs the uniform media.)* *Written 2026-12-03.*
+- [x] Cover Shift: Mom takes a shift in the new uniform. Needs a one-off way to put her at the diner (an event, or a one-off task). *Written 2026-12-03: told as her POV inside the quest, with a jump to the evening; her schedule for the day is not changed.*
+- [x] The Closing Keys *Written 2026-12-03.*
 
 **Landlord** (7.1, venue: his apartment and outings; the tasks are built, STAGE1_TASKS.md 4b)
 - [x] The Helpers: no scene of its own. *Built: the two stages of the help task, the same for both, three versions each with a POV (the one-line CCTV clips are gone).*
-- [ ] What He Saw: his footage, shown like a home video.
+- [x] What He Saw: his footage, shown like a home video. *Written 2026-12-03.*
 - [x] ~~Card Night~~: dropped for now (2026-12-02). His three friends are introduced on The Walk.
-- [ ] The Review: he counts the desks and wants them to take him shopping (its set unlocks the shopping task). The weekly rule is the landlord deal (Define Misc), no rent raise here.
-- [ ] The Walk: to the pharmacy across the park, on his arm, past his three friends on the bench. Its set unlocks the walk task.
-- [ ] The Sale: long, quiet Saturdays. Ends together with the main line.
+- [x] The Review: he counts the desks and wants them to take him shopping (its set unlocks the shopping task). The weekly rule is the landlord deal (Define Misc), no rent raise here. *Written 2026-12-03.*
+- [x] The Walk: to the pharmacy across the park, on his arm, past his three friends on the bench. Its set unlocks the walk task. *Written 2026-12-03.*
+- [x] The Sale: long, quiet Saturdays. Ends together with the main line. *Written 2026-12-03.*
 - The Rival Tenant is cut.
 
 **Prof** (7.4, venue: the college; the line exists up to The Proposition)
 - [x] The Face of the Project: the evening after The Proposition. Unlocks her Study Group.
-- [ ] The List: the study group, with the athletes, the STEM club and the outsider.
-- [ ] The Pilot: the Veil in the lecture hall, the second emitter on him.
-- [ ] The Guest Lecture: Mom teaches one seminar, and the students respect her.
-- [ ] The Dean's Visit: the co-signed report, the raw data she wants, "if I ran this place", Fridays. *Gates `main_nightShift` (the lawyer needs the report the morning after that night).*
+- [x] The List: the study group, with the athletes, the STEM club and the outsider. *Written 2026-12-03.*
+- [x] The Pilot: the Veil in the lecture hall, the second emitter on him. *Written 2026-12-03.*
+- [x] The Guest Lecture: Mom teaches one seminar, and the students respect her. *Written 2026-12-03.*
+- [x] The Dean's Visit: the co-signed report, the raw data she wants, "if I ran this place", Fridays. *Gates `main_nightShift` (the lawyer needs the report the morning after that night).* *Written 2026-12-03.*
 - [x] The Letter: part of The Morning After (4.13). *Written into Morning After 3.*
 
 **Docs**

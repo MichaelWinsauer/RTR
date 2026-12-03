@@ -1,9 +1,202 @@
 :: Dean Visit [event prof_quest] {"position":"3900,1450","size":"100,100"}
-/* STAGE1-STUB: empty scene. Quest "The Dean's Visit" (prof_deansVisit), STAGE1_PROPOSAL.md 7.4.
-   The dean co-signs a preliminary report and asks for the raw data, which I cannot show her. In private he says what he would do "if I ran this place" and names his price: her, alone, after hours on Fridays. I do not answer yet.
-   The Morning After waits for this (the report is the shield in The Letter). */
-<<silent>><<SetBackground setup.getLocationBySysName("college").img>><</silent>>
-''STAGE1-STUB:'' this scene isn't written yet (The Dean's Visit, STAGE1_PROPOSAL.md 7.4).
+/* Quest "The Dean's Visit" (prof_deansVisit), STAGE1_PROPOSAL.md 7.4, 6. The conference room in the administration
+   building. $prof.callName (in an ironed shirt) has written the preliminary report of the pilot study himself, every word,
+   with a photo of $sister.callName at the whiteboard of Hall C on the cover, laughing, with sixty students behind her.
+   $dean.callName reads it, co-signs it, and then asks for the one thing I can't show her: the raw data, every reading
+   from the unit, timestamped, for the paper, and somebody from engineering to look at it. I deflect, badly. From here on
+   she is the obstacle. Then, alone in his office, he says what he would do "if I ran this place" (the pilot a program,
+   nobody asking for the inside of the boxes), reminds me of what I promised him in Faking It, and names his price for
+   Stage 2: her, on Fridays after six, when the building is empty, to "review the week". Polite academic language,
+   never crude. I don't answer yet.
+   This report is the shield in The Letter (main_morningAfter), and main_nightShift waits for this quest, so the copy I
+   take home exists the morning after. No device. */
+<<silent>><<SetBackground setup.getLocationBySysName("collegehallway").img>><</silent>>
+$prof.callName has ironed a shirt. It's light blue, and the creases down the sleeves are so sharp they look dangerous, and he keeps touching his collar as if he wants to make sure it's still there. He meets us at the bottom of the stairs in the administration building with a stack of bound copies under his arm, twelve of them, and he doesn't let me carry any.
 
+<<silently>>
+<<set _msgs = [
+{ who: $prof, text: "She's on time. She is always on time. I've worked here eighteen years, Mr. $player.surname, and I have never once arrived anywhere before $dean.callName." },
+{ who: $sister, text: "Maybe she sleeps in the conference room." },
+{ who: $prof, text: "I wouldn't rule it out, Miss $sister.surname." },
+]>>
+<</silently>>
+<<Chat _msgs>>
+
+$sister.callName came straight from a class. She's in a white blouse and the plaid skirt and, of course, the tights, and she has the attendance binders in a tote bag on her shoulder, all of them, with dates, because somebody asked her to keep them weeks ago and she did.
+
+<<linkreplace "The conference room">>
+<<silent>><<SetBackground setup.getLocationBySysName("college").img>><</silent>>
+The conference room is on the top floor, with portraits of former deans on the walls, every one of them a man with a mustache, and at the end of the long table, under the most recent of them, sits $dean.callName with a cup of tea and a legal pad. She has already drawn a line down the middle of the pad.
+
+$prof.callName hands out the copies. He does it carefully, one per person, cover side up, and I see $sister.callName see the cover and stop breathing for a second.
+
+<<Media "images/characters/sister/events/dean_visit/cover.jpg" 600>>
+/* the bound report on the conference table: the college crest at the top, the title, and a photo of the sister at the whiteboard in Hall C, laughing, a marker in her hand, the rows of students behind her */
+
+It's her. It's a photo from the Wednesday group, taken from somewhere near the top of Hall C: $sister.callName at the whiteboard with a marker in each hand, half turned toward the room, laughing at something somebody said, and behind her, filling the rows, sixty people with their notebooks open. Above it, under the college crest, it says <i>Ambient Attention Support in Large-Format Instruction: A Pilot Study. Preliminary Report.</i>
+
+<<silently>>
+<<set _msgs = [
+{ who: $sister, text: "You put me on the cover." },
+{ who: $prof, text: "The photograph was the clearest available illustration of the study conditions, Miss $sister.surname." },
+{ who: $sister, text: "I'm laughing in it. I look like I'm in a brochure." },
+{ who: $dean, text: "You look like somebody teaching a room that's paying attention. That's rarer than a brochure. Sit down, please, all of you, I have forty minutes." },
+]>>
+<</silently>>
+<<Chat _msgs>>
+
+<<linkreplace "Let her read">>
+She reads the whole thing in front of us. It's twenty-six pages, and she doesn't skim. She reads the way some people eat, steadily and without looking up, and every few pages she writes something on the left side of the line on her legal pad, and once, on page eleven, she writes something on the right side.
+
+$prof.callName wrote every word of it himself. I read it on the way over in the car. It's good, actually, in a dry, pompous, footnoted way: <i>observational design, informed participation, no adverse events recorded.</i> Attendance up a little more each week, survey scores up, three of the athletes off academic probation. It reads like a man who has wanted his name on something that mattered for eighteen years and finally got the chance.
+
+<<silently>>
+<<set _msgs = [
+{ who: $dean, text: "Ms. $sister.surname, the attendance figures. These are from your sheets?" },
+{ who: $sister, text: "Yes. Every session, with dates. I brought them, if you want to see." },
+{ text: "She lifts the tote bag. $dean.callName looks at the binders for a moment, then nods, and doesn't ask to see them, which somehow seems like the biggest compliment anybody has given $sister.callName all semester." },
+{ who: $dean, text: "Good. The survey I can believe. The attendance I can believe, because you counted it, and I watched the room. The behavioral readings..." },
+{ text: "She turns to page eleven. The right side of the line." },
+{ who: $dean, text: "...are presented as weekly averages for the whole hall. Mr. $player.surname, where do those come from?" },
+]>>
+<</silently>>
+<<Chat _msgs>>
+
+<<linkreplace "Answer her">>
+<<silently>>
+<<set _msgs = [
+{ who: $player, text: "From the unit. It reads the room constantly, movement, heat, a few other things, and then we turn that into the numbers you see there." },
+{ who: $dean, text: "We meaning you." },
+{ who: $player, text: "My company, yes. We have an analyst who..." },
+{ who: $dean, text: "I'm sure he's very good. I'll co-sign this, it's a preliminary report and it's an honest one as far as it goes, and frankly it's the best thing this department has sent me in years." },
+]>>
+<</silently>>
+<<Chat _msgs>>
+
+She uncaps a fountain pen, signs on the last page under $prof.callName's signature, and dates it. $prof.callName watches the pen the whole way, and when she's done, he lets out a breath through his nose, very quietly, like a man setting down something heavy he didn't want anybody to see him carry.
+
+Then she screws the cap back on.
+
+<<silently>>
+<<set _msgs = [
+{ who: $dean, text: "For the paper, I'll need the raw data. All of it. Every reading the device took, per session, with timestamps, not the averages. And I'd like somebody from our engineering faculty to look at the unit itself, nothing invasive, just so that when a reviewer asks me what was in the ceiling, I can tell them." },
+]>>
+<</silently>>
+<<Chat _msgs>>
+
+It's a perfectly reasonable request. It's the request I would make, if I were her. The raw logs would show what the room was set to, and when, and that there's a ninth channel over the lectern with a profile of its own, and the averages are the only part of any of it that I can let out of the building.
+
+<<silently>>
+<<set _msgs = [
+{ who: $player, text: "Sure, I mean, that makes sense. The thing is, the raw readings aren't really stored in a format that... a lot of it is proprietary, the firmware, and we have other clients with the same hardware, so I'd have to check what we can actually share without..." },
+{ text: "I can hear myself, and I don't love it. $sister.callName is looking at me sideways. I've watched her let people think she agrees with them my whole life, and I can tell she's never seen me need it." },
+{ who: $dean, text: "Then check, Mr. $player.surname. Take whatever time you need. I don't put my name on a paper I can't reproduce, and I've never yet met a reviewer who accepted 'proprietary' as a methodology." },
+{ who: $player, text: "Of course. I'll talk to my team." },
+{ who: $dean, text: "Thank you. I look forward to it." },
+]>>
+<</silently>>
+<<Chat _msgs>>
+
+She closes the report and squares it on the table, and there's nothing in her face at all, no suspicion, no warmth, just the line down the middle of her legal pad and one note on the right side of it. She's polite to me in a way that makes me feel like I'm the one being reviewed. Then she turns to $sister.callName and smiles, really smiles, for the first time.
+
+<<silently>>
+<<set _msgs = [
+{ who: $dean, text: "Ms. $sister.surname, would you walk me down? I'd like to hear how you got sixty people into a room for calculus, and I suspect the report left out the interesting parts." },
+{ who: $sister, text: "Oh. Sure, of course. It was mostly a bagel." },
+]>>
+<</silently>>
+<<Chat _msgs>>
+
+They leave together, the dean's heels and $sister.callName's flats on the stairs, and $sister.callName is already talking with her hands. $prof.callName collects the remaining copies one by one, slowly, and keeps one back, which he gives to me.
+
+<<linkreplace "Walk him back to his office">>
+His office looks exactly the way it did the night I first pushed the door open without knocking: the laminated OFFICE HOURS TUE 2-3, the books stacked wherever gravity allowed, the yellow circle of the desk lamp. There's a new bag of lemon drops in the cut-glass dish on the corner of the desk. He doesn't offer me one.
+
+He sits down, and looks for a while at the wall where there aren't any portraits.
+
+<<silently>>
+<<set _msgs = [
+{ who: $prof, text: "She'll ask again. You understand that. She asks everything again, and she writes down the answer both times, and compares them." },
+{ who: $player, text: "I got that impression, yeah." },
+{ who: $prof, text: "A dean who asks for raw data is a dean who's looking for a reason, Mr. $player.surname. She hasn't found one yet. She's an excellent administrator, and excellent administrators always find one eventually." },
+]>>
+<</silently>>
+<<Chat _msgs>>
+
+He takes a lemon drop for himself, unwraps it, and puts it in his cheek, and talks around it.
+
+<<silently>>
+<<set _msgs = [
+{ who: $prof, text: "If I ran this place, the pilot would be a program by next autumn, with a budget line and a committee chaired by somebody sensible. A program gets reviewed every five years, by people who mostly want to go to lunch. Nobody would ask to look inside your little boxes. Nobody would think to." },
+{ who: $player, text: "And how does somebody end up running this place?" },
+{ who: $prof, text: "Deans leave. They're promoted, or recruited, or they lose a vote of confidence over something regrettable. It happens more often than you'd think, and usually for less. Her term ends next year in any case." },
+{ text: "He says it to the wall, mildly, the way he might mention the weather in a town he's never been to." },
+]>>
+<</silently>>
+<<Chat _msgs>>
+
+Since the pilot he's been in a better mood on Tuesdays. The department secretary told $sister.callName he's started humming in the corridor. I set the lectern to make him like being agreed with, and somewhere between then and now he's started to want the office of the person who gets agreed with the most.
+
+<<linkreplace "Let him get to it">>
+<<silently>>
+<<set _msgs = [
+{ who: $prof, text: "You stood in this office, Mr. $player.surname, when your $sister.relation was failing my course, and you promised me a noticeable improvement in her wardrobe, and more. I remember the word. More." },
+{ who: $prof, text: "The wardrobe has been delivered, I'll grant you. I've had my Wednesdays, and my charts at noon, with half the department walking past. I've been patient, and I've been, I think, rather useful to you this afternoon." },
+{ who: $player, text: "You have." },
+{ who: $prof, text: "Then I would like Fridays. After six, when the building is empty and the secretary has gone home. Miss $sister.surname brings the week's numbers, and we review them properly, without interruptions, for as long as a proper review takes." },
+]>>
+<</silently>>
+<<Chat _msgs>>
+
+He doesn't say anything else. He doesn't have to dress it up any further than that, and he knows I know what the review is, and he folds his hands on the desk and waits, with the lemon drop clicking against his teeth.
+
+I think about her on the stairs right now, talking with her hands and telling the dean about the bagel, and about the photo on the cover, and the tights she called armor.
+
+<<silently>>
+<<set _msgs = [
+{ who: $player, text: "Let me think about it." },
+{ who: $prof, text: "By all means. Think." },
+{ text: "He picks up a red pen and pulls a stack of exams toward him, which is how I know the meeting is over." },
+{ who: $prof, text: "But I'd think quickly, Mr. $player.surname. The dean doesn't strike me as a woman who waits for the end of a term." },
+]>>
+<</silently>>
+<<Chat _msgs>>
+
+<<linkreplace "Leave">>
+<<silent>><<SetBackground setup.getLocationBySysName("collegehallway").img>><</silent>>
+I find $sister.callName on the steps outside the administration building, sitting in the sun with her tote bag on her knees. The dean's car is just pulling out of the faculty lot.
+
+<<silently>>
+<<set _msgs = [
+{ who: $sister, text: "She asked me what I want to do after I graduate. Nobody's asked me that in a way where it felt like the answer mattered. I said I didn't know, and she said that was the right answer at my age, and to come see her when I did." },
+{ who: $sister, text: "What did $prof.callName want? He kept you forever." },
+{ who: $player, text: "Just numbers. He wants more of them." },
+{ who: $sister, text: "Of course he does. That man would marry a bar chart if it let him correct its grammar." },
+]>>
+<</silently>>
+<<Chat _msgs>>
+
+She bumps my shoulder with hers, stands up, and holds out her hand for the report. I give it to her. She looks at the cover again for a long moment, at herself laughing in front of sixty people, and then hands it back.
+
+<<silently>>
+<<set _msgs = [
+{ who: $sister, text: "Keep it somewhere safe, okay? I want to show it to $mom.callName, and then I never want to see it again." },
+]>>
+<</silently>>
+<<Chat _msgs>>
+
+At home I put it in the bottom drawer of my desk, under the warranty for a monitor I no longer own, and I don't answer $prof.callName that night, or the next.
+
+<<UpdateStat "+" "Reputation" 3>>
+<<UpdateStat "+" "Corruption" 2>>
+<<UpdateStat "+" "SisterRelation" 1>>
+<<Feel $sister "dean" 2>>
+<<ProfileLog $sister "On the Cover" "$prof.callName's preliminary report has her on the cover, laughing at the whiteboard with sixty students behind her, and the dean co-signed it. Afterward the dean asked her to walk her down and asked what she wants to do after college. $prof.callName asked me for something too: her, on Fridays, after six. I haven't answered.">>
 <<NextQuest $prof>>
 <<ReturnFromEvent>>
+<</linkreplace>>
+<</linkreplace>>
+<</linkreplace>>
+<</linkreplace>>
+<</linkreplace>>
+<</linkreplace>>

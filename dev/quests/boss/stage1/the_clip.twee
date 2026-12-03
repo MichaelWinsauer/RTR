@@ -1,8 +1,71 @@
 :: The Clip [event boss_quest] {"position":"3525,1600","size":"100,100"}
-/* STAGE1-STUB: empty scene. Quest "The Clip" (boss_clip), STAGE1_PROPOSAL.md 7.2.
-   His mail: a still of the clip from Business Relations. "Thought you'd like to know it's safe with me. For now." He never deleted it. Now it is a leash on me. */
-<<silent>><<SetBackground setup.getLocationBySysName("companystage1desk").img>><</silent>>
-''STAGE1-STUB:'' this scene isn't written yet (The Clip, STAGE1_PROPOSAL.md 7.2).
+/* Quest "The Clip" (boss_clip), STAGE1_PROPOSAL.md 7.2. A couple of days after The Support Review. A mail from him, no
+   subject, one attachment: a still of the clip I handed him with the $5,000 in Business Relations. "Thought you'd like to
+   know it's safe with me. For now." He never deleted it, and I never asked him to. Back then he told me that if anything
+   came back to him, the video is all this town would remember about her (Second Boss Confrontation). Now it is a leash on
+   me, and he wants me to know he's holding it. She's forty feet away and has no idea. No device, no choice: I don't
+   answer. The Arrangement follows. */
+<<silent>><<SetBackground $locations[14].img>><</silent>>
+The mail came in at 6:12 in the morning, which means he wrote it at home, probably in a bathrobe, probably with the first of the day's pills. There's no subject line. The sender is his own address, not his assistant's, and there's one attachment, a JPEG with a file name that's just a long number.
 
+The body is two lines, and the first one isn't really a line.
+
+<<silently>>
+<<set _msgs = [
+{ text: "<i>Mr. $player.surname, please find attached for your records.</i>" },
+{ text: "<i>Thought you'd like to know it's safe with me. For now.</i>" },
+]>>
+<</silently>>
+<<Chat _msgs>>
+
+I know what it is before I open it. I open it anyway, because not opening it would mean sitting here guessing, and I'd rather know.
+
+<<linkreplace "Open the attachment">>
+It's a still from the clip. Her bedroom, the lamp on the nightstand turned down low, the comforter pushed down to the foot of the bed. Her face is turned into the pillow and her hair is everywhere, and one of her hands is somewhere the frame doesn't need to show for anybody to know where it is. It's grainy from being paused in the middle of something. It's the frame he chose, out of the whole thing.
+
+<<Media "images/characters/mom/events/the_clip/still.jpg" 600>>
+/* The still on my monitor: a grainy, paused frame of mom in her bed at night, face in the pillow, the lamp low; my office around the screen */
+
+I made that video. I stood in the dark in our hallway with my phone through a gap in her door, and then I drove it to his office with five thousand dollars in an envelope, and slid it across his desk, and watched him watch it twice and then send it to his own phone, which I let him do, because that was the deal. When he handed my phone back, I wiped the screen on my jeans and asked him to be my client. I didn't ask him to delete anything. It didn't even cross my mind. I was so busy feeling clever that day that I forgot he could be clever too.
+
+He told me, too. Right there in his office, the day I offered him the deal, he said that if any of it ever came back to him, that video would be the only thing anybody in this town remembered about her. I heard it as a threat to her. I didn't hear that it was a threat to me, which is the part he's mailing me now.
+
+<<linkreplace "Close it">>
+<<silently>>
+<<set _msgs = [
+{ who: $mom, text: "Honey? You skipped lunch again, I can tell from here, you've got your hungry face on." },
+]>>
+<</silently>>
+<<Chat _msgs>>
+
+I click the window away so fast that I hit the wrong one first and close a spreadsheet $darius.name has been working on all morning. She's standing at the corner of my desk with a plate. There's a sandwich on it, cut corner to corner because that's how I liked them when I was seven, and an apple she's sliced and fanned out next to it, like we're on a cruise.
+
+<<silently>>
+<<set _msgs = [
+{ who: $mom, text: "Turkey and the good mustard. And don't just eat the sandwich and leave the apple, I know you." },
+{ who: $player, text: "Thanks. I'll eat the apple." },
+{ who: $mom, text: "You say that." },
+{ text: "She puts the plate down on top of a stack of invoices, squeezes my shoulder once on the way past, and goes back to her desk, where her headset is waiting and a client in Ohio has been on hold for three minutes. I hear her pick up. 'Hi, sorry about that! Now, where were we...'" },
+]>>
+<</silently>>
+<<Chat _msgs>>
+
+She has no idea. She sat across from him in his office two days ago with her hands flat on his desk and her face going red, and she has no idea that in a drawer somewhere in that office, or in his phone, or in some cloud account with a password like his birthday, there's this.
+
+<<linkreplace "Answer him">>
+I write him a reply. It's very calm and very professional, and it reminds him that the clip was part of a private agreement and that I expect it to stay private. I read it back and it sounds like a kid asking for his ball back, so I delete it.
+
+I write a second one that just says <i>Received.</i> That's worse. It sounds like I'm trying to sound like him.
+
+I don't write a third one. He didn't mail me to get an answer. He mailed me so I'd sit here at my desk with a sandwich going stale and think about him, and he's getting exactly what he wanted out of it, every minute I spend not deciding.
+
+I don't put it in the trash, because some stupid part of me is sure he'd find out. I drag it into the folder with his surname on it instead, next to the flat line and the photo of the pill organizer. A week ago that folder was research. It's slowly turning into a list of things I'm going to need one day.
+
+Then I eat the apple. She's watching from across the room, and it seems like the least I can do.
+
+<<UpdateStat "+" "Corruption" 2>>
 <<NextQuest $boss>>
 <<ReturnFromEvent>>
+<</linkreplace>>
+<</linkreplace>>
+<</linkreplace>>

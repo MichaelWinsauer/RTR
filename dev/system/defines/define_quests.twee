@@ -2137,9 +2137,10 @@
         requirementsText: [ "Wait for the day of the meeting" ],
     },
     /* ==== Stage 1, after The Proposition (STAGE1_PROPOSAL.md 7.4) ====================================================
-       STAGE1-STUB: everything from The List to prof_end is structure only. The scene passages are empty stubs, and the
-       requirements and timings are first guesses from the timeline (proposal section 8). The Letter (7.4, 7) is no quest
-       of its own: it is part of The Morning After (main_morningAfter). The Night Shift waits for prof_deansVisit.
+       Every scene of this line is written. The requirements and timings still follow the timeline of the proposal
+       (section 8). The Letter (7.4, 7) is no quest of its own: it is part of The Morning After (main_morningAfter).
+       The Night Shift waits for prof_deansVisit. The dean is $dean (Define NPCs): she counts the room in The List, asks
+       mom back in The Guest Lecture, co-signs the report and asks for the raw data in The Dean Visit.
        Her tasks of this line (Define Tasks): the Study Group (from here; its second stage after The List), Private
        Tutoring (a few sessions later, its own intro) and the Results with him (after The Pilot) */
     {
@@ -2184,7 +2185,7 @@
         ],
     },
     {
-    	/* 7.4, 4: the Veil goes into the lecture hall at night, with the hardware engineer. The second emitter on him */
+    	/* 7.4, 4: the Veil goes into Hall C at night, with the hardware engineer. A ninth emitter over the lectern, on him */
     	id: "prof_pilot",
     	next: "prof_guestLecture",
     	title: "The Pilot",
@@ -2198,8 +2199,8 @@
         returnPassage: "College",
         requirements: [ "setup.questDone('main_catalystNight')" ],
         requirementsText: [ "Wait for the next unit to be ready" ],
-        /* with the unit in the hall there are numbers to go over: she does that with him around noon (the scene
-           should set it up) */
+        /* with the unit in the hall there are numbers to go over: he asks for her to bring them to his office around
+           noon at the end of the scene */
         set: [ "setup.unlockTask('task_sister_prof_review', true)" ],
         notify: [ "New task for $sister.callName: Results with $prof.callName" ],
     },
@@ -2258,10 +2259,12 @@
    not visibly work on. Starts hidden and shows up after the handover (mom_briefing), when mom is his on-site consultant.
    Her tasks with him (Define Tasks): the progress meetings while his unit is built (Client Consultant), then On-site
    Support with its stages (Floor Six, The Support Review), and his status calls in the evening (micro event 56).
-   Gates: The Arrangement sets $mom.flags.offeredToBoss (mom_afterHours waits for it), The Introduction comes before
+   Gates: The Arrangement sets $mom.flags.offeredToBoss (mom_afterHours waits for it), A Man He Knows comes before
    The Supplier (main_supplier waits for it). The sister stays out of this line in Stage 1.
-   STAGE1-STUB: everything in this line is structure only. The scene passages are empty stubs, and the requirements
-   and timings are first guesses from the timeline (proposal section 8). */
+   Why the device does nothing to him (the flat line in The Support Review, the Anchor in The Arrangement): he has
+   corrupted himself so far that there is nothing left in him to push. Nobody knows that in Stage 1: I put it down to his
+   pills and his drink and keep a file on him. The requirements and timings are first guesses from the timeline
+   (proposal section 8). */
 <<set $boss.quests to [
     {
     	/* hidden: waits for the handover, then the line shows up */
@@ -2278,7 +2281,8 @@
     },
     {
     	/* 7.2, 1: mom back on her old floor as his "former assistant", the coffee, her old colleagues and the woman at
-    	   her old desk. Told at home, or as her end-of-day report with a POV passage. Her feelings toward him start here */
+    	   her old desk. She tells it at home, and the day is her POV passage (Floor Six POV, also in her end-of-day
+    	   report: setup.dayReports.mom.floor_six). Her feelings toward him start here */
     	id: "boss_floorSix",
     	next: "boss_supportReview",
     	title: "Floor Six",
@@ -2301,7 +2305,8 @@
     	   her support task (task_mom_onsite_support): her readings on his weak unit go far above what it can do, because
     	   she is afraid of him and my test sessions have taught her body what a test is. The scene should end with me
     	   noticing that: what is in her blood does more than the dial, the next step after the brain chemistry I read
-    	   about after The Diner Incident, and the reason substances matter later. Plays at his office ($locations[12]) */
+    	   about after The Diner Incident, and the reason substances matter later. Plays at his office ($locations[12]).
+    	   No set: the stage of the support task waits for this quest itself */
     	id: "boss_supportReview",
     	next: "boss_clip",
     	title: "The Support Review",
@@ -2333,14 +2338,16 @@
         requirementsText: [ "Wait a couple of days" ],
     },
     {
-    	/* 7.2, 4: more support hours on site, at a rate that hurts, and he knows about the clip. Pay, offer mom
-    	   (Thursdays after hours), or break him with the Anchor. Sets $flags.bossArrangement ("pay", "mom" or "anchor")
-    	   and $mom.flags.offeredToBoss (mom_afterHours plays or is skipped). The Anchor branch needs it unused this
-    	   week (setup.deviceUsesLeft) and costs a spike in the logs (setup.useDevice). Should use the Offer macro */
+    	/* 7.2, 4: he comes up to our office and wants more support on site, Thursdays after six, at half the rate, and he
+    	   lets me know he still has the clip. A row of offer cards: pay (the hours in the daytime, the support pays half from now
+    	   on: the set below), or offer mom (her Thursdays, no charge). Sets $flags.bossArrangement ("pay" or "mom") and
+    	   $mom.flags.offeredToBoss (mom_afterHours plays or is skipped). The Anchor is a third card, locked while it is
+    	   not owned, used this week or not charged: it fails on him (the whole charge, a nosebleed, a spike in its log,
+    	   $flags.bossAnchorTried), and then I still have to pick one of the other two */
     	id: "boss_arrangement",
     	next: "boss_introduction",
     	title: "The Arrangement",
-        task: "$boss.callName wants more of his consultant's hours, and he named a rate. He didn't mention the clip. He didn't have to.",
+        task: "$boss.callName has been dropping hints about more support hours. After that mail, I have a feeling he'll come and ask in person.",
         where: [ setup.getLocationBySysName("companystage1desk") ],
         whenTime: [1, 2, 3],
         whenDay: [0, 1, 2, 3, 4],
@@ -2350,14 +2357,17 @@
         returnPassage: setup.getLocationBySysName("companystage1desk").passage,
         requirements: [ "setup.questDone('main_crack')" ],
         requirementsText: [ "Let $boss.callName make his move" ],
+        /* the pay branch: he gets his hours at half the rate (project_boss_support pays 5000 a week until now) */
+        set: [ "$flags.bossArrangement === 'pay' && (setup.getProjectById('project_boss_support').reward = 2500)" ],
     },
     {
-    	/* 7.2, 6 (5 is After Hours in the line of mom, mom_afterHours): he names the supplier, for free if mom was
-    	   offered, for a fee on the pay branch. main_supplier waits for this */
+    	/* 7.2, 6 (5 is After Hours in the line of mom, mom_afterHours): I go to him for a source of compounds, and he
+    	   names the supplier over a whiskey he does not offer me. Free if I offered mom, a finder fee of $5,000 otherwise
+    	   (the set below). main_supplier waits for this */
     	id: "boss_introduction",
     	next: "boss_end",
     	title: "A Man He Knows",
-        task: "$boss.callName says he knows a man who can get me what I need for the formula. Knowing $boss.callName, the name won't come cheap.",
+        task: "Everything I read points at compounds no pharmacy sells. The only man I know with a pill organizer like an apartment building is $boss.callName.",
         where: [ setup.getLocationBySysName("companystage1desk") ],
         whenTime: [1, 2, 3],
         whenDay: [0, 1, 2, 3, 4],
@@ -2367,6 +2377,7 @@
         returnPassage: setup.getLocationBySysName("companystage1desk").passage,
         requirements: [ "setup.questDone('main_retailPitch')" ],
         requirementsText: [ "Land the big pitch first" ],
+        set: [ "$flags.bossArrangement !== 'mom' && setup.spend(5000, 'Finder fee for ' + $boss.callName)" ],
     },
     {
     	id: "boss_end",
@@ -2382,8 +2393,7 @@
 /* The diner manager (STAGE1_PROPOSAL.md 7.3, venue: the diner). Not a villain: in Stage 1 he is counting, not leering,
    and slowly losing control of his own diner. Starts hidden and shows up once she works shifts there.
    Gates: The Debrief comes before The Diner Incident (main_dinerIncident waits for it), the Sales Report after it.
-   STAGE1-STUB: everything in this line is structure only. The scene passages are empty stubs, and the requirements
-   and timings are first guesses from the timeline (proposal section 8). */
+   The requirements and timings are first guesses from the timeline (proposal section 8). */
 <<set $manager.quests to [
     {
     	/* hidden: waits for Stage 1 and her diner shifts */
@@ -2399,8 +2409,9 @@
         check: "setup.questDone('main_officialProductMeeting') && setup.taskUnlocked('task_sister_diner_shift')",
     },
     {
-    	/* 7.3, 1: the weekly rule, three shifts or a fine. Its set starts the rule ("The diner deal" in Define Tasks): the
-    	   count of the week and the fine show in the finance forecast, the fine is charged with the Monday bills */
+    	/* 7.3, 1: at the diner, a day she is not on. He wants three shifts a week or he hires a temp for $400 on my bill,
+    	   and writes it on an order slip. Its set starts the rule ("The diner deal" in Define Tasks): the count of the week
+    	   and the fine show in the finance forecast, the fine is charged with the Monday bills */
     	id: "manager_threeShifts",
     	next: "manager_debrief",
     	title: "Three Shifts",
@@ -2418,8 +2429,9 @@
         notify: [ "$sister.callName works at least three shifts a week at $diner.name now, or $manager.callName charges a fine" ],
     },
     {
-    	/* 7.3, 2: he has read the whole analysis and argued with every point. I pitch the Veil for the diner, he says
-    	   yes grudgingly. The first client with a Veil in the field. main_dinerIncident waits for this */
+    	/* 7.3, 2: he has read the whole analysis (a binder full of red pen) and argued every point with the analyst. I pitch
+    	   the Veil for the dining room, free, as a pilot, and he says yes grudgingly; two nights later the hardware engineer
+    	   puts it up over the pie case. The first room where it works on strangers. main_dinerIncident waits for this */
     	id: "manager_debrief",
     	next: "manager_regulars",
     	title: "The Debrief",
@@ -2441,8 +2453,9 @@
         ],
     },
     {
-    	/* 7.3, 3: one shift told through her report or a short POV passage. The construction crew, the trucker, the old
-    	   regular who has known her since her first shift. Her diner shift moves to the floor with them (stage 1) */
+    	/* 7.3, 3: an evening after a shift: Marisol was sick, and she had the booths for the first time. She tells it at the
+    	   kitchen table as a POV passage (The Regulars, The Regulars POV, The Regulars 2): the construction crew, a trucker,
+    	   Earl in booth four. Her diner shift moves to the floor with them (stage 1). Plays only on a day she worked there */
     	id: "manager_regulars",
     	next: "manager_salesReport",
     	title: "The Regulars",
@@ -2454,17 +2467,23 @@
         needsEvent: true,
         passage: "The Regulars",
         returnPassage: "Living Room",
-        requirements: [ "setup.questDone('main_gymMeeting')" ],
-        requirementsText: [ "Wait for a few more shifts" ],
+        requirements: [
+            "setup.questDone('main_gymMeeting')",
+            "setup.getTaskById('task_sister_diner_shift').lastCompletedAt === $date.dayCount",
+        ],
+        requirementsText: [
+            "Wait for a few more shifts",
+            "$sister.callName works a shift at $diner.name that day",
+        ],
     },
     {
-    	/* 7.3, 4: after The Diner Incident he comes in with the numbers. Eighteen percent more on her days, so her shifts
-    	   pay more (set), her diner shift reaches stage 2, and a day later she starts closing up for him in the evening
-    	   (task_sister_diner_cleaning, its own intro) */
+    	/* 7.3, 4: after The Diner Incident he comes in with three weeks of register tape. Eighteen percent more on her days,
+    	   so her shifts pay more (set), her diner shift reaches stage 2. His night guy is quitting and he asks whether she
+    	   stays late; a day later he asks her to close up (task_sister_diner_cleaning, its own intro) */
     	id: "manager_salesReport",
     	next: "manager_uniform",
     	title: "Sales Report",
-        task: "$manager.callName is coming by with a printout. He says it's good news, and he looks suspicious about it.",
+        task: "$manager.callName is coming by with three weeks of register tape and a highlighter. He says it's good news, and he looks suspicious about it.",
         where: [ setup.getLocationBySysName("companystage1meeting") ],
         whenTime: [1, 2, 3],
         whenDay: [0, 1, 2, 3, 4],
@@ -2479,7 +2498,8 @@
     {
     	/* 7.3, 5: a new uniform for the brand. It is a scene, not a task: her diner shift reaches its stage 3 (the
     	   uniform, working_diner3, with its own media). I negotiate her on every weekday and a cut (set: the shifts pay
-    	   more). Weekdays only: weekends are The Closing Keys and Stage 2 */
+    	   more, twenty-five a shift). Weekdays only: weekends are The Closing Keys and Stage 2. The three-shift rule
+    	   of the diner deal stays as it is */
     	id: "manager_uniform",
     	next: "manager_coverShift",
     	title: "The Uniform",
@@ -2497,7 +2517,8 @@
     },
     {
     	/* 7.3, 6: the sister is sick and mom covers a shift in the new uniform. The seed for mom joining later.
-    	   STAGE1-STUB: needs a one-off way to put her at the diner for the day (an event of its own or a one-off task) */
+    	   I am not at the diner, so her shift is a POV passage inside the quest (Cover Shift, Cover Shift POV, Cover Shift 3),
+    	   with a jump to the evening, not a schedule change: her plan is not touched for that day */
     	id: "manager_coverShift",
     	next: "manager_closingKeys",
     	title: "Cover Shift",
@@ -2515,7 +2536,7 @@
     {
     	/* 7.3, 7: end of Stage 1. He asks for her on closing shifts on weekends and offers me a share of those nights.
     	   The Stage 2 doorway: closing. Builds on her weekday Closing Up (task_sister_diner_cleaning): he has watched her
-    	   close for weeks, and now he wants the weekends, when nobody else is in */
+    	   close for weeks, and now he wants the weekends, when nobody else is in. He hands me her keys, and I say not yet */
     	id: "manager_closingKeys",
     	next: "manager_end",
     	title: "The Closing Keys",
@@ -2545,8 +2566,8 @@
    wants his friends to see what he has. Starts hidden and shows up once they go over to help him. Mom and the sister
    are treated alike here: the same tasks, the same stages (Define Tasks), and the rent deal in Define Misc.
    The Sale ends together with the main line (main_morningAfter): both are the Stage 2 openers.
-   STAGE1-STUB: everything in this line is structure only. The scene passages are empty stubs, and the requirements
-   and timings are first guesses from the timeline (proposal section 8). */
+   The scenes are written (dev/quests/landlord/stage1/). The requirements and timings are still first guesses from the
+   timeline (proposal section 8). */
 <<set $landlord.quests to [
     {
     	/* hidden: waits for the first visit of one of them (the tasks from the rent deal) */
@@ -2576,7 +2597,8 @@
     },
     {
     	/* 7.1, 2: he has his own cameras in the building and shows me a clip of the helpers on his old laptop, like a
-    	   home video he is proud of. Not blackmail: sharing. The footage exists, and it is worth something */
+    	   home video he is proud of. Not blackmail: sharing. The footage exists, and it is worth something. The scene only
+   plants it, nothing changes in the game */
     	id: "landlord_whatHeSaw",
     	next: "landlord_review",
     	title: "What He Saw",
@@ -2595,7 +2617,8 @@
     	/* 7.1, 4 (Card Night is dropped for now, it may come back later): he comes up to the office, counts the desks,
     	   and decides the company owes him a little more of their time. The weekly rule is the deal itself ("The
     	   landlord deal" in Define Misc), so this is no rent raise: he wants them to take him out, groceries first (set:
-    	   the shopping task for both). He also sees the Veil and wants one for his lobby */
+    	   the shopping task for both). He also sees the Veil and wants one for his lobby, and I give it to him for free
+   (set: $flags.landlordVeil, for Stage 2) */
     	id: "landlord_review",
     	next: "landlord_walk",
     	title: "The Review",
@@ -2612,13 +2635,15 @@
         set: [
             "setup.unlockTask('task_mom_landlord_shopping', true)",
             "setup.unlockTask('task_sister_landlord_shopping', true)",
+            "$flags.landlordVeil = true",
         ],
         notify: [ "New task for $mom.callName and $sister.callName: Groceries with $landlord.callName" ],
     },
     {
     	/* 7.1, 5: his knee, the pharmacy across the park, an arm to lean on. Past the bench by the pond where his three
     	   friends sit: the loudmouth, the quiet widower and the ex-military one, introduced here now that Card Night is
-    	   dropped. The first public outing, and from then on a task for both (set) */
+    	   dropped (Sal, Walt, the Colonel). The first public outing, and from then on a task for both (set). Part 1 (The
+   Walk) asks who walks him the first time and keeps the answer in walker (mom or sister) for part 2 (The Walk 2) */
     	id: "landlord_walk",
     	next: "landlord_sale",
     	title: "The Walk",
@@ -2629,6 +2654,7 @@
         active: false,
         needsEvent: true,
         passage: "The Walk",
+        walker: null,
         returnPassage: "Landlord Apartment",
         requirements: [ "setup.questDone('main_crack')" ],
         requirementsText: [ "Wait for $landlord.callName to ask" ],

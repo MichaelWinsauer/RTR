@@ -1,8 +1,133 @@
 :: Closing Keys [event manager_quest] {"position":"4025,1750","size":"100,100"}
-/* STAGE1-STUB: empty scene. Quest "The Closing Keys" (manager_closingKeys), STAGE1_PROPOSAL.md 7.3.
-   End of Stage 1. He asks for her on closing shifts on weekends and offers me a share of those nights. The fair warning of what "closing" will mean. Small revenge on the side: he mops, he says "Mr. Consultant". */
-<<silent>><<SetBackground setup.getLocationBySysName("diner").img>><</silent>>
-''STAGE1-STUB:'' this scene isn't written yet (The Closing Keys, STAGE1_PROPOSAL.md 7.3).
+/* Quest "The Closing Keys" (manager_closingKeys), STAGE1_PROPOSAL.md 7.3, 7. The end of the manager line in Stage 1, after
+   The Retail Pitch. The small revenge first: $manager.callName mops his own floor and calls me "Mr. Consultant", and I
+   give him back his old line about the floor. Then the ask: $sister.callName has closed up for him on weekdays for weeks
+   (task_sister_diner_cleaning), and now he wants her on weekend closing shifts, when the blinds are down and men who pay
+   stay after hours (the crew, a card game, the game on TV), and he offers me a share of those nights. He says out loud,
+   once, what closing will mean, so I can't say later he didn't: the fair warning, nothing explicit. He puts her set of
+   keys on the counter. I take them and give no answer: "Not yet." The Stage 2 doorway: closing.
+   A variant: whether she's on shift right now (setup.npcIsAt), or he picked a day she isn't.
+   Media (images/characters/sister/events/closing_keys/): floor.jpg (her at work, only when she's on shift), keys.jpg */
+<<silent>>
+	<<SetBackground setup.getLocationBySysName("diner").img>>
+	<<set _ckHere to setup.npcIsAt("sister", "diner")>>
+<</silent>>
+The first thing I see when I push the door open is $manager.callName with a mop. Not holding it for somebody, not pointing at a spot with it. Mopping. He's in his shirtsleeves with the cuffs rolled, working a puddle of what looks like a whole spilled milkshake in front of the counter, in long, bad, angry strokes that just push it around.
 
+He looks up at the bell, sees it's me, and keeps mopping.
+
+<<silently>>
+<<set _msgs = [
+{ who: $manager, text: "Mr. Consultant. Watch your step, it's strawberry." },
+{ who: $player, text: "Where's the night guy?" },
+{ who: $manager, text: "The night guy's a day guy now. Three weeks ago. Nobody tells me anything, I find out because he's standing at my grill at seven in the morning eating my bacon." },
+]>>
+<</silently>>
+<<Chat _msgs>>
+
+I lean on the end of the counter and watch him. I worked here for a year. I mopped this exact square of floor more times than I can count, mostly because he'd stand right about where I'm standing now and tell me to, and I'd be lying if I said I wasn't enjoying this.
+
+<<linkreplace "Say it">>
+<<silently>>
+<<set _msgs = [
+{ who: $player, text: "You missed a spot." },
+{ who: $manager, text: "I did not miss a spot." },
+{ who: $player, text: "Floor doesn't care how smart you are." },
+{ text: "He stops. He leans on the mop handle and looks at me for a long moment, and I think I've finally pushed it too far, and then the corner of his mouth goes, and he lets out one short laugh through his nose." },
+{ who: $manager, text: "Yeah, yeah. I earned that one. Sit down, I'll get you a coffee. You're not paying for it, which is the nicest thing I've ever done for you, so enjoy it." },
+]>>
+<</silently>>
+<<Chat _msgs>>
+
+He leans the mop against the pie case, which he used to yell at me for, and pours two coffees and sits down on the stool next to mine instead of standing behind the counter. That's new too. In a year of working here I never once saw him sit on the customer side.
+
+<<if _ckHere>>
+$sister.callName is working the booths. She lifts her chin at me from across the room, a quick hello she can do with both hands full, and goes on toward booth six with three plates up her arm. The pale blue dress, the little apron, the name tag. Every head she passes turns a few degrees and turns back, the way grass does in wind. In booth four, Earl looks at his eggs.
+
+<<Media "images/characters/sister/events/closing_keys/floor.jpg" 600>>
+/* Sister in the short pale blue diner uniform carrying three plates on one arm between the booths, glancing back toward the counter with a quick smile, customers turning their heads as she passes */
+
+$manager.callName watches her the whole way, not the way the booths watch her, more the way he'd watch the till.
+<<else>>
+$sister.callName isn't on today, which I realize after a minute is why he texted me today and not yesterday. Marisol is working the booths alone, a little slower, and in booth four Earl is reading the paper with his eggs, looking up between pages the way he used to.
+<</if>>
+
+<<linkreplace "Ask what he wants">>
+<<silently>>
+<<set _msgs = [
+{ who: $player, text: "You didn't ask me down here to watch you mop." },
+{ who: $manager, text: "No. Though I can tell you're getting your money's worth." },
+{ who: $manager, text: "She's been closing for me weeknights. You know that, you set it up. She's fast, she doesn't complain, she doesn't steal from the register, which you'd be amazed how rare that is. And she's honest about the men's room. Nobody's ever honest about the men's room." },
+{ who: $player, text: "I'm hearing a but." },
+{ who: $manager, text: "No but. A weekend. I want her for the weekends, Friday and Saturday nights, to close." },
+]>>
+<</silently>>
+<<Chat _msgs>>
+
+He turns his cup around on the saucer, one full turn, and lines the handle up with the edge of the counter before he goes on.
+
+<<silently>>
+<<set _msgs = [
+{ who: $manager, text: "Here's what weekend closing is, so we're clear. Friday, Saturday, I lock up at eleven. The crew's been asking if they can stay after. Watch the game on the big TV, play cards in the back booth. A couple of the truckers who lay over on Saturdays want in too. They'll pay a cover, a real one, not twenty bucks. And they want the kitchen open and somebody to bring the beer." },
+{ who: $player, text: "And they want her." },
+{ who: $manager, text: "They asked for her by name. Two of them asked twice." },
+{ who: $manager, text: "So I'm offering you a share. Every weekend night she closes, you get forty percent of the door. You'll make more off those two nights than off her whole week of shifts, I've done the numbers. You can check 'em, I know you will." },
+]>>
+<</silently>>
+<<Chat _msgs>>
+
+It's a good offer. That's the strange part. A year ago this man wouldn't have given me forty percent of a stale donut, and now he's sitting on the wrong side of his own counter with a number in his head he's clearly been carrying around for a week, waiting to say it to me.
+
+<<linkreplace "Tell him you'll think about it">>
+<<silently>>
+<<set _msgs = [
+{ who: $player, text: "I'll think about it." },
+{ who: $manager, text: "Think. Sure. But I'm gonna say one thing first, and then I'm not gonna say it again, so later you can't tell me I didn't." },
+{ text: "He doesn't look at me while he says it. He looks at the blinds along the front windows, still up, the parking lot bright behind them." },
+{ who: $manager, text: "After eleven with the blinds down, this isn't a diner. It's a room full of guys who had six beers and a bad week, and she's the only one in there who isn't one of them. I'll be there, I'll be at the register. But I'm pushing fifty, kid, and I like my teeth. I'm not gonna be the one who stops anything." },
+{ who: $player, text: "Is anything going to need stopping?" },
+{ who: $manager, text: "I don't know. That's what I'm telling you. I don't know, and I'm asking anyway, and you should think about what kind of guy that makes me before you think about what kind of guy says yes." },
+]>>
+<</silently>>
+<<Chat _msgs>>
+
+It's the most honest thing he's ever said to me. I'm almost touched, and then I'm not, because he still slid the number across first and the warning second, and we both noticed the order.
+
+<<linkreplace "Wait for the rest">>
+He reaches into his pocket and puts a ring of keys on the counter between our cups. Three keys and a little plastic tag, the blue of the sign, with nothing written on it yet.
+
+<<Media "images/characters/sister/events/closing_keys/keys.jpg" 600>>
+/* A small ring of three keys with a blank pale blue plastic tag lying on the diner counter between two coffee cups */
+
+<<silently>>
+<<set _msgs = [
+{ who: $manager, text: "Front, back, register. Her set. I had 'em cut Monday. You hold onto those. When you've done your thinking, you give 'em to her, or you bring 'em back and I never mention it again." },
+{ who: $player, text: "You had them cut before you asked me." },
+{ who: $manager, text: "I've been running this place twenty-two years, founder. I always cut the keys first." },
+]>>
+<</silently>>
+<<Chat _msgs>>
+
+I pick them up. They're warm from his pocket, and lighter than they look.
+
+<<silently>>
+<<set _msgs = [
+{ who: $player, text: "Not yet." },
+{ who: $manager, text: "Not yet's not no." },
+{ who: $player, text: "I know what it is." },
+]>>
+<</silently>>
+<<Chat _msgs>>
+
+He nods like that's what he expected, gets up, and takes the mop back from the pie case, and goes back to his milkshake. I finish my free coffee.
+
+Out in the car, I don't put the keys on my own ring. I put them in the glove box, between the registration and a fistful of drive-through napkins, and I sit there for a minute with the engine running and the glove box still open, looking at the little blank tag, before I close it and drive home.
+
+<<UpdateStat "+" "Corruption" 2>>
+<<ProfileLog $sister "The closing keys" "$manager.callName wants her on weekend closing shifts, after eleven, with the blinds down and the crew and the truckers staying behind for cards and beer, and offered me forty percent of the door. He told me, once, that he wouldn't be the one to stop anything. He gave me her set of keys. I said not yet.">>
 <<NextQuest $manager>>
 <<ReturnFromEvent>>
+<</linkreplace>>
+<</linkreplace>>
+<</linkreplace>>
+<</linkreplace>>

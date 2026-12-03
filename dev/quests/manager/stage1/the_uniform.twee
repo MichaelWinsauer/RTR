@@ -1,8 +1,188 @@
 :: The Uniform [event manager_quest] {"position":"3775,1750","size":"100,100"}
-/* STAGE1-STUB: empty scene. Quest "The Uniform" (manager_uniform), STAGE1_PROPOSAL.md 7.3.
-   A new uniform for "the brand". I negotiate her on every weekday (weekends are The Closing Keys and Stage 2), plus a cut. He grumbles and agrees. Level 1. Her Diner Shift task moves to its stage 3 with the uniform (working_diner3, its own media), and the quest set makes the shifts pay more. */
+/* Quest "The Uniform" (manager_uniform), STAGE1_PROPOSAL.md 7.3, 5. After The Profit Party. $manager.callName comes to the
+   meeting room with a catalog and one page folded down: a new uniform for "the brand", quoted back at me from my own
+   analysis. One of the asks that come from the other side (proposal 3.1): it's her job, and it isn't demanding. He asks me,
+   not her. I give him weekdays (the weekends stay mine to price later: The Closing Keys and Stage 2) and a cut, twenty-five
+   more a shift (the quest's set raises the shift's revenue). She walks in on the catalog, teases him out of the room, and
+   then asks me who it's for. Ten minutes later she sends a photo from the restroom with the page held against her. Level 1 (Charm).
+   Her Diner Shift moves to its stage 3 with the uniform (working_diner3, Task Sister Diner Shift 3), through the stage's
+   quest gate, not here. The dress: pale blue like the sign, white buttons down the front, the logo over the chest, a
+   little apron and a name tag (the same as in the stage 3 POV).
+   Media (images/characters/sister/events/the_uniform/): catalog.jpg, doorway.jpg, mirror.jpg (the office restroom, the
+   catalog page held against her, not the real dress: that first shows up in the stage 3 POV) */
 <<silent>><<SetBackground setup.getLocationBySysName("companystage1meeting").img>><</silent>>
-''STAGE1-STUB:'' this scene isn't written yet (The Uniform, STAGE1_PROPOSAL.md 7.3).
+$manager.callName is in the meeting room twenty minutes before we said, which for a man who once told me punctuality is for people who don't have a grill to watch is close to a medical event. He's taken a coffee from our machine and hasn't touched it. In front of him on the table there's a glossy catalog with one page folded down at the corner, and he has his hand flat on the cover, the way you'd hold down a stack of papers in the wind.
 
+<<silently>>
+<<set _msgs = [
+{ who: $player, text: "You're early. Should I be worried?" },
+{ who: $manager, text: "You should sit down, is what you should be. I had to park in the loading zone and the guy downstairs already looked at me twice." },
+{ who: $player, text: "That's $landlord.callName's spot. He looks at everybody twice." },
+{ who: $manager, text: "Then I'll make it quick." },
+]>>
+<</silently>>
+<<Chat _msgs>>
+
+He doesn't make it quick. He takes a folded printout out of his jacket first, and I recognize it before he's got it open: page eleven of the analysis we wrote for him, the part with the bar charts. Somebody has gone over one sentence in yellow highlighter so many times that the paper has gone soft.
+
+<<linkreplace "Let him read it to you">>
+<<silently>>
+<<set _msgs = [
+{ who: $manager, text: "Your words, founder. 'A consistent visual identity across all customer touchpoints.' I had my nephew explain it to me. Took him twenty minutes and he charged me a pizza." },
+{ who: $player, text: "It means the sign and the menus and the napkins should look like they came from the same place." },
+{ who: $manager, text: "That's what I said. He told me no, it's deeper than that. Anyway, I got to thinking about my touchpoints." },
+]>>
+<</silently>>
+<<Chat _msgs>>
+
+I wrote that sentence at two in the morning because the report looked thin and $darius.name had gone home. It is the single worst sentence I have ever typed, and here it is, highlighted, in the hands of the man who used to make me mop the walk-in. I have to look at the window for a second.
+
+Then he opens the catalog to the folded page and turns it around so it faces me, and pushes it across the table with two fingers.
+
+<<Media "images/characters/sister/events/the_uniform/catalog.jpg" 600>>
+/* A glossy catalog page, Restaurant and Hospitality Apparel: a smiling model in a short pale blue waitress dress with white buttons down the front, a little white apron, a name tag, standing perfectly still with her hands folded */
+
+The girl in the photo is smiling with her whole face. The dress is pale blue, the exact blue of the $diner.name sign, with white buttons all the way down the front and a skirt that ends where a skirt in a restaurant has no business ending. There's a little white apron with a pocket, and a name tag. The page number is in the corner. Somebody, presumably him, has drawn a circle around the price.
+
+<<linkreplace "Hear him out">>
+<<silently>>
+<<set _msgs = [
+{ who: $manager, text: "Comes in the blue from the sign. I checked it against the sign. I took the page outside and held it up." },
+{ who: $player, text: "That's very thorough of you." },
+{ who: $manager, text: "Don't. Look, I'm not stupid, kid, I can read my own register. Since your thing went in the ceiling, I'm up. Since that night with the big guy at the counter, I'm up more, and on her days I'm up the most. People come in for the pie and they come back for her, and I didn't build that and I'm not gonna pretend I did." },
+{ who: $manager, text: "So if she's what brings them in, I figure she should look like she belongs to the place. Like the sign. Every shift, weekends too, weekends are when the families come and the truckers lay over." },
+]>>
+<</silently>>
+<<Chat _msgs>>
+
+He says it the way he orders hamburger buns, with no expression at all. He isn't looking at the girl in the photo. He's looking at the circle around the price, and then at me, waiting for my price, and that's what surprises me most. He came here to ask me. He didn't ask her, he didn't just order the dresses and hang one in her locker and let her deal with it. He drove across town and parked in a loading zone to ask the guy who signs her timesheet.
+
+<<silently>>
+<<set _msgs = [
+{ who: $player, text: "Did you ask her about this?" },
+{ who: $manager, text: "She works for you. I figured I'd talk to whoever's in charge of the merchandise." },
+{ text: "He hears it about a second after he's said it, and he winces, and I watch him decide not to take it back." },
+{ who: $manager, text: "You know what I mean." },
+]>>
+<</silently>>
+<<Chat _msgs>>
+
+I do. And I find, a little to my surprise, that I don't mind it as much as I should.
+
+<<linkreplace "Name your terms">>
+<<silently>>
+<<set _msgs = [
+{ who: $player, text: "Weekdays. Monday to Friday, she wears it on every shift. Weekends she wears whatever she wore before." },
+{ who: $manager, text: "Weekends are where the money is." },
+{ who: $player, text: "I know. That's why I'm not giving them to you for the price of a dress." },
+{ text: "He narrows his eyes at me like I'm a delivery that came in short, and for a second I think he's going to argue. Then he just writes something on the corner of the printout, which is worse." },
+{ who: $player, text: "And her shifts get more expensive. If she's the brand, the brand costs more. Forty more a shift." },
+{ who: $manager, text: "Fifteen." },
+{ who: $player, text: "You just told me you're up the most on her days." },
+{ who: $manager, text: "I told you that in confidence." },
+{ who: $player, text: "Thirty-five, and you pay for the dresses. All of them, not one, she's not washing it in the sink every night." },
+{ who: $manager, text: "Twenty-five, I pay for three, and if one of them comes back with a hole in it you're buying the fourth. That's my number, kid. I've got pie to order." },
+]>>
+<</silently>>
+<<Chat _msgs>>
+
+Twenty-five is more than I expected to get, which means I should have asked for more. I tell him twenty-five is fine, and we shake on it over the catalog. His hand is dry and hard and he lets go fast, like he's afraid I'll ask for a cut of that too.
+
+<<linkreplace "Somebody knocks">>
+The door opens before either of us says come in. $sister.callName leans in with her laptop under one arm and the projector cable in her other hand, which she's been hunting since lunch, and stops when she sees who's at the table.
+
+<<Media "images/characters/sister/events/the_uniform/doorway.jpg" 600>>
+/* Sister in the meeting room doorway in office clothes, laptop under her arm and a coiled cable in her hand, eyebrows up, looking at the open catalog on the table */
+
+<<silently>>
+<<set _msgs = [
+{ who: $sister, text: "$manager.name. Are you here to complain about my coffee pouring again? Because I've been practicing. I can do the thing where you don't spill on the saucer now." },
+{ who: $manager, text: "Your pouring's fine." },
+{ who: $sister, text: "That's the nicest thing you've ever said to me. What's that?" },
+]>>
+<</silently>>
+<<Chat _msgs>>
+
+He actually moves his hand toward the catalog, like he's going to close it, and then doesn't, because that would look worse. She comes around the table, sets the cable down and turns the catalog toward herself with one finger, exactly the way he turned it toward me.
+
+She looks at the photo for a long time. Long enough that he picks up his cold coffee and drinks some of it.
+
+<<silently>>
+<<set _msgs = [
+{ who: $sister, text: "Is this the new uniform, or are you starting a second business I should know about?" },
+{ who: $manager, text: "It's for the brand." },
+{ who: $sister, text: "The brand. Okay. Has the brand seen how short this is? Because I'm a little worried about the brand, $manager.name, I think it's going to catch a cold." },
+{ who: $manager, text: "It comes in the blue from the sign." },
+{ who: $sister, text: "Oh, well, then." },
+]>>
+<</silently>>
+<<Chat _msgs>>
+
+He stands up. He folds the printout back along its old creases, puts it in his jacket, and tells me he'll have the dresses in by Monday, and on his way past her he says, not quite to her, that she'll look nice in it. Then he's gone, and she listens to the elevator doors close down the hall before she says anything at all.
+
+<<linkreplace "Wait for her">>
+<<silently>>
+<<set _msgs = [
+{ who: $sister, text: "You already said yes, didn't you." },
+{ who: $player, text: "I said weekdays." },
+{ who: $sister, text: "Weekdays. That's very generous of you. I'll make sure to bring a coat on Saturdays." },
+{ who: $player, text: "He pays twenty-five more per shift. Which goes to us, which means it goes to you, eventually, in the form of a much nicer office chair." },
+{ who: $sister, text: "I like my chair." },
+]>>
+<</silently>>
+<<Chat _msgs>>
+
+She tugs at the folded corner of the catalog page and smooths it flat, then folds it down again along the same line. She has very nice nails this week, dark red. I don't think she knows she's doing it.
+
+<<silently>>
+<<set _msgs = [
+{ who: $sister, text: "Can I ask you something, and you answer it honestly, and you don't do the thing where you make it a joke so I can't tell?" },
+{ who: $player, text: "Sure." },
+{ who: $sister, text: "Is this for him, or is it for you?" },
+]>>
+<</silently>>
+<<Chat _msgs>>
+
+I think about lying. It would be easy. It's for the numbers, it's for the company, he asked and it's good money. All true. She'd believe it, too, and she'd wear the dress for the numbers and hate it a little every day.
+
+<<silently>>
+<<set _msgs = [
+{ who: $player, text: "It's for the numbers. And a little bit for me, if I'm honest. I'd like to see it." },
+{ text: "She looks at me for a moment, and then she laughs, short, mostly through her nose, like I've told her something she already knew and she's relieved I said it out loud." },
+{ who: $sister, text: "Okay. That I can work with. For him I'd have thrown it at you." },
+{ who: $sister, text: "But if Earl has a heart attack in booth four, that's on you. He's eighty. He's known me since I was the new girl who couldn't carry three plates." },
+{ who: $player, text: "Earl's tougher than he looks." },
+{ who: $sister, text: "Earl tips in nickels and calls me young lady. He is exactly as tough as he looks." },
+]>>
+<</silently>>
+<<Chat _msgs>>
+
+She picks up the cable and the laptop and goes to find whoever she was setting up the projector for. She doesn't look back at the catalog on her way out. I notice that, because she's the kind of person who always looks back at things.
+
+<<linkreplace "Get back to work">>
+When I get up to go back to my desk, the catalog isn't on the table anymore. .callName didn't take it, I watched him leave with nothing but his printout, and I didn't see her pick it up. I manage about ten minutes of invoices before my phone buzzes and explains it.
+
+<<Media "images/characters/sister/events/the_uniform/mirror.jpg" 600>>
+/* A mirror selfie in the office restroom: Sister in her blouse and office skirt, holding the torn-out catalog page flat against her body like a paper doll, the printed dress lined up over her own, her bare legs below where the printed hem ends, phone in her other hand */
+
+It's the restroom down the hall, the one with the hand dryer that sounds like a jet engine. She's torn the page out of the catalog and is holding it flat against herself, the printed dress lined up over her blouse like a paper doll, the girl's smiling face somewhere under her chin. Below the bottom of the page it's just her, her legs and the black office skirt she's actually wearing, which ends a good few inches lower than the paper one. It's a very precise demonstration of where the hem is going to be.
+
+The message under it says: for science. be honest.
+
+I start to type something three times and delete it three times. In the end I send back a thumbs up, which is the dumbest possible answer, and a second later I hear her laugh all the way from the restroom, through two doors and the hum of the air.
+
+<<UpdateStat "+" "SisterExhibition" 2>>
+<<UpdateStat "+" "SisterCorruption" 1>>
+<<UpdateStat "+" "Corruption" 1>>
+<<Feel $sister "manager" -1>>
+<<Feel $sister "player" 1>>
+<<ProfileLog $sister "The new uniform" "$manager.callName brought a catalog to the office and asked me, not her, about a new uniform for $diner.name. I gave him her weekdays and took twenty-five more a shift. She asked if it was for him or for me, and laughed when I told her the truth.">>
+<<ProfileMemory $sister "For science" "A photo from the office restroom: the catalog page held flat against her like a paper doll, to show me exactly where the hem would be. For science, she wrote. Be honest.">>
 <<NextQuest $manager>>
 <<ReturnFromEvent>>
+<</linkreplace>>
+<</linkreplace>>
+<</linkreplace>>
+<</linkreplace>>
+<</linkreplace>>
+<</linkreplace>>

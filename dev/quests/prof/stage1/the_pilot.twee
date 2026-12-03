@@ -1,8 +1,150 @@
 :: The Pilot [event prof_quest] {"position":"3650,1450","size":"100,100"}
-/* STAGE1-STUB: empty scene. Quest "The Pilot" (prof_pilot), STAGE1_PROPOSAL.md 7.4.
-   Night, the empty lecture hall, with the hardware engineer. The Veil goes in. He asks if it works on him. I tell him it is calibrated away from the podium and add a second emitter that is not. Now there are numbers, and he wants her to go over them with him in his office around noon: the quest set unlocks her task Results with him. */
+/* Quest "The Pilot" (prof_pilot), STAGE1_PROPOSAL.md 7.4, 4. After eleven weeks of committees, the Veil finally goes
+   into Hall C, his Tuesday lecture hall and her Wednesday study group, at night, with $brian.name on the ladder. The
+   client housing for the hall: the disk sits above the ceiling tiles, and its eight emitters replace the grilles of the
+   dead PA speakers. $prof.callName comes to supervise and asks if it works on him. I tell him it is calibrated away from
+   the podium and that he is the control group. Once he has gone, $brian.name adds a ninth emitter on its own channel,
+   aimed at the lectern (the "one extra emitter pointed at the podium" of The Letter, morning_after.twee): a different
+   profile for one man, which makes him a long-term subject. $brian.name points out that she stands near there on
+   Wednesdays, and I hadn't thought of it. Before he leaves, $prof.callName wants the weekly numbers brought to his office
+   around noon, by her: the quest set unlocks her task Results with him (task_sister_prof_review).
+   A client unit, not one of my charged devices, so no quest device and no setup.useDevice: only the pulse when the
+   room switches on (the Veil hits everyone in it, me included). */
 <<silent>><<SetBackground setup.getLocationBySysName("college").img>><</silent>>
-''STAGE1-STUB:'' this scene isn't written yet (The Pilot, STAGE1_PROPOSAL.md 7.4).
+It took the college eleven weeks, two committees, an ethics form with a section called "Anticipated Discomfort" and one fire inspection to let us screw eight speakers into a ceiling. The fire inspector was the only one who asked a sensible question, which was whether the boxes got hot, and when $brian.name told him no, he signed and went to lunch.
 
+So at a quarter past nine on a weeknight I'm carrying one end of a ladder down the main corridor of the east building, and $brian.name is carrying the other end and a toolbox and, in a padded case strapped across his chest like a baby carrier, the $company.devices.valenxVeil.name.
+
+<<linkreplace "Hall C">>
+The hall is dark except for the green exit signs and a strip of light under the projector booth. When I find the switches, the fluorescent tubes come on row by row, going up toward the back, and it looks smaller empty than it did with sixty people in it. Somebody has left a half-finished related-rates problem on the whiteboard, and a bagel wrapper on the front desk.
+
+$prof.callName is already there. He's sitting in the first row in his coat, with a thermos and a set of keys on a ring the size of a bracelet, which he holds up as we come in, so we'll know who let us in.
+
+<<silently>>
+<<set _msgs = [
+{ who: $prof, text: "Facilities was going to send a man to supervise you. I explained to them that it's my lecture hall and my study, and that I'd rather supervise you myself than have their man eat his dinner in my front row." },
+{ who: $player, text: "That's really nice of you. It's going to be pretty boring, though, it's mostly ladders." },
+{ who: $prof, text: "I've sat on the curriculum committee for nine years, Mr. $player.surname. I have a great tolerance for boredom." },
+]>>
+<</silently>>
+<<Chat _msgs>>
+
+$brian.name sets the ladder up under the first speaker grille, halfway along the left wall, and goes up without a word. The college's PA system died, according to the facilities office, in 2011. Nobody ever took the speakers down, so the hall has eight round grilles in the ceiling tiles that haven't made a sound in years, and in about two hours they'll be the only part of this room that's doing anything.
+
+<<linkreplace "Hand him the parts">>
+It goes slowly, and it's mostly what I said it would be. $brian.name unscrews a grille, pulls out a dusty old speaker with two fingers, like something dead, and hands it down to me. I hand him up an emitter. He wires it, tests it with a little meter, and screws the grille back on, and then we move the ladder.
+
+He's more talkative than he used to be. He wears shirts with buttons now, and somewhere around the fourth speaker he tells me about a guy on a forum who's been arguing with him for three weeks about grounding, and how the guy is wrong, and how he's going to post a photo of this installation without saying what it is, just to make him wonder. Every time $prof.callName gets up to stretch his legs, though, $brian.name goes quiet and busies himself with the meter until he sits back down.
+
+<<silently>>
+<<set _msgs = [
+{ who: $prof, text: "And this one device, in the ceiling, reaches everyone in the room? The back row as well?" },
+{ who: $brian, text: "Hm. Yeah. If the map's right." },
+{ who: $prof, text: "The map." },
+{ who: $player, text: "It has to learn the room first, where the walls are, how sound and heat move around, where people sit. $brian.name walked the whole hall with a tablet last week while you were at a faculty meeting. That's the map." },
+{ who: $prof, text: "I see. Like a dog learning a new house." },
+{ who: $brian, text: "Uh. Sort of. Not really." },
+]>>
+<</silently>>
+<<Chat _msgs>>
+
+The disk goes up last. It's the size of a dinner plate, and it sits above the ceiling tiles in the middle of the hall, on a little shelf $brian.name screws to a joist, with eight thin cables running out to the old speaker holes like the legs of a spider. He slides the tile back into place, and from the floor there's nothing to see at all, just eight old grilles and a ceiling with a water stain in one corner shaped a bit like Ohio.
+
+<<linkreplace "Switch it on">>
+$brian.name comes down the ladder and opens the app on his tablet. He looks at me. I nod, and he taps it.
+
+<<DevicePulse 2 "veil">>Nothing happens, which is what it's supposed to look like. There's no sound and no light. The tubes go on buzzing exactly as before. But after a minute or so the air in the hall changes, the way air changes before it rains, heavier and closer and somehow easier to breathe at the same time. I notice I've stopped thinking about how late it is. My shoulders come down. I'd like to sit, so I sit, in the first row, a couple of seats from $prof.callName, and I find myself looking at the whiteboard and actually reading the half-finished problem on it, with interest, as if I might want to know how it ends.
+
+The Veil can't pick anyone out of a room, not even the guy who bought it, so for a minute I just sit there and let it work on me like on everybody else.
+
+<<silently>>
+<<set _msgs = [
+{ who: $prof, text: "Is it on?" },
+{ who: $brian, text: "Yeah. Been on for a minute." },
+{ who: $prof, text: "I don't feel anything in particular. Should I?" },
+{ text: "He sounds disappointed, and a little relieved, and then he takes the lid off his thermos and pours himself a cup of coffee and doesn't drink it. He just holds it and looks up at the ceiling." },
+{ who: $prof, text: "Does it work on me as well, Mr. $player.surname? I'd like to know. I'm the one who stands up there four hours a week." },
+]>>
+<</silently>>
+<<Chat _msgs>>
+
+It's a fair question, and it's the one I've been waiting for since the first committee.
+
+<<silently>>
+<<set _msgs = [
+{ who: $player, text: "No. It's calibrated away from the podium. You're the control." },
+{ who: $prof, text: "The control." },
+{ who: $player, text: "Every study needs one. Two hundred students in the field and one person at the front who isn't. Otherwise you can't tell if they're paying more attention or if you're just teaching better." },
+{ who: $prof, text: "Hm." },
+]>>
+<</silently>>
+<<Chat _msgs>>
+
+He likes that more than he lets on. He sits a little straighter in his coat, the one unaltered mind in the building, the scientist in his own experiment, and when he finally drinks his coffee he does it with his eyes closed.
+
+<<linkreplace "Let him go home">>
+At a quarter to twelve he stands up, stiffly, and screws the lid back on his thermos.
+
+<<silently>>
+<<set _msgs = [
+{ who: $prof, text: "I'll leave the keys with security. Lock the side door when you go, and do not, under any circumstances, touch the whiteboard. That problem is somebody's homework." },
+{ who: $player, text: "We won't touch it." },
+{ who: $prof, text: "And I shall want the numbers, every week, on paper. Attendance, the surveys, whatever your machine records that a dean can read without a degree in electrical engineering." },
+{ who: $prof, text: "Have Miss $sister.surname bring them to my office. She knows the students, she can explain the columns. Around noon. I eat at one." },
+{ who: $player, text: "Sure. I'll tell her." },
+{ who: $prof, text: "Good. She explains things well. It's the one thing I'll give her." },
+]>>
+<</silently>>
+<<Chat _msgs>>
+
+He climbs the steps to the main door one at a time, and I listen to him go down the corridor, the big ring of keys jingling at his hip, until a door bangs somewhere and the building is quiet.
+
+<<linkreplace "The ninth emitter">>
+$brian.name is coiling cable around his elbow and hand. I open the toolbox and take out the small case I packed this afternoon, the one he hasn't asked about. There's one more emitter in it, a narrower one, with a little collar on the front that keeps it pointed where you aim it.
+
+<<silently>>
+<<set _msgs = [
+{ who: $player, text: "One more. Can you put it right over the lectern? On its own channel, separate profile from the rest of the room." },
+{ text: "$brian.name looks at the emitter, then at the lectern, then up at the ceiling above it, and pushes his glasses up his nose." },
+{ who: $brian, text: "That's, um. That's where he stands." },
+{ who: $player, text: "Yeah." },
+]>>
+<</silently>>
+<<Chat _msgs>>
+
+He waits a second, in case I'm going to say more. When I don't, he nods, and goes to get the ladder. He doesn't ask. He has never once asked, not about the vent in our office, not about the little box with the coil that has to rest a week between uses, and I've started to understand that it isn't because he doesn't wonder.
+
+It takes him twenty minutes. Halfway up the ladder, with a screwdriver between his teeth, he stops and takes it out.
+
+<<silently>>
+<<set _msgs = [
+{ who: $brian, text: "Hey, uh. Wednesdays. She's down there, right? $sister.callName. At the board." },
+]>>
+<</silently>>
+<<Chat _msgs>>
+
+I hadn't thought about it. I look at the whiteboard, and at the lectern next to it, maybe two meters away, and I picture her on Wednesday in her tights with a marker in each hand, stepping back to look at what she wrote and stepping, without knowing it, into a little circle of a different mood that I set for a sixty-one-year-old man.
+
+<<silently>>
+<<set _msgs = [
+{ who: $player, text: "Good catch. Can you keep it tight? Just the lectern, nothing past it." },
+{ who: $brian, text: "Two feet. Maybe less. If she leans on it, though..." },
+{ who: $player, text: "She doesn't lean on things. Two feet is fine." },
+]>>
+<</silently>>
+<<Chat _msgs>>
+
+I don't actually know if she leans on things. He goes back to work, and I set the profile on my phone while he does it, sitting in the first row where $prof.callName sat. It's nothing dramatic. The room gets focus, and the lectern gets the feeling you have when somebody agrees with you: warm, easy, a little flattered, and wanting more of it. Four hours a week, every week, for as long as the pilot runs, and in a few months I'll have the first long-term data on what that does to one man. To him it'll just feel like he finally loves his job.
+
+When we carry the ladder back out, the whiteboard is exactly as we found it. I hold the side door for $brian.name, and the last thing I see before it closes is the lectern, under its old grille, at the front of an empty room that still smells a little like rain.
+
+<<UpdateStat "+" "Corruption" 2>>
+<<UpdateStat "+" "Reputation" 2>>
+<<ProfileLog $sister "Results with $prof.callName" "The unit is in the ceiling of Hall C now, where she teaches on Wednesdays, and $prof.callName wants her to bring him the numbers every week, on paper, around noon. She explains things well, he says. It's the one thing he'll give her.">>
 <<NextQuest $prof>>
 <<ReturnFromEvent>>
+<</linkreplace>>
+<</linkreplace>>
+<</linkreplace>>
+<</linkreplace>>
+<</linkreplace>>

@@ -1,9 +1,182 @@
 :: Support Review [event boss_quest] {"position":"3400,1600","size":"100,100"}
-/* STAGE1-STUB: empty scene. Quest "The Support Review" (boss_supportReview), STAGE1_PROPOSAL.md 7.2.
-   At his office. He shows the unit to his staff as his "secret weapon". Everybody else in the room moves on the readings; his line stays flat. She noticed a pill organizer on his desk and a drink in the afternoons, and I put it down to those and open a file on him. The real reason stays unseen for now: he has corrupted himself so far that there is nothing left in him to push.
-   Then he wants to see what it does to one person, and picks her. Her readings go far above what his weak, blue unit can do: she is afraid of him, and my test sessions have taught her body what a test is. I notice that what is in her blood does more than the dial, the step after the brain chemistry I read about after The Diner Incident, and the reason substances will matter later. Opens the third stage of her On-site Support task (he tests it on her: heavy breathing, a red face, nothing more). */
-<<silent>><<SetBackground setup.getLocationBySysName("momswork").img>><</silent>>
-''STAGE1-STUB:'' this scene isn't written yet (The Support Review, STAGE1_PROPOSAL.md 7.2).
+/* Quest "The Support Review" (boss_supportReview), STAGE1_PROPOSAL.md 7.2. After The Diner Incident. He wants a review of
+   the support hours in person, in front of his people, and shows the unit to them as his secret weapon. On the tablet
+   everybody in the room settles; his line stays flat, like the "Influence resistance high" error of Stage 0 (First Boss
+   Confrontation). Nobody knows the real reason yet (he has corrupted himself so far that there is nothing left in him to
+   push): I put it down to the pill organizer on his desk and the drink at three, and start a file on him.
+   Then he wants to see what it does to one person, and picks her. His unit is the weak blue one, firmware-locked at about
+   a third, and her line climbs like the original's at full: she is afraid of him, and my test sessions have taught her
+   body what a test is (hands flat on the table). What is in her blood does more than the dial: the step after the
+   reading I started after The Diner Incident, and the reason substances matter later (The Supplier).
+   The quest opens the third stage of her On-site Support task (task_mom_onsite_support, quest gate on the stage).
+   Pictures (images/characters/mom/events/support_review/): the meeting room with the staff and the tablet on the screen;
+   her in the chair across his desk, flushed, hands flat on the wood; his desk with the pill organizer and the glass */
+<<silent>><<SetBackground $locations[14].img>><</silent>>
+His assistant called at ten past eight. $boss.callName would like a review of the support hours, in person, at two o'clock today, and he would appreciate it if Mr. $player.surname brought the numbers himself, since his consultant "can't seem to explain them without a tablet in her hand".
 
+$darius.name built me a presentation for it in forty minutes: eleven slides, a summary, and a chart that made the support contract look like the best decision anybody on six had ever made. I cut it down to four. $boss.callName doesn't read past the fourth slide of anything, according to $mom.callName, and she would know.
+
+<<linkreplace "Drive over">>
+<<silent>><<SetBackground "images/locations/elevator.jpg">><</silent>>
+$mom.callName is already there when I come up, because she had support this morning anyway. She meets me at the elevator with her tablet and a smile that's a little too ready, and she walks me down the hall a half step ahead of me, the way you'd walk someone through your own house.
+
+<<silent>><<SetBackground $locations[12].img>><</silent>>
+The big meeting room is full. He's put everybody in it, the department leads, a couple of the younger ones standing against the wall, and the young man who runs the status meeting now, sitting very straight. The blue box has been carried in from the credenza and sits in the middle of the table like a centerpiece.
+
+<<Media "images/characters/mom/events/support_review/meeting.jpg" 600>>
+/* The meeting room on six, a dozen staff around the long table with the white unit and its blue light in the middle, the boss at the head, mom by the screen with the tablet */
+
+<<silently>>
+<<set _msgs = [
+{ who: $boss, text: "Okay, people. Some of you have been asking what the box is. This is what the box is. This is my secret weapon." },
+{ text: "He pats it. It's a sensor array with a firmware lock on it, and he pats it like a dog." },
+{ who: $boss, text: "Since that went in, nobody on this floor has argued with me before lunch. The kid here is going to show you why. Go on, kid. Impress me." },
+]>>
+<</silently>>
+<<Chat _msgs>>
+
+<<linkreplace "Show them the numbers">>
+I do my four slides. Fewer sick days, fewer meetings that run over, a graph of the floor's average calm going up in a nice clean line since the handover. Nobody asks a single question. A woman near the window keeps nodding at everything I say, half a beat late, like she's agreeing with somebody standing behind me.
+
+Then $mom.callName puts the live view up on the big screen, because that's the part people like. One line per person in the room, drawn from the sensors in the box, the last hour of everybody's heartbeat and posture and the hundred small things the room can read.
+
+<<silently>>
+<<set _msgs = [
+{ who: $mom, text: "So each of these lines is one of you, and you can see how they all start out a little bit everywhere when you come in, and then over the first twenty minutes or so they settle down into this nice even band here. That's the unit helping." },
+{ who: "Raymond", text: "Which one's me?" },
+{ who: $mom, text: "I'm not allowed to say, Raymond, it's all anonymous. But you're one of the nice even ones." },
+{ text: "A few people laugh. It's an easy room. The unit makes it an easy room, that's the whole point of it." },
+]>>
+<</silently>>
+<<Chat _msgs>>
+
+Thirteen lines on the screen. Twelve of them have drifted down into the band the way they're supposed to, loose and wavy, like hair in water.
+
+The thirteenth goes straight across the top of the chart from one end of the hour to the other. It doesn't wobble when the room laughs. It doesn't come down when everybody else does. It looks like somebody put a ruler on the screen.
+
+<<Media "images/characters/mom/events/support_review/chart.jpg" 600>>
+/* The big screen in the meeting room: a dozen soft wavy lines settled in a blue band, and one perfectly flat line across the top */
+
+I know whose it is before I check, and I check anyway, on my phone, under the table. It's his. It was his the day I walked into his office with the prototype in my pocket and the little screen flashed red at me, Influence resistance high, and I drove home telling myself I'd calibrated it wrong. This isn't my prototype. This is a production unit $brian.name assembled and tested twice, in a room full of people it works on perfectly well, and he sits in the middle of it like a rock in a stream.
+
+<<linkreplace "Wrap up the review">>
+<<silently>>
+<<set _msgs = [
+{ who: $boss, text: "Good. Fine. Everybody out, I've got a call at three." },
+{ text: "They leave in a hurry and very quietly, like a class when the bell goes. He waits until the door has closed behind the last of them." },
+{ who: $boss, text: "That's the room, kid. I can see the room. I want to see what it does to one person. Up close." },
+{ who: $player, text: "It's not really built for that. It's a room unit. On one person it doesn't do much." },
+{ who: $boss, text: "Then it won't hurt to try, will it?" },
+]>>
+<</silently>>
+<<Chat _msgs>>
+
+He doesn't look around the room for a volunteer. There's nobody left in it but the two of us and $mom.callName, and he already knew which one of us he was going to pick before he sent everybody out.
+
+<<linkreplace "Follow them to his office">>
+He has the box carried back to the credenza and points her to the chair across from his desk with the tablet. The door stays open. I stand by the window, where I can see her face and the tablet in his hands both at once.
+
+His desk is the same as I remember it, except for two things I didn't notice the first time I was in here, because I was too angry that day to look at anything but him. There's a pill organizer by his keyboard, the big kind, seven days with a morning and an evening for each, and at least four colors in every compartment. And there's a heavy glass on a coaster with an inch of something brown in it. It's twenty to three in the afternoon.
+
+<<Media "images/characters/mom/events/support_review/desk.jpg" 600>>
+/* Close on the boss's desk: a large weekly pill organizer with colored pills in every slot, a crystal tumbler with whiskey on a coaster, his hand on the tablet */
+
+<<silently>>
+<<set _msgs = [
+{ who: $boss, text: "Sit, $mom.name. We're going to test it." },
+]>>
+<</silently>>
+<<Chat _msgs>>
+
+She sits down, and her hands go flat on the desk in front of her, both of them, fingers spread, one on either side of her folder.
+
+I've seen her do that maybe twenty times. Every time, it was in our meeting room, with the blinds down and the original in my hand and a sheet of questions on the table, and every time it was because I'd told her to: for the test, hands flat, give me a number. I never told her to do it here. Nobody here knows to ask for it. She does it anyway, because he said the word.
+
+<<DevicePulse 2 "official">>
+
+He slides his thumb up the screen. The blue light on the credenza doesn't change. They never do. $brian.name says that's what clients like about them.
+
+<<linkreplace "Watch her">>
+It starts at her collar. A flush comes up out of her blouse and climbs her neck in two blotches that meet under her chin, and her breathing goes short and high, up in her chest, the way it does at the end of a session when I've asked for a seven and gotten one. She keeps her eyes on the folder. She keeps her voice nice.
+
+<<silently>>
+<<set _msgs = [
+{ who: $boss, text: "How's that feel?" },
+{ who: $mom, text: "Oh, it's... it's very pleasant, $boss.callName. Very gentle. It's a little warm in here, maybe, I could take my jacket off if..." },
+{ who: $boss, text: "Leave it on. I want to see what it does." },
+{ text: "She leaves it on. Her fingertips have gone white where they press into the wood." },
+{ who: $boss, text: "Will you look at that face. Your box works fine, kid. I was starting to think you sold me a nightlight." },
+]>>
+<</silently>>
+<<Chat _msgs>>
+
+<<Media "images/characters/mom/events/support_review/test.jpg" 600>>
+/* Mom in the chair across his desk in her jacket, face and throat flushed red, lips parted, both hands flat on the wood; the blue light behind her */
+
+I'm not watching her anymore. I'm watching her line on my phone. The unit we sell is locked at about a third of the original. $darius.name's spec sheet says it can move a calm person to calmer, a tense room to a less tense one, and that on one person, up close, the most you'd see is a slower pulse. Her line is climbing the way it climbs in our meeting room when I've got the original in my hand and the dial turned past halfway. Nothing about this box can do that. I wrote the firmware cap myself.
+
+He's still turning it up, a notch at a time, smiling at her. Her breath catches, and she makes a small sound in her throat and swallows it.
+
+<<silently>>
+<<set _msgs = [
+{ who: $player, text: "That's plenty for a demo. You've seen what it does. Any higher and you'll start losing the calibration for the room." },
+{ text: "It isn't true. He doesn't know that, and he likes the idea that it's delicate, that it's expensive and can break." },
+{ who: $boss, text: "Fine. Fine, don't get your panties in a twist, kid." },
+]>>
+<</silently>>
+<<Chat _msgs>>
+
+<<linkreplace "Take her home">>
+<<DevicePulse "off">>
+<<silent>><<SetBackground "images/locations/car.jpg">><</silent>>
+She doesn't say anything until we're out of the garage. She sits with her purse on her lap and her jacket buttoned all the way up, though the car is warm, and her face has only gone halfway back to its normal color.
+
+<<silently>>
+<<set _msgs = [
+{ who: $mom, text: "It's only the weak one, isn't it? The one we sell. It shouldn't do that much to a person, should it?" },
+{ who: $player, text: "It's built for a whole floor. In a small office, on one person, it can be a lot." },
+{ who: $mom, text: "Well, that must be it, then. That makes sense." },
+{ text: "She says it the way she'd say it about a weather forecast. She looks out of the window for a while." },
+{ who: $mom, text: "Can I tell you something silly? I've always been a little bit frightened of him. For years, honey, the whole time I worked there. My heart used to go every time his door opened. I thought I'd gotten over it when I left, and then he picks up that tablet and says test, and I just..." },
+{ who: $player, text: "You just what?" },
+{ who: $mom, text: "I don't know. I went right back to being the new girl on six, I suppose, with my good shoes on and my stomach in knots. Isn't that silly, at my age." },
+]>>
+<</silently>>
+<<Chat _msgs>>
+
+<<silently>>
+<<set _msgs = [
+{ who: $player, text: "Did you see the pills on his desk?" },
+{ who: $mom, text: "The little apartment building? He's had that as long as I've known him. It just keeps getting more floors. Blood pressure, I think, and something for sleeping, and I honestly don't want to know what the rest of them are." },
+{ who: $player, text: "And the glass?" },
+{ who: $mom, text: "Three o'clock. Every day, three o'clock, he says it's for his throat. When I was his... when I worked for him, I used to have to keep the bottle in my bottom drawer so the cleaners wouldn't see it." },
+]>>
+<</silently>>
+<<Chat _msgs>>
+
+<<linkreplace "Back at my desk">>
+<<silent>><<SetBackground $locations[14].img>><</silent>>
+At my desk I make a new folder and give it his surname, $boss.surname, and I put everything I've got in it. The error from the first day: Influence resistance high. Today's chart, his flat line across the top. A photo of the pill organizer I took while he was signing her hours. Three o'clock, the glass, for his throat. If I had to bet, I'd bet on the pills and the drink. A man who's been sanding himself down with chemicals for twenty years might just not have much left in him for a box to push on. I write that down too, as a guess, with a question mark.
+
+Then I open her line next to his, and I stop thinking about him at all.
+
+There's a used textbook on neurochemistry in my bag, with yellow highlighter in it from the last owner and green from me, and I know now what a scared body has in its blood when a door opens that it doesn't like. The box didn't do that to her. The box was barely on. She walked into his office carrying years of being afraid of him, and I've spent weeks teaching her body what to do when somebody says the word test, and all his little blue light had to do was give it a nudge. What was already in her did the rest, and it did more than the dial ever could.
+
+I sit and look at those two lines for a long time. Then I pull the textbook out of my bag and open it to the chapter on adrenaline, and I start taking notes in a third color.
+
+<<AdvanceTime>>
+<<UpdateStat "+" "Corruption" 2>>
+<<UpdateStat "+" "MomCorruption" 3>>
+<<UpdateStat "+" "MomLust" 3>>
+<<Feel $mom "boss" -1 "lasting">>  /* he tested it on her, and she found out she is still afraid of him */
+<<ProfileLog $mom "The Support Review" "$boss.callName showed his unit to his staff as his secret weapon, then sent them out and tested it on her across his desk. Her hands went flat on the wood the way they do in our test sessions, and on the weak blue box her readings climbed like the original's. In the car she told me she has always been a little frightened of him.">>
+<<ProfileMemory $mom "The little apartment building" "His pill organizer has been on his desk as long as she's known him, and it keeps getting more floors. At three o'clock every day there's a drink, for his throat. She used to keep the bottle in her bottom drawer.">>
 <<NextQuest $boss>>
 <<ReturnFromEvent>>
+<</linkreplace>>
+<</linkreplace>>
+<</linkreplace>>
+<</linkreplace>>
+<</linkreplace>>
+<</linkreplace>>
+<</linkreplace>>

@@ -428,6 +428,7 @@
      $investor         opens the door to $retailChain (4.9, 4.11), hosts the rooftop evening (6.7)
      $supplier         sells the compounds, owns $club (4.12)
      $bestFriend       the best friend of the sister from college (6.6c)
+     $dean             the dean of the college, the obstacle of the prof line (7.4)
    They are not in Character Configuration (not renamable for now), but every text still uses the variables.
    Their companies are in Define Misc ($marketingFirm, $gymChain, $retailChain, $club). */
 <<set $marketingOwner = {
@@ -495,6 +496,21 @@
 	callName: "Jess",
 	relation: $sister.callName + "'s best friend",
 	playerRelation: "stranger",
+}>>
+
+/* the dean of the college: notices the study group (The List), invites mom to the seminar (The Guest Lecture),
+   co-signs the report and asks for the raw data (The Dean's Visit). The obstacle of the prof line in Stage 2 */
+<<set $dean = {
+	id: 13,
+	name: "Claire",
+	surname: "Holloway",
+	gender: "female",
+	callPlayer: $player.surname,
+	age: 54,
+	sysName: "dean",
+	callName: "Dean Holloway",
+	relation: "dean",
+	playerRelation: "consultant",
 }>>
 
 
@@ -870,6 +886,19 @@
         after_hours: {
             line: "He kept me until almost eleven, honey, there was a lot he wanted to... to go over. And then his driver took me home in the big car, which was nice of him, the seats were heated and everything, I didn't even know they made seats like that.",
         },
+        /* Floor Six (boss_floorSix): logged by Floor Six 2 as already told and heard, so it does not bring the card back.
+           It only shows up in the list to hear again when she has something else to tell that day */
+        floor_six: {
+            line: "The status meeting. You already heard about the coffee, honey, but I'll tell it again if you want, I don't mind.",
+            ask: "Hear about the status meeting again",
+            passage: "Floor Six POV",
+        },
+        /* Cover Shift (manager_coverShift): logged by Cover Shift 3 as already told and heard, like floor_six */
+        cover_shift: {
+            line: "My shift at the diner? You already heard all of it, honey, the windmill and everything, but I could tell it again. I do like telling it.",
+            ask: "Hear about the diner shift again",
+            passage: "Cover Shift POV",
+        },
     },
     sister: {
         /* The Diner Incident (main_dinerIncident): logged by Diner Incident 2 as already told and heard, so it does not bring
@@ -878,6 +907,12 @@
             line: "The guy at the counter. You already heard that one, but I'll tell it again if you want.",
             ask: "Hear about the man at the counter again",
             passage: "Diner Incident POV",
+        },
+        /* The Regulars (manager_regulars): logged by The Regulars 2 as told and heard, the same way as diner_incident */
+        regulars: {
+            line: "My first day on the booths. You heard it, but the guy with the dog is still the best part, so I'll tell it again.",
+            ask: "Hear about her first day on the booths again",
+            passage: "The Regulars POV",
         },
         /* the club, the day after the Night Shift (logged by Night Shift 3 for the next day) */
         last_night: {

@@ -1,8 +1,155 @@
 :: Guest Lecture [event prof_quest] {"position":"3775,1450","size":"100,100"}
-/* STAGE1-STUB: empty scene. Quest "The Guest Lecture" (prof_guestLecture), STAGE1_PROPOSAL.md 7.4.
-   Mom gives one guest lecture on running projects in a professional-practice seminar. She is good at it, better than she expected, and the students respect her. The authority the later stages take away from her, set up once so it can be lost. */
-<<silent>><<SetBackground setup.getLocationBySysName("college").img>><</silent>>
-''STAGE1-STUB:'' this scene isn't written yet (The Guest Lecture, STAGE1_PROPOSAL.md 7.4).
+/* Quest "The Guest Lecture" (prof_guestLecture), STAGE1_PROPOSAL.md 7.4, 5. $dean.callName wanted a practitioner for one
+   session of a professional-practice seminar, and $prof.callName suggested "your company's consultant". $mom.callName gives
+   one guest lecture on running projects, in a seminar room on the second floor (no Veil in it, which I notice: whatever
+   happens in there is hers). She starts on her index cards and shaky, a student's question gets her off the cards, and
+   she is good at it, better than she expected. The students respect her and write down what she says, and the dean
+   asks her back. The authority the later stages take away from her, set up once so it can be lost. Only after The
+   Crawl (proposal 7.5), so most mornings now she brings my coffee on her knees: the contrast is the point, and he keeps
+   both pictures without saying what they mean.
+   No device: this is the one room that is all her. */
+<<silent>><<SetBackground setup.getLocationBySysName("collegehallway").img>><</silent>>
+$mom.callName has rewritten her notes four times. I know because I saw all four versions on the kitchen table, each one shorter than the last, until this morning there was only a stack of index cards held together with one of $sister.callName's hair ties. She asked me to come along "for moral support, and to tell me if I've got lipstick on my teeth", and then she asked me three more times on the drive over whether I was sure I didn't have something more important to do.
 
+I find her in the second-floor hallway, outside room 214, standing at the window with the cards in both hands. She's wearing the gray blazer she used to wear to her old job for important meetings, the good one, with the matching skirt, and she's moving her lips while she reads.
+
+<<silently>>
+<<set _msgs = [
+{ who: $mom, text: "Oh, honey, there you are. I was starting to think you'd gotten lost, or come to your senses." },
+{ who: $player, text: "Neither. How are you doing?" },
+{ who: $mom, text: "Wonderful. Terrible. I've been standing here for twenty minutes trying to remember why I said yes, and the only answer I can come up with is that a dean asked me, and I've never been asked anything by a dean in my life, and apparently that's all it takes with me." },
+{ text: "She turns a card over, looks at the back, which is blank, and turns it over again." },
+{ who: $mom, text: "Teeth?" },
+{ who: $player, text: "Clean. You look great, $mom.callName. Seriously." },
+]>>
+<</silently>>
+<<Chat _msgs>>
+
+<<linkreplace "Go in with her">>
+<<silent>><<SetBackground setup.getLocationBySysName("college").img>><</silent>>
+Room 214 is a seminar room with long tables in a horseshoe and a projector that takes three tries to find her laptop. Thirty-two students, give or take, most of them a year or two older than $sister.callName, a lot of them with laptops open and a couple with the faces of people who were told this session counts toward their grade. $prof.callName sits in the corner by the window with his clipboard, as if he were invigilating. I take a chair against the back wall.
+
+There's nothing in the ceiling of this room but tiles and a smoke detector, a real one. I checked on the way in. Whatever happens in here, I didn't do it.
+
+The seminar's regular lecturer, a tired man with a lanyard, introduces her as "a project manager with almost twenty years of experience, now at a technology firm", and sits down, and for a few seconds she just stands there in front of thirty-two people with her index cards.
+
+<<Media "images/characters/mom/events/guest_lecture/front.jpg" 600>>
+/* mom at the front of a seminar room in her gray blazer and skirt, index cards in one hand, the projector screen behind her, students at long tables in a horseshoe */
+
+<<silently>>
+<<set _msgs = [
+{ who: $mom, text: "Hello, everyone. Thank you for having me. So, I'm going to talk to you today about project management in practice, which, um... is what it says on the slide, so you probably already knew that." },
+{ text: "Nobody laughs. Somebody in the front types something. She looks down at the first card." },
+{ who: $mom, text: "A project is defined as a temporary endeavor undertaken to create a unique product, service or result." },
+]>>
+<</silently>>
+<<Chat _msgs>>
+
+It goes like that for about ten minutes. She reads the cards, and she reads them well, in her nice clear phone voice, and it's exactly as interesting as a definition read off an index card. A guy at the end of the horseshoe is very obviously shopping for shoes. I watch the back of her neck go pink above the collar of the blazer.
+
+<<linkreplace "Wait">>
+Then a girl near the front puts her hand up, in the middle of a card, and asks the question.
+
+<<silently>>
+<<set _msgs = [
+{ who: "Student", text: "Sorry, this is maybe off topic. But what do you do when the person in charge of the project is just wrong? Like, he's the boss, and he's wrong, and everybody knows it except him." },
+]>>
+<</silently>>
+<<Chat _msgs>>
+
+$mom.callName looks at the card in her hand. Then, very slowly, she puts the whole stack face down on the table beside her laptop, and I watch her decide something.
+
+<<silently>>
+<<set _msgs = [
+{ who: $mom, text: "Oh, sweetheart, that's not off topic, that's the whole job. I could have just said that and saved us all the definition." },
+{ text: "A few people laugh. The shoe guy looks up." },
+{ who: $mom, text: "I worked for a man like that for a lot of years, and I won't tell you his name, because this is being recorded and I'm a nice person. He was wrong about something roughly every day before lunch. And the one thing that never, ever worked was telling him." },
+{ who: $mom, text: "What works is making it easy for him to change his mind without having to admit he was wrong. You bring him two options, and one of them is the right one, and you let him pick it, and then you tell everybody it was his idea. You'll hate it. I hated it every single time. But the project gets done, and nobody remembers whose idea it was in a year, except you, and you know." },
+{ who: "Student", text: "That's kind of depressing." },
+{ who: $mom, text: "It's a little depressing, yes. It's also how every office building in this country actually works, and now you know it a few years before I did." },
+]>>
+<</silently>>
+<<Chat _msgs>>
+
+After that the cards stay face down.
+
+<<linkreplace "Watch her work">>
+She talks for an hour and twenty minutes, and I don't think she looks at the clock once. She tells them about the office move she ran once, two hundred people and four floors over one weekend, and the Monday morning when the phones worked and the coffee machine didn't, and how it was the coffee machine everybody remembered. She tells them that a project plan is basically a list of promises other people made, and that her real job was knowing which of those people to call at seven in the morning, and how to say please so it sounded like an order. She tells them which meetings can be an email and how to tell, and they laugh, and they write it down.
+
+They write all of it down. The laptops are open to notes now, not to shoes. When she asks a question, hands go up, and when she gets one wrong, a date or a number, she laughs and fixes it and keeps going, and they like her more for it. The tired lecturer with the lanyard has stopped looking at his phone. $prof.callName, in his corner, has stopped writing on his clipboard and is just watching her with his pen in the air.
+
+<<silently>>
+<<set _msgs = [
+{ who: "Student", text: "How do you know if somebody on your team is going to quit? Before they tell you, I mean." },
+{ who: $mom, text: "They stop complaining. People who complain still care, so you listen to them and you fix what you can. The ones you lose are the ones who go quiet and start being very polite. When somebody on your team starts saying 'no problem' to everything, honey, that's your problem." },
+]>>
+<</silently>>
+<<Chat _msgs>>
+
+She called him honey, and he doesn't even notice, he just writes it down.
+
+Six hours ago she was kneeling beside my bed with my coffee on the nightstand, the way she is most mornings now, and she thanked me afterward and went down to make breakfast. Now thirty-two people are copying down what she says about leadership. I sit against the back wall and keep both pictures, and I find that I'm proud of her. It's a strange, uncomplicated feeling, and I don't do anything with it. I just let it sit there.
+
+<<linkreplace "The end of the session">>
+When the lecturer finally points at the clock, they clap. It's real applause, not the polite tapping that gets people out of a room. A few of them come down to the front afterward to ask her things, one of them for her email, and she writes it on the back of an index card, and when she hands it over she sees what's on the front of it and laughs out loud.
+
+At the door, a woman in a navy suit has been waiting for the students to clear. I didn't see her come in. She must have stood at the back of the hallway the whole time, watching through the glass panel in the door.
+
+<<silently>>
+<<set _msgs = [
+{ who: $dean, text: "Ms. $mom.surname. $dean.callName. I caught the last half hour from the hallway, I hope you don't mind, I didn't want to make anybody nervous." },
+{ who: $mom, text: "Oh! No, of course not, I'm so glad you... was it all right? I went a little off the plan, I'm afraid, there was supposed to be a whole part about risk registers." },
+{ who: $dean, text: "Nobody in that room is going to miss the risk registers. I've sat through this seminar's guest lectures for six years, and this is the first one where I saw them take notes they'll actually reread." },
+{ who: $dean, text: "We have the same session in the spring. I'd very much like it to be you. Think about it, there's no hurry, but I'm going to ask again." },
+{ who: $mom, text: "I... yes. I mean, I'll think about it. Yes." },
+]>>
+<</silently>>
+<<Chat _msgs>>
+
+$dean.callName shakes her hand, then mine, says "Mr. $player.surname" as if she were checking me off a list, nods at $prof.callName, and is gone down the corridor. $prof.callName watches her go, then turns to $mom.callName with the expression of a man who has to give a compliment and wants it on record that it hurt.
+
+<<silently>>
+<<set _msgs = [
+{ who: $prof, text: "Very competent, Mrs. $mom.surname. I suggested you, you understand. I'll be reminding the dean of that." },
+{ who: $mom, text: "Thank you, $prof.callName, that's very kind of you to say. And thank you for suggesting me, really, I had a wonderful time." },
+]>>
+<</silently>>
+<<Chat _msgs>>
+
+<<linkreplace "Drive her home">>
+<<silent>><<SetBackground setup.getLocationBySysName("residentialarea").img>><</silent>>
+She talks the whole way home. She talks about the girl with the question, and the shoe guy, whom she spotted in the first five minutes and decided to win over out of spite, and the dean's suit, and whether she should have said the thing about saying please like an order, because what if someone reports it. She has the index cards in her lap and keeps squaring the stack, over and over, like a deck she's about to deal.
+
+At a red light she goes quiet for a moment.
+
+<<silently>>
+<<set _msgs = [
+{ who: $mom, text: "I'd forgotten what it's like, being good at something in front of people. Not good at keeping a house running, I know I'm good at that, but good at my job, out loud, with people listening. I'd honestly forgotten." },
+{ who: $player, text: "You were really good. You know that, right? Like, not just 'nice job, $mom.callName'. You were the best thing in that building today." },
+{ who: $mom, text: "Oh, stop it, honey." },
+{ text: "She doesn't want me to stop it. She looks out the side window so I won't see her face, and I see it in the reflection anyway." },
+{ who: $mom, text: "Did you eat anything? I couldn't eat a bite all morning, I was so nervous, and now I could eat a whole pizza by myself." },
+{ who: $player, text: "Then let's get a pizza." },
+{ who: $mom, text: "On a weeknight? With your $sister.relation at home and nobody cooking?" },
+{ who: $player, text: "Especially on a weeknight." },
+]>>
+<</silently>>
+<<Chat _msgs>>
+
+We pick up two pizzas from the place by the gas station, and she carries them in on her own, both boxes, with the index cards balanced on top. At dinner she tells $sister.callName the whole thing again from the start, and $sister.callName, who has had a dean and a lecture hall of her own this semester, listens to every word of it, and says she's going to steal the line about the quiet ones.
+
+Later, when I come down for a glass of water, the index cards are on the kitchen counter next to the empty pizza boxes, still in .callName's hair tie. The one on top is the definition, and somebody has crossed it out with one neat line of ballpoint, the way you cross a finished thing off a list.
+
+<<UpdateStat "+" "MomRelation" 2>>
+<<UpdateStat "+" "Reputation" 2>>
+<<Feel $mom "player" 1>>
+<<Feel $mom "dean" 2>>
+<<ProfileLog $mom "The Guest Lecture" "She gave a guest lecture at the college on running projects. She started on her index cards and left them face down after ten minutes, and thirty-two students wrote down everything she said. The dean asked her back for the spring.">>
+<<ProfileMemory $mom "Saying please like an order" "The girl who asked about bosses who are wrong, the shoe guy she won over out of spite, and the applause at the end. On the drive home she said she'd forgotten what it was like, being good at something with people listening.">>
 <<NextQuest $prof>>
 <<ReturnFromEvent>>
+<</linkreplace>>
+<</linkreplace>>
+<</linkreplace>>
+<</linkreplace>>
+<</linkreplace>>

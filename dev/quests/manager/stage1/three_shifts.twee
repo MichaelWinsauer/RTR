@@ -1,8 +1,100 @@
 :: Three Shifts [event manager_quest] {"position":"3275,1750","size":"100,100"}
-/* STAGE1-STUB: empty scene. Quest "Three Shifts" (manager_threeShifts), STAGE1_PROPOSAL.md 7.3.
-   The weekly rule: three shifts a week or a fine. The rule itself is built ("The diner deal" in Define Tasks, started by the quest set): the count shows in the finance forecast, the fine comes with the Monday bills. */
+/* Quest "Three Shifts" (manager_threeShifts), STAGE1_PROPOSAL.md 7.3, 1. At $diner.name, a day she isn't on. Back in
+   Stage 0 I promised him her hands "whenever you need her"; she has done one shift since. He wants it in writing: three
+   shifts a week, or a fine. The rule itself is built ("The diner deal" in Define Tasks) and started by the quest set:
+   the count of the week and the fine show in the finance forecast, the fine comes with the Monday bills.
+   Small revenge: he is short-handed because she isn't there, so he has to pour my coffee himself.
+   Media: images/characters/manager/events/three_shifts/ */
 <<silent>><<SetBackground setup.getLocationBySysName("diner").img>><</silent>>
-''STAGE1-STUB:'' this scene isn't written yet (Three Shifts, STAGE1_PROPOSAL.md 7.3).
+I only came in for coffee. That's the honest truth, and it's also the last thing $manager.callName believes about me, because he spots me through the window before I've even got the door open and puts down the rag he was holding.
 
+The lunch rush is just starting. Marisol has four booths and a look on her face like she's been personally betrayed by every one of them, the cook is yelling for somebody to take a plate before it dies, and the counter where $sister.callName is supposed to be standing has nobody behind it at all.
+
+I take a stool at the end. $manager.callName comes over with the pot himself.
+
+<<Media "images/characters/manager/events/three_shifts/pot.jpg" 600>>
+/* The diner manager behind the counter at lunch, in shirtsleeves with a pencil behind his ear, holding the coffee pot over a mug as if it insulted him */
+
+<<silently>>
+<<set _msgs = [
+{ who: $manager, text: "Look at that. The founder came in on a Tuesday, at noon, like a man with nowhere to be." },
+{ who: $player, text: "I have plenty of places to be. I just wanted a coffee first." },
+{ who: $manager, text: "Sure. You know who else has places to be? Your $sister.relation. Wherever they are, they're not here." },
+{ text: "He pours. He fills the mug right to the rim, so I have to lean down and slurp the first sip off the top like a dog, and he watches me do it." },
+]>>
+<</silently>>
+<<Chat _msgs>>
+
+<<linkreplace "Ask what's wrong with her shifts">>
+<<silently>>
+<<set _msgs = [
+{ who: $player, text: "She worked last week. You said she did fine." },
+{ who: $manager, text: "She did fine. She did one shift fine. One. I put her on the board for four, and then I got a text that said, and I'm quoting here, so sorry, something came up at the office!! With two exclamation points. You know what came up at the office? You came up at the office." },
+{ who: $player, text: "We're busy. It's a new company, there's a lot going on." },
+{ who: $manager, text: "Kid, I have been listening to how busy you are since the day you started washing my dishes. I don't need the speech. What I need is to know who's standing at that register on Thursday." },
+]>>
+<</silently>>
+<<Chat _msgs>>
+
+Somebody at booth six waves an empty mug in the air. $manager.callName closes his eyes for a second, opens them again and goes, and I sit there and drink my coffee while the man who used to time my bathroom breaks takes a refill to booth six and says thank you to a customer in a voice I didn't know he owned.
+
+When he comes back he has a pad and a pencil, and he isn't writing down an order.
+
+<<linkreplace "Let him make his offer">>
+<<silently>>
+<<set _msgs = [
+{ who: $manager, text: "Here's how it's gonna work. Three shifts a week. Any three, I don't care which, she can pick them, I'm not a monster. Three, and the analysis thing keeps getting its data, and my schedule keeps having a name on it." },
+{ who: $player, text: "And if it's two?" },
+{ who: $manager, text: "Then I hire a temp for the third one, and the temp costs me four hundred bucks a week, and guess whose invoice that comes off." },
+{ who: $player, text: "Four hundred is a lot for one missing shift." },
+{ who: $manager, text: "It's a lot for a temp, too. Temps eat. You worked here, you know what this place does to a man's appetite." },
+]>>
+<</silently>>
+<<Chat _msgs>>
+
+He writes it down on the pad while he talks, three shifts, four hundred, and then he tears the page off and slides it across the counter at me. It's an order slip. Under the line where the food goes it says 3 SHIFTS/WK OR $400, and on the line for the table number he's written, very neatly, <<= ("your " + $sister.relation).toUpperCase()>>.
+
+<<Media "images/characters/manager/events/three_shifts/slip.jpg" 600>>
+/* A green diner order slip on the counter next to a full coffee mug, the terms written on it in pencil in block capitals */
+
+I could argue. Four hundred dollars a week is real money right now, and he knows that, and he's enjoying the fact that he knows it. But I keep looking at that empty counter.
+
+Three days a week of her in this room, where my old prototype has been sitting in the back and listening since the day of my test run, where every table she walks past ends up in a spreadsheet $darius.name sends me on Fridays. He thinks he's punishing me. What he's actually doing is making her a fixture, and writing it down so neither of us can forget.
+
+<<linkreplace "Take the slip">>
+<<silently>>
+<<set _msgs = [
+{ who: $player, text: "Okay. Three a week." },
+{ who: $manager, text: "Just like that? I had a whole second half of this argument ready." },
+{ who: $player, text: "Save it. You'll need it when she wants weekends off." },
+{ who: $manager, text: "She'll get weekends off when I get weekends off." },
+{ who: $player, text: "One more thing, while you're here. Can I get a slice of the coconut cream? And a fresh pot, if it's not too much trouble. This one tastes like it's been on since breakfast." },
+{ text: "He looks at me for a long moment. Then he looks at the empty counter, and at Marisol, who is not coming to save him." },
+{ who: $manager, text: "Coconut cream. Fresh pot. Coming right up, sir." },
+]>>
+<</silently>>
+<<Chat _msgs>>
+
+He says "sir" the way other people say a word they've been fined for. Then he goes and makes the fresh pot, and he does it properly, he even rinses the filter basket, and I watch him do every step of it from my stool.
+
+The pie is very good. I tip him a dollar.
+
+On my way out I text $sister.callName a photo of the order slip. The answer takes about four seconds.
+
+<<silently>>
+<<set _msgs = [
+{ who: $sister, text: "Did he really write your $sister.relation on it" },
+{ who: $sister, text: "Wait, does he not know my name??" },
+{ who: $player, text: "He knows it. I think that's the point. Three shifts a week from now on, pick whichever ones work." },
+{ who: $sister, text: "Fine, I'll do Mondays, Wednesdays and whichever day he annoys me least. And tell him I want the slip back, it's going on my wall." },
+]>>
+<</silently>>
+<<Chat _msgs>>
+
+<<UpdateStat "+" "Corruption" 1>>
+<<ProfileLog $sister "Three shifts" "$manager.callName wants her at $diner.name three times a week, or he charges the company four hundred dollars for a temp. I said yes before he got to the second half of his argument.">>
 <<NextQuest $manager>>
 <<ReturnFromEvent>>
+<</linkreplace>>
+<</linkreplace>>
+<</linkreplace>>

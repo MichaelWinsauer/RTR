@@ -1,0 +1,48 @@
+:: Cover Shift 3 [event manager_quest] {"position":"3900,2125","size":"100,100"}
+/* Quest "Cover Shift" (manager_coverShift), part 3 of 3, reached from her POV passage through $povReturn. Every effect of
+   the quest is here. She takes Earl's tower of coins up to $sister.callName without letting it fall over, and then
+   $manager.callName doesn't stop texting me about the numbers for a week. The day is logged as already told and heard
+   (setup.dayReports.mom.cover_shift), so her report can open the POV again without bringing the card back. */
+<<silent>><<SetBackground setup.getLocationBySysName("livingroom").img>><</silent>>
+By the time she gets to the windmill girl and the man in booth four, she's lying more than sitting, with her head on the armrest and her bare feet in my lap, which I don't think she planned. She talks with her eyes closed for the last part. When she's done she lies there for a minute and breathes.
+
+<<silently>>
+<<set _msgs = [
+{ who: $mom, text: "Is that awful? That I had a nice time? Your poor $sister.relation is upstairs with a fever and I'm down here thinking about going back." },
+{ who: $player, text: "It's not awful. You were good at it." },
+{ who: $mom, text: "I was, wasn't I? I was really quite good at it, honey. Even the dress, after a while. I stopped thinking about it. Well, mostly." },
+{ text: "She opens one eye to see how I take the mostly. I let her see that I took it fine." },
+]>>
+<</silently>>
+<<Chat _msgs>>
+
+Then she sits up, all at once, the way she does when she's remembered she's a parent, and very carefully picks Earl's little tower of coins up off the coffee table with two fingers and the flat of her other hand under it, like a cake on a spatula. She carries it up the stairs that way, slowly, in the blue dress, and I hear $sister.callName's door, and a croak that might be her name, and a laugh that's mostly a cough.
+
+<<linkreplace "The rest of the week">>
+$manager.callName doesn't stop talking about it for a week. Or rather, since he doesn't talk to me if he can help it, he doesn't stop texting.
+
+<<silently>>
+<<set _msgs = [
+{ who: $manager, text: "Yesterday was 41 percent over the same day last week. With a bus tour in it. Bus tours don't tip, kid, I've had bus tours for 22 years." },
+{ text: "The next day it's a photo of the order spike from behind his grill, with her tickets still on it, and one in the middle circled in pen. Under it: crew asked if the blonde is coming back." },
+{ who: $manager, text: "The trucker from that morning came back through today. Different route, same truck. He asked." },
+{ who: $player, text: "She works for me, not for you." },
+{ who: $manager, text: "I know who she works for. I'm only reporting the numbers, founder. That's what you people like, isn't it. Numbers." },
+{ text: "On the fifth day he just sends a picture of the empty hook in the back where the spare uniform used to hang, and nothing else. I don't know if it's a complaint or a request. With him I think it's both." },
+]>>
+<</silently>>
+<<Chat _msgs>>
+
+She never mentions going back. But on Sunday the dress comes out of the wash with everybody's laundry, and it doesn't go back into $sister.callName's bag. It goes onto a hanger, in $mom.callName's closet, at the very end of the rail behind her winter coat, where you'd only find it if you were looking.
+
+<<run setup.logDay("mom", "event", "cover_shift", { told: true, heard: true })>>
+<<UpdateStat "+" "MomExhibition" 3>>
+<<UpdateStat "+" "MomCorruption" 1>>
+<<UpdateStat "+" "MomRelation" 1>>
+<<UpdateStat "+" "Corruption" 1>>
+<<Feel $mom "player" 1>>
+<<ProfileLog $mom "Cover shift" "$sister.callName was sick and $mom.callName covered a breakfast shift at $diner.name in her spare uniform, a size too optimistic. She was mortified for ten minutes, then the crew started tipping. She came home with a hundred and twelve dollars and asked me if it was awful that she had a nice time.">>
+<<ProfileMemory $mom "The windmill girl" "A twenty folded into a tiny square from a trucker, a tower of coins from the old man in booth four for $sister.callName, and the dress at the back of her closet afterwards, behind the winter coat.">>
+<<NextQuest $manager>>
+<<ReturnFromEvent "Continue" "Living Room">>
+<</linkreplace>>

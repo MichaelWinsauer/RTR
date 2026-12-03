@@ -1,8 +1,162 @@
 :: The Review [event landlord_quest] {"position":"3525,1900","size":"100,100"}
-/* STAGE1-STUB: empty scene. Quest "The Review" (landlord_review), STAGE1_PROPOSAL.md 7.1.
-   He comes up to the office and counts the desks. The weekly rule is already the deal (a visit lowers the rent, a week without one costs extra, Define Misc), so this is no rent raise: he decides the company owes him more of their time and wants them to take him out, groceries first. The quest set unlocks the shopping task for both of them (Groceries with him, at the Shop, where I can run into them). He sees the Veil and wants one for his lobby. */
-<<silent>><<SetBackground setup.getLocationBySysName("companystage1").img>><</silent>>
-''STAGE1-STUB:'' this scene isn't written yet (The Review, STAGE1_PROPOSAL.md 7.1).
+/* Quest "The Review" (landlord_review), STAGE1_PROPOSAL.md 7.1, 4 (Card Night is dropped for now). A few days after The
+   Profit Party, with the banner still over the coffee machine. He comes up to the office unannounced and counts the desks
+   out loud. I expect a rent raise and he doesn't ask for one: a deal is a deal. He wants more of their time instead, his
+   groceries first (the quest set unlocks the shopping task for both of them). Then he sees the Veil on its cart and wants
+   one for his lobby, because his tenants complain about everything. I give him one, free ($flags.landlordVeil, set by
+   the quest): the first unit outside a client, in the lobby both of them cross every week, and he has no idea what it
+   does.
+   Media (images/characters/landlord/events/the_review/):
+     doorway.jpg  the old man in the office doorway in a short-sleeved shirt and tie, hands on his hips, looking around
+     desks.jpg    him walking between the desks, pointing at each one, the staff pretending to work
+     veil.jpg     him bending over the gray disk on its cart, squinting at it like a used car */
+<<silent>><<SetBackground $locations[13].img>><</silent>>
+It's a little after ten, and the office is doing the quiet, slightly hungover kind of work it's been doing ever since the party. The banner is still hanging over the coffee machine. Nobody has taken it down, and at this point I think nobody is going to, so WE'RE NOT BROKE!!! is just part of the office now, like the plant $mom.callName keeps alive by force of will.
 
+The door opens without a knock. $ethan.name looks up first, and his face does something complicated, and then everybody looks up.
+
+<<Media "images/characters/landlord/events/the_review/doorway.jpg" 600>>
+/* the landlord in the office doorway in a short-sleeved shirt and a tie, hands on his hips, breathing hard, looking around the room */
+
+$landlord.callName is standing in the doorway in a short-sleeved shirt and a tie. I didn't know he owned a tie. It's brown, and it stops a good four inches above his belt, and he's breathing like he came up the stairs, which he must have, because he told me once that he doesn't trust the elevator since it ate a tenant's cat.
+
+<<silently>>
+<<set _msgs = [
+{ who: $landlord, text: "Don't get up. Nobody get up. I'm just looking." },
+{ text: "Nobody had been planning to get up. $brian.name, who was halfway out of his chair to fill his water bottle, sits back down." },
+{ who: $player, text: "$landlord.callName. This is a surprise. Is something wrong with the unit?" },
+{ who: $landlord, text: "Nothing's wrong, kid. It's my building. A man can't walk around his own building?" },
+]>>
+<</silently>>
+<<Chat _msgs>>
+
+<<linkreplace "Let him look">>
+He walks around. That's the whole thing, at first. He walks slowly between the desks with his hands clasped behind his back like a general inspecting a camp, and he counts them out loud, pointing at each one with his chin.
+
+<<Media "images/characters/landlord/events/the_review/desks.jpg" 600>>
+/* the old man walking between the office desks, pointing with his chin, the staff at their screens pretending to work */
+
+<<silently>>
+<<set _msgs = [
+{ who: $landlord, text: "One. Two. Three, that's the big quiet one. Four..." },
+{ who: $ethan, text: "Hi. I'm four." },
+{ who: $landlord, text: "Didn't ask. Five, six. Six desks. When you moved in here you had a card table and a mop bucket, kid." },
+{ who: $player, text: "It was a folding table, actually. The mop bucket was yours." },
+{ who: $landlord, text: "And now you got six desks and a coffee machine with a screen on it. What's that thing cost? Don't tell me, I'll have a stroke." },
+]>>
+<</silently>>
+<<Chat _msgs>>
+
+He stops in front of the coffee machine and reads the banner, moving his lips. Then he turns around, very slowly, and looks at me over his glasses, and I understand that this is why he came. Somebody in this building saw it through the glass door and went down one flight of stairs and told him.
+
+<<silently>>
+<<set _msgs = [
+{ who: $landlord, text: "Not broke. Huh. That's nice. That's real nice for you." },
+{ who: $player, text: "It's one good month. Don't start writing a new lease on the back of an envelope." },
+{ who: $landlord, text: "Who said anything about a lease?" },
+]>>
+<</silently>>
+<<Chat _msgs>>
+
+$mom.callName has been watching all of this from her desk with her hands folded, the way she watches a dog she doesn't know. When he turns toward her she's on her feet before he can say anything, smiling, already moving toward the kitchenette.
+
+<<silently>>
+<<set _msgs = [
+{ who: $mom, text: "Can I get you a coffee, $landlord.callName? You must be exhausted after all those stairs, and that machine does a very nice one, honestly, even if it does have a screen. Milk? Sugar?" },
+{ who: $landlord, text: "Three sugars. And you can bring it over here, sweetheart, where I can see you." },
+]>>
+<</silently>>
+<<Chat _msgs>>
+
+She brings it over. He takes it, and with the hand that isn't holding the cup he gives her a little pat on the back of the shoulder, the way you'd pat a horse that won you some money, and leaves it there until she finds a reason to step back and straighten a stack of folders on the nearest desk. $sister.callName, at the desk by the window, has very suddenly become fascinated by her screen.
+
+<<linkreplace "Wait for the number">>
+I've been waiting for it since the doorway. Six desks, a coffee machine with a screen, a banner that says we've got money. He has a rent number in his head, and I've already started doing the math on what I can live with and what I'll say when it's more than that.
+
+He takes a long sip of his coffee and says it's too sweet and drinks the rest of it anyway.
+
+<<silently>>
+<<set _msgs = [
+{ who: $landlord, text: "Relax, kid. You look like you're about to get a shot. I'm not raising your rent." },
+{ who: $player, text: "You're not." },
+{ who: $landlord, text: "A deal's a deal. I said so, you said so, I got it in writing on that computer of yours. I'm a lot of things, but I don't go back on a deal when it's going good." },
+{ text: "He looks over at $mom.callName and her folders when he says going good, and then back at me." },
+{ who: $landlord, text: "But I'm looking around, and I see six desks, and I see a whole company doing real good off a deal I gave it when it was a mop bucket. And I think maybe that company owes me a little more of its time. That's all. Time's free." },
+{ who: $player, text: "What did you have in mind?" },
+{ who: $landlord, text: "Groceries. The shop on the corner. My knee's no good with the bags anymore, and the kid they got at the register looks at me like I'm gonna die in the cereal aisle. Once a week, one of 'em comes with me, carries the bags, helps me read the little prices. Counts as a visit." },
+]>>
+<</silently>>
+<<Chat _msgs>>
+
+It's so much less than I was bracing for that for a second I don't say anything at all. Groceries. A couple of hours in a narrow shop with an old man on her arm, reading prices out loud.
+
+<<silently>>
+<<set _msgs = [
+{ who: $mom, text: "Oh, that's no trouble at all, $landlord.callName, I do our shopping anyway, I can just as easily do yours on the same trip, and you can tell me what you like and I'll..." },
+{ who: $landlord, text: "No, no. With me. I come along. That's the point, sweetheart." },
+{ who: $mom, text: "Oh. Well, of course, with you. That's even nicer, then you can pick everything out yourself." },
+{ who: $sister, text: "Do we get to put things in the cart that you don't want?" },
+{ who: $landlord, text: "You can try." },
+]>>
+<</silently>>
+<<Chat _msgs>>
+
+<<linkreplace "Walk him to the door">>
+I'm walking him toward the door, one hand not quite on his back, when he stops dead in front of the cart outside the meeting room.
+
+It's the in-house $company.devices.valenxVeil.name, the gray disk with its eight emitters, still sitting on the janitor's cart $brian.name never gave back, plugged into the wall with a cable taped down across the carpet. It's switched off. From the outside you couldn't tell either way, which is more or less the point of it.
+
+<<Media "images/characters/landlord/events/the_review/veil.jpg" 600>>
+/* the old man bending over a matte gray disk on a metal cart, squinting at it with his glasses pushed up on his forehead, the young man beside him with a polite smile */
+
+<<silently>>
+<<set _msgs = [
+{ who: $landlord, text: "What's the hubcap?" },
+{ who: $player, text: "That's one of ours. It's for rooms, mostly offices. It evens out the atmosphere a little, so people are calmer, they work better, they don't fight about the thermostat." },
+{ who: $landlord, text: "It does that? That little thing?" },
+{ who: $player, text: "It's switched off right now. Otherwise you'd be in a much better mood, and you'd have said something nice about the coffee." },
+{ text: "He laughs, a short bark, and then he stops laughing and looks at it again, differently, with his head on one side." },
+{ who: $landlord, text: "My tenants complain about everything. The heat, the stairs, the smell in the stairs. Lady on four calls me about the pigeons. The pigeons, kid. Like I'm in charge of the birds." },
+{ who: $landlord, text: "You put one of those in my lobby, they walk past it every morning, they quit calling me?" },
+{ who: $player, text: "They'll probably still call. They'll just be a lot nicer about it." },
+{ who: $landlord, text: "What's one cost?" },
+]>>
+<</silently>>
+<<Chat _msgs>>
+
+It costs more than he's going to want to hear, and it's worth a lot more than that to me. A unit in the lobby of this building, the lobby $mom.callName and $sister.callName walk through every week on their way to his door, running whatever profile I decide to give it.
+
+<<silently>>
+<<set _msgs = [
+{ who: $player, text: "For you, nothing. Call it a thank you for the deal. $brian.name can put it up this week." },
+{ who: $landlord, text: "Nothing. You hear that? He's giving me something for nothing." },
+{ text: "He says it to the whole office, delighted, like it's the funniest thing that's happened all year. Over by the workbench $brian.name has gone very still with a screwdriver in his hand." },
+{ who: $landlord, text: "Huh. You're all right, kid. I always said so." },
+{ who: $player, text: "You've never said so." },
+{ who: $landlord, text: "Well, I'm saying it now. Don't make it weird." },
+]>>
+<</silently>>
+<<Chat _msgs>>
+
+He takes the stairs down, one at a time, with both hands on the rail. When the door has closed behind him the office stays quiet for a long time.
+
+<<silently>>
+<<set _msgs = [
+{ who: $ethan, text: "So, uh. Who exactly decided the landlord gets the premium package?" },
+{ who: $player, text: "Me. If the lady on four stops calling him about pigeons, he'll be the happiest man in this building, and the happiest man in this building is the one who decides what our rent is." },
+{ who: $ethan, text: "That's honestly a solid reason. I hate that it's a solid reason." },
+{ who: $sister, text: "I'm still going to put things in his cart that he doesn't want. Just so we're clear." },
+]>>
+<</silently>>
+<<Chat _msgs>>
+
+$mom.callName rinses his cup in the kitchenette and says to nobody in particular that he can't have three sugars in his coffee at his age, somebody ought to tell him. Then she writes milk, bread, coffee on a sticky note, looks at it, and sticks it to the side of her screen, as if his list were already hers.
+
+<<Feel $mom "landlord" 1>>
+<<Feel $sister "landlord" -1>>
+<<UpdateStat "+" "Corruption" 2>>
 <<NextQuest $landlord>>
 <<ReturnFromEvent>>
+<</linkreplace>>
+<</linkreplace>>
+<</linkreplace>>

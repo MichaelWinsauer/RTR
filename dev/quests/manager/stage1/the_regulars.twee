@@ -1,8 +1,52 @@
 :: The Regulars [event manager_quest] {"position":"3525,1750","size":"100,100"}
-/* STAGE1-STUB: empty scene. Quest "The Regulars" (manager_regulars), STAGE1_PROPOSAL.md 7.3.
-   One shift, told by her (her end-of-day report or a short POV passage). The construction crew (breakfast, loud, the same table), the trucker (never the same one twice, always the biggest tip), the old regular (the same booth for twenty years, tips in coins, has known her since her first shift). */
-<<silent>><<SetBackground setup.getLocationBySysName("livingroom").img>><</silent>>
-''STAGE1-STUB:'' this scene isn't written yet (The Regulars, STAGE1_PROPOSAL.md 7.3).
+/* Quest "The Regulars" (manager_regulars), STAGE1_PROPOSAL.md 7.3, 3, part 1 of 2. An evening at home after a shift.
+   Marisol called in sick, so $manager.callName gave her the booths for the first time, and she met the people
+   $diner.name is going to be about. She is counting her tips at the kitchen table in three piles that tell the story:
+   crumpled bills out of a hard hat, a tower of coins, an unscratched lottery ticket. Her telling is her POV passage
+   (The Regulars POV), whose <<EndPov>> goes on to part 2 (The Regulars 2, $povReturn), which holds every effect.
+   The cast, one detail each: the construction crew (the corner booth at six forty, gray beard is the foreman, Tony and
+   his oatmeal, the apprentice they call the baby), the trucker (never the same one twice, always the biggest tip) and
+   Earl (booth four for twenty years, tips in coins, has known her since her first shift). Her Diner Shift opens its
+   stage 1 with this quest (Task Sister Diner Shift 1 has the later days with them, don't repeat its jokes).
+   Media: images/characters/sister/events/the_regulars/ */
+<<silent>><<SetBackground setup.getLocationBySysName("kitchen").img>><</silent>>
+<<if $player.location.id === 3>>
+I'm at the counter eating cereal for dinner, which is a decision I made and I'm standing by it, when $sister.callName comes in from her shift and sits down at the kitchen table without taking her jacket off. She tips her apron out onto the table like she's emptying a purse after a robbery.
+<<else>>
+I hear the front door, then her keys hitting the bowl, then nothing, and when she doesn't come into the living room I go and look. $sister.callName is at the kitchen table with her jacket still on, and she has tipped her apron out onto it like she's emptying a purse after a robbery.
+<</if>>
 
-<<NextQuest $manager>>
-<<ReturnFromEvent>>
+It isn't one pile. She's sorting it. There's a heap of bills, all of them crumpled into balls, a few of them damp. Next to it there's a short, careful tower of coins, quarters on the bottom, then dimes, then nickels. And off to the side on its own, like it's in time-out, a lottery scratch card that nobody has scratched.
+
+<<Media "images/characters/sister/events/the_regulars/table.jpg" 600>>
+/* The kitchen table under the lamp: a heap of crumpled dollar bills, a neat little tower of coins and a single lottery ticket, her hands in her diner apron sorting them */
+
+<<silently>>
+<<set _msgs = [
+{ who: $player, text: "Did you rob a bus?" },
+{ who: $sister, text: "I worked the booths. Marisol called in sick, and $manager.name looked at the schedule and looked at me, and you could see him do the math on whether I'd drop a tray on somebody, and then he gave me all of them anyway." },
+{ who: $player, text: "And?" },
+{ who: $sister, text: "And nobody got a tray. Sit down, I'm not done counting, and I need a witness for the coins." },
+]>>
+<</silently>>
+<<Chat _msgs>>
+
+<<linkreplace "Sit down across from her">>
+I sit down across from her and she pushes my bowl of cereal out of the way so it isn't touching her money, and then she starts uncrumpling the bills one at a time and smoothing them flat on the table with the side of her hand.
+
+<<silently>>
+<<set _msgs = [
+{ who: $player, text: "Why are they all balled up?" },
+{ who: $sister, text: "Because they came out of a hard hat. That's how you get tipped at the corner booth. I'm going to tell you about the corner booth, but I have to tell it in order or it doesn't make sense." },
+{ who: $player, text: "And the coins?" },
+{ who: $sister, text: "The coins are Earl. You'll get to Earl." },
+{ who: $player, text: "And the lottery ticket?" },
+{ who: $sister, text: "The lottery ticket is the best part, so you're going to sit there and be patient." },
+]>>
+<</silently>>
+<<Chat _msgs>>
+
+She's lit up in a way I haven't seen in a while, the way she used to come home from a party in high school and sit on the end of my bed and tell me who said what to whom while I pretended not to care. Only now she smells like hash browns.
+
+<div class="navigation-link"><<link "Let her tell it">><<set $povReturn to "The Regulars 2">><<goto "The Regulars POV">><</link>></div>
+<</linkreplace>>

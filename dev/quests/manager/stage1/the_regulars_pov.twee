@@ -1,0 +1,122 @@
+:: The Regulars POV [scene pov] {"position":"3525,1875","size":"100,100"}
+/* POV passage, her side of The Regulars (manager_regulars). Opened from the scene ($povReturn "The Regulars 2") and
+   again from her end-of-day report that evening (part 2 logs it as told and heard, setup.dayReports.sister.regulars).
+   No effects here. Her first day on the booths: the construction crew and the check they fight over, a trucker with a
+   dog in his cab, and Earl in booth four, who has outlasted four managers and remembers who washed his forks badly.
+   Still the old uniform (jeans, polo, apron). Media: images/characters/sister/events/the_regulars_pov/ */
+<<silent>><<SetBackground setup.getLocationBySysName("diner").img>><</silent>>
+<<PovHeader $sister>>
+Marisol texts $manager.name at five fifteen in the morning to say she has a fever, and at six $manager.name is standing in front of the schedule board with a dry-erase marker in his mouth, looking at my name like it's a crossword clue. Then he wipes Marisol off the booths and writes me in, and goes into his office without saying anything, which I decide to take as a compliment.
+
+I've been behind the counter for weeks. The counter is coffee and the register and people who are in a hurry. The booths are a whole other country, and the corner booth is its capital.
+
+The construction crew comes in at six forty. I knew that already, everyone knows that, you could set your watch by the sound of their boots. What I didn't know is that there are rules.
+
+<<Media "images/characters/sister/events/the_regulars_pov/crew.jpg" 600>>
+/* Early morning, five men in orange safety vests crowding into the corner booth of the diner, the window behind them still blue, her coming over with a full pot */
+
+<<silently>>
+<<set _msgs = [
+{ who: $sister, text: "Morning! Can I get you guys started with..." },
+{ who: "Gray beard", text: "Hang on, sweetheart. Coffee first, then hello. That's how Marisol does it." },
+{ who: $sister, text: "Marisol says hello first, I've watched her do it." },
+{ who: "Gray beard", text: "Marisol says hello first because she's slow with the pot. You're faster. You've got the opportunity to do it right." },
+]>>
+<</silently>>
+<<Chat _msgs>>
+
+So I pour five coffees without a word, like a nun, and when the last one is full the man with the gray beard looks up and says "good morning", very formally, and the rest of them say it too, one after the other, all the way around the table. I have honestly never felt so welcomed by a group of men who smelled that strongly of diesel.
+
+The gray beard is the foreman. The rest of them call him Chief, except Tony, who calls him by his first name and gets away with it because they've known each other since grade school. The youngest one doesn't talk at all. He just eats.
+
+The best part comes at the end, with the check. I put it down in the middle of the table and all five hands go for it at once, and for a second I genuinely think there's going to be a fight. Then they settle it the way they apparently settle it every morning, which is rock, paper, scissors, one round, whole table at once, and the loser pays for everybody.
+
+The foreman loses. He throws rock into four papers, and the whole booth goes up like it's the Super Bowl.
+
+<<silently>>
+<<set _msgs = [
+{ who: "Tony", text: "Third time this week, Chief. Third time." },
+{ who: "Gray beard", text: "I'm in a slump. It happens to the greats." },
+{ who: $sister, text: "Do you always throw rock?" },
+{ text: "He looks at me over the top of his mug, very calm, and doesn't answer, and I'm almost sure that's my answer." },
+]>>
+<</silently>>
+<<Chat _msgs>>
+
+The tip comes in his hard hat. They pass it around the table and everybody drops something in, crumpled up, and then the foreman holds it out to me upside down, like a collection plate at church, and I have to scoop it out into my apron with both hands while the whole booth watches and gives me notes on my technique.
+
+<<Media "images/characters/sister/events/the_regulars_pov/hardhat.jpg" 600>>
+/* Her hands scooping crumpled bills out of an upturned yellow hard hat into her apron pocket, the men in the booth grinning */
+
+Truckers are a different thing entirely. Marisol explained it to me on my second day, while we were rolling silverware: truckers tip big because they're never coming back. They don't have to care what you think of them tomorrow, so they get to be generous today. It's the saddest theory of human kindness I've ever heard, and as far as I can tell, it's completely true.
+
+Today's is maybe sixty, with a white mustache and a flannel shirt buttoned all the way to the top, and he sits at the counter even though half my booths are empty. He orders a short stack and a plain hamburger patty, no bun, no anything, on a separate plate.
+
+<<silently>>
+<<set _msgs = [
+{ who: $sister, text: "Just the patty? Do you want cheese on it at least?" },
+{ who: "The trucker", text: "Not for me. It's for Biscuit." },
+{ who: $sister, text: "Who's Biscuit?" },
+{ text: "He points out the window at the lot, where there's a big blue truck parked across four spaces. In the passenger seat, sitting up very straight and watching the diner door like a security guard, is a small, extremely serious dog." },
+{ who: "The trucker", text: "She doesn't like to come in. Doesn't trust restaurants." },
+{ who: $sister, text: "That's fair. I work here and I don't fully trust it either." },
+]>>
+<</silently>>
+<<Chat _msgs>>
+
+I wrap the patty in foil for him, and I put a second one in, on the house, which I am fairly sure I'm not allowed to do. When he leaves he doesn't leave cash at all. He leaves a lottery ticket under the saucer, one of the scratch kind, and taps it twice.
+
+<<silently>>
+<<set _msgs = [
+{ who: "The trucker", text: "Couldn't decide what to tip you, so I'll let the lottery decide for me." },
+{ who: $sister, text: "And if it's not a winner?" },
+{ who: "The trucker", text: "Then you got a story out of it. That's worth something too." },
+]>>
+<</silently>>
+<<Chat _msgs>>
+
+Through the window I watch him climb up into the cab and unwrap the foil, and Biscuit eats both patties out of his hand without changing her expression even once.
+
+And then there's Earl.
+
+<<Media "images/characters/sister/events/the_regulars_pov/earl.jpg" 600>>
+/* An old man in a brown cardigan alone in booth four, a newspaper folded to the crossword, a little leather coin purse beside his plate, looking up at her with a slow smile */
+
+Earl has been sitting in booth four every weekday morning for twenty years. I know him. Everyone who works here knows him. He was here on my first shift, he's been here for every shift since, but he was always Marisol's, and you don't just walk over to somebody else's regular and start being friendly. It would be like borrowing someone's toothbrush.
+
+Today he's mine. I bring him his eggs and he doesn't eat them right away. He looks at me, and then over at the counter, and then back at me, like he's adjusting to the new arrangement.
+
+<<silently>>
+<<set _msgs = [
+{ who: "Earl", text: "So they finally let you out from behind the counter." },
+{ who: $sister, text: "Only because Marisol's sick. Don't get used to me." },
+{ who: "Earl", text: "I've had four managers in this booth, young lady. I don't get used to anybody. Your $manager.name included. He started here washing dishes, did you know that? Nineteen years old, skinny as a broom, and he was a terrible dishwasher." },
+{ who: $sister, text: "No way. He was a dishwasher?" },
+{ who: "Earl", text: "A terrible one. There was egg on every fork I got for two years. And then last year there was another one, a chubby boy who was always reading something on his phone by the sink, and he was even worse." },
+{ text: "I have to put the coffee pot down on his table, because I'm laughing too hard to hold it." },
+{ who: $sister, text: "Earl, that was my $sister.playerRelation." },
+{ who: "Earl", text: "Was it? Well. You tell him I said hello, and that I still check my forks." },
+]>>
+<</silently>>
+<<Chat _msgs>>
+
+He pays in coins, the way he always has. He has a little leather coin purse, the kind with the metal clasp that snaps, and he counts the tip out onto the table one coin at a time, moving his lips, until it's exactly right. Then he stacks it into a tower by the napkin holder, quarters on the bottom, and slides it an inch toward me with one finger.
+
+I've seen him do that for Marisol a hundred times. It's different when the tower is yours.
+
+At the end of the shift $manager.name comes out of the office and looks at the booths, all of them, clean, and then at me.
+
+<<silently>>
+<<set _msgs = [
+{ who: $manager, text: "Nobody complained." },
+{ who: $sister, text: "You sound disappointed." },
+{ who: $manager, text: "I'm surprised. I'm allowed to be surprised in my own diner. You're on booths tomorrow too, Marisol can have the counter when she gets back. She won't like it." },
+{ who: $sister, text: "Is that a promotion?" },
+{ who: $manager, text: "It's a schedule. Go home, you smell like the corner booth." },
+]>>
+<</silently>>
+<<Chat _msgs>>
+
+I do smell like the corner booth. It's the first thing I'm going to fix when I get home, right after I count this.
+
+<<EndPov "Back to the kitchen table">>

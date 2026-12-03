@@ -576,7 +576,7 @@ Each line ends on its **Stage 2 doorway**, in the order from section 9: Boss (up
    - **The player's options:**
      - **Pay.** ~$2,500 a week for the extra hours. The clip stays where it is. He still names the supplier later, for a fee.
      - **Offer Mom.** "My consultant can stay after hours on Thursdays. No charge." The Boss smiles. The price: his contacts, a seat at his club, and "a man I know" (the supplier). He deletes the clip in front of the player (maybe).
-     - **Break him.** The Anchor. The Boss becomes his instrument. It costs a spike in the logs (Ethan sees), and the player loses the Boss as an independent resource. He gains a *pet*, and the takeover comes early.
+     - ~~**Break him.**~~ *(Revised 2026-12-03, built: the Anchor fails on him, in keeping with his immunity. It still takes the whole charge and leaves a spike in the logs Ethan can find; he gets the nosebleed, dabs it and goes on with "Thursdays". Then the player still picks Pay or Offer Mom. `$flags.bossAnchorTried`. Pay is built as the support project at half price, 5,000 to 2,500 a week, and a 5,000 finder's fee in A Man He Knows.)*
 5. **After Hours.** Only if Mom was offered. Stage 1 ends at the door of his office (5.10). The Boss says "Next time, upstairs."
 6. **The Introduction.** The Boss introduces the supplier, so he pays the player in access (or charges for it, on the Pay path). Has to come before The Supplier (4.12).
 - **Stage 2 doorway:** upstairs.

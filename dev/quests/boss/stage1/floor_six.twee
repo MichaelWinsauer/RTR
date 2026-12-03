@@ -1,9 +1,50 @@
 :: Floor Six [event boss_quest] {"position":"3275,1600","size":"100,100"}
-/* STAGE1-STUB: empty scene. Quest "Floor Six" (boss_floorSix), STAGE1_PROPOSAL.md 7.2.
-   Mom back on her old floor, on her first days of On-site Support (task_mom_onsite_support). He introduces her as "my former assistant" and has her bring the coffee to a meeting she used to run. Her old colleagues do not know where to look; the woman at her old desk is the only one who says hello. Humiliation without sex, level 1.
-   Meant as her end-of-day report with a POV passage (LogDay, setup.dayReports.mom). Her feelings toward him start here (Feel). */
-<<silent>><<SetBackground setup.getLocationBySysName("livingroom").img>><</silent>>
-''STAGE1-STUB:'' this scene isn't written yet (Floor Six, STAGE1_PROPOSAL.md 7.2).
+/* Quest "Floor Six" (boss_floorSix), STAGE1_PROPOSAL.md 7.2, part 1 of 2. The evening after one of her first days of
+   On-site Support (task_mom_onsite_support) on her old floor. She keeps saying it went fine, and then she tells it: the
+   day itself is her POV passage (Floor Six POV), whose <<EndPov>> goes on to part 2 (Floor Six 2, $povReturn), where
+   every effect of the quest is. Humiliation without sex: he introduces her as "my former assistant" and sends her for
+   coffee for the meeting she used to run. Her old colleagues don't know where to look; the woman who has her old desk is
+   the only one who says hello (she stays nameless: mom loses the name the moment she hears it, see Task Mom Onsite
+   Support 1). Her feelings toward him (Feelings, Define NPCs) start here. Plays in the kitchen or the living room. */
+<<silent>>
+	<<set _fsKitchen to ($player.location.id == 3)>>
+	<<if _fsKitchen>><<SetBackground $locations[3].img>><<else>><<SetBackground $locations[2].img>><</if>>
+<</silent>>
+<<if _fsKitchen>>
+$mom.callName is making lasagna on a weeknight, the whole thing, with the white sauce she normally saves for birthdays, and she's been stirring the same pot of red sauce for so long that it stopped needing her a while ago. She hums while she stirs. It isn't a song, just three notes that go up and come back down.
+<<else>>
+$mom.callName is ironing in front of the TV. There's a stack of blouses on the armchair, and I'm pretty sure every one of them was ironed already, because I watched her do it on Sunday. She does the collar of the top one twice, holds it up to the lamp, and does it a third time.
+<</if>>
 
-<<NextQuest $boss>>
-<<ReturnFromEvent>>
+She got home at half past five. Since then she's told me that today went fine three times: once in the hallway before she even had her coat off, once when $sister.callName asked from halfway up the stairs, and once more a few minutes ago, to no one in particular, while she was looking for something in a drawer she then closed without taking anything out.
+
+<<Media "images/characters/mom/events/floor_six/evening.jpg" 600>>
+/* Mom at home in the evening, still in her work blouse with the sleeves pushed up, busy with something that doesn't need her, her face turned away */
+
+<<linkreplace "Ask her how it really went">>
+<<silently>>
+<<set _msgs = [
+{ who: $player, text: "So how was the sixth floor today? And don't tell me fine." },
+{ who: $mom, text: "Oh, it was fine, honey, honestly it was. The unit's running beautifully, and $boss.callName asked a lot of questions, which is a good sign, that means he's interested, and the elevator still makes that little noise between three and four, do you remember that, the one that sounds like a cat stuck in a vent?" },
+{ who: $player, text: "I asked you not to say fine, and you just said it again. That's four times since you got home, I've been counting." },
+{ who: $mom, text: "Have you really? Since the hallway?" },
+{ who: $player, text: "Since the hallway." },
+]>>
+<</silently>>
+<<Chat _msgs>>
+
+<<if _fsKitchen>>She puts the wooden spoon down on its saucer and lines it up with the edge, as if it might roll away.<<else>>She sets the iron on its heel. It ticks while it cools down, and she watches it do that instead of looking at me.<</if>>
+
+<<silently>>
+<<set _msgs = [
+{ who: $mom, text: "Well, because it did, mostly. There was one thing in the morning that was a little... it's silly. You're going to think it's silly." },
+{ who: $player, text: "Try me." },
+{ who: $mom, text: "It's not even anything that happened, really. It's just that I used to run that meeting, you know? The weekly status one, with all the department leads. For years I ran it, I made the agenda, I made the template for the agenda, and then today I..." },
+{ text: "She laughs, quick and embarrassed, and waves the rest of it away with her hand." },
+{ who: $mom, text: "Let me start at the beginning, or it won't make any sense." },
+]>>
+<</silently>>
+<<Chat _msgs>>
+
+<div class="navigation-link"><<link "Let her tell it">><<set $povReturn to "Floor Six 2">><<goto "Floor Six POV">><</link>></div>
+<</linkreplace>>

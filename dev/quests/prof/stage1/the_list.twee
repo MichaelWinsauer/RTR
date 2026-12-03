@@ -1,8 +1,174 @@
 :: The List [event prof_quest] {"position":"3525,1450","size":"100,100"}
-/* STAGE1-STUB: empty scene. Quest "The List" (prof_theList), STAGE1_PROPOSAL.md 7.4.
-   On campus with the students he picked. Her study group hits 60 people. One line each for the athletes (their coach sent them, they call her "teach"), the STEM club (their own whiteboard markers) and the outsider (last row, never asks, never misses). The dean notices the numbers. He hands her a list of the students he calls troublesome: her Study Group moves to its second stage, one of the three groups per session. */
+/* Quest "The List" (prof_theList), STAGE1_PROPOSAL.md 7.4, 3. A few weeks into her study group, $prof.callName asks me to
+   come and see it. The glass room in the library got too small, so the open session runs in a lecture hall now, and about
+   sixty people come. In the crowd are the three groups the later stages are about (LATER_STAGES_VISION.md 5.3), each
+   pointed out once: the athletes in the back (their coach sent them, they call her "teach"), the STEM club in the first
+   rows with their own markers, the outsider in the last row who never asks and never misses. $dean.callName stops at
+   the door and counts the room (minor here, formidable). Then he hands her his list of the students he calls
+   troublesome, sorted under "eligibility", "attendance" and a dash, and a seminar room for one group per session: her
+   Study Group moves to its second stage (task_sister_tutoring_college, stage 1, its quest is this one). Her POV of those
+   sessions (Task Sister Study Group 1) meets the groups up close, so this scene only shows them from a distance and
+   names nobody. No device. */
 <<silent>><<SetBackground setup.getLocationBySysName("college").img>><</silent>>
-''STAGE1-STUB:'' this scene isn't written yet (The List, STAGE1_PROPOSAL.md 7.4).
+$prof.callName's mail had one line in it: <i>You may wish to see this with your own eyes. Wednesday, 2 p.m., Hall C.</i> No greeting, no signature, and the time was in bold, as if I'd been late to something before.
 
+I'm not late. I'm early, actually, and it doesn't matter, because when I get to Hall C there's already a line at the door. It's a lecture hall, the kind with folding seats bolted in rows going up toward the back wall, and the study group used to fit into a glass room in the library with one good whiteboard. Somebody has taped a sign over the room number: CALCULUS WITH $sister.name, in purple marker, with a smiley face that I'm fairly sure she didn't draw.
+
+<<linkreplace "Find a seat in the back">>
+I take a seat in the top row, next to the projector booth, and count. I give up somewhere in the fifties, because people keep coming in and squeezing past each other with their coffee held up over their heads like they're crossing a river.
+
+$sister.callName is down at the front, at the whiteboard, in the black tights and the plaid skirt that she's apparently decided is her uniform for this. She has her sleeves pushed up and a marker in each hand, and she's writing the problem for today in two colors without looking at the room, which is a trick, I realize, because the room is looking at her.
+
+<<Media "images/characters/sister/events/the_list/whiteboard.jpg" 600>>
+/* the sister at the whiteboard at the front of a full lecture hall, black tights, plaid skirt, sleeves pushed up, a marker in each hand, sixty students in the rows behind and above her */
+
+<<silently>>
+<<set _msgs = [
+{ who: $sister, text: "Okay, everybody who did last week's sheet, put a hand up. Be honest, I'll know." },
+{ text: "About a third of the hands go up. One of them, in the second row, is still holding a bagel." },
+{ who: $sister, text: "Everybody else, this is your sheet now, and the bagel is going to help me explain related rates." },
+{ text: "The bagel's owner holds it up very solemnly. A few rows behind me somebody laughs, and then most of the room does." },
+]>>
+<</silently>>
+<<Chat _msgs>>
+
+She's good. I knew she'd be fine, she's always been the one people listen to, but I didn't know she'd be this good. She doesn't lecture. She asks a question, waits until it gets uncomfortable, and then picks somebody who looks like he knows the answer and is too shy to say it, and when he says it she makes a big deal out of it, and the next time she asks, more hands go up.
+
+<<linkreplace "Wait for $prof.callName">>
+He comes in twenty minutes after the start, through the side door at the bottom, and doesn't sit down. He stands against the wall by the emergency exit with his arms folded and his clipboard pressed flat to his chest, the way people stand at the back of a wedding they weren't sure they'd been invited to. After a while he notices me in the top row and climbs the steps toward me, one at a time, breathing hard by the end of it.
+
+<<silently>>
+<<set _msgs = [
+{ who: $prof, text: "Sixty-one. I counted at the door. Last semester my own Tuesday lecture had fifty-four, and attendance there is, technically, mandatory." },
+{ who: $player, text: "That's great. That's honestly better than I expected." },
+{ who: $prof, text: "It is a great deal better than I expected. I'm trying to decide whether that pleases me." },
+{ text: "He settles into the seat beside mine, puts the clipboard on his knees and points down into the hall with his pen, at nothing in particular, the way a tour guide points at a cathedral." },
+{ who: $prof, text: "Do you see the back rows, on the left? The young men with their feet on the seats in front of them, which the facilities office has asked me in writing to prevent." },
+]>>
+<</silently>>
+<<Chat _msgs>>
+
+There are six or seven of them, big shoulders under team jackets, sprawled across their seats like the seats belong to them. One of them has a protein shake the size of a fire extinguisher. When $sister.callName asks the room who wants to try the next step, he shouts "Teach, I got it!" and then doesn't have it at all, and the others hit him and laugh, and she laughs with them and makes him come down to the board anyway.
+
+<<silently>>
+<<set _msgs = [
+{ who: $prof, text: "Their coach sent them. Three of them are one failed course away from losing their eligibility, and the coach, who has a larger budget than my entire department, has opinions about that." },
+{ who: $player, text: "They seem to like her." },
+{ who: $prof, text: "They call her 'teach'. I would not mistake it for respect." },
+]>>
+<</silently>>
+<<Chat _msgs>>
+
+He moves the pen to the first two rows. Five students in a tight knot, all with notebooks open to clean pages, and on the desk in front of a skinny kid in a hoodie there's a ziplock bag of whiteboard markers sorted by color. When $sister.callName's red marker dies halfway through a fraction, he's on his feet and handing her a new one before she's finished shaking the old one.
+
+<<silently>>
+<<set _msgs = [
+{ who: $prof, text: "The mathematics club. Very bright and very tiresome, and they stopped attending my lectures in October, all five of them, on the same day, as if they had held a vote." },
+{ who: $player, text: "Did they?" },
+{ who: $prof, text: "I wouldn't put it past them. They bring their own markers. I find that an insult, and I can't explain to anyone why." },
+]>>
+<</silently>>
+<<Chat _msgs>>
+
+The pen moves one last time, to the very top of the hall, on the other side of the aisle from us. There's a guy sitting alone in a gray jacket with his backpack still on, as if he might have to leave at any moment, writing down everything on the board in tiny, careful handwriting. He doesn't laugh when the room laughs. When $sister.callName asks a question, he mouths the answer to himself and doesn't put his hand up.
+
+<<silently>>
+<<set _msgs = [
+{ who: $prof, text: "And him. He has not missed one session, and he has not asked one question. In my experience, that is the most troubling combination there is." },
+{ who: $player, text: "He looks like he's doing fine." },
+{ who: $prof, text: "They always look like they're doing fine, Mr. $player.surname, until the final, and then they don't, and then they're a line in a report that has my name on it." },
+]>>
+<</silently>>
+<<Chat _msgs>>
+
+<<linkreplace "Watch the end of the session">>
+At five to four $sister.callName caps her markers, tells everybody that the sheet for next week is online and that she'll know who didn't do it, and the hall empties the way water goes down a drain, slowly and then all at once. The athletes hold the door for each other with exaggerated bows. The math club stays behind to argue about something on the board. The guy in the gray jacket is already gone.
+
+A woman is standing in the main doorway with the crowd going around her on both sides. She's somewhere in her fifties, gray hair cut short and very precisely, a navy suit with no wrinkles in it at all, and she's holding a phone she isn't looking at. Her eyes go along the rows, steadily, the way $prof.callName counted at the door, only faster.
+
+$prof.callName sits up a little straighter beside me.
+
+<<silently>>
+<<set _msgs = [
+{ who: $prof, text: "The dean. I didn't tell her about today. Naturally, she knew." },
+]>>
+<</silently>>
+<<Chat _msgs>>
+
+By the time we've made it down the steps she has already crossed to the front and is talking to $sister.callName, who is still holding the dead red marker and looks like she would very much like to put it somewhere.
+
+<<silently>>
+<<set _msgs = [
+{ who: $dean, text: "Ms. $sister.surname. $dean.callName, we haven't met. I was told there was a calculus study group on Wednesdays, and I assumed somebody had misread the room booking." },
+{ who: $sister, text: "No, it's really calculus. I can show you the sheet, if you like. We did related rates today, with a bagel." },
+{ who: $dean, text: "I heard about the bagel in the hallway. How many people did you have?" },
+{ who: $sister, text: "Sixty-one, I think. $prof.callName counted." },
+{ who: $dean, text: "Then I'll trust the count. Keep the attendance sheets, please, all of them, with dates. Numbers I can't check are just a nice story." },
+{ text: "Then she turns to me, and I get the full attention, which turns out to be a little like standing in front of an open freezer." },
+{ who: $dean, text: "And you'd be the external partner. Mr. $player.surname. I read your letterhead, it's very nice." },
+{ who: $player, text: "Thank you. We, uh, we tried to make it look official." },
+{ who: $dean, text: "It does. I look forward to the results being just as official." },
+]>>
+<</silently>>
+<<Chat _msgs>>
+
+She shakes my hand, firmly, nods at $prof.callName as if he were a clock she was checking, and leaves. Her heels go all the way down the corridor at exactly the same pace.
+
+<<silently>>
+<<set _msgs = [
+{ who: $sister, text: "I don't think I've ever wanted a teacher to like me that badly, and she's not even a teacher." },
+{ who: $prof, text: "She is the dean, Miss $sister.surname. She is considerably worse than a teacher." },
+]>>
+<</silently>>
+<<Chat _msgs>>
+
+<<linkreplace "The list">>
+He takes a sheet from under the clip of his clipboard, a printout folded twice, and holds it out to her. When she takes it, he keeps hold of the corner for a moment and then lets it go.
+
+<<silently>>
+<<set _msgs = [
+{ who: $prof, text: "Sixty people is a crowd, and crowds are very good for impressing deans. They are not what my numbers depend on." },
+{ who: $prof, text: "Those are. I've arranged a seminar room in the east building for you, on the second floor, one group per session. You'll take them in the order I've marked." },
+{ who: $sister, text: "Who are they?" },
+{ who: $prof, text: "The students I would call troublesome, if anyone asked me, which nobody does." },
+]>>
+<</silently>>
+<<Chat _msgs>>
+
+She unfolds it. I read it over her shoulder. It's three blocks of names, typed, with a heading over each block in his neat block capitals: ELIGIBILITY, underlined twice, then ATTENDANCE, and then, over the last and longest block, nothing but a short dash, as if he'd started to write something and couldn't think what to call them.
+
+<<silently>>
+<<set _msgs = [
+{ who: $sister, text: "So that's the guys in the back, and the guys with the markers. What's the dash?" },
+{ who: $prof, text: "The others." },
+{ who: $sister, text: "The others what?" },
+{ who: $prof, text: "Simply the others, Miss $sister.surname. You'll see." },
+]>>
+<</silently>>
+<<Chat _msgs>>
+
+He tucks the clipboard under his arm and leaves through the side door, and she stands there with the list in one hand and the dead marker in the other, reading the dash like it might start to say something if she gives it a minute.
+
+<<silently>>
+<<set _msgs = [
+{ who: $sister, text: "I'm a little scared of all three of these groups, and I think that's the point." },
+{ who: $player, text: "You just ran a room of sixty people with a bagel. You'll be fine with seven guys in team jackets." },
+{ who: $sister, text: "Seven guys in team jackets in a small room on the second floor, little $sister.callPlayerShort. That's a very different sport." },
+]>>
+<</silently>>
+<<Chat _msgs>>
+
+She folds it back along his creases and puts it in her bag anyway, carefully, in the pocket where she keeps the things she doesn't want to lose. On the way out she wipes the board clean, every inch of it, and leaves the dead marker on the desk for whoever comes next.
+
+I walk her to her bus. She talks the whole way about the bagel guy, and about the dean's suit, and about whether she should wear something different for the seminar room. She decides on the tights.
+
+<<UpdateStat "+" "SisterRelation" 1>>
+<<UpdateStat "+" "SisterExhibition" 1>>
+<<UpdateStat "+" "Reputation" 2>>
+<<ProfileLog $sister "Sixty-One" "Her study group outgrew the library and filled a lecture hall: sixty-one people, $prof.callName counted. The dean showed up at the end and asked for the attendance sheets. Then he gave her his list of the students he calls troublesome, the athletes, the math club and a third group he only marked with a dash, and a seminar room on the second floor to take them in one at a time.">>
 <<NextQuest $prof>>
 <<ReturnFromEvent>>
+<</linkreplace>>
+<</linkreplace>>
+<</linkreplace>>
+<</linkreplace>>

@@ -1,9 +1,105 @@
 :: Cover Shift [event manager_quest] {"position":"3900,1750","size":"100,100"}
-/* STAGE1-STUB: empty scene. Quest "Cover Shift" (manager_coverShift), STAGE1_PROPOSAL.md 7.3.
-   The sister is sick and he needs someone today. Mom covers in the new uniform, mortified for exactly ten minutes before the crew starts tipping. He talks about the numbers for a week.
-   STAGE1-STUB: needs a one-off way to put her at the diner for the day. */
+/* Quest "Cover Shift" (manager_coverShift), STAGE1_PROPOSAL.md 7.3, 6, part 1 of 3. After The Catalyst Night: $mom.callName
+   is at corruption stage 2 (Willing), so under the fuss she wants to know what I think of her in the dress, and doesn't
+   ask. Early morning in the kitchen: $sister.callName has lost her voice and has a fever, $manager.callName is on speaker,
+   two people short for the breakfast rush, and $mom.callName volunteers before anybody asks her. She comes down in the
+   sister's spare uniform, which fits her differently. I'm not at the diner, so her shift is her POV passage (Cover Shift
+   POV), not a schedule change: the link jumps to the evening (AdvanceTimeTo), she comes home (Cover Shift 2) and tells it,
+   and its <<EndPov>> goes on to part 3 (Cover Shift 3, $povReturn), which holds every effect and the NextQuest.
+   The seed for "$mom.callName joins later" (proposal 7.3). Nothing comes of it in Stage 1.
+   Media (images/characters/mom/events/cover_shift/): sister_sick.jpg (in images/characters/sister/events/cover_shift/),
+   uniform_kitchen.jpg */
 <<silent>><<SetBackground setup.getLocationBySysName("kitchen").img>><</silent>>
-''STAGE1-STUB:'' this scene isn't written yet (Cover Shift, STAGE1_PROPOSAL.md 7.3).
+The kettle is already going when I come down, and $sister.callName is at the kitchen table under the blanket from the couch, with only her face and one hand sticking out. The hand is holding her phone at arm's length, on speaker. Her nose is red and her eyes are glassy and there's a box of tissues next to her that's already half empty, at six-forty in the morning.
 
-<<NextQuest $manager>>
-<<ReturnFromEvent>>
+<<Media "images/characters/sister/events/cover_shift/sister_sick.jpg" 600>>
+/* Sister at the kitchen table early in the morning wrapped in a gray blanket, hair in a messy knot, red nose, glassy eyes, holding her phone out on speaker, a box of tissues beside her */
+
+<<silently>>
+<<set _msgs = [
+{ who: $sister, text: "...I know. I know. I'm really sorry, I'd come in if I could, I just don't think you want me breathing on anybody's pancakes." },
+{ text: "Her voice isn't really a voice. It's more of a scrape, with a word in it every now and then." },
+{ who: $manager, text: "Marisol's kid has the chickenpox. The new girl quit Tuesday by text message. By text. I got the crew in at seven and a bus tour at nine, and you know what I've got? I've got me." },
+{ who: $sister, text: "And Earl. Earl could pour coffee." },
+{ who: $manager, text: "Earl is eighty years old, kid, Earl is a customer." },
+]>>
+<</silently>>
+<<Chat _msgs>>
+
+$mom.callName is at the counter in her work clothes, the gray skirt and the blouse with the little bow, making tea with honey and lemon in the big mug with the chip in it, the one that's only for sick people in this house. She's been listening to every word with her back to us. I can tell, because she's put the honey in twice.
+
+<<linkreplace "Get yourself a coffee">>
+I reach past her for the coffee. She doesn't move out of the way. She turns around with the mug in both hands and looks at the phone, and at $sister.callName, and at me, and I see it happen on her face before she opens her mouth.
+
+<<silently>>
+<<set _msgs = [
+{ who: $mom, text: "I could do it." },
+{ who: $sister, text: "$mom.callName." },
+{ who: $mom, text: "No, listen, I could, honestly, I waitressed for a whole summer in college at that pancake place out by the highway, the one with the windmill on the roof, and I was good at it, sweetie, I could carry four plates up my arm, the manager said I was a natural." },
+{ who: $manager, text: "Who's that?" },
+{ who: $sister, text: "That's my $mom.relation." },
+{ text: "There's a pause on the line, long enough that I can hear his grill hissing in the background." },
+{ who: $manager, text: "Can she carry three plates?" },
+{ who: $mom, text: "Four!" },
+]>>
+<</silently>>
+<<Chat _msgs>>
+
+$sister.callName looks at me over the edge of the blanket. It's a very clear look, even with the fever. It says say something.
+
+<<linkreplace "Say something">>
+I could. $mom.callName has work today, she has a stack of client calls and a calendar she keeps for all of us, and nobody would blame me for telling $manager.callName to figure it out himself. But I'd like to know what that diner does with her. I'd like to know a lot, actually, and this is the cheapest way I'll ever get to find out.
+
+<<silently>>
+<<set _msgs = [
+{ who: $player, text: "I can move your calls to tomorrow. If you really want to." },
+{ who: $mom, text: "Well, I don't want him to be stuck, honey, with a bus tour, that's all, it's one morning, and it's for your $sister.relation, really, so her boss doesn't think she's unreliable." },
+{ who: $sister, text: "He doesn't think I'm unreliable. He thinks I'm sick." },
+{ who: $mom, text: "Which is exactly why somebody should go, sweetheart. Hello? Is it $manager.name? Can I call you $manager.name?" },
+]>>
+<</silently>>
+<<Chat _msgs>>
+
+Nobody calls him that. Nobody in that diner has called him that in the whole year I worked there, and I wait to see if he corrects her.
+
+<<silently>>
+<<set _msgs = [
+{ who: $manager, text: "$manager.callName is fine, ma'am. Be here at seven. She's got a spare uniform in her bag, she'll know." },
+{ who: $mom, text: "Wonderful. Seven. I'll be there at quarter to." },
+{ text: "He hangs up without saying goodbye. $sister.callName lowers the phone very slowly and lets it drop into the blanket." },
+{ who: $sister, text: "$mom.callName. Have you seen the uniform?" },
+{ who: $mom, text: "Is it the blue one? You look so cute in the blue one." },
+{ who: $sister, text: "It's not the blue one anymore." },
+]>>
+<</silently>>
+<<Chat _msgs>>
+
+<<linkreplace "Wait">>
+I drink my coffee. $sister.callName drinks her tea and makes a face at the honey. Upstairs, the floor creaks twice in the direction of her room and then nothing happens for a long while, long enough that I start to think $mom.callName might have changed her mind.
+
+Then she comes down, slowly, one hand on the banister and the other one holding the hem.
+
+<<Media "images/characters/mom/events/cover_shift/uniform_kitchen.jpg" 600>>
+/* Mom at the bottom of the stairs in the kitchen doorway in the short pale blue diner dress with white buttons, a size too small on her, the little apron in her hand, one hand pulling the hem down, her blonde hair tied up, cheeks red */
+
+It's the same dress. It is not the same dress. $sister.callName is taller and slimmer through the hips, and $mom.callName has the kind of body she got from twenty years of running at five in the morning, and the pale blue is pulled tight across all of it. The buttons down the front are doing their best. The hem, which on $sister.callName is already a problem, is not really a hem anymore so much as a suggestion.
+
+<<silently>>
+<<set _msgs = [
+{ who: $mom, text: "Sweetie, I think it might have shrunk in the wash. Did you wash it hot? You have to wash these things cold." },
+{ who: $sister, text: "It didn't shrink." },
+{ who: $mom, text: "Well, it's very... it's very modern, isn't it, I suppose they've changed what waitresses wear since my day. At the windmill we had a sort of brown apron thing, with a pocket for the straws, and a little hat." },
+{ who: $sister, text: "You don't have to go." },
+{ who: $mom, text: "Of course I have to go, I said I would. It's a uniform, honey, it's not a statement. Nobody looks at the waitress." },
+]>>
+<</silently>>
+<<Chat _msgs>>
+
+She says it to $sister.callName. But afterwards she looks at me, quickly, just for a second, the way she has looked at me across a room since the night she came up the stairs after me, and that look isn't asking whether it's too short. She knows it's too short. It's asking whether I like it.
+
+I don't help her. I take my time with my coffee, and when she's still standing there with the apron in her hand, waiting, I tell her she'll be late, and that she looks great. She goes pink right down to the first button, and ties on the apron, and kisses $sister.callName on the hot forehead, and takes her car keys off the hook with the hand that isn't holding her hem.
+
+<div class="navigation-link"><<link "That evening">><<AdvanceTimeTo 4>><<goto "Cover Shift 2">><</link>></div>
+<</linkreplace>>
+<</linkreplace>>
+<</linkreplace>>
