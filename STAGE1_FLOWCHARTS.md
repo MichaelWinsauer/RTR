@@ -1,6 +1,6 @@
 # Stage 1 flowcharts
 
-Companion to [STAGE1_PROPOSAL.md](STAGE1_PROPOSAL.md). One chart per section: the main line (4), Mom (5), Sister (6) and the four side lines (7). The last two charts show only the links *between* lines, and everything at once.
+How Stage 1 actually runs in the game: one chart per line (main, Mom, Sister, the four side lines), then the links between the lines, then everything at once. Rebuilt on 2026-12-03 from the quest data in `define_quests.twee` and the tasks in `define_tasks.twee` (`node tools/quest-audit.mjs --chain` prints the same chains as text). The plan behind them is [STAGE1_PROPOSAL.md](STAGE1_PROPOSAL.md), the side-line tasks are [STAGE1_TASKS.md](STAGE1_TASKS.md) 4b.
 
 **To see them in VS Code:** install the extension "Markdown Preview Mermaid Support" (`bierner.markdown-mermaid`), then open the preview (`Ctrl+Shift+V`). GitHub and most Markdown viewers render them without anything extra.
 
@@ -8,16 +8,18 @@ Companion to [STAGE1_PROPOSAL.md](STAGE1_PROPOSAL.md). One chart per section: th
 
 | Shape | Meaning |
 |---|---|
-| Rectangle | A quest or scene (the number is the section in the proposal) |
-| Diamond | A player choice |
-| Red diamond | A **family option** (proposal 3.1): pay the plain price, or offer Mom or Sister instead. Never strictly required. |
-| Hexagon | A corruption stage milestone (the bar is full, the scene advances her stage) |
-| Parallelogram | A gate from *another* line. It must be done before the arrow's target can happen. |
-| Stadium (pill) | Already in the game, or a hand-off to another line or to Stage 2 |
-| Solid arrow | Next step in the same line. The label is the requirement. |
-| Dotted arrow | Optional, or a hand-off to another line: this scene unlocks or feeds that one |
+| Rectangle | A quest scene that is written |
+| Rectangle, dashed orange | A quest that exists as structure only: its scene is a `STAGE1-STUB` |
+| Diamond | A player choice in the scene (the flag it sets in brackets) |
+| Red diamond | A **family offer** (proposal 3.1): the plain price, or Mom or Sister instead. Locked until she is ready for the level |
+| Hexagon | A corruption stage milestone: her bar is full and the scene advances her stage |
+| Double-edged box | A task it unlocks or changes (Define Tasks) |
+| Parallelogram | A gate from *another* line: it must be done (or reached) first |
+| Stadium (pill) | A start, an end, or a hand-off |
+| Solid arrow | The next quest. The label is its requirement |
+| Dotted arrow | Optional, or a hand-off to a task or another line |
 
-Numbers in the requirements (days, counts, prices) are starting values to tune, not fixed rules. "Stage 2 Willing" and so on are the corruption stages from the proposal. A family option is only offered once she's ready (corruption and exhibition); until then it shows as locked.
+Day counts, counts and prices are the values in the game now, not fixed rules. "Offer level 2" means `setup.offerCorruptionMet(who, 2)` (Family offers in Define Quests): her corruption is high enough for that level of the family offer.
 
 ---
 
@@ -25,78 +27,73 @@ Numbers in the requirements (days, counts, prices) are starting values to tune, 
 
 ```mermaid
 flowchart TD
-  S0(["Done: It'll be official<br/>official product project exists"]):::done
-
-  G0[/"Prof The Proposition done<br/>the lecture hall idea"/]:::gate
-  M2["4.2 The Veil<br/>team meeting, Veil project starts"]
-  M3["4.3 The Late Night<br/>tuning with Ethan, vent off for one night"]
-  M4["4.4 First Real Sale<br/>her mail, her call, the bar, flag pressClient"]
-
-  M5a["4.5a The Gym Meeting<br/>Darius's old friend, corporate talk<br/>router redesign, he wants a dinner"]
-  F1{"4.5b The Gym Dinner:<br/>who goes?"}:::offer
-  G1[/"Mom 5.7 The Gym Dinner<br/>told in her end-of-day report"/]:::gate
-  M5(["Gym contract signed"]):::done
-  M6["4.6 Morale<br/>staff dress code, Darius pushes back"]
-  D1{"Let Darius in?"}:::choice
-  G2[/"Manager 7.3.2 The Debrief<br/>the Veil is in the diner, 10 diner shifts"/]:::gate
-  M7["4.7 The Diner Incident<br/>told in her report, chemistry matters"]
-  G3[/"Sister 6.5b Be Nice to Brian<br/>Brian is easier to talk to"/]:::gate
+  S0(["Stage 1 starts<br/>Finishing Renovations, Too Much Work 1 to 3<br/>the three mails answered, the staff hired"]):::done
+  M1["It'll be official<br/>the official product, the Official unit"]
+  G0[/"Prof: The Proposition<br/>the lecture hall idea"/]:::gate
+  M2["4.2 The Veil<br/>team meeting, Ethan names it"]
+  M3["4.3 The Late Night<br/>the vent off, you'll get your piece"]
+  M4["4.4 The First Real Sale<br/>a phone call and the bar"]
+  M5a["4.5a The Gym Meeting<br/>corporate talk, the router redesign"]
+  G1[/"Mom: reached Was That Right?<br/>Mom offer level 2"/]:::gate
+  F1{"4.5b The Gym Dinner<br/>who goes? (gymDinner)"}:::offer
+  M6["4.6 Morale<br/>(dariusBroughtIn)"]
+  G2[/"Manager: The Debrief<br/>the Veil is in the diner"/]:::gate
+  M7["4.7 The Diner Incident<br/>her POV, the man at the counter<br/>my first night of reading about brain chemistry"]
+  G3[/"Sister: Be Nice to Brian<br/>task done 3 times"/]:::gate
   M8["4.8 The Anchor<br/>built with Brian only"]
-  M9["4.9 The Profit Party<br/>Catalyst announced, the investor mentioned,<br/>Ethan gets a token 2 percent"]
-  C1(["Catalyst project runs and completes<br/>device Catalyst owned"]):::done
-  M10["4.10 The Crack<br/>Ethan tries the full code on himself"]
-  M10b["Player accuses Darius<br/>the log pull used Darius's login"]
-  F2{"The retail chain<br/>introduction"}:::offer
-  G4[/"Sister 6.7 The Rooftop<br/>she hosts the investor evening"/]:::gate
-  M11["4.11 The Retail Pitch<br/>Ethan sets up, gets master access"]
-  G5[/"Boss 7.2.6 The Introduction<br/>the supplier is named"/]:::gate
-  M12["4.12 The Night Shift<br/>the supplier wants 20,000 dollars or an evening"]
-  F3{"The supplier's price"}:::offer
-  G7[/"Mom 5.11 and Sister 6.9<br/>The Last Night, ends at the club door"/]:::gate
-  D3{"Ethan calls at 11:40 pm"}:::choice
-  G6[/"Prof 7.4.6 The Dean's Visit<br/>the co-signed report, the shield for the lawyer"/]:::gate
-  M13["4.13 The Morning After<br/>heist, investigation, lawyer, Dana's press"]
-  S2(["Stage 2"]):::done
+  M9["4.9 The Profit Party<br/>the Catalyst announced, Ethan gets 2 percent"]
+  G4[/"Catalyst project done<br/>Mom and Sister both waiting, both bars full"/]:::gate
+  M10["The Catalyst Night<br/>one event for both"]
+  H10{{"Mom stage 2 Willing<br/>Sister stage 2 Devoted"}}:::milestone
+  M11["4.10 The Crack<br/>Ethan tries the uncapped build"]
+  M11b["The Access Log<br/>the wrong confrontation with Darius"]
+  G5[/"Sister: reached The Rooftop<br/>Sister offer level 2"/]:::gate
+  F2{"The Introduction<br/>the retail chain (retailIntro)"}:::offer
+  M12["4.11 The Retail Pitch<br/>a guest account for Ethan (trustedEthan)<br/>the vault password into Mom's drawer"]
+  G6[/"Boss: A Man He Knows<br/>Mom reached The Last Night, Sister reached Rehearsal<br/>both offer level 3"/]:::gate
+  F3{"The Supplier<br/>his price (supplierOffered)"}:::offer
+  G7[/"If offered: both Last Nights reached, Rehearsal done<br/>3 Client Evenings, the original calibrated for Mom<br/>always: Prof The Dean's Visit"/]:::gate
+  M13["4.12 The Night Shift<br/>Night Shift 1 to 3, Ethan calls (answeredEthan)"]
+  M14["4.13 The Morning After<br/>the heist, the vent gone, the investigation<br/>the lawyer and The Letter, the vow"]
+  S2(["End of Stage 1<br/>company stage stays 1, Stage 2 is not built"]):::done
 
-  S0 --> M2
+  S0 --> M1
+  M1 -->|"boss prototype and diner analysis done"| M2
   G0 -->|"required"| M2
-  M2 -->|"Veil project at 80 percent"| M3
-  M3 -->|"Veil project complete, Veil owned<br/>a couple of days later, her mail"| M4
-  M4 -->|"a few days later, Rick's mail<br/>Darius hired, Veil owned"| M5a
-  M5a -->|"dinner scheduled"| F1
-  F1 -->|"send Mom: full contract<br/>needs her ready"| G1
-  G1 --> M5
-  F1 -->|"go himself: 20 percent discount"| M5
-  M5 -->|"1 week of heavier workload"| M6
-  M6 --> D1
-  D1 -->|"half-truth: flag dariusAlly"| M7
-  D1 -->|"shut him out: flag dariusSuspicious"| M7
-  G2 -->|"required"| M7
+  M2 -->|"Veil project done"| M3
+  M3 -->|"2 days, then her mail answered"| M4
+  M4 -->|"3 days, then the gym mail answered"| M5a
+  M5a -->|"2 days"| F1
+  G1 -->|"required"| F1
+  F1 -->|"send Mom: the full contract<br/>let him, or keep it light"| M6
+  F1 -->|"go myself: 20 percent off"| M6
+  M6 -->|"3 days after the dinner"| M7
+  G2 -->|"required, plus 10 diner shifts<br/>and a shift that day"| M7
   M7 --> M8
   G3 -->|"required"| M8
-  M8 -->|"company account in the black"| M9
-  M9 --> C1
-  C1 -.->|"unlocks Mom 5.8<br/>and Sister 6.6"| C2[/"Mom 5.8 and Sister 6.6<br/>Catalyst nights"/]:::gate
-  C1 -->|"a weekend, Ethan alone in the office"| M10
-  M10 --> M10b
-  M10b -->|"Darius forgives fast if dariusAlly"| F2
-  F2 -->|"offer Sister as hostess: free<br/>needs her ready"| G4
-  G4 --> M11
-  F2 -->|"pay the broker, about 15,000<br/>or wait 2 weeks"| M11
-  M11 -->|"demo prepared<br/>flag trustedEthan"| M12
-  G5 -->|"required"| M12
-  M12 --> F3
-  F3 -->|"offer them<br/>needs both at stage 3"| G7
-  G7 --> D3
-  F3 -->|"pay: account emptied, a loan<br/>or a project cancelled"| D3
-  D3 -->|"answer: tomorrow"| M13
-  D3 -->|"ignore: voicemail"| M13
-  G6 -.->|"lawyer asks for proof of research"| M13
-  M13 --> S2
+  M8 -->|"account in the black"| M9
+  M9 --> M10
+  G4 -->|"required"| M10
+  M10 --> H10
+  H10 -->|"2 days"| M11
+  M11 -->|"the next day"| M11b
+  M11b -->|"2 days after the Crack"| F2
+  G5 -->|"required"| F2
+  F2 -->|"offer Sister as hostess:<br/>after The Rooftop"| M12
+  F2 -->|"pay the broker"| M12
+  F2 -->|"wait 14 days"| M12
+  M12 -->|"2 days"| F3
+  G6 -->|"required"| F3
+  F3 -->|"offer them both"| M13
+  F3 -->|"pay"| M13
+  G7 -->|"required"| M13
+  M13 -->|"the next morning"| M14
+  M14 --> S2
 
   classDef done fill:#2c4a3e,stroke:#1cd88d,color:#fff
   classDef choice fill:#47306b,stroke:#b08bff,color:#fff
   classDef offer fill:#5a1f2a,stroke:#ff6479,color:#fff
+  classDef milestone fill:#6b4100,stroke:#EAAF4C,color:#fff
   classDef gate fill:#2b2b2b,stroke:#999,color:#ddd,stroke-dasharray:4 3
 ```
 
@@ -106,64 +103,71 @@ flowchart TD
 
 ```mermaid
 flowchart TD
-  S0(["Done: A Knock at Night<br/>Handjob card unlocked, stage 1 Dutiful"]):::done
+  S0(["Stage 0 done<br/>Business Relations, she is fired"]):::done
+  A1["Being a CEO is hard...<br/>the massage"]
+  T1[["Task: Private Attention (massage)"]]:::task
+  A2["How's your new job?"]
+  A3["Can you help me a little more?<br/>the test sessions"]
+  T2[["Task: Test Session"]]:::task
+  A4["No stimulus<br/>she undresses without the device"]
+  A5["The Briefing and The Handover<br/>the braless silk, the boss's hands"]
+  H1{{"Stage 1 Dutiful"}}:::milestone
+  A6["A Knock at Night<br/>the handjob card"]
+  A7["5.1 The Booze Night"]
+  A8["5.2 Caught"]
+  A9["5.3 Flirt Duty"]
+  T3[["Task: Flirt Duty"]]:::task
+  A10["5.4 Not Enough"]
+  A11["5.5 The Silence<br/>a week, her cards locked"]
+  A12["5.6 The Crawl<br/>the navy dress, coffee every morning"]
+  A13["5.7 Was That Right?<br/>only if she was sent to the gym dinner"]
+  G1[/"Main: The Catalyst Night"/]:::gate
+  H2{{"Stage 2 Willing"}}:::milestone
+  A14["5.9 The Calendar<br/>part two that night"]
+  D1{"Her question<br/>(calendarChoice: truth or Anchor)"}:::choice
+  H3{{"Stage 3 Complicit<br/>Whenever"}}:::milestone
+  G2[/"Boss: The Arrangement<br/>he offered Mom"/]:::gate
+  A15["5.10 After Hours<br/>ends at the boss's door"]
+  G3[/"Main: The Supplier<br/>he offered them"/]:::gate
+  A16["5.11 The Last Night"]
+  E(["Main: The Night Shift, The Morning After"]):::done
 
-  A1["5.1 The Booze Night<br/>quiet, no device, passive lust builds"]
-  A2["5.2 Caught<br/>meeting room, Brian nearly walks in"]
-  A3["5.3 Flirt Duty<br/>comedy, coaching scene, new task with a POV passage"]
-  A4["5.4 Not Enough<br/>she refuses, he scoffs"]
-  A5["5.5 The Silence<br/>a week of cold, no interactions"]
-  A6["5.6 The Crawl<br/>Friday at the empty office"]
-  G0[/"Main 4.5b The Gym Dinner<br/>player sent Mom"/]:::gate
-  A7["5.7 The Gym Dinner<br/>told in her end-of-day report: Was that right?"]
-  D1{"What he tells her<br/>before she goes"}:::choice
-  A8H{{"Stage 2: Willing"}}:::milestone
-  A8["5.8 The Catalyst Night<br/>first full sex, no rule this time"]
-  G1[/"Main 4.9 Catalyst project complete"/]:::gate
-  E1["Ethan asks Mom if she is okay<br/>short scene, feeds main 4.10"]
-  A9["5.9 The Calendar<br/>she circles the pattern: Is it the box?"]
-  D2{"Her question"}:::choice
-  A9H{{"Stage 3: Complicit<br/>interaction Whenever unlocks"}}:::milestone
-  G2[/"Boss 7.2.4 The Arrangement<br/>player offered Mom"/]:::gate
-  A10["5.10 After Hours<br/>the walk to the car, ends at the Boss's door"]
-  A10b["No After Hours<br/>short scene at his office instead"]
-  M12(["Main 4.12 The Night Shift"]):::done
-  A11["5.11 The Last Night<br/>in the outfit he picked, rides to the club"]
-  M13(["Main 4.13 The Morning After"]):::done
-
-  S0 -->|"3 days"| A1
-  A1 -->|"lust 60 or more<br/>she is alone in the meeting room"| A2
-  A2 -->|"5 handjobs, flag handjobs"| A3
-  A3 -->|"Flirt Duty task done 3 times<br/>lust 80 or more"| A4
-  A4 -->|"automatic, 7 days"| A5
-  A5 -->|"no interaction with her for 7 days<br/>a Friday, player stays late"| A6
-  A6 -->|"first blowjob done"| A7
-  G0 -->|"required"| A7
-  A6 -->|"he went to the gym himself"| A8H
-  A7 --> D1
-  D1 -->|"Let him: more goodwill<br/>resistance up, feelings toward him down"| A8H
-  D1 -->|"Keep it light: she is at ease"| A8H
-  A8H -->|"bar full, resistance 50 or less"| A8
-  G1 -->|"required"| A8
-  A8 -.->|"after the night"| E1
-  A8 -->|"7 days, she keeps the calendar"| A9
-  A9 --> D2
-  D2 -->|"tell her part of the truth<br/>she says the mirror line"| A9H
-  D2 -->|"use the Anchor<br/>logs spike, Ethan sees it"| A9H
-  A9H -->|"Boss: offered Mom"| A10
-  G2 -->|"required"| A10
-  A9H -->|"Boss: paid or broken"| A10b
-  A10 --> M12
-  A10b --> M12
-  M12 -->|"player offered them to the supplier"| A11
-  M12 -->|"player paid"| M13
-  A11 --> M13
+  S0 -->|"3 days after Too Much Work"| A1
+  A1 -.-> T1
+  A1 -->|"3 days, a project completed"| A2
+  A2 -->|"the next day"| A3
+  A3 -.-> T2
+  A3 -->|"5 test sessions, corruption 40"| A4
+  A4 -->|"boss prototype done, bar full"| A5
+  A5 --> H1
+  H1 -->|"2 days, lust 80"| A6
+  A6 -->|"3 days"| A7
+  A7 -->|"main: The Veil"| A8
+  A8 -->|"main: The Late Night"| A9
+  A9 -.-> T3
+  A9 -->|"main: First Real Sale<br/>Flirt Duty done 3 times"| A10
+  A10 -->|"7 days"| A11
+  A11 -->|"main: The Gym Meeting, a Friday"| A12
+  A12 -->|"main: The Gym Dinner<br/>skipped if he went himself"| A13
+  A13 --> G1
+  G1 --> H2
+  H2 -->|"3 days, the Anchor charged, bar full"| A14
+  A14 --> D1
+  D1 --> H3
+  H3 -->|"skipped unless offered"| A15
+  G2 -->|"required"| A15
+  A15 --> A16
+  G3 -->|"required, skipped if he paid"| A16
+  A16 --> E
 
   classDef done fill:#2c4a3e,stroke:#1cd88d,color:#fff
   classDef choice fill:#47306b,stroke:#b08bff,color:#fff
   classDef milestone fill:#6b4100,stroke:#EAAF4C,color:#fff
   classDef gate fill:#2b2b2b,stroke:#999,color:#ddd,stroke-dasharray:4 3
+  classDef task fill:#1f2d3a,stroke:#6fa8dc,color:#fff
 ```
+
+Her other Stage 1 tasks come with their own intro scenes: Client Lunch (after the First Real Sale), Lunch Break (after A Knock at Night), Working Late (after The Crawl), Product Demos (after the Catalyst Night), Client Evening (with the sister, before The Night Shift). The boss-line tasks are in 7.2.
 
 ---
 
@@ -171,621 +175,572 @@ flowchart TD
 
 ```mermaid
 flowchart TD
-  S0(["Done: Good News?<br/>stage 0 Conflicted, works at the office from noon"]):::done
+  S0(["Stage 0 done<br/>Internship season: she works for me"]):::done
+  B1["She's working for me<br/>5 excuses to come by my desk"]
+  B2["It makes a difference<br/>a camera in her room"]
+  B3["Internship Overview Meetings"]
+  T1[["Task: Internship Overview"]]:::task
+  B4["Good News?<br/>at the office from noon on"]
+  B5["6.1 The Ask<br/>she turns Darius down"]
+  B6["6.2 Souvenirs<br/>the photos, her first sober handjob"]
+  H1{{"Stage 1 Yearning"}}:::milestone
+  B7["6.3 Office Gossip<br/>her end-of-day reports start"]
+  B8["6.4 Send Me Something<br/>two videos, then I walk in"]
+  B9["6.5 What Are We<br/>her evenings open"]
+  T2[["Task: Overtime"]]:::task
+  B10["6.5b Be Nice to Brian"]
+  T3[["Task: Be Nice to Brian<br/>later Team Spirit"]]:::task
+  G1[/"Main: The Catalyst Night"/]:::gate
+  H2{{"Stage 2 Devoted"}}:::milestone
+  B11["6.6b Two Towns Over<br/>(datePhoto)"]
+  B12["6.6c The Friend"]
+  G2[/"Main: The Introduction<br/>he offered her as hostess"/]:::gate
+  B13["6.7 The Rooftop"]
+  B14["6.8 Everything<br/>her first time"]
+  H3{{"Stage 3 Mine"}}:::milestone
+  G3[/"Mom: The Calendar"/]:::gate
+  B15["6.8b A Knock at Night, Again"]
+  G4[/"Main: The Supplier<br/>he offered them"/]:::gate
+  B16["6.8c Rehearsal"]
+  B17["6.9 The Last Night"]
+  E(["Main: The Night Shift, The Morning After"]):::done
 
-  B1["6.1 The Ask<br/>Darius asks her out, she says no on her own<br/>he is the only one she wants"]
-  B2["6.2 Souvenirs<br/>the photos, her first handjob"]
-  B2H{{"Stage 1: Yearning"}}:::milestone
-  B3["6.3 Office Gossip<br/>comedy, her first end-of-day reports"]
-  B4["6.4 Send Me Something<br/>videos at night on his phone, then he walks in"]
-  B5["6.5 What Are We<br/>she cannot say the old word anymore"]
-  G4[/"Main 4.7 The Diner Incident<br/>he wants Brian on his side"/]:::gate
-  B5b["6.5b Be Nice to Brian<br/>comedy, task with a POV passage<br/>her first order about someone else"]
-  X2(["Main 4.8 The Anchor"]):::done
-  G1[/"Main 4.9 Catalyst project complete"/]:::gate
-  B6H{{"Stage 2: Devoted"}}:::milestone
-  B6["6.6 The Catalyst, first night<br/>love turned into obligation"]
-  B6b["6.6b Two Towns Over<br/>a real date, a classmate walks in"]
-  D2{"Who answers first?"}:::choice
-  B6c["6.6c The Friend<br/>she turns down the lake weekend<br/>and mutes the group chat"]
-  M11(["Main 4.11<br/>the retail introduction is settled"]):::done
-  B7["6.7 The Rooftop<br/>investor evening, the signal across the room"]
-  B8["6.8 Everything<br/>submit or leave, she asks him to pick her clothes: Soon"]
-  B8H{{"Stage 3: Mine"}}:::milestone
-  G5[/"Mom 5.9 The Calendar done<br/>Mom comes at night when she likes"/]:::gate
-  B8b["6.8b A Knock at Night, Again<br/>Mom at the door, Sister in his bed"]
-  D3{"Through the door"}:::choice
-  M12(["Main 4.12 The Night Shift"]):::done
-  B8c["6.8c Rehearsal<br/>he plays the supplier, device off<br/>Will you be there? Outside."]
-  B9["6.9 The Last Night<br/>she is the hostess, the car"]
-  M13(["Main 4.13 The Morning After"]):::done
-
-  S0 -->|"5 days<br/>rounds task done 3 times"| B1
-  B1 -->|"1 week"| B2
-  B2 -->|"7 days, bar full, flag photoTaken"| B2H
-  B2H --> B3
-  B3 -->|"Internship Overview done 4 times<br/>her stage 1"| B4
-  B4 -->|"lust 60 or more<br/>3 gossip reports heard"| B5
-  B5 -->|"2 videos sent"| B5b
-  G4 -->|"required"| B5b
-  B5b -.->|"done about 3 times"| X2
-  B5b --> B6H
-  G1 -->|"required"| B6H
-  B6H --> B6
-  B6 -->|"a few days, a weekend evening"| B6b
-  B6b --> D2
-  D2 -->|"boyfriend: she glows<br/>flag datePhoto"| B6c
-  D2 -->|"brother: a quiet ride home<br/>feelings toward him down"| B6c
-  B6c -->|"about 1 week"| M11
-  M11 -.->|"player offered her as hostess<br/>exhibition 40 or more"| B7
-  B7 -->|"the night after"| B8
-  M11 -->|"player paid the broker or waited"| B8
-  B8 --> B8H
-  B8H -->|"a few nights later, both at home"| B8b
-  G5 -->|"required"| B8b
-  B8b --> D3
-  D3 -->|"Not tonight: Mom leaves hurt"| M12
-  D3 -->|"Let her in: tea, she almost sits on Sister"| M12
-  M12 -->|"player offered them to the supplier"| B8c
-  B8c -->|"the next evening"| B9
-  M12 -->|"player paid"| M13
-  B9 --> M13
+  S0 -->|"7 days"| B1
+  B1 -->|"camera hidden"| B2
+  B2 -->|"the next day"| B3
+  B3 -.-> T1
+  B3 -->|"3 days, main: Too Much Work"| B4
+  B4 -->|"main: The Veil"| B5
+  B5 -->|"7 days, the photo, bar full"| B6
+  B6 --> H1
+  H1 -->|"main: First Real Sale"| B7
+  B7 -->|"main: The Gym Meeting"| B8
+  B8 -->|"the next day"| B9
+  B9 -.-> T2
+  B9 -->|"main: The Diner Incident"| B10
+  B10 -.-> T3
+  B10 --> G1
+  G1 --> H2
+  H2 -->|"3 days after the Catalyst Night"| B11
+  B11 -->|"3 days"| B12
+  B12 --> B13
+  G2 -->|"required, skipped otherwise"| B13
+  B13 -->|"the Introduction settled, bar full"| B14
+  B14 --> H3
+  H3 -->|"3 days"| B15
+  G3 -->|"required"| B15
+  B15 --> B16
+  G4 -->|"required, skipped if he paid"| B16
+  B16 --> B17
+  B17 --> E
 
   classDef done fill:#2c4a3e,stroke:#1cd88d,color:#fff
   classDef choice fill:#47306b,stroke:#b08bff,color:#fff
   classDef milestone fill:#6b4100,stroke:#EAAF4C,color:#fff
   classDef gate fill:#2b2b2b,stroke:#999,color:#ddd,stroke-dasharray:4 3
+  classDef task fill:#1f2d3a,stroke:#6fa8dc,color:#fff
 ```
+
+Her other Stage 1 tasks come with their own intro scenes: Socials (after the First Real Sale), Field Test (after The Gym Meeting), Photo Review, Front Desk, Hostess, Client Evening. The side-line tasks (diner, college, landlord) are in section 7.
 
 ---
 
 ## 7. Side lines
 
-Each chart is one line. The currency is what the player ends up holding, the venue is where Mom and Sister end up in the later stages ([LATER_STAGES_VISION.md](LATER_STAGES_VISION.md)). Revised 2026-11-20 together with proposal section 7.
+Each chart is one line. The currency is what the player ends up holding, the venue is where Mom and Sister end up in the later stages ([LATER_STAGES_VISION.md](LATER_STAGES_VISION.md)). Every side line climbs to level 2 of the ladder in Stage 1 at most; nothing sexual happens with the four owners until the doorway at the end. Most of their quest scenes are still stubs; the tasks are built.
 
-### 7.1 Landlord (currency: the building, venue: his apartment, card nights, outings)
+### 7.1 Landlord (currency: the building, venue: his apartment and outings)
 
-> **Out of date since 2026-12-02** ([STAGE1_TASKS.md](STAGE1_TASKS.md) 4b): Card Night is dropped for now (his friends appear on The Walk), the weekly rule is the landlord deal (each visit lowers the rent, a week without one costs extra; no `visitedLandlordThisWeek`), The Review brings no rent raise but the shopping task, and The Walk becomes a task. Mom and Sister do the same at his place.
+Mom and Sister are treated alike here: the same tasks, the same stages, one at a time with him.
 
 ```mermaid
 flowchart TD
-  S0(["Done: mail 0 confirmed<br/>weekly help tasks active, rent 3750"]):::done
+  S0(["The rent deal mail answered<br/>rent 3,750, the deal starts"]):::done
+  R(["The landlord deal: every visit 250 off the next rent<br/>a week without a visit 1,250 extra, once"]):::done
+  T1[["Task: Helping him, Mom and Sister<br/>cleaning, cooking, keeping him company"]]:::task
+  L1["The Helpers<br/>no scene of its own"]
+  T1b[["Helping, next stage: easier between them<br/>his laundry, cooking lessons, his show"]]:::task
+  L2["What He Saw<br/>his own footage, like a home video"]:::stub
+  L3["The Review<br/>he counts the desks, wants a Veil for his lobby"]:::stub
+  T2[["Task: Groceries with him, both<br/>at the Shop, I can run into them there"]]:::task
+  L4["The Walk<br/>the pharmacy across the park<br/>his three friends on the bench"]:::stub
+  T3[["Task: A Walk with him, both<br/>off-site, the park"]]:::task
+  L5["The Sale<br/>long, quiet Saturdays"]:::stub
+  S2(["Stage 2: Saturdays<br/>the offer for the building"]):::done
 
-  L1["7.1.1 The Helpers<br/>3 tiers inside the task, POV passage behind each CCTV clip<br/>Mom keeps house for him, Sister is shown off"]
-  L2["7.1.2 What He Saw<br/>his own footage, shown like a home video"]
-  L3["7.1.3 Card Night<br/>she serves his three buddies, level 1 to 2<br/>the widower's warning"]
-  L4["7.1.4 The Review<br/>the rent goes up, and he wants a Veil for his lobby"]
-  D1{"The new rent"}:::offer
-  L5["7.1.5 The Walk<br/>to the pharmacy across the park, on his arm"]
-  L6["7.1.6 The Sale<br/>he might sell, long quiet Saturdays"]
-  S2(["Stage 2: Saturdays<br/>the player's offer for the building"]):::done
+  G1[/"Main: The Gym Meeting"/]:::gate
+  G2[/"Main: The Profit Party"/]:::gate
+  G3[/"Main: The Crack"/]:::gate
+  G4[/"Main: The Retail Pitch"/]:::gate
 
-  G0[/"Main 4.9 Profit Party<br/>company is clearly rich now"/]:::gate
-  G1[/"Mom stage 2 Willing<br/>Main 4.11 Retail Pitch done"/]:::gate
-  X1(["Veil unit sits in his lobby<br/>he does not know what it does"]):::done
-  X2(["Optional: after the authorities call<br/>the player suspects him for a moment"]):::done
-
-  S0 -->|"weekly visit rule: flag visitedLandlordThisWeek<br/>miss a week: fine or discount reversal"| L1
-  L1 -->|"6 help tasks done in total<br/>tier 2 needs corruption 30 or more"| L2
-  L2 -->|"1 week, on a Thursday"| L3
-  L3 -->|"1 week"| L4
-  G0 -->|"required"| L4
-  L4 -.->|"gets a Veil"| X1
-  L4 --> D1
-  D1 -->|"pay the higher rent"| L5
-  D1 -->|"suggest more visits instead"| L5
-  L5 -->|"1 week"| L6
-  G1 -->|"required"| L6
-  L6 --> S2
-  L6 -.-> X2
+  S0 -.-> R
+  S0 -.-> T1
+  S0 -->|"the first visit"| L1
+  L1 -->|"4 visits"| L2
+  L1 -.->|"her stage 1, 3 more visits"| T1b
+  G1 -->|"required"| L2
+  L2 --> L3
+  G2 -->|"required"| L3
+  L3 -.-> T2
+  L3 --> L4
+  G3 -->|"required"| L4
+  L4 -.-> T3
+  L4 --> L5
+  G4 -->|"required"| L5
+  L5 --> S2
 
   classDef done fill:#2c4a3e,stroke:#1cd88d,color:#fff
-  classDef offer fill:#5a1f2a,stroke:#ff6479,color:#fff
   classDef gate fill:#2b2b2b,stroke:#999,color:#ddd,stroke-dasharray:4 3
+  classDef task fill:#1f2d3a,stroke:#6fa8dc,color:#fff
+  classDef stub fill:#3a2a14,stroke:#EAAF4C,color:#fff,stroke-dasharray:5 3
 ```
+
+Card Night is dropped for now; it may come back later. His three friends (the loudmouth, the quiet widower with his warning, the ex-military one) are introduced on The Walk.
 
 ### 7.2 Boss (currency: connections and the supplier, venue: floor 6 and upstairs)
 
 ```mermaid
 flowchart TD
-  S0(["Done: The Handover<br/>support project unlocked, Mom is his consultant"]):::done
+  S0(["The boss order mail answered<br/>the prototype project"]):::done
+  T1[["Task: Client Consultant<br/>progress meetings at his office<br/>the prototype needs 3 of them"]]:::task
+  G0[/"Mom: The Briefing and The Handover<br/>the support project unlocked"/]:::gate
+  T2[["Task: On-site Support<br/>she shows him the unit"]]:::task
+  X0(["Micro event: his status calls<br/>at home in the evening"]):::done
+  B1["Floor Six<br/>my former assistant, the coffee<br/>her old colleagues, the woman at her old desk"]:::stub
+  T2b[["On-site Support, next stage:<br/>she trains the woman at her old desk"]]:::task
+  B2["The Support Review<br/>his line stays flat, the pills, the drink, my file<br/>he wants to test it on one person"]:::stub
+  T2c[["On-site Support, next stage: his test subject<br/>heavy breathing, a red face<br/>her fear and the test sessions, not his box"]]:::task
+  X1(["What is in her blood does more than the dial<br/>why substances matter later"]):::done
+  B3["The Clip<br/>safe with me, for now"]:::stub
+  B4["The Arrangement<br/>more support hours, the clip as leverage"]:::stub
+  D1{"Pay, offer Mom, or the Anchor<br/>(bossArrangement, offeredToBoss)"}:::offer
+  B5["After Hours, in Mom's line<br/>ends at his door: Next time, upstairs"]
+  B6["A Man He Knows<br/>he names the supplier"]:::stub
+  S2(["Main: The Supplier<br/>Stage 2: upstairs"]):::done
 
-  B1["7.2.1 Floor Six<br/>Mom back on her old floor: my former assistant<br/>coffee for the meeting she used to run, report or POV"]
-  B2["7.2.2 The Support Review<br/>he is the only one the unit does not reach<br/>pills, afternoon drink, the player starts a file on him"]
-  B3["7.2.3 The Clip<br/>he sends a still: safe with me, for now"]
-  B4["7.2.4 The Arrangement<br/>more support hours at his rate, the clip as leverage"]
-  D1{"How does the player answer?"}:::offer
-  B5["7.2.5 After Hours<br/>Mom goes, scene ends at his door<br/>he says Next time, upstairs"]
-  B5b["The Anchor on the Boss<br/>he becomes a pet, logs spike"]
-  B6["7.2.6 The Introduction<br/>the Boss names the supplier"]
-  S2(["Main 4.12, then Stage 2: upstairs"]):::done
+  G1[/"Main: The Diner Incident"/]:::gate
+  G2[/"Main: The Crack"/]:::gate
+  G3[/"Main: The Retail Pitch"/]:::gate
 
-  G0[/"Mom 5.9 The Calendar done<br/>stage 3 Complicit"/]:::gate
-  G1[/"Main 4.8 The Anchor built"/]:::gate
-  X1(["Mom skips 5.10<br/>short scene at his office instead"]):::done
-  X2(["Feeds Main 4.7<br/>chemistry insight"]):::done
-  X3(["Seed for the takeover<br/>of his company, later stages"]):::done
-
-  S0 -->|"support project active<br/>consultant task done once"| B1
-  B1 -->|"1 week<br/>consultant task done 3 times"| B2
-  B2 -.->|"the pills give the chemistry idea"| X2
-  B2 -.->|"the file on him"| X3
-  B2 -->|"5 days, Mom stage 1 or more"| B3
+  S0 -.-> T1
+  T1 -->|"3 meetings and the work: prototype done"| G0
+  G0 -.-> T2
+  T2 -.-> X0
+  G0 -->|"one support run"| B1
+  B1 -.->|"2 more runs"| T2b
+  B1 --> B2
+  G1 -->|"required"| B2
+  B2 -.->|"her stage 1, 3 more runs"| T2c
+  T2c -.-> X1
+  B2 -->|"2 days"| B3
   B3 --> B4
+  G2 -->|"required"| B4
   B4 --> D1
-  D1 -->|"Pay: about 2,500 a week<br/>he keeps the clip"| B6
-  D1 -->|"Offer Mom: Thursdays after hours<br/>contacts, his club, the supplier<br/>he deletes the clip, maybe"| G0
-  G0 -->|"required"| B5
-  B5 -->|"After Hours done once"| B6
-  D1 -->|"Break him<br/>needs the Anchor, big charge cost"| G1
-  G1 -->|"required"| B5b
-  B5b -->|"he gives the name himself"| B6
-  B5b -.-> X1
-  D1 -.->|"Pay"| X1
-  B6 -->|"gate for Main 4.12<br/>a fee on the Pay path"| S2
+  D1 -.->|"offer Mom"| B5
+  D1 --> B6
+  B5 --> B6
+  G3 -->|"required"| B6
+  B6 -->|"gate"| S2
 
   classDef done fill:#2c4a3e,stroke:#1cd88d,color:#fff
   classDef offer fill:#5a1f2a,stroke:#ff6479,color:#fff
   classDef gate fill:#2b2b2b,stroke:#999,color:#ddd,stroke-dasharray:4 3
+  classDef task fill:#1f2d3a,stroke:#6fa8dc,color:#fff
+  classDef stub fill:#3a2a14,stroke:#EAAF4C,color:#fff,stroke-dasharray:5 3
 ```
+
+The device does nothing visible to him: he has corrupted himself so far there is nothing left to push. Nobody knows that yet. The Anchor option of The Arrangement contradicts that and is still undecided.
 
 ### 7.3 Manager (currency: a cut of the diner, venue: the diner)
 
 ```mermaid
 flowchart TD
-  S0(["Done: diner analysis project<br/>Sister's diner shift task active"]):::done
+  S0(["The diner mail answered<br/>Sister's Diner Shift task"]):::done
+  T1[["Task: Diner Shift<br/>behind the counter"]]:::task
+  M1["Three Shifts"]:::stub
+  R(["The diner deal: 3 shifts a week<br/>or a 400 fine with the Monday bills"]):::done
+  M2["The Debrief<br/>the Veil goes into the diner"]:::stub
+  X1(["Gate for main: The Diner Incident"]):::done
+  M3["The Regulars<br/>the crew, the trucker, the old regular"]:::stub
+  T1b[["Diner Shift, next stage: her tables"]]:::task
+  M4["Sales Report<br/>eighteen percent on her days"]:::stub
+  T1c[["Diner Shift, next stage: her days<br/>her stage 1, the shifts pay 95"]]:::task
+  T2[["Task: Closing Up, its own intro<br/>evenings, the floor, the bathrooms, him watching"]]:::task
+  M5["The Uniform<br/>every weekday and a cut"]:::stub
+  T1d[["Diner Shift, next stage: the new uniform<br/>the shifts pay 120"]]:::task
+  M6["Cover Shift<br/>Mom covers one day in the uniform"]:::stub
+  M7["The Closing Keys<br/>he wants her on weekend closing shifts"]:::stub
+  S2(["Stage 2: closing"]):::done
 
-  M1["7.3.1 Three Shifts<br/>weekly rule, count in the quest text, fine if missed"]
-  M2["7.3.2 The Debrief<br/>meeting at the office, the Veil goes into the diner"]
-  M3["7.3.3 The Regulars<br/>the construction crew, the trucker, the old regular"]
-  M4["7.3.4 Sales Report<br/>eighteen percent on her days"]
-  M5["7.3.5 The Uniform<br/>his ask: it is her job, so it may come from him"]
-  D1{"Negotiation"}:::choice
-  M6["7.3.6 Cover Shift<br/>Sister is sick, Mom covers in the new uniform"]
-  M7["7.3.7 The Closing Keys<br/>he asks for Sister on weekend closing shifts"]
-  S2(["Stage 2: closing time<br/>the sexual part"]):::done
+  G1[/"Main: The First Real Sale<br/>analysis project done"/]:::gate
+  G2[/"Main: The Gym Meeting"/]:::gate
+  G3[/"Main: The Diner Incident"/]:::gate
+  G4[/"Main: The Profit Party"/]:::gate
+  G5[/"Main: The Catalyst Night"/]:::gate
+  G6[/"Main: The Retail Pitch"/]:::gate
 
-  G0[/"Veil owned<br/>Main 4.3 done"/]:::gate
-  G3[/"Main 4.7 The Diner Incident<br/>the aggressive customer"/]:::gate
-  G1[/"Sister stage 1 Yearning<br/>exhibition 30 or more"/]:::gate
-  G2[/"Sister stage 2 Devoted"/]:::gate
-  X1(["Gate for Main 4.7<br/>the Veil is in the diner"]):::done
-
-  S0 --> M1
-  M1 -->|"analysis project done, 1 week"| M2
-  G0 -->|"required"| M2
+  S0 -.-> T1
+  S0 -->|"her first shift"| M1
+  M1 -.-> R
+  M1 --> M2
+  G1 -->|"required"| M2
   M2 -.-> X1
-  M2 -->|"Veil installed, a few shifts"| M3
+  M2 --> M3
+  G2 -->|"required"| M3
+  M3 -.->|"3 runs"| T1b
   M3 --> M4
-  G3 -->|"required"| M4
-  M4 -->|"he wants to know what makes the difference"| M5
-  G1 -->|"required"| M5
-  M5 --> D1
-  D1 -->|"cut and 7 shifts: he agrees, grumbling"| M6
-  D1 -->|"he refuses: player squeezes him<br/>small revenge, mopping, Mr Consultant"| M6
-  M6 -->|"one sick day"| M7
-  G2 -->|"required"| M7
-  M7 -->|"14 shifts in the new uniform"| S2
+  G3 -->|"required, 3 days later"| M4
+  M4 -.->|"3 runs"| T1c
+  M4 -.->|"a day later, her evenings open"| T2
+  M4 --> M5
+  G4 -->|"required"| M5
+  M5 -.->|"3 runs"| T1d
+  M5 --> M6
+  G5 -->|"required"| M6
+  M6 --> M7
+  G6 -->|"required"| M7
+  M7 --> S2
 
   classDef done fill:#2c4a3e,stroke:#1cd88d,color:#fff
-  classDef choice fill:#47306b,stroke:#b08bff,color:#fff
   classDef gate fill:#2b2b2b,stroke:#999,color:#ddd,stroke-dasharray:4 3
+  classDef task fill:#1f2d3a,stroke:#6fa8dc,color:#fff
+  classDef stub fill:#3a2a14,stroke:#EAAF4C,color:#fff,stroke-dasharray:5 3
 ```
 
 ### 7.4 Prof (currency: legitimacy, venue: the college)
 
 ```mermaid
 flowchart TD
-  S0(["Done: 7.4.1 The Proposition<br/>college tutoring task unlocked"]):::done
-
-  P1["7.4.2 The Face of the Project<br/>Sister is told, dresses for campus, tights, hem"]
-  P2["7.4.3 The List<br/>study group takes off, the dean notices<br/>the athletes, the STEM club, the outsider"]
-  P3["7.4.4 The Pilot<br/>Veil in the lecture hall, second emitter on the Prof"]
-  P4["7.4.5 The Guest Lecture<br/>Mom teaches one seminar, the students respect her"]
-  P5["7.4.6 The Dean's Visit<br/>she co-signs a report, then wants the raw data<br/>if I ran this place, and the old promise: Fridays, alone"]
-  P6["7.4.7 The Letter<br/>the pilot study and the co-signed report satisfy the lawyer"]
+  S0(["The first two projects done, a week later<br/>his mail answered"]):::done
+  P0["The Proposition<br/>Thursday afternoon at the office"]
+  P1["The Face of the Project<br/>the same evening: Fine, but tights"]
+  T1[["Task: Study Group<br/>nothing much happens"]]:::task
+  P2["The List<br/>60 students, the dean notices"]:::stub
+  T1b[["Study Group, next stage: his troublesome students<br/>athletes, STEM club, outsiders, one group a session"]]:::task
+  T2[["Task: Private Tutoring, its own intro<br/>she asks, I say yes; one student at home<br/>retires her old home tutoring"]]:::task
+  P3["The Pilot<br/>the Veil in the lecture hall, the second emitter on him"]:::stub
+  T3[["Task: Results with him<br/>noon to afternoon, his office, the door open"]]:::task
+  P4["The Guest Lecture<br/>Mom teaches one seminar"]:::stub
+  P5["The Dean's Visit<br/>the co-signed report, the raw data<br/>Fridays, alone"]:::stub
+  X1(["Gate for main: The Night Shift<br/>the report is the shield in The Letter"]):::done
   S2(["Stage 2: Fridays<br/>and the dean in the way"]):::done
 
-  G0[/"Sister stage 1 Yearning<br/>Souvenirs done"/]:::gate
-  G1[/"Veil owned<br/>funding application mailed on letterhead"/]:::gate
-  G3[/"Mom 5.6 The Crawl done"/]:::gate
-  G2[/"Main 4.13 The Morning After<br/>lawyer hired"/]:::gate
+  G0[/"Main: The Veil waits for this"/]:::gate
+  G1[/"Main: The Gym Meeting"/]:::gate
+  G2[/"Main: The Catalyst Night"/]:::gate
+  G3[/"Mom: The Crawl<br/>Main: The Introduction"/]:::gate
 
-  S0 -->|"1 day"| P1
-  G0 -->|"required"| P1
-  P1 -->|"college tutoring task done 10 times"| P2
+  S0 --> P0
+  P0 -.-> G0
+  P0 -->|"that evening, her room"| P1
+  P1 -.-> T1
+  P1 -->|"3 study groups"| P2
+  G1 -->|"required"| P2
+  P2 -.-> T1b
+  T1b -.->|"3 runs"| T2
   P2 --> P3
-  G1 -->|"required"| P3
-  P3 -->|"pilot running 1 week"| P4
+  G2 -->|"required"| P3
+  P3 -.-> T3
+  P3 --> P4
   G3 -->|"required"| P4
-  P4 -->|"pilot running 2 weeks"| P5
-  P5 -.->|"the co-signed report stays as the legal shield"| P6
-  G2 -->|"required"| P6
+  P4 -->|"2 days"| P5
+  P5 -.-> X1
   P5 --> S2
-  P6 -.->|"unlocks the lawyer's defense in Main 4.13"| X1[/"Main 4.13"/]:::gate
 
   classDef done fill:#2c4a3e,stroke:#1cd88d,color:#fff
   classDef gate fill:#2b2b2b,stroke:#999,color:#ddd,stroke-dasharray:4 3
+  classDef task fill:#1f2d3a,stroke:#6fa8dc,color:#fff
+  classDef stub fill:#3a2a14,stroke:#EAAF4C,color:#fff,stroke-dasharray:5 3
 ```
 
 ---
 
 ## Cross-line gates only
 
-This chart drops everything inside a line and keeps the links between them. If a scene is stuck, look here for what it is waiting on. Dotted arrows marked "offer" are family options: they only happen if the player chooses them.
+This chart drops everything inside a line and keeps the links between them. If a quest is stuck, look here for what it is waiting on. Dotted arrows are family offers or optional branches.
 
 ```mermaid
 flowchart LR
   subgraph Main
-    m42["4.2 The Veil"]
-    m44["4.4 First Sale"]
-    m45["4.5b The Gym Dinner"]
-    m47["4.7 The Diner Incident"]
-    m48["4.8 The Anchor"]
-    m49["4.9 Profit Party"]
-    m411["4.11 Retail Pitch"]
-    m412["4.12 Night Shift"]
-    m413["4.13 Morning After"]
+    m42["The Veil"]
+    m43["The Late Night"]
+    m44["First Real Sale"]
+    m45a["The Gym Meeting"]
+    m45b["The Gym Dinner"]
+    m47["The Diner Incident"]
+    m48["The Anchor"]
+    m49["The Profit Party"]
+    mcn["The Catalyst Night"]
+    m410["The Crack"]
+    mint["The Introduction"]
+    m411["The Retail Pitch"]
+    msup["The Supplier"]
+    m412["The Night Shift"]
   end
   subgraph Mom
-    a56["5.6 The Crawl"]
-    a57["5.7 Gym dinner"]
-    a58["5.8 Catalyst Night"]
-    a59["5.9 The Calendar"]
-    a510["5.10 After Hours"]
-    a511["5.11 Last Night"]
+    a52["Caught"]
+    a53["Flirt Duty"]
+    a54["Not Enough"]
+    a56["The Crawl"]
+    a57["Was That Right?"]
+    a59["The Calendar"]
+    a510["After Hours"]
+    a511["The Last Night"]
   end
   subgraph Sister
-    b62["6.2 Souvenirs"]
-    b65b["6.5b Be Nice to Brian"]
-    b66["6.6 Catalyst night"]
-    b67["6.7 The Rooftop"]
-    b68["6.8 Everything"]
-    b68b["6.8b A Knock at Night, Again"]
-    b68c["6.8c Rehearsal"]
-    b69["6.9 Last Night"]
+    b61["The Ask"]
+    b63["Office Gossip"]
+    b64["Send Me Something"]
+    b65b["Be Nice to Brian"]
+    b67["The Rooftop"]
+    b68["Everything"]
+    b68b["A Knock at Night, Again"]
+    b68c["Rehearsal"]
   end
   subgraph Boss
-    o3["7.2.4 Arrangement"]
-    o5["7.2.6 Introduction"]
+    o2["The Support Review"]
+    o4["The Arrangement"]
+    o6["A Man He Knows"]
   end
   subgraph Manager
-    g2["7.3.2 The Debrief"]
-    g3["7.3.4 Sales Report"]
-    g4["7.3.5 The Uniform"]
-    g5["7.3.7 Closing Keys"]
+    g2["The Debrief"]
+    g3["The Regulars"]
+    g4["Sales Report"]
+    g5["The Uniform"]
+    g6["Cover Shift"]
+    g7["Closing Keys"]
   end
   subgraph Prof
-    p0["7.4.1 The Proposition (done)"]
-    p1["7.4.2 Face of the Project"]
-    p3["7.4.4 The Pilot"]
-    p4["7.4.5 Guest Lecture"]
-    p5["7.4.6 Dean's Visit"]
-    p6["7.4.7 The Letter"]
+    p0["The Proposition"]
+    p2["The List"]
+    p3["The Pilot"]
+    p4["Guest Lecture"]
+    p5["Dean's Visit"]
   end
   subgraph Landlord
-    l5["7.1.6 The Sale"]
+    l2["What He Saw"]
+    l3["The Review"]
+    l4["The Walk"]
+    l5["The Sale"]
   end
 
-  p0 -->|"the lecture hall idea"| m42
-  m44 --> m45
-  m45 -.->|"send Mom"| a57
-  g2 -->|"the Veil in the diner"| m47
-  m47 --> g3
+  p0 -->|"lecture hall idea"| m42
+  m42 --> a52
+  m42 --> b61
+  m43 --> a53
+  m44 --> a54
+  m44 --> b63
+  m44 --> g2
+  m45a --> a56
+  m45a --> b64
+  m45a --> g3
+  m45a --> l2
+  m45a --> p2
+  a57 -->|"Mom reached it, offer level 2"| m45b
+  m45b -.->|"if she was sent"| a57
+  g2 -->|"Veil in the diner"| m47
   m47 --> b65b
-  b65b --> m48
-  b62 -.-> g4
-  b62 -.-> p1
-  b66 -.-> g5
-  m49 -.->|"Catalyst built"| a58
-  m49 -.->|"Catalyst built"| b66
-  m411 -.->|"offer Sister"| b67
-  b67 -->|"the night after"| b68
-  m411 -->|"introduction settled"| b68
-  a59 -->|"Mom comes at night now"| b68b
-  m48 -.->|"Anchor path"| a59
-  a59 --> o3
-  o3 -.->|"offer Mom"| a510
-  a510 --> o5
-  o3 -->|"pay or break him"| o5
-  o5 --> m412
-  m411 --> m412
-  a59 -.->|"offer needs Mom stage 3"| m412
-  b68 -.->|"offer needs Sister stage 3"| m412
-  m412 -.->|"offer them"| a511
-  m412 -.->|"offer them"| b68c
-  b68c --> b69
-  m412 --> m413
-  p3 --> p4
-  a56 -.->|"Mom past The Crawl"| p4
-  p4 --> p5
-  p5 -.->|"co-signed report"| p6
-  p6 -.-> m413
-  a58 -.-> l5
-  m411 -.-> l5
+  m47 --> g4
+  m47 --> o2
+  b65b -->|"3 runs"| m48
+  m49 --> g5
+  m49 --> l3
+  mcn --> a59
+  mcn --> p3
+  mcn --> g6
+  m410 --> o4
+  m410 --> l4
+  b67 -->|"Sister reached it, offer level 2"| mint
+  mint -.->|"offer Sister"| b67
+  mint --> b68
+  mint --> p4
+  a56 --> p4
+  m411 --> o6
+  m411 --> g7
+  m411 --> l5
+  o4 -.->|"offer Mom"| a510
+  a59 --> b68b
+  o6 --> msup
+  a511 -->|"Mom reached it, offer level 3"| msup
+  b68c -->|"Sister reached it, offer level 3"| msup
+  msup -.->|"offer them"| a511
+  msup -.->|"offer them"| b68c
+  p5 -->|"the co-signed report"| m412
 ```
 
 ---
 
 ## Everything in one chart
 
-All lines in one flowchart, starting from where the game stands now. The last scene already written in each line is the first node of its box (green pill). Cross-line requirements are drawn as direct arrows between the boxes, so there are no parallelogram gates here. Shapes are the same as above.
+All lines in one flowchart. Cross-line requirements are drawn as direct arrows between the boxes. Shapes are the same as above; tasks are left out here (see the side-line charts).
 
 This one is big. In the VS Code preview, scroll and zoom, or paste the block into [mermaid.live](https://mermaid.live) for a pan-and-zoom view. If a renderer refuses it because of its size limit, the per-line charts above say the same thing.
 
 ```mermaid
 flowchart TD
-  NOW(["YOU ARE HERE<br/>content ends at: It'll be official, A Knock at Night,<br/>Good News, The Proposition, The Handover"]):::now
-
   subgraph MAING["MAIN LINE"]
-    mS(["Done: It'll be official"]):::done
-    m2["4.2 The Veil<br/>team meeting"]
-    m3["4.3 The Late Night<br/>vent off for one night"]
-    m4["4.4 First Real Sale<br/>marketing firm"]
-    m5a["4.5a The Gym Meeting<br/>Darius's old friend"]
-    mF1{"4.5b Gym dinner:<br/>who goes?"}:::offer
-    m5(["Gym contract signed"]):::done
-    m6["4.6 Morale<br/>Darius pushes back"]
-    mD1{"Let Darius in?"}:::choice
-    m7["4.7 The Diner Incident<br/>chemistry matters"]
-    m8["4.8 The Anchor"]
-    m9["4.9 The Profit Party<br/>Ethan gets 2 percent"]
-    mC(["Catalyst project completes<br/>Catalyst owned"]):::done
-    m10["4.10 The Crack"]
-    m10b["Player accuses Darius<br/>wrongly"]
-    mF2{"Retail chain<br/>introduction"}:::offer
-    m11["4.11 The Retail Pitch"]
-    m12["4.12 The Night Shift"]
-    mF3{"The supplier's<br/>price"}:::offer
-    mD3{"Ethan calls<br/>11:40 pm"}:::choice
-    m13["4.13 The Morning After"]
+    mS(["Stage 1 start"]):::done
+    m1["It'll be official"]
+    m2["The Veil"]
+    m3["The Late Night"]
+    m4["First Real Sale"]
+    m5a["The Gym Meeting"]
+    mF1{"The Gym Dinner"}:::offer
+    m6["Morale"]
+    m7["The Diner Incident"]
+    m8["The Anchor"]
+    m9["The Profit Party"]
+    mC["The Catalyst Night"]
+    m10["The Crack"]
+    m10b["The Access Log"]
+    mF2{"The Introduction"}:::offer
+    m11["The Retail Pitch"]
+    mF3{"The Supplier"}:::offer
+    m12["The Night Shift"]
+    m13["The Morning After"]
   end
 
   subgraph MOMG["MOM"]
-    aS(["Done: A Knock at Night"]):::done
-    a1["5.1 The Booze Night"]
-    a2["5.2 Caught"]
-    a3["5.3 Flirt Duty"]
-    a4["5.4 Not Enough"]
-    a5["5.5 The Silence"]
-    a6["5.6 The Crawl"]
-    a7["5.7 The Gym Dinner<br/>her report"]
-    aD1{"Let him or<br/>keep it light"}:::choice
+    a0["CEO struggles to No stimulus"]
+    a1["The Briefing and The Handover"]
+    aH1{{"Stage 1 Dutiful"}}:::milestone
+    a2["A Knock at Night"]
+    a3["The Booze Night"]
+    a4["Caught"]
+    a5["Flirt Duty"]
+    a6["Not Enough, The Silence"]
+    a7["The Crawl"]
+    a8["Was That Right?"]
     aH2{{"Stage 2 Willing"}}:::milestone
-    a8["5.8 The Catalyst Night"]
-    aE["Ethan asks Mom<br/>if she is okay"]
-    a9["5.9 The Calendar"]
-    aD2{"Tell her or<br/>use the Anchor"}:::choice
-    aH3{{"Stage 3 Complicit<br/>Whenever unlocks"}}:::milestone
-    a10["5.10 / 7.2.5 After Hours<br/>ends at the Boss's door"]
-    a10b["No After Hours<br/>short scene at his office"]
-    a11["5.11 The Last Night"]
+    a9["The Calendar"]
+    aH3{{"Stage 3 Complicit"}}:::milestone
+    a10["After Hours"]
+    a11["The Last Night"]
   end
 
   subgraph SISG["SISTER"]
-    bS(["Done: Good News?"]):::done
-    b1["6.1 The Ask<br/>she turns Darius down"]
-    b2["6.2 Souvenirs<br/>the photos"]
+    b0["Internship to Good News?"]
+    b1["The Ask"]
+    b2["Souvenirs"]
     bH1{{"Stage 1 Yearning"}}:::milestone
-    b3["6.3 Office Gossip<br/>first reports"]
-    b4["6.4 Send Me Something"]
-    b5["6.5 What Are We"]
-    b5b["6.5b Be Nice to Brian"]
+    b3["Office Gossip"]
+    b4["Send Me Something"]
+    b5["What Are We"]
+    b5b["Be Nice to Brian"]
     bH2{{"Stage 2 Devoted"}}:::milestone
-    b6["6.6 The Catalyst, first night"]
-    b6b["6.6b Two Towns Over<br/>a real date"]
-    bD2{"Boyfriend or<br/>brother"}:::choice
-    b6c["6.6c The Friend<br/>she closes the door"]
-    b7["6.7 The Rooftop<br/>the signal"]
-    b8["6.8 Everything"]
+    b6b["Two Towns Over"]
+    b6c["The Friend"]
+    b7["The Rooftop"]
+    b8["Everything"]
     bH3{{"Stage 3 Mine"}}:::milestone
-    b8b["6.8b A Knock at Night, Again"]
-    bD3{"Not tonight or<br/>let her in"}:::choice
-    b8c["6.8c Rehearsal"]
-    b9["6.9 The Last Night"]
+    b8b["A Knock at Night, Again"]
+    b8c["Rehearsal"]
+    b9["The Last Night"]
   end
 
   subgraph LANDG["LANDLORD"]
-    lS(["Done: weekly help tasks active"]):::done
-    l1["7.1.1 The Helpers<br/>Mom keeps house, Sister is shown off"]
-    l2["7.1.2 What He Saw<br/>his footage"]
-    l2b["7.1.3 Card Night<br/>his three buddies"]
-    l3["7.1.4 The Review<br/>rent up, wants a Veil"]
-    lD1{"Pay or suggest<br/>more visits"}:::offer
-    l4["7.1.5 The Walk<br/>through the park on his arm"]
-    l5["7.1.6 The Sale<br/>long quiet Saturdays"]
+    l1["The Helpers"]
+    l2["What He Saw"]:::stub
+    l3["The Review"]:::stub
+    l4["The Walk"]:::stub
+    l5["The Sale"]:::stub
   end
 
   subgraph BOSSG["BOSS"]
-    oS(["Done: The Handover"]):::done
-    o0["7.2.1 Floor Six<br/>my former assistant"]
-    o1["7.2.2 Support Review<br/>pills, the only one who resists"]
-    o2["7.2.3 The Clip"]
-    o3["7.2.4 The Arrangement"]
-    oD1{"Pay, offer Mom<br/>or break him"}:::offer
-    o4b["The Anchor on the Boss"]
-    o5["7.2.6 The Introduction<br/>the supplier's name"]
+    o1["Floor Six"]:::stub
+    o2["The Support Review"]:::stub
+    o3["The Clip"]:::stub
+    o4{"The Arrangement"}:::offer
+    o6["A Man He Knows"]:::stub
   end
 
   subgraph MANG["MANAGER"]
-    gS(["Done: diner analysis<br/>shift task active"]):::done
-    g1["7.3.1 Three Shifts<br/>weekly rule"]
-    g2["7.3.2 The Debrief<br/>the Veil goes in"]
-    g2b["7.3.3 The Regulars"]
-    g3["7.3.4 Sales Report"]
-    g4["7.3.5 The Uniform"]
-    g4b["7.3.6 Cover Shift<br/>Mom in the uniform"]
-    g5["7.3.7 The Closing Keys"]
+    g1["Three Shifts"]:::stub
+    g2["The Debrief"]:::stub
+    g3["The Regulars"]:::stub
+    g4["Sales Report"]:::stub
+    g5["The Uniform"]:::stub
+    g6["Cover Shift"]:::stub
+    g7["The Closing Keys"]:::stub
   end
 
   subgraph PROFG["PROF"]
-    pS(["Done: The Proposition"]):::done
-    p1["7.4.2 Face of the Project"]
-    p2["7.4.3 The List<br/>the student groups"]
-    p3["7.4.4 The Pilot"]
-    p3b["7.4.5 The Guest Lecture<br/>Mom teaches once"]
-    p4["7.4.6 The Dean's Visit<br/>raw data, Fridays, alone"]
-    p5["7.4.7 The Letter"]
+    p0["The Proposition"]
+    p1["The Face of the Project"]
+    p2["The List"]:::stub
+    p3["The Pilot"]:::stub
+    p4["The Guest Lecture"]:::stub
+    p5["The Dean's Visit"]:::stub
   end
 
-  S2(["STAGE 2<br/>Boss upstairs, Landlord on Saturdays,<br/>Prof on Fridays, Manager at closing,<br/>clients start asking, the investigation, Ethan's rival"]):::done
-
-  NOW --> mS
-  NOW --> aS
-  NOW --> bS
-  NOW --> lS
-  NOW --> oS
-  NOW --> gS
-  NOW --> pS
+  S2(["END OF STAGE 1<br/>Stage 2: Boss upstairs, Landlord on Saturdays,<br/>Prof on Fridays, Manager at closing"]):::done
 
   %% main line
-  mS --> m2
-  pS -->|"required: the lecture hall idea"| m2
-  m2 -->|"Veil project at 80 percent"| m3
-  m3 -->|"Veil owned, her mail"| m4
-  m4 -->|"a few days, Rick's mail"| m5a
-  m5a -->|"dinner scheduled"| mF1
-  mF1 -.->|"send Mom"| a7
-  mF1 -->|"go himself, 20 percent discount"| m5
-  a7 --> m5
-  m5 -->|"1 week of heavier workload"| m6
-  m6 --> mD1
-  mD1 -->|"half-truth: dariusAlly"| m7
-  mD1 -->|"shut out: dariusSuspicious"| m7
-  g2 -->|"required: the Veil in the diner, 10 shifts"| m7
-  o1 -.->|"the pills give the chemistry idea"| m7
-  m7 -.->|"he wants Brian on his side"| b5b
-  b5b -->|"required: Brian softened up"| m8
-  m7 --> m8
-  m8 -->|"company account in the black"| m9
-  m9 --> mC
-  mC -->|"a weekend, Ethan alone"| m10
-  m10 --> m10b
-  m10b -->|"fast forgiveness if dariusAlly"| mF2
-  mF2 -.->|"offer Sister as hostess"| b7
-  mF2 -->|"pay the broker or wait 2 weeks"| m11
-  b7 -->|"free introduction"| m11
-  m11 -->|"demo prepared, trustedEthan"| m12
-  o5 -->|"required: supplier named"| m12
-  m12 --> mF3
-  mF3 -.->|"offer them, both at stage 3"| a11
-  mF3 -.->|"offer them, both at stage 3"| b8c
-  b8c -->|"the next evening"| b9
-  mF3 -->|"pay 20,000, account emptied"| mD3
-  a11 --> mD3
-  b9 --> mD3
-  mD3 -->|"answer: tomorrow"| m13
-  mD3 -->|"ignore: voicemail"| m13
-  p5 -.->|"lawyer needs proof of research"| m13
-  m13 --> S2
+  mS --> m1 --> m2 --> m3 --> m4 --> m5a --> mF1 --> m6 --> m7 --> m8 --> m9 --> mC --> m10 --> m10b --> mF2 --> m11 --> mF3 --> m12 --> m13 --> S2
+  p0 -->|"lecture hall idea"| m2
+  a8 -->|"Mom reached it"| mF1
+  mF1 -.->|"send Mom"| a8
+  g2 -->|"Veil in the diner"| m7
+  b5b -->|"3 runs"| m8
+  b7 -->|"Sister reached it"| mF2
+  mF2 -.->|"offer Sister"| b7
+  o6 -->|"supplier named"| mF3
+  mF3 -.->|"offer them"| a11
+  mF3 -.->|"offer them"| b8c
+  p5 -->|"the shield"| m12
 
   %% mom
-  aS -->|"3 days"| a1
-  a1 -->|"lust 60 or more, alone in the meeting room"| a2
-  a2 -->|"5 handjobs"| a3
-  a3 -->|"Flirt Duty done 3 times, lust 80 or more"| a4
-  a4 -->|"automatic, 7 days"| a5
-  a5 -->|"no contact for 7 days, a Friday"| a6
-  a6 -.->|"first blowjob done, if offered"| a7
-  a6 -->|"no gym dinner"| aH2
-  a7 --> aD1
-  aD1 -->|"let him: resistance up"| aH2
-  aD1 -->|"keep it light"| aH2
-  aH2 -->|"bar full, resistance 50 or less"| a8
-  mC -.->|"required: Catalyst owned"| a8
-  a8 -.-> aE
-  aE -.->|"feeds the Crack"| m10
-  a8 -->|"7 days"| a9
-  m8 -.->|"Anchor path needs the Anchor"| a9
-  a9 --> aD2
-  aD2 -->|"tell her part of the truth"| aH3
-  aD2 -->|"use the Anchor, logs spike"| aH3
-  aH3 -.->|"needed before the Boss offer"| o3
-  oD1 -.->|"offer Mom"| a10
-  oD1 -->|"pay"| a10b
-  o4b -.-> a10b
+  a0 --> a1 --> aH1 --> a2 --> a3 --> a4 --> a5 --> a6 --> a7 --> a8 --> aH2 --> a9 --> aH3 --> a10 --> a11
+  m2 --> a4
+  m3 --> a5
+  m4 --> a6
+  m5a --> a7
+  mC --> aH2
+  o4 -.->|"offer Mom"| a10
 
   %% sister
-  bS -->|"5 days, Darius hired, rounds done 3 times"| b1
-  b1 -->|"1 week"| b2
-  b2 -->|"7 days, bar full, photoTaken"| bH1
-  bH1 --> b3
-  b3 -->|"Internship Overview done 4 times"| b4
-  b4 -->|"lust 60 or more, 3 gossip reports"| b5
-  b5 -->|"2 videos sent"| b5b
-  b5b --> bH2
-  mC -.->|"required: Catalyst owned"| bH2
-  bH2 --> b6
-  b6 -->|"a few days, a weekend evening"| b6b
-  b6b --> bD2
-  bD2 -->|"boyfriend: datePhoto"| b6c
-  bD2 -->|"brother: feelings down"| b6c
-  b6c -->|"after the introduction is settled"| b8
-  b7 -->|"the night after"| b8
-  b8 -->|"stage 2 bar full"| bH3
-  bH3 -->|"a few nights later"| b8b
-  aH3 -.->|"Mom comes at night now"| b8b
-  b8b --> bD3
-  bD3 -.->|"either answer"| mF3
-  bH3 -.->|"needed for the supplier offer"| mF3
-  aH3 -.->|"needed for the supplier offer"| mF3
+  b0 --> b1 --> b2 --> bH1 --> b3 --> b4 --> b5 --> b5b --> bH2 --> b6b --> b6c --> b7 --> b8 --> bH3 --> b8b --> b8c --> b9
+  m2 --> b1
+  m4 --> b3
+  m5a --> b4
+  m7 --> b5b
+  mC --> bH2
+  aH3 -->|"Mom comes at night now"| b8b
 
   %% landlord
-  lS -->|"weekly rule: visit or lose the discount"| l1
-  l1 -->|"6 help tasks, tier 2 needs corruption 30"| l2
-  l2 -->|"1 week, on a Thursday"| l2b
-  l2b -->|"1 week"| l3
-  m9 -.->|"company is clearly rich"| l3
-  l3 --> lD1
-  lD1 -->|"either answer"| l4
-  l4 -->|"1 week"| l5
-  aH2 -.->|"Mom at stage 2 or more"| l5
-  m11 -.->|"Retail Pitch done"| l5
-  l5 --> S2
+  l1 --> l2 --> l3 --> l4 --> l5 --> S2
+  m5a --> l2
+  m9 --> l3
+  m10 --> l4
+  m11 --> l5
 
   %% boss
-  oS -->|"support project active"| o0
-  o0 -->|"1 week, consultant task 3 times"| o1
-  o1 -->|"5 days, Mom stage 1 or more"| o2
-  o2 --> o3
-  o3 --> oD1
-  oD1 -->|"pay about 2,500 a week"| o5
-  oD1 -->|"break him: needs the Anchor"| o4b
-  m8 -.->|"Anchor built"| o4b
-  o4b -->|"he names the supplier himself"| o5
-  a10 -->|"After Hours done"| o5
+  a1 -->|"the handover"| o1
+  o1 --> o2 --> o3 --> o4 --> o6
+  m7 --> o2
+  m10 --> o4
+  m11 --> o6
 
   %% manager
-  gS --> g1
-  g1 -->|"analysis done, 1 week"| g2
-  m3 -.->|"Veil owned"| g2
-  g2 -->|"Veil installed, a few shifts"| g2b
-  g2b --> g3
-  m7 -->|"required: the incident"| g3
-  g3 -->|"sales up on her days"| g4
-  b2 -.->|"Sister stage 1, exhibition 30 or more"| g4
-  g4 --> g4b
-  g4b -->|"14 shifts in the new uniform"| g5
-  bH2 -.->|"Sister stage 2"| g5
-  g5 --> S2
+  g1 --> g2 --> g3 --> g4 --> g5 --> g6 --> g7 --> S2
+  m4 --> g2
+  m5a --> g3
+  m7 --> g4
+  m9 --> g5
+  mC --> g6
+  m11 --> g7
 
   %% prof
-  pS -->|"1 day"| p1
-  b2 -.->|"Sister stage 1, Souvenirs done"| p1
-  p1 -->|"college tutoring done 10 times"| p2
-  p2 --> p3
-  m3 -.->|"Veil owned, application on letterhead"| p3
-  p3 -->|"pilot running 1 week"| p3b
-  a6 -.->|"Mom past The Crawl"| p3b
-  p3b -->|"pilot running 2 weeks"| p4
-  p4 -.->|"the co-signed report is the shield"| p5
-  p4 --> S2
+  p0 --> p1 --> p2 --> p3 --> p4 --> p5 --> S2
+  m5a --> p2
+  mC --> p3
+  a7 --> p4
+  mF2 --> p4
 
-  classDef now fill:#6b4100,stroke:#EAAF4C,color:#fff
   classDef done fill:#2c4a3e,stroke:#1cd88d,color:#fff
-  classDef choice fill:#47306b,stroke:#b08bff,color:#fff
   classDef offer fill:#5a1f2a,stroke:#ff6479,color:#fff
   classDef milestone fill:#6b4100,stroke:#EAAF4C,color:#fff
+  classDef stub fill:#3a2a14,stroke:#EAAF4C,color:#fff,stroke-dasharray:5 3
   style MAING fill:#1b2733,stroke:#456,color:#ddd
   style MOMG fill:#2d1f2a,stroke:#654,color:#ddd
   style SISG fill:#1f2d2a,stroke:#465,color:#ddd

@@ -162,7 +162,7 @@ Revised against [LATER_STAGES_VISION.md](LATER_STAGES_VISION.md), see proposal s
 - [x] The Letter: part of The Morning After (4.13). *Written into Morning After 3.*
 
 **Docs**
-- [x] [STAGE1_FLOWCHARTS.md](STAGE1_FLOWCHARTS.md) follows the revised section 7. *Its Mom and Sister charts still show the Catalyst nights (5.8, 6.6) as two scenes; in the game they're one event, `main_catalystNight`.*
+- [x] [STAGE1_FLOWCHARTS.md](STAGE1_FLOWCHARTS.md) rebuilt on 2026-12-03 from the quest and task data: every line as it runs in the game, stub quests marked, the side-line tasks in their charts.
 - [x] [LATER_STAGES_VISION.md](LATER_STAGES_VISION.md) follows it too (Landlord beats, open question 8, new section 1.7).
 
 ---
