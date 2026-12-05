@@ -146,7 +146,9 @@ I finish the shift. I refill the old guys' coffee and they say thank you, sweeth
 /* Quest "The Diner Incident" (main_dinerIncident), part 2 of 2, reached from her POV passage through $povReturn. Every
    effect of the quest is here. The beat that matters for later: she handled it well, the room didn't react at all, and
    the log of the diner unit shows why. The Veil turned one man up instead of down. I don't switch it off. I start reading
-   (the used neurochemistry textbook The Supplier calls back to). The Support Review of the boss line waits for this quest. */
+   (the used neurochemistry textbook The Supplier calls back to). The Support Review of the boss line waits for this quest.
+   The device (DEVICES_PROPOSAL.md): on the couch I calm her with the original instead of with words (the quest device,
+   impact 2), a few minutes before I read what the Veil did to the man at the counter. */
 <<silent>><<SetBackground $locations[2].img>><</silent>>
 She tells it all the way through, and she does tell it right. She's funny about the breading. She does Dale's voice for one line and then stops doing it. When she gets to the napkin, she laughs, and it comes out a little wrong.
 
@@ -164,7 +166,11 @@ She tells it all the way through, and she does tell it right. She's funny about 
 <</silently>>
 <<Chat _msgs>>
 
-I don't have anything to say to that, so I don't say anything. I put my arm along the back of the couch instead, and after a second she slides over and puts her head on my shoulder, and we watch the man in the white jacket hand somebody a trophy in total silence.
+I don't have anything to say to that. What I have is my phone, face down on my knee, and when I turn it over it opens on her profile, the way it always does now. I pick calm, the oldest setting in the app, the one I wrote back when calm was the only thing I thought any of this would ever be for, and keep it gentle.
+
+<<UseQuestDevice $player>>
+
+Then I put my arm along the back of the couch, and after a second she slides over and puts her head on my shoulder, and we watch the man in the white jacket hand somebody a trophy in total silence.
 
 <<silently>>
 <<set _msgs = [

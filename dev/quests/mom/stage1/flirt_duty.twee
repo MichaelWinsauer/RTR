@@ -4,7 +4,9 @@
    target. Three rules, which I make her say back to me twice, like a phone number (her first round, Task Mom Flirt Duty 0,
    quotes them): look them in the eye, a hand on the arm for only a second, laugh at their jokes, especially the bad ones.
    Every time she tries to flirt, a mother comes out. Once, at the end, she gets it right, and the small proud smile shows
-   for the first time. The quest's set activates task_mom_flirt_duty. */
+   for the first time. The quest's set activates task_mom_flirt_duty.
+   The device (DEVICES_PROPOSAL.md): my desk is the one spot the vent can't reach, so before the last try I give her
+   attention profile a push with the original (the quest device, impact 3). The try that works is partly the device. */
 <<silent>><<SetBackground $locations[14].img>><</silent>>
 $mom.callName comes to my desk with her tablet and her morning face, the cheerful one with the to-do list behind it. She's got the client calendar open before she's even stopped walking.
 
@@ -104,6 +106,10 @@ The third try she gets through the eye contact and the hand on the arm and then 
 <<Chat _msgs>>
 
 <<linkreplace "One more time">>
+Out at the desks she'd have the vent on her and wouldn't even know it. Over here by the window is the one spot in the office it doesn't reach, which I made sure of with a roll of tape and a whole Tuesday, so whatever she manages here is her own. Or mine. While she's still wiping her eyes I tap the phone beside my keyboard awake, find her profile, and give a push to the one that pulls her attention onto whoever is standing closest. The box in my top drawer warms the wood under my wrist.
+
+<<UseQuestDevice $mom>>
+
 <<silently>>
 <<set _msgs = [
 { who: $player, text: "One more try. And this time, don't think about $darius.name at all. Think about how you'd want somebody to look at you, if somebody finally did." },

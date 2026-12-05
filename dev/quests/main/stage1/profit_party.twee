@@ -5,8 +5,14 @@
    token 2 percent, no choice (the quest's set sets $ethan.equity). $marketingOwner.name has sent word that she knows
    $investor.callName, who could open the door to $retailChain.name: the first mention. A small crack: $brian.name asks, uh,
    what the Catalyst is for, and gets the Veil answer. A line changes with $flags.dariusBroughtIn.
-   The quest's set unlocks project_company_catalyst. */
-<<silent>><<SetBackground $locations[13].img>><</silent>>
+   The quest's set unlocks project_company_catalyst.
+   The device (DEVICES_PROPOSAL.md): when $ethan.name asks for his piece, I slide the vent unit up to High before I offer
+   two percent (no quest device, no charge: the vent runs on the building power, like The Veil), and put it back at the
+   end (_ppVent). The mirror of The Late Night, where I switched it off to see if he still laughs. */
+<<silent>>
+	<<SetBackground $locations[13].img>>
+	<<set _ppVent to $company.vent.level>>
+<</silent>>
 The account crossed into the black on Wednesday at 2:14 in the afternoon, when the second gym payment cleared. I know the exact minute because I was sitting there refreshing the banking app, which is more or less what I've been doing with that number for months, like standing over a pot and waiting for it to boil.
 
 So on Friday at five the office closes early and turns into a party. $mom.callName ordered the pizza, which means there's a salad nobody asked for. $ethan.name brought the drinks, which means there's a bottle of something blue nobody can identify. $sister.callName made a banner out of printer paper and tape that says WE'RE NOT BROKE!!! and hung it over the coffee machine, slightly crooked, and nobody has the heart to straighten it.
@@ -97,6 +103,10 @@ Everybody cheers, $mom.callName wipes her eyes, and $sister.callName films the w
 <</silently>>
 <<Chat _msgs>>
 
+Everybody turns to see what I'll say. My phone is already in my hand, because $sister.callName just sent me her video of the speech, and when I swipe down from it the device strip is right there. <<if _ppVent lt 3>>The vent unit sits at <<print setup.ventLevels[_ppVent].name>>, the way it does every working day. I slide it up to High before I open my mouth.<<silently>><<run setup.setVentLevel(3)>><</silently>><<else>>The vent unit is already on High from this afternoon's deadline, and I leave it there.<</if>> I'd like this to go down easy.
+
+<<DevicePulse 3 "vent">>
+
 <<linkreplace "Give him his piece">>
 <<silently>>
 <<set _msgs = [
@@ -137,7 +147,9 @@ Later, when the pizza's gone and $ethan.name is asleep on the couch in the meeti
 
 I take the sticky note from her and look at the name for a while. Out on the street, the neon sign of the bar two blocks down flickers on.
 
-A national chain would mean hundreds of stores, and thousands of rooms with something of mine in the ceiling. I fold the note and put it in my pocket, and I'm still trying to guess what kind of price a door like that has when $sister.callName comes over to ask whether anyone's sober enough to drive $ethan.name home.
+A national chain would mean hundreds of stores, and thousands of rooms with something of mine in the ceiling. I fold the note and put it in my pocket, and I'm still trying to guess what kind of price a door like that has when $sister.callName comes over to ask whether anyone's sober enough to drive $ethan.name home. <<if _ppVent lt 3>>On the way to the elevator I put the vent back down to <<print setup.ventLevels[_ppVent].name>>.<<silently>><<run setup.setVentLevel(_ppVent)>><</silently>><</if>>
+
+<<DevicePulse "off" "3s">>
 
 <<UpdateStat "+" "Morale" 6>>
 <<UpdateStat "+" "Reputation" 3>>

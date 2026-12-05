@@ -9,7 +9,9 @@
    on top of it (3), the launch, his empty apartment and the confrontation at home (4), the vow (5). How he got in: the vault
    password I gave $mom.callName to keep (Retail Pitch), and $sister.callName, who showed him where the unit was and told him
    I'd be gone all night (Night Shift).
-   The quest (its set, Define Quests) takes the devices, the vent unit and $ethan.name off the books. */
+   The quest (its set, Define Quests) takes the devices, the vent unit and $ethan.name off the books.
+   The device: at home in part 4 the original stays in my coat on purpose, one of the rare "without" moments
+   (DEVICES_PROPOSAL.md): they ask to be told, and its ring never lights. */
 <<silent>><<SetBackground $locations[13].img>><<set _maClock to ($time.current.value == 0 ? "ten to seven" : "a quarter past eight")>><</silent>>
 <<if $flags.answeredEthan === true>>
 I told him tomorrow, first thing, so I'm in the parking lot at _maClock, before the coffee place on the corner has its chairs out. I've been rehearsing what to say since about four. None of the versions are any good, and all of them start with "So, about Saturday".
@@ -535,6 +537,8 @@ $mom.callName nods before I've even finished. She's crying properly now, without
 <<Chat _msgs>>
 
 They both mean it. That's what's different about tonight. Every other time I've had to talk them into something, and tonight they're asking to be told.
+
+I take my hand out of my coat pocket and leave the original where it is. My fingers have been around it since I came through the door, and its ring never lit once.
 
 <<if $flags.supplierOffered === true>>
 <<silently>>

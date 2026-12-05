@@ -2,8 +2,8 @@
 /* Quest "Not Enough" (mom_notEnough), STAGE1_PROPOSAL.md 5.4. She comes up to my room in a good mood: her rounds at the office
    are going well. I ask her to take care of me, the way she does now whenever I ask, and halfway through I tell her that her
    hand isn't enough anymore. She says no, and means it: there's a line, and that's it. I scoff and send her away, and decide
-   on the spot that she'll find out what it's like when I stop needing her. Before I sleep I set the device in the house to
-   keep her guilt going all week. The quest's set starts The Silence ($mom.flags.silence, the meals of her attempts).
+   on the spot that she'll find out what it's like when I stop needing her. Before I sleep I set the original on her, too faint
+   for her to feel, to keep her guilt going every night that week (the quest device, impact 2). The quest's set starts The Silence ($mom.flags.silence, the meals of her attempts).
    Her note later in the week calls back to this night ("I'm not sure I meant it"). */
 <<silent>><<SetBackground $locations[1].img>><</silent>>
 She knocks the old way, two taps and a third, and comes in before I answer. She's still in her work blouse with the sleeves rolled up, holding a basket of my laundry on one hip, and she's humming.
@@ -109,13 +109,13 @@ The door closes very quietly behind her. She always closes doors quietly when sh
 
 I wait until I hear her bathroom door, then the water running. Then I open the desk drawer.
 
-<<DevicePulse 1>>
-
 Somewhere between the laptop and the drawer I've made up my mind: for the next week, I'm not going to need her for anything, not even the laundry.
 
 I know exactly where I learned this. I sat at that kitchen table and watched $dad.callName do it to her for six weeks: the single-word answers, the phone at dinner, the chili she cooked for him and the beer she bought. She'd have done anything to make him look up. He wasted it, though. All he ever wanted was a way out of the door. I'm not going anywhere.
 
-I don't point $company.prototype.name at her, though. She's started to notice things lately, and I'm afraid she'd feel it. I set it to the whole house instead, low, all night and every night this week, and tune it to something that's already in her and only needs a little warmth to grow: the feeling of having let somebody down. If it works, she'll lie awake with it, and she'll still have it when she comes downstairs to make breakfast.
+I don't turn it up, though. She's started to notice things lately, the way you notice a draft before you find the open window, and tonight of all nights she'd feel it. So I open her profile on my phone and go the other way, down to the faintest setting the box still bothers to light up for, from the moment her light goes out until she gets up, every night this week. For what it pushes I pick something that's already in her and only needs a little warmth to grow: the feeling of having let somebody down. She's had that one since $dad.callName left. The ring on the box comes on so dimly that I have to cup my hand around it to see it's crimson at all. If it works, she'll lie awake with it, and she'll still have it when she comes downstairs to make breakfast.
+
+<<UseQuestDevice $mom 1>>
 
 I close the drawer and go to sleep easily, which surprises me a little.
 

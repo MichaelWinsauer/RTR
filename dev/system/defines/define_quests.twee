@@ -215,6 +215,7 @@
         active: false,
         needsEvent: true,
         passage: "Landlord Expansion Request",
+        device: { target: "general", impact: 1 },
         returnPassage: "Company",
     },
     {
@@ -239,6 +240,7 @@
         active: false,
         needsEvent: true,
         passage: "Family Landlord Help",
+        device: { target: "general", impact: 5 },
         returnPassage: "Residential Area",
         set: [ "$waitForLandlordMessage to $date.dayCount", "setup.getMealById('landlord_help_awkward').isActive = true" ],
     },
@@ -526,6 +528,8 @@
         active: false,
         needsEvent: true,
         passage: "Diner Incident",
+        /* the original on her, calm, on the couch afterwards (Diner Incident 2) */
+        device: { key: "valenx", target: "sister", impact: 2 },
         returnPassage: "Living Room",
         requirements: [
             "setup.getTaskById('task_sister_diner_shift').count >= 10",
@@ -1264,6 +1268,7 @@
         active: false,
         needsEvent: true,
         passage: "Caught",
+        device: { key: "valenx", target: "mom", impact: 5 },
         returnPassage: "Company Stage 1",
         requirements: [
             "setup.questDone('main_veil')",
@@ -1284,6 +1289,7 @@
         active: false,
         needsEvent: true,
         passage: "Flirt Duty",
+        device: { key: "valenx", target: "mom", impact: 3 },
         returnPassage: setup.getLocationBySysName("companystage1desk").passage,
         requirements: [
             "setup.questDone('main_lateNight')",
@@ -1308,6 +1314,8 @@
         needsEvent: true,
         passage: "Not Enough",
         returnPassage: "Bedroom",
+        /* the faint guilt nudge on her every night of the week that follows (The Silence) */
+        device: { key: "valenx", target: "mom", impact: 2 },
         requirements: [
             "setup.questDone('main_firstSale')",
             "setup.getTaskById('task_mom_flirt_duty').count >= 3",
@@ -1438,6 +1446,8 @@
         active: false,
         needsEvent: true,
         passage: "After Hours",
+        /* the Catalyst in the car, set to her sense of duty */
+        device: { key: "valenxCatalyst", target: "mom", impact: 4 },
         returnPassage: "Company Stage 1",
         skip: "$mom.flags.offeredToBoss === false",
         requirements: [
@@ -1711,6 +1721,8 @@
         active: false,
         needsEvent: true,
         passage: "It Makes A Difference",
+        /* the original on her while I thank her (It Makes A Difference 2) */
+        device: { key: "valenx", target: "sister", impact: 2 },
         returnPassage: setup.getLocationBySysName("companystage1desk").passage,
         requirements: [
             "setup.hasCamera('sisterroom')",
@@ -1872,6 +1884,8 @@
         active: false,
         needsEvent: true,
         passage: "Send Me Something",
+        /* the original on her, low, between the two videos (Send Me Something 2) */
+        device: { key: "valenx", target: "sister", impact: 4 },
         returnPassage: "Bedroom",
         requirements: [
             "setup.questDone('main_gymMeeting')",
@@ -1915,6 +1929,7 @@
         active: false,
         needsEvent: true,
         passage: "Be Nice To Brian",
+        device: { key: "valenx", target: "sister", impact: 3 },
         returnPassage: setup.getLocationBySysName("companystage1desk").passage,
         requirements: [
             "setup.questDone('main_dinerIncident')",
@@ -1992,6 +2007,7 @@
         active: false,
         needsEvent: true,
         passage: "The Rooftop",
+        device: { key: "valenx", target: "sister", impact: 5 },
         returnPassage: "Company Stage 1",
         skip: "$flags.retailIntro != null && $flags.retailIntro !== 'sister'",
         requirements: [ "setup.questDone('main_retailIntroduction')" ],
@@ -2010,6 +2026,8 @@
         needsEvent: true,
         passage: "Everything",
         returnPassage: "Company Stage 1",
+        /* one press of the Catalyst runs the whole evening: the office, the drive, her room (Everything 2) */
+        device: { key: "valenxCatalyst", target: "sister", impact: 6 },
         requirements: [
             "$flags.retailIntro != null && ($flags.retailIntro !== 'sister' || $date.dayCount > setup.getQuestById('sister_rooftop').doneDay)",
             "setup.corruptionReady('sister') || setup.corruptionStage('sister') >= 3",
@@ -2156,6 +2174,7 @@
         active: false,
         needsEvent: true,
         passage: "Face of the Project",
+        device: { key: "valenx", target: "sister", impact: 3 },
         returnPassage: "Sister Room",
         set: [ "setup.unlockTask('task_sister_tutoring_college', true)" ],
         notify: [ "New task for $sister.callName: Study Group" ],

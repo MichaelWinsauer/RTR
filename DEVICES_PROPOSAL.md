@@ -102,8 +102,16 @@ its sentence.
    Morning After. **Retrofit done 2026-11-30/12-01:** Gym Dinner, Souvenirs, The Veil (vent unit on High), Morale (Veil),
    Retail Pitch (Veil), Night Shift 2 (original, offered branch), What Are We, Two Towns Over (both with a quest device
    field). No device on purpose, inner voice only: First Real Sale, The Introduction, The Supplier (phone calls, nobody
-   pushed). Branch-only uses go through `setup.useDeviceOnce` (no double charge on reload). Still open: the "without"
-   scenes, the vent fading after The Morning After, The Rooftop (no device yet; candidate for the original on her).
+   pushed). Branch-only uses go through `setup.useDeviceOnce` (no double charge on reload).
+   **Second pass 2026-12-05** (the device in each scene picked for what the scene needs): quest device fields added to
+   Caught, Flirt Duty, Not Enough (the guilt nudge, now a real use), After Hours (Catalyst, her sense of duty), The Rooftop,
+   Be Nice to Brian, Send Me Something, It Makes A Difference, Everything (the Catalyst was narrated but never charged),
+   The Diner Incident (calming her afterwards), Face of the Project, and in Stage 0 Landlord Expansion Request (the
+   prototype reads him) and Family Landlord Help. The vent unit, no charge: Too Much Work 3 (the box on the table only
+   reads, the vent does the work; also fixes the red/blue ring), Profit Party, The Anchor, The Debrief. The in-house Veil:
+   Gym Meeting. Only when the original is calibrated for her (setup.useDeviceOnce): The Walk (sister branch), The Uniform.
+   "Without", on purpose: Morning After 4 (the original stays in his coat at home). The Crawl stays without a device
+   (author's call). Still open: the vent fading after The Morning After.
 5. Calibration variants, the task toggle, Veil sites.
 6. The readout.
 

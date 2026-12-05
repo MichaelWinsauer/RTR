@@ -28,12 +28,14 @@ Before the meeting I locked it to the client profile, the gentlest setting it ha
 { who: $player, text: "Everyone, meet $company.prototype.name. It picks up what's going on in people's heads within a few meters, and then it nudges everyone a little toward calm and focused. It takes the edge off, basically. I'm honestly not great at explaining it." },
 { who: $darius, text: "When you say it nudges people, what's the actual mechanism? Are we talking about some form of stimulation, or something closer to biofeedback?" },
 { who: $player, text: "Uh, a bit of both? Look, it's easier to just show you. Or, well, to let you feel it." },
-{ text: "I flick it on. The blue ring pulses once, then slows into a lazy rhythm. For a few seconds nothing happens at all. Then, bit by bit, the room loosens up and the first-day stiffness slides off everyone's shoulders. $brian.name lets go of the cable he's been twisting since he sat down, and $mom.callName lets out a long, slow breath and sinks back into her chair." },
+{ text: "I flick it on. The red ring pulses once, then settles into a lazy rhythm, and every pair of eyes at the table follows it, which is the whole point of putting it there. The box is only listening. While they watch it, my thumb finds the vent unit on the phone in my lap and nudges it up a step, and the duct that runs over the table does the actual work. For a few seconds nothing happens at all. Then, bit by bit, the room loosens up and the first-day stiffness slides off everyone's shoulders. $brian.name lets go of the cable he's been twisting since he sat down, and $mom.callName lets out a long, slow breath and sinks back into her chair." },
 ]>>
 <</silently>>
 <<Chat _msgs>>
 <<silently>>
-<<DevicePulse 2>>
+<<set _tmVent to $company.vent.level>>
+<<run setup.setVentLevel(Math.min(3, _tmVent + 1))>>
+<<DevicePulse 2 "vent">>
 <<set _msgs = [
 { who: $brian, text: "Huh. Okay, that's actually noticeable." },
 { who: $sister, text: "It's like waking up from a really, really good nap." },
@@ -41,7 +43,7 @@ Before the meeting I locked it to the client profile, the gentlest setting it ha
 { who: $darius, text: "Do you have a sense of the effect size yet, and of how much it varies between individuals? I'd expect some people to be considerably more susceptible than others." },
 { who: $player, text: "Honestly, I've only tested it on a pretty small sample so far. Figuring that out properly is kind of what I hired you for." },
 { who: $darius, text: "Then I'll consider it my first assignment." },
-{ text: "He scribbles something in his notebook. I switch the unit off, and over the next minute the room slowly drifts back to normal. When I look around the table, all I see are impressed faces and a bit of healthy curiosity. If anyone's suspicious, they're hiding it very well." },
+{ text: "He scribbles something in his notebook. I switch the box off, and the vent back down under the table, and over the next minute the room slowly drifts back to normal. When I look around the table, all I see are impressed faces and a bit of healthy curiosity. If anyone's suspicious, they're hiding it very well." },
 ]>>
 <</silently>>
 <<Chat _msgs>>
@@ -49,6 +51,7 @@ Before the meeting I locked it to the client profile, the gentlest setting it ha
 <<linkreplace "Talk about the projects">>
 <<silently>>
 <<DevicePulse "off">>
+<<run setup.setVentLevel(_tmVent)>>
 <<set _msgs = [
 { who: $player, text: "Right, the actual work. We've got two projects. The first one is for $boss.callName, who ordered a $company.prototype.name of his own. A brand-new unit, built from scratch, and he wants it in his hands in two to three weeks." },
 { who: $player, text: "$brian.name, the hardware is all yours. $ethan.name, you port the software over and make sure it doesn't crash every time someone sneezes. $darius.name, you help with testing and put together the reports the client actually gets to see." },

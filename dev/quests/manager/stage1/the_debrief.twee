@@ -5,8 +5,14 @@
    public room where it works on strangers, and the data. He says yes grudgingly, with conditions. Two nights later
    $brian.name puts it up over the pie case, a white box in the ceiling (the housing The Diner Incident describes).
    The Diner Incident (main_dinerIncident) waits for this quest. Small revenge: our office coffee is better than his.
+   The device: while I wait him out I push the vent unit up to High (the duct ends over the meeting room table, so it
+   arrives weaker; no quest device, no charge, like The Veil) and put it back when he leaves (_dbVent). The Veil goes up
+   in his diner two nights later (a client unit: only the pulse).
    Media: images/characters/manager/events/the_debrief/ */
-<<silent>><<SetBackground setup.getLocationBySysName("companystage1meeting").img>><</silent>>
+<<silent>>
+	<<SetBackground setup.getLocationBySysName("companystage1meeting").img>>
+	<<set _dbVent to $company.vent.level>>
+<</silent>>
 $manager.callName has the report in a three-ring binder. We sent it to him as a PDF. He printed all forty-one pages at the copy shop, punched the holes himself and filled the margins with red pen, and he sets the binder down on the meeting room table the way you'd set down evidence.
 
 There are sticky notes coming out of the top of it in three colors. I don't think he has a system for the colors. I think he just ran out of yellow.
@@ -109,6 +115,10 @@ That's the honest version, or close enough to it. What I don't say is that the g
 <<linkreplace "Wait him out">>
 He drums his fingers on the binder. He looks at the mug of coffee he isn't drinking. I don't say anything else, because I know this man, I mopped his floors for a year, and the one thing he can't stand is a silence he has to fill himself.
 
+So I give the silence some help. I take my phone out to check the time, and <<if _dbVent lt 3>>while it's in my hand I push the vent unit up to High. The duct ends right over this table and loses a lot on the way, but it doesn't take much for one tired man who came in wanting to say no.<<silently>><<run setup.setVentLevel(3)>><</silently>><<else>>the vent unit is still on High from the morning. The duct ends right over this table and loses a lot on the way, but it doesn't take much for one tired man who came in wanting to say no.<</if>> Then I put the phone face down next to his binder and go back to saying nothing.
+
+<<DevicePulse 2 "vent">>
+
 <<silently>>
 <<set _msgs = [
 { who: $manager, text: "Fine. But it goes in at night, after close, I'm not having a guy on a ladder in the middle of my breakfast. And it can't look like a camera. People see a camera, they think about what they did, and then they don't order pie." },
@@ -120,7 +130,9 @@ He drums his fingers on the binder. He looks at the mug of coffee he isn't drink
 <</silently>>
 <<Chat _msgs>>
 
-He picks up the binder, tucks it under his arm, and at the door he stops and turns around and comes back, and drinks the rest of the coffee standing up, in one go, like a shot. Then he leaves without a word.
+He picks up the binder, tucks it under his arm, and at the door he stops and turns around and comes back, and drinks the rest of the coffee standing up, in one go, like a shot. Then he leaves without a word. <<if _dbVent lt 3>>I put the vent back to <<print setup.ventLevels[_dbVent].name>> before the door has finished closing.<<silently>><<run setup.setVentLevel(_dbVent)>><</silently>><</if>>
+
+<<DevicePulse "off" "3s">>
 
 <<linkreplace "Two nights later">>
 <<silent>><<SetBackground setup.getLocationBySysName("diner").img>><</silent>>

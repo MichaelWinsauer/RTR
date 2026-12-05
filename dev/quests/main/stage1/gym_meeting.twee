@@ -5,7 +5,10 @@
    with a straight face. His one hard condition: nothing in his gyms may look like a gadget (the router redesign, part 2).
    He meets $mom.callName on the way in and likes her, but he doesn't ask for her. At the end he likes the product and wants
    a dinner with the people behind the company before he signs (main_gymDinner).
-   Part 2: Gym Meeting 2, the afternoon with $ethan.name (the link jumps to the Afternoon if it's earlier). */
+   Part 2: Gym Meeting 2, the afternoon with $ethan.name (the link jumps to the Afternoon if it's earlier).
+   The device (DEVICES_PROPOSAL.md): the in-house Veil on its cart in the meeting room, on the buyers profile while I
+   pitch "ambient" to a man who is sitting in it (setup.useDeviceOnce on the Veil, impact 3, target the gym owner: he is
+   not mom or sister, so no quest device). It hits me too, which is part of why the jargon comes so easily. */
 <<silent>><<SetBackground $locations[13].img>><</silent>>
 $gymOwner.name $gymOwner.surname walks into the office at ten sharp in a quarter-zip pullover with his company's logo on the chest, a smartwatch the size of a coaster, and the posture of a man who has never once in his life skipped leg day. He shakes $darius.name's hand and then pulls him into a hug with two hard slaps on the back.
 
@@ -51,6 +54,10 @@ $darius.name is writing in his notebook. I glance at it upside down. It says: <i
 <<linkreplace "Answer in kind">>
 I read three of his company's press releases over breakfast this morning, mostly to find out which words he likes, and I'm as ready as I'm going to get.
 
+The in-house $company.devices.valenxVeil.name sits on $brian.name's borrowed cart in the corner, a gray disk the size of a dinner plate. He walked right past it on the way in, because it looks like something the cleaners forgot. Under the table I wake it from my phone and choose the profile we built for buyers, the one that makes a room feel like it has already agreed with you. Then I start talking about ambience to a man who's sitting in it.
+
+<<run setup.useDeviceOnce("valenxVeil", "gymOwner", 3, "main_gymMeeting")>><<DevicePulse 3 "veil">>
+
 <<silently>>
 <<set _msgs = [
 { who: $player, text: "What we do is environmental. We optimize the emotional climate of a space. Your members don't interact with it. They experience it." },
@@ -63,7 +70,7 @@ I read three of his company's press releases over breakfast this morning, mostly
 <</silently>>
 <<Chat _msgs>>
 
-I haven't said a single true thing about what it does, and he hasn't said one about what he wants, and we both seem perfectly happy with that. What bothers me is how easily it came out. I've made fun of people who talk like this at every job I've ever had, and here I am saying "flow" to a grown man with a straight face. I make a mental note to never tell $ethan.name about this meeting.
+I haven't said a single true thing about what it does, and he hasn't said one about what he wants, and we both seem perfectly happy with that. What bothers me is how easily it came out. I've made fun of people who talk like this at every job I've ever had, and here I am saying "flow" to a grown man with a straight face. The Veil can't tell the buyer from the man selling it to him, so some of that is the disk in the corner. Not all of it. I make a mental note to never tell $ethan.name about this meeting.
 
 <<linkreplace "Let $darius.name do the numbers">>
 <<silently>>
@@ -109,6 +116,8 @@ He's right about that, and it's a better disguise than he realizes. Nobody asks 
 ]>>
 <</silently>>
 <<Chat _msgs>>
+
+I put the disk back to sleep before I follow them out.<<DevicePulse "off" "3s">>
 
 On the way out he shakes my hand, hugs $darius.name again, and stops by $mom.callName's desk to thank her for the coffee. She laughs at whatever he says, the new laugh, and he leaves looking like a man who has just had a very good workout.
 

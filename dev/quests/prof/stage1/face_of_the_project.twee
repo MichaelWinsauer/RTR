@@ -5,7 +5,9 @@
    in Faking It; to her he is still the man who wrote "much improved" on her exam like it hurt him. She is flattered, then
    wary of him, and says yes because I am the one asking. She asks if he "looks". "A little." She tugs her hem: "Fine, but
    tights." It makes my Stage 0 promise to him real without her knowing there was one.
-   The quest set unlocks her Study Group task (task_sister_tutoring_college). */
+   The quest set unlocks her Study Group task (task_sister_tutoring_college).
+   The device (DEVICES_PROPOSAL.md): before I answer "A little" I give her the original, the profile for trusting me
+   (the quest device, impact 3), so "Fine, but tights" is as far as her doubt gets. */
 <<silent>><<SetBackground setup.getLocationBySysName("sisterroom").img>><</silent>>
 $sister.callName's door is open about a hand's width, which in this house means visitors are tolerated but should still knock. I knock. She's sitting cross-legged on her bed in an old college T-shirt and the shorts she only ever wears for studying, with her laptop propped on a pillow and four highlighters uncapped around her like she's planning a heist. She doesn't look up.
 
@@ -81,6 +83,10 @@ Then she goes quiet for a moment, and when she speaks again she's looking at the
 <<Chat _msgs>>
 
 I think about the leather folder and the names in it underlined twice, and about him peering at me over his glasses this afternoon to say that she does dress rather well these days.
+
+My phone has been turning over in my fingers since I sat down. I let it rest below the backrest of the chair, where she can't see the screen, and give her profile the setting I use when I need her to take my word for something. Not much of it. Then I answer.
+
+<<UseQuestDevice $prof>>
 
 <<silently>>
 <<set _msgs = [

@@ -9,7 +9,9 @@
    quest gate, not here. The dress: pale blue like the sign, white buttons down the front, the logo over the chest, a
    little apron and a name tag (the same as in the stage 3 POV).
    Media (images/characters/sister/events/the_uniform/): catalog.jpg, doorway.jpg, mirror.jpg (the office restroom, the
-   catalog page held against her, not the real dress: that first shows up in the stage 3 POV) */
+   catalog page held against her, not the real dress: that first shows up in the stage 3 POV)
+   The device: if the original is calibrated for her, back at my desk I give her attention profile a little push before
+   the photo comes (setup.useDeviceOnce, impact 2, only when it is ready for her: the photo is her idea either way). */
 <<silent>><<SetBackground setup.getLocationBySysName("companystage1meeting").img>><</silent>>
 $manager.callName is in the meeting room twenty minutes before we said, which for a man who once told me punctuality is for people who don't have a grill to watch is close to a medical event. He's taken a coffee from our machine and hasn't touched it. In front of him on the table there's a glossy catalog with one page folded down at the corner, and he has his hand flat on the cover, the way you'd hold down a stack of papers in the wind.
 
@@ -160,7 +162,9 @@ I think about lying. It would be easy. It's for the numbers, it's for the compan
 She picks up the cable and the laptop and goes to find whoever she was setting up the projector for. She doesn't look back at the catalog on her way out. I notice that, because she's the kind of person who always looks back at things.
 
 <<linkreplace "Get back to work">>
-When I get up to go back to my desk, the catalog isn't on the table anymore. .callName didn't take it, I watched him leave with nothing but his printout, and I didn't see her pick it up. I manage about ten minutes of invoices before my phone buzzes and explains it.
+When I get up to go back to my desk, the catalog isn't on the table anymore. $manager.callName didn't take it, I watched him leave with nothing but his printout, and I didn't see her pick it up.
+
+<<set _unDevice to ($company.devices.valenx.calibration === "sister" && $company.devices.valenx.calibrationQuality >= 1 && $company.devices.valenx.charge >= $company.impactCost[2])>><<if _unDevice>>Back at my desk I open her profile before I open the invoices and move her a notch toward the one that keeps her thinking about me. I did tell her I'd like to see it.<<run setup.useDeviceOnce("valenx", "sister", 2, "manager_uniform")>><<DevicePulse 2 "original">> <</if>>I manage about ten minutes of invoices before my phone buzzes and explains the catalog.
 
 <<Media "images/characters/sister/events/the_uniform/mirror.jpg" 600>>
 /* A mirror selfie in the office restroom: Sister in her blouse and office skirt, holding the torn-out catalog page flat against her body like a paper doll, the printed dress lined up over her own, her bare legs below where the printed hem ends, phone in her other hand */

@@ -2,7 +2,9 @@
 /* Quest "Caught" (mom_caught), STAGE1_PROPOSAL.md 5.2. Since The Booze Night she has been slipping off to the meeting room
    alone. I walk in on her with her hand under her skirt and the blinds down. I don't let her stop: she finishes in front
    of me, while I watch and don't touch her. Halfway through, $brian.name opens the door to ask me about a part order and
-   never looks up. A near miss, and a joke afterwards. Public risk, and the start of his flustered reactions to her. */
+   never looks up. A near miss, and a joke afterwards. Public risk, and the start of his flustered reactions to her.
+   The device (DEVICES_PROPOSAL.md): finishing while I watch is past her limit, so the original does it (the quest device,
+   impact 5): her desire profile from my phone while I wait, and a little more after the knock. */
 <<silent>><<SetBackground $locations[15].img>><</silent>>
 It's the third time this week. $mom.callName gets up from her desk with a folder under her arm, tells nobody in particular that she's going to go over the quarterly numbers where it's quiet, and walks to the meeting room. Twenty minutes later she comes back with the same folder, closed, and pink in the face, and she drinks a whole glass of water at the cooler before she sits down.
 
@@ -57,6 +59,12 @@ It takes her a moment. I watch her get there: her mouth opens, closes, and her e
 
 I lean against the edge of the table, a few feet from her, and drink my coffee, and wait. I don't touch her, and I don't say anything else to help her along. Honestly, I'm not sure she'll do it. Part of me expects her to grab the folder and walk out past me.
 
+So I don't leave it to her. I set the mug down on the table and take out my phone, the way anybody checks his phone while somebody else makes up her mind. Her profile is the first one in the app. I pick the one I named desire, months ago, when naming it still felt like a joke, and slide it up until the box in my jacket pocket goes warm through the lining against my ribs. She can't see any of that. She sees me looking at my screen instead of at her.
+
+<<UseQuestDevice $mom>>
+
+Her shoulders come down first. Then the hand that was holding the folder lets go of it, and stays on the table next to it, palm down.
+
 <<linkreplace "Wait">>
 She looks at the door one more time. Then she closes her eyes, as if that makes her alone again, and her hand goes back under the skirt.
 
@@ -97,6 +105,10 @@ $mom.callName freezes so hard I can hear the chair creak. I step sideways, one s
 He nods at the floor and backs out, and pulls the door shut behind him with exaggerated care, the way you close the door on a sleeping baby.
 
 <<linkreplace "Finish">>
+My hand is still in my pocket, around the phone. I know that screen well enough by now to work it blind, and I give her a little more without taking it out.
+
+<<DevicePulse "+2">>
+
 <<silently>>
 <<set _msgs = [
 { who: $player, text: "Go on. You were nearly there before he knocked." },

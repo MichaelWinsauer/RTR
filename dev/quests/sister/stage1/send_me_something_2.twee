@@ -1,7 +1,9 @@
 :: Send Me Something 2 [event sister_quest] {"position":"4025,1775","size":"100,100"}
 /* Quest "Send Me Something" (sister_sendMeSomething), part 2 of 3, STAGE1_PROPOSAL.md 6.4. The same night. Two videos arrive
    on my phone, each one after a string of apologies. The first is shy and very short. I answer with one word, and the second
-   is braver. Part 3: I go to her room. */
+   is braver. Part 3: I go to her room.
+   The device (DEVICES_PROPOSAL.md): after "More." I put the original on her, low, from my bed (the quest device of Send Me
+   Something, impact 4), so the braver video still looks like her own idea. */
 <<silent>><<SetBackground $locations[1].img>><</silent>>
 11:52. The phone lights up the ceiling.
 
@@ -46,6 +48,10 @@ I type one word.
 ]>>
 <</silently>>
 <<Chat _msgs>>
+
+Before the dots can come back, I leave the chat and open the other app on the same phone. Her bed is fifteen feet from mine, through one wall, and the box on my nightstand doesn't need more than that. I give her the profile I hardly ever use on her, the one for wanting, and keep it low, a quarter of the ring. I want whatever she sends next to still look like her idea. The crimson light spreads across the ceiling where the phone light was a minute ago.
+
+<<UseQuestDevice $sister>>
 
 The little dots show up under it, vanish, and show up again, and then for six minutes nothing happens at all. I lie in the dark and listen to the house, and to her floor creaking through the wall, back and forth, someone pacing.
 

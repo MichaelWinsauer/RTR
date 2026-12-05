@@ -7,7 +7,10 @@
    only tells me as much as she can say out loud, the next day, in her end-of-day report (setup.dayReports.mom.after_hours
    in Define NPCs, a line without a passage, logged for tomorrow so she tells it the next day, not tonight).
    Variants: what she knows since The Calendar ($mom.flags.calendarChoice), and whether she has come to really hate him
-   (setup.feels, Feelings in Define NPCs). */
+   (setup.feels, Feelings in Define NPCs).
+   The device (DEVICES_PROPOSAL.md): walking her to his door is past her limit. In the car I press the Catalyst (the quest
+   device, impact 4), set to the trait she has always had most of: being the one who gets it done. On the truth branch
+   she has just said she wants to know it was her. */
 <<silent>>
 	<<SetBackground $locations[13].img>>
 	<<set _ahTruth to ($mom.flags.calendarChoice == "truth")>>
@@ -97,6 +100,12 @@ She tells me the sixth floor used to have a cleaner called Rosa who left a mint 
 
 I don't say anything to that, and she doesn't seem to need me to.
 
+The $company.devices.valenxCatalyst.name is in the door pocket on my side, under a stack of parking stubs, where I put it this morning. I set it at lunch, and I didn't have to think long about which trait. It can't give her anything new. It can only take what's already the biggest thing in her and make it bigger, and with her that has always been the same thing: being the one who gets it done, who stays late on the sixth floor so nobody else has to. At the next red light I find the button by feel. The standby light goes from green to violet down by my knee, too low for her to see over the gearshift.
+
+<<UseQuestDevice $mom>>
+
+<<if _ahTruth>>Back at my desk she said she'd like to know it was her. It will be, mostly.<<else>>She goes on watching the brake lights. When the light changes she sits up a little, the way she does at her desk when the phone rings and she already knows who it is.<</if>>
+
 At the side entrance she pulls the sun visor down and does her lipstick in the little mirror. Then she looks at it, takes a tissue out of her purse and blots most of it off again.
 
 <<silently>>
@@ -180,7 +189,9 @@ The vacuum at the end of the floor has stopped. For a minute I stay where I am, 
 
 Downstairs, the night guard doesn't look up from his crossword when I sign out, which might be a kindness. I don't know who it's for.
 
-The tissue with her lipstick on it is still in the cup holder, and I drive home with the radio off, the way she says she used to.
+The tissue with her lipstick on it is still in the cup holder. Before I start the engine I take the Catalyst out of the door pocket. Its light has gone back to green on its own, which means it found what it was looking for and finished with it. I drive home with the radio off, the way she says she used to.
+
+<<DevicePulse "off" "3s">>
 
 <<run setup.logDay("mom", "event", "after_hours", { day: $date.dayCount + 1 })>>
 <<UpdateStat "+" "MomCorruption" 5>>

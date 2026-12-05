@@ -4,13 +4,20 @@
    write myself. He's flustered and eager and doesn't ask a single question about what it's for. His only worry is the coil:
    it has to settle for a week after every burst (the device works once a week, perWeek in Define Company). $ethan.name sees the parts order on
    the shared sheet and says nothing. The quest's set unlocks project_company_anchor (only $brian.name works on it) and ends
-   her Extra Friendly task. */
-<<silent>><<SetBackground $locations[14].img>><</silent>>
+   her Extra Friendly task.
+   The device (DEVICES_PROPOSAL.md): before I sit down at his desk I take the vent unit up to Medium for the conversation
+   (no quest device, no charge, like The Veil) and put it back afterwards (_anVent). */
+<<silent>>
+	<<SetBackground $locations[14].img>>
+	<<set _anVent to $company.vent.level>>
+<</silent>>
 $brian.name has changed a little this week. He says good morning to people now, to their faces, or at least to their shoulders, and he's started wearing shirts that have buttons. Yesterday $ethan.name told a joke about a capacitor and $brian.name laughed out loud and then looked around, startled, as if somebody else had done it.
 
 A week of $sister.callName pulling up a chair to his desk did that. I asked her to be nice to him, and she was, and now he's about as approachable as he's ever going to get.
 
-So I pull up the same chair.
+So I pull up the same chair. On the way over I glance at the device strip on my phone, like a man checking the weather. $brian.name's desk is in the middle of the rows, well inside the field I taped out on the floor before any of them were hired. <<if _anVent lt 2>>I take the vent unit up to Medium for the next half hour. He's never once asked why the office feels the way it does, and today I'd like him to go on not asking.<<silently>><<run setup.setVentLevel(2)>><</silently>><<else>>The vent unit is already at <<print setup.ventLevels[_anVent].name>>, which will do. He's never once asked why the office feels the way it does, and today I'd like him to go on not asking.<</if>>
+
+<<DevicePulse 2 "vent">>
 
 <<linkreplace "Talk to $brian.name">>
 <<silently>>
@@ -60,7 +67,9 @@ He talks for ten minutes about coils and heat, and he's actually good at explain
 
 I say the name to myself a couple of times, and I like it a lot more than I let him see.
 
-He tears the sketch off the pad, folds it in quarters and puts it in his shirt pocket, behind his pens, and goes back to his screen to start the parts list.
+He tears the sketch off the pad, folds it in quarters and puts it in his shirt pocket, behind his pens, and goes back to his screen to start the parts list. <<if _anVent lt 2>>On the way back to my desk I put the vent down to <<print setup.ventLevels[_anVent].name>> again.<<silently>><<run setup.setVentLevel(_anVent)>><</silently>><</if>>
+
+<<DevicePulse "off" "3s">>
 
 <<linkreplace "That afternoon">>
 At four, the parts order shows up on the shared purchasing sheet everybody can see: a capacitor bank rated for something that should live in a car, a ceramic shield, a custom coil, and a housing the size of a deck of cards. Under "Project", $brian.name has typed <i>misc (important)</i>.

@@ -2,7 +2,9 @@
 /* Quest "It Makes A Difference" (sister_itMakesADifference), part 2 of 3, after "It Makes A Difference". I thank her for everything
    she does at the office, and she nearly cries. She half brings up the kiss from Conflicting Feelings, and I let it go.
    Before she leaves I tell her I'm staying late at the office tonight, and send her home when she offers to stay.
-   The link to part 3 jumps the clock to the Night (<<AdvanceTimeTo 5>>) and puts me at My Desk. */
+   The link to part 3 jumps the clock to the Night (<<AdvanceTimeTo 5>>) and puts me at My Desk.
+   The device (DEVICES_PROPOSAL.md): while I thank her, the original keeps her attention on me, a sliver of it (the quest
+   device, impact 2), so it is still with her tonight, in part 3. */
 <<silent>><<SetBackground $locations[15].img>><</silent>>
 She sits down across the table from me instead of next to me and puts the notepad down between us, lined up neatly with the edge of the table. She clicks the pen, and then she clicks it again.
 
@@ -30,6 +32,10 @@ She sits down across the table from me instead of next to me and puts the notepa
 <<Chat _msgs>>
 
 Some of it is even true. Half of what she does, anybody with a spreadsheet could do, and on some days the office would run faster without her drifting over to my desk every hour. That isn't what she needs to hear, though, and I've watched her go hungry for this for weeks.
+
+My phone is lying on the table next to her notepad. While she stares at me I tilt it toward myself, the way you do when a mail comes in at a bad moment, and her profile is already on the screen. I bring up the setting that keeps her attention on me, only a sliver of it. I'd like her to still be hearing this tonight.
+
+<<UseQuestDevice $sister>>
 
 <<Video "images/characters/sister/events/it_makes_a_difference/meeting.mp4" "" "" 500>>
 

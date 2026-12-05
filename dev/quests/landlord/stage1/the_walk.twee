@@ -5,7 +5,10 @@
    walk itself, where his three friends are introduced, and holds the stat changes and the NextQuest. The quest set makes
    the walk a task for both of them.
    Media: images/characters/landlord/events/the_walk/door.jpg, the old man in his doorway in a tweed cap and an old
-   jacket, a cane hooked over his arm, holding up a pharmacy slip */
+   jacket, a cane hooked over his arm, holding up a pharmacy slip
+   The device: none for $mom.callName, who is glad to help. If I call $sister.callName and the original is calibrated
+   for her, I give her a small push while she looks at his elbow (setup.useDeviceOnce, impact 2: only this branch, and
+   only when the device is ready for her). */
 <<silent>><<SetBackground $locations[19].img>><</silent>>
 His door is open before I've even knocked. He's standing in it in a tweed cap and a brown jacket that smells so strongly of mothballs I can taste it from the landing, with a wooden cane hooked over his forearm like an umbrella on a sunny day.
 
@@ -53,7 +56,8 @@ It takes her eight minutes. She turns up in a cardigan and the low heels she wea
 <</silently>>
 <<Chat _msgs>>
 
-She turns up in jeans and sneakers with her sunglasses pushed up in her hair, looking at him, then at me, then at the cane, which he still isn't using. He holds his elbow out to her. She looks at it for a second and then hooks her arm through it with a little sigh, like someone getting into cold water.
+She turns up in jeans and sneakers with her sunglasses pushed up in her hair, looking at him, then at me, then at the cane, which he still isn't using. <<set _wkDevice to ($company.devices.valenx.calibration === "sister" && $company.devices.valenx.calibrationQuality >= 1 && $company.devices.valenx.charge >= $company.impactCost[2])>>
+He holds his elbow out to her. She looks at it for a second<<if _wkDevice>>, and while she's looking I give her profile a small push on the phone that's still in my hand from the text, toward the setting where yes is less trouble than making a face. Then she hooks<<run setup.useDeviceOnce("valenx", "sister", 2, "landlord_walk")>><<DevicePulse 2 "original">><<else>> and then hooks<</if>> her arm through it with a little sigh, like someone getting into cold water.
 
 [[Head out|The Walk 2]]
 <</replace>><</link>></div>
